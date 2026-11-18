@@ -6,7 +6,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 python3 - "$@" <<'PY'
 import argparse
-from hashlib import file_digest
+from hashlib import sha256
 import json
 import re
 from pathlib import Path
@@ -43,8 +43,11 @@ try:
             if Path(filename).name != filename or filename in (".", ".."):
                 raise ValueError("invalid upstream artifact filename")
             with (args.artifact_dir / filename).open("rb") as artifact:
-                if file_digest(artifact, "sha256").hexdigest() != digest:
-                    raise ValueError(f"upstream {name} digest mismatch")
+                checksum = sha256()
+                for chunk in iter(lambda: artifact.read(1024 * 1024), b""):
+                    checksum.update(chunk)
+            if checksum.hexdigest() != digest:
+                raise ValueError(f"upstream {name} digest mismatch")
             status = "verified"
         observations.append({"kind": "Artifact", "name": name, "sha256": digest, "status": status})
     for name, image in lock["images"].items():
