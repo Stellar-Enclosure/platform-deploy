@@ -21,6 +21,31 @@
       "source": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.0/api/openapi-spec/swagger.json",
       "sha256": "483500149ee52ce5753d75f5639101d985bb4f5e902cc05b1ba7627465d62446",
       "filename": "kubernetes-v1.35.0-swagger.json"
+    },
+    "ciliumCrdNetworkPolicy": {
+      "source": "https://raw.githubusercontent.com/cilium/cilium/v1.20.5/pkg/k8s/apis/cilium.io/client/crds/v2/ciliumnetworkpolicies.yaml",
+      "sha256": "5d9d055b16209e8b20eb7ec4a2fda24697ee333d45ac165ed5eadc111ae7371c",
+      "filename": "ciliumnetworkpolicies.yaml"
+    },
+    "ciliumCrdClusterwideNetworkPolicy": {
+      "source": "https://raw.githubusercontent.com/cilium/cilium/v1.20.5/pkg/k8s/apis/cilium.io/client/crds/v2/ciliumclusterwidenetworkpolicies.yaml",
+      "sha256": "2f151c82ad39a21a707e9974fbce6a0e5fe42d04e499503c23dc73854d8c766a",
+      "filename": "ciliumclusterwidenetworkpolicies.yaml"
+    },
+    "ciliumCrdGatewayClassConfig": {
+      "source": "https://raw.githubusercontent.com/cilium/cilium/v1.20.5/pkg/k8s/apis/cilium.io/client/crds/v2alpha1/ciliumgatewayclassconfigs.yaml",
+      "sha256": "9e4692cff856ed98e544efec405da53f27be88e81096cc2a4a0364819c32cf8f",
+      "filename": "ciliumgatewayclassconfigs.yaml"
+    },
+    "ciliumCrdEnvoyConfig": {
+      "source": "https://raw.githubusercontent.com/cilium/cilium/v1.20.5/pkg/k8s/apis/cilium.io/client/crds/v2/ciliumenvoyconfigs.yaml",
+      "sha256": "5fa76b1b86b5a325f5c646a528d7eb6869c378835d72ac0437e47d5a3cc4eaf7",
+      "filename": "ciliumenvoyconfigs.yaml"
+    },
+    "ciliumCrdClusterwideEnvoyConfig": {
+      "source": "https://raw.githubusercontent.com/cilium/cilium/v1.20.5/pkg/k8s/apis/cilium.io/client/crds/v2/ciliumclusterwideenvoyconfigs.yaml",
+      "sha256": "fe7a462feba5910b83e438fa280cea705e1979af08468ffb479a38dc860c2a17",
+      "filename": "ciliumclusterwideenvoyconfigs.yaml"
     }
   },
   "images": {
