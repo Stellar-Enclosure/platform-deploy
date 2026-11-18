@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "environment": "staging",
+  "status": "unregistered",
+  "requiredDependencyKinds": [
+    "kubernetes-api",
+    "dns",
+    "registry",
+    "ntp",
+    "gateway-vip",
+    "management",
+    "postgresql",
+    "redis",
+    "redis-id-authority",
+    "csi",
+    "webhook",
+    "model-provider",
+    "remote-mcp"
+  ],
+  "approvedDependencies": []
+}

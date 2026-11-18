@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "versions": {
+    "cilium": "1.20.5",
+    "gatewayApi": "1.6.3",
+    "kubernetes": "1.35.0",
+    "helm": "3.19.0"
+  },
+  "artifacts": {
+    "ciliumChart": {
+      "source": "https://helm.cilium.io/cilium-1.20.5.tgz",
+      "sha256": "0c7592eb75179ecf46dd3ec22145916f0164c4401214ea15afb5b230b1d11a21",
+      "filename": "cilium-1.20.5.tgz"
+    },
+    "gatewayApiStandard": {
+      "source": "https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.3/standard-install.yaml",
+      "sha256": "356c2b8e286a964dc20995435659ad1095386329974793af10bbfe3eff977fe5",
+      "filename": "standard-install.yaml"
+    },
+    "kubernetesOpenApi": {
+      "source": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.0/api/openapi-spec/swagger.json",
+      "sha256": "483500149ee52ce5753d75f5639101d985bb4f5e902cc05b1ba7627465d62446",
+      "filename": "kubernetes-v1.35.0-swagger.json"
+    }
+  },
+  "images": {
+    "cilium": "quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526",
+    "envoy": "quay.io/cilium/cilium-envoy:v1.39.6-1794557904-dee711ff0e84b106edd0abcdd71961af1b870359@sha256:bdef13043ebaa7b9dcd8e3a86be41080bb5369e017cd759a12daf89e2b8fafe7",
+    "operator": "quay.io/cilium/operator-generic:v1.20.5@sha256:c6e7de6665aa9701db86c4fe46828a75a0d167afe084a9ffb5bce34b2c4fa8c4",
+    "hubbleRelay": "quay.io/cilium/hubble-relay:v1.20.5@sha256:d0b3f5b944adc4a79f82ac51bcdc2d723b734c2c97872d8551626ad48b3c5538"
+  },
+  "components": {
+    "commonId": {
+      "repository": "Stellar-Enclosure-Components",
+      "revision": "f784b57110",
+      "artifact": "top.egon:stellar-enclosure-component-common-id-starter",
+      "productionVerified": false
+    }
+  }
+}

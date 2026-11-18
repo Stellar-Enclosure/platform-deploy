@@ -1,0 +1,12 @@
+/out/
+/.private/
+/scripts/work/
+__pycache__/
+*.pyc
+*.o
+.env
+.env.*
+kubeconfig
+kubeconfig.*
+*.key
+*.pem

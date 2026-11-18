@@ -1,0 +1,15 @@
+{
+  "environment": "staging",
+  "status": "unregistered",
+  "context": null,
+  "apiServer": null,
+  "caSha256": null,
+  "kubeSystemUid": null,
+  "nodes": {},
+  "networkDevices": [],
+  "podCidrs": [],
+  "serviceCidrs": [],
+  "ipamMode": null,
+  "vipOwner": null,
+  "nodeCapabilityEvidence": []
+}
