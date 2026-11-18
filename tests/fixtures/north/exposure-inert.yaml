@@ -1,0 +1,42 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: yuheng-exposure-810002
+  namespace: yuheng-routes
+  annotations:
+    stellar.io/exposure-id: '810002'
+    stellar.io/desired-generation: '1'
+spec:
+  parentRefs: []
+  hostnames:
+  - public.apps.example.com
+  rules:
+  - matches:
+    - method: GET
+      path:
+        type: Exact
+        value: /api/v1/yuheng/admin/knowledge-bases
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-header-names
+        - x-envoy-retriable-status-codes
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-per-try-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      namespace: apps-prod
+      name: yaoguang-public
+      port: 80
+      weight: 95
+    - group: ''
+      kind: Service
+      namespace: apps-prod
+      name: yaoguang-public-canary
+      port: 80
+      weight: 5

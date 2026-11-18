@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: yaoguang-public
+  namespace: apps-prod
+  labels:
+    app.kubernetes.io/name: yaoguang
+    stellar.io/exposure-tier: public
+    stellar.io/security-domain: knowledge-prod
+    release: stable
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: yaoguang
+    stellar.io/exposure-tier: public
+    stellar.io/security-domain: knowledge-prod
+    release: stable
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yaoguang-public-canary
+  namespace: apps-prod
+  labels:
+    app.kubernetes.io/name: yaoguang
+    stellar.io/exposure-tier: public
+    stellar.io/security-domain: knowledge-prod
+    release: canary
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: yaoguang
+    stellar.io/exposure-tier: public
+    stellar.io/security-domain: knowledge-prod
+    release: canary
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP

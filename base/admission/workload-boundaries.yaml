@@ -1,0 +1,226 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-owned-namespace-labels
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - '*'
+      resources:
+      - namespaces
+      operations:
+      - CREATE
+      - UPDATE
+  validations:
+  - expression: |-
+      (request.userInfo.username == 'system:serviceaccount:platform-system:platform-deployer' ||
+        request.userInfo.groups.exists(g, g == 'system:masters')) || ['stellar.io/policy-owner','stellar.io/network-zone','pod-security.kubernetes.io/enforce','pod-security.kubernetes.io/enforce-version'].all(k,
+        (has(object.metadata.labels) && k in object.metadata.labels)
+          ? oldObject != null && has(oldObject.metadata.labels) && k in oldObject.metadata.labels &&
+              object.metadata.labels[k] == oldObject.metadata.labels[k]
+          : oldObject == null || !has(oldObject.metadata.labels) || !(k in oldObject.metadata.labels))
+    message: Namespace network and Pod Security classification is controlled by the platform
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-owned-namespace-labels
+spec:
+  policyName: stellar-owned-namespace-labels
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-workload-owned-labels
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    resourceRules:
+    - apiGroups:
+      - apps
+      apiVersions:
+      - '*'
+      resources:
+      - deployments
+      - statefulsets
+      - daemonsets
+      - replicasets
+      operations:
+      - CREATE
+      - UPDATE
+    - apiGroups:
+      - batch
+      apiVersions:
+      - '*'
+      resources:
+      - jobs
+      - cronjobs
+      operations:
+      - CREATE
+      - UPDATE
+  validations:
+  - expression: |-
+      variables.platformWriter || variables.controllerCopy ||
+        ['stellar.io/security-domain','stellar.io/exposure-tier','stellar.io/network-state'].all(k,
+          (has(variables.template.metadata.labels) && k in variables.template.metadata.labels)
+          ? oldObject != null && has(variables.oldTemplate.metadata.labels) &&
+              k in variables.oldTemplate.metadata.labels &&
+              variables.template.metadata.labels[k] == variables.oldTemplate.metadata.labels[k]
+          : oldObject == null || !has(variables.oldTemplate.metadata.labels) ||
+              !(k in variables.oldTemplate.metadata.labels))
+    message: Only the platform may assign or change workload security labels
+  - expression: |-
+      variables.platformWriter || variables.controllerCopy ||
+        (oldObject != null && variables.template.spec.serviceAccountName == variables.oldTemplate.spec.serviceAccountName) ||
+        (oldObject == null && (!has(variables.template.spec.serviceAccountName) ||
+           variables.template.spec.serviceAccountName in ['', 'default']))
+    message: Workload service accounts are assigned by the platform
+  variables:
+  - name: template
+    expression: 'request.resource.resource == ''cronjobs'' ? dyn(object.spec.jobTemplate.spec.template) : dyn(object.spec.template)'
+  - name: oldTemplate
+    expression: 'oldObject == null ? null : (request.resource.resource == ''cronjobs'' ? dyn(oldObject.spec.jobTemplate.spec.template)
+      : dyn(oldObject.spec.template))'
+  - name: platformWriter
+    expression: |-
+      request.userInfo.username == 'system:serviceaccount:platform-system:platform-deployer' ||
+        request.userInfo.groups.exists(g, g == 'system:masters')
+  - name: controllerCopy
+    expression: |-
+      (request.resource.resource == 'replicasets' &&
+        request.userInfo.username == 'system:serviceaccount:kube-system:deployment-controller') ||
+      (request.resource.resource == 'jobs' &&
+        request.userInfo.username == 'system:serviceaccount:kube-system:cronjob-controller')
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-workload-owned-labels
+spec:
+  policyName: stellar-workload-owned-labels
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-workload-pod-boundary
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - '*'
+      resources:
+      - pods
+      - pods/ephemeralcontainers
+      operations:
+      - CREATE
+      - UPDATE
+  validations:
+  - expression: |-
+      variables.platformWriter || variables.managedController ||
+        ['stellar.io/security-domain','stellar.io/exposure-tier','stellar.io/network-state'].all(k,
+          (has(object.metadata.labels) && k in object.metadata.labels)
+          ? oldObject != null && has(oldObject.metadata.labels) &&
+              k in oldObject.metadata.labels && object.metadata.labels[k] == oldObject.metadata.labels[k]
+          : oldObject == null || !has(oldObject.metadata.labels) || !(k in oldObject.metadata.labels))
+    message: Pod security labels may only come from the platform or an admitted controller template
+  - expression: |-
+      variables.ciliumHost || (
+        (!has(object.spec.hostNetwork) || !object.spec.hostNetwork) &&
+        (!has(object.spec.hostPID) || !object.spec.hostPID) &&
+        (!has(object.spec.hostIPC) || !object.spec.hostIPC) &&
+        (!has(object.spec.volumes) || object.spec.volumes.all(v, !has(v.hostPath))) &&
+         variables.containers.all(c,
+           (!has(c.securityContext) || ((!has(c.securityContext.privileged) || !c.securityContext.privileged) &&
+             (!has(c.securityContext.capabilities) || !has(c.securityContext.capabilities.add) ||
+              c.securityContext.capabilities.add.all(cap, !(cap in ['NET_ADMIN','NET_RAW','SYS_ADMIN','SYS_PTRACE','BPF']))))) &&
+           (!has(c.ports) || c.ports.all(p, (!has(p.hostPort) || p.hostPort == 0) && p.containerPort != 19099)))
+      )
+    message: Workloads cannot use host access, dangerous privileges, or the reserved mesh sink port
+  variables:
+  - name: platformWriter
+    expression: |-
+      request.userInfo.username == 'system:serviceaccount:platform-system:platform-deployer' ||
+        request.userInfo.groups.exists(g, g == 'system:masters')
+  - name: managedController
+    expression: |-
+      request.userInfo.username in [
+        'system:serviceaccount:kube-system:replicaset-controller',
+        'system:serviceaccount:kube-system:statefulset-controller',
+        'system:serviceaccount:kube-system:daemon-set-controller',
+        'system:serviceaccount:kube-system:job-controller']
+  - name: ciliumHost
+    expression: |-
+      request.namespace == 'kube-system' &&
+        (variables.platformWriter || variables.managedController) &&
+        has(object.metadata.ownerReferences) &&
+        object.metadata.ownerReferences.exists(ref, ref.kind == 'DaemonSet' &&
+          ref.name in ['cilium','cilium-envoy'] && object.spec.serviceAccountName == ref.name)
+  - name: containers
+    expression: |-
+      object.spec.containers +
+        (has(object.spec.initContainers) ? object.spec.initContainers : []) +
+        (has(object.spec.ephemeralContainers) ? dyn(object.spec.ephemeralContainers) : [])
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-workload-pod-boundary
+spec:
+  policyName: stellar-workload-pod-boundary
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-service-exposure-boundary
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - '*'
+      resources:
+      - services
+      operations:
+      - CREATE
+      - UPDATE
+  validations:
+  - expression: |-
+      variables.gatewayService ||
+        ((!has(object.spec.type) || object.spec.type == 'ClusterIP') &&
+         (!has(object.spec.externalIPs) || size(object.spec.externalIPs) == 0) &&
+         (!has(object.spec.ports) || object.spec.ports.all(p, !has(p.nodePort) || p.nodePort == 0)))
+    message: Only the registered Cilium controller Service may expose an external listener
+  variables:
+  - name: gatewayService
+    expression: |-
+      request.namespace == 'edge-system' &&
+        request.userInfo.username == 'system:serviceaccount:kube-system:cilium-operator' &&
+        object.metadata.name == 'cilium-gateway-public-apps' && object.spec.type == 'LoadBalancer'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-service-exposure-boundary
+spec:
+  policyName: stellar-service-exposure-boundary
+  validationActions:
+  - Deny

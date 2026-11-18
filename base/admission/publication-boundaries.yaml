@@ -1,0 +1,263 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-north-http-route
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    resourceRules:
+    - apiGroups:
+      - gateway.networking.k8s.io
+      apiVersions:
+      - '*'
+      resources:
+      - httproutes
+      - grpcroutes
+      - tlsroutes
+      - tcproutes
+      - udproutes
+      operations:
+      - CREATE
+      - UPDATE
+  validations:
+  - expression: |-
+      request.resource.resource == 'httproutes' &&
+        request.userInfo.username == 'system:serviceaccount:platform-system:yuheng-publisher'
+    message: Only the delegated publisher may manage northbound HTTPRoute objects
+  - expression: |-
+      has(object.metadata.annotations) &&
+        'stellar.io/exposure-id' in object.metadata.annotations &&
+        'stellar.io/desired-generation' in object.metadata.annotations &&
+        object.metadata.annotations['stellar.io/exposure-id'].matches('^[1-9][0-9]{0,18}$') &&
+        object.metadata.name == 'yuheng-exposure-' + object.metadata.annotations['stellar.io/exposure-id'] &&
+        object.metadata.annotations['stellar.io/desired-generation'].matches('^[1-9][0-9]{0,18}$')
+    message: The Route requires a stable exposure identity and numeric desired generation
+  - expression: |-
+      oldObject == null ||
+        (object.metadata.annotations['stellar.io/exposure-id'] == oldObject.metadata.annotations['stellar.io/exposure-id'] &&
+         int(object.metadata.annotations['stellar.io/desired-generation']) >=
+           int(oldObject.metadata.annotations['stellar.io/desired-generation']))
+    message: Exposure identity is immutable and desired generation cannot go backwards
+  - expression: |-
+      (!has(object.spec.parentRefs) || size(object.spec.parentRefs) == 0) ||
+        (oldObject != null && size(object.spec.parentRefs) == 1 &&
+         object.spec.parentRefs.all(p,
+           p.group == 'gateway.networking.k8s.io' && p.kind == 'Gateway' &&
+           p.name == 'public-apps' && p.namespace == 'edge-system' && p.sectionName == 'https-api' &&
+           !has(p.port)))
+    message: First creation must be inert and attachment is restricted to the approved HTTPS listener
+  - expression: |-
+      has(object.spec.hostnames) && object.spec.hostnames == ['public.apps.example.com'] &&
+        has(object.spec.rules) && size(object.spec.rules) > 0 &&
+        object.spec.rules.all(r,
+          !('retry' in dyn(r)) && has(r.matches) && size(r.matches) > 0 &&
+          r.matches.all(m, has(m.method) && m.method == 'GET' &&
+            has(m.path) && m.path.type == 'Exact' && m.path.value == '/api/v1/yuheng/admin/knowledge-bases') &&
+          has(r.backendRefs) && size(r.backendRefs) > 0 &&
+          r.backendRefs.all(b,
+            (!has(b.group) || b.group == '') && (!has(b.kind) || b.kind == 'Service') &&
+            has(b.namespace) && b.namespace == 'apps-prod' &&
+            b.name in ['yaoguang-public', 'yaoguang-public-canary'] && b.port == 80 &&
+            (!has(b.filters) || size(b.filters) == 0)))
+    message: Only the registered exact method, path, and named application Service ports are admitted
+  - expression: |-
+      object.spec.rules.all(r,
+          has(r.filters) && size(r.filters) == 1 &&
+          r.filters.all(f,
+            f.type == 'RequestHeaderModifier' &&
+            has(f.requestHeaderModifier.remove) &&
+            !has(f.requestHeaderModifier.add) && !has(f.requestHeaderModifier.set) &&
+            ['x-envoy-retry-on', 'x-envoy-retry-grpc-on', 'x-envoy-max-retries',
+             'x-envoy-retriable-header-names', 'x-envoy-retriable-status-codes',
+             'x-envoy-hedge-on-per-try-timeout', 'x-envoy-upstream-rq-per-try-timeout-ms']
+              .all(h, h in f.requestHeaderModifier.remove)))
+    message: Northbound routes remove the client retry and hedge control headers
+  matchConditions:
+  - name: north-namespace
+    expression: request.namespace == 'yuheng-routes'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-north-http-route
+spec:
+  policyName: stellar-north-http-route
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-producer-service-route
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    resourceRules:
+    - apiGroups:
+      - gateway.networking.k8s.io
+      apiVersions:
+      - '*'
+      resources:
+      - httproutes
+      - grpcroutes
+      - tlsroutes
+      - tcproutes
+      - udproutes
+      operations:
+      - CREATE
+      - UPDATE
+  validations:
+  - expression: |-
+      request.resource.resource in ['httproutes', 'grpcroutes'] &&
+        has(object.spec.parentRefs) && size(object.spec.parentRefs) == 1 &&
+        object.spec.parentRefs.all(p,
+          has(p.group) && p.group == '' && has(p.kind) && p.kind == 'Service' &&
+          (!has(p.namespace) || p.namespace == request.namespace) && has(p.port) && !has(p.sectionName))
+    message: Outside the north route namespace only same-namespace Service-parent HTTP/gRPC producers are allowed
+  - expression: |-
+      has(object.spec.rules) && size(object.spec.rules) > 0 &&
+        object.spec.rules.all(r, !('retry' in dyn(r)) &&
+          (!has(r.filters) || r.filters.all(f,
+            f.type == 'RequestHeaderModifier' &&
+            !has(f.requestHeaderModifier.add) && !has(f.requestHeaderModifier.set))) &&
+          has(r.backendRefs) && size(r.backendRefs) > 0 &&
+          r.backendRefs.all(b, (!has(b.group) || b.group == '') && (!has(b.kind) || b.kind == 'Service') &&
+            (!has(b.namespace) || b.namespace == request.namespace) && has(b.port) &&
+            (!has(b.filters) || size(b.filters) == 0)))
+    message: Mesh producer routes use local Service ports without retry or backend filters
+  matchConditions:
+  - name: mesh-namespace
+    expression: request.namespace != 'yuheng-routes'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-producer-service-route
+spec:
+  policyName: stellar-producer-service-route
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-managed-gateway
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    resourceRules:
+    - apiGroups:
+      - gateway.networking.k8s.io
+      apiVersions:
+      - '*'
+      resources:
+      - gateways
+      - gatewayclasses
+      operations:
+      - CREATE
+      - UPDATE
+  validations:
+  - expression: |-
+      (request.userInfo.username == 'system:serviceaccount:platform-system:platform-deployer' ||
+        request.userInfo.groups.exists(g, g == 'system:masters')) &&
+        (request.resource.resource == 'gatewayclasses'
+          ? object.metadata.name == 'cilium' && object.spec.controllerName == 'io.cilium/gateway-controller' && !has(object.spec.parametersRef)
+          : request.namespace == 'edge-system' && object.metadata.name == 'public-apps' &&
+            object.spec.gatewayClassName == 'cilium' && size(object.spec.listeners) == 1 &&
+            object.spec.listeners.all(l, l.name == 'https-api' && l.protocol == 'HTTPS' && l.port == 443 &&
+              l.hostname == 'public.apps.example.com' && l.tls.mode == 'Terminate' &&
+              size(l.tls.certificateRefs) == 1 && l.tls.certificateRefs.all(c,
+                (!has(c.group) || c.group == '') && (!has(c.kind) || c.kind == 'Secret') &&
+                (!has(c.namespace) || c.namespace == 'edge-system') && c.name == 'public-apps-tls') &&
+              l.allowedRoutes.namespaces.from == 'Selector' &&
+              l.allowedRoutes.namespaces.selector.matchLabels == {'kubernetes.io/metadata.name': 'yuheng-routes'} &&
+              (!has(l.allowedRoutes.namespaces.selector.matchExpressions) ||
+                size(l.allowedRoutes.namespaces.selector.matchExpressions) == 0) &&
+              size(l.allowedRoutes.kinds) == 1 && l.allowedRoutes.kinds.all(k,
+                k.group == 'gateway.networking.k8s.io' && k.kind == 'HTTPRoute')))
+    message: Only the platform may maintain the single registered Cilium Gateway and class
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-managed-gateway
+spec:
+  policyName: stellar-managed-gateway
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-tianshu-config-write
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - '*'
+      resources:
+      - configmaps
+      operations:
+      - CREATE
+      - UPDATE
+    - apiGroups:
+      - apps
+      apiVersions:
+      - '*'
+      resources:
+      - deployments
+      operations:
+      - UPDATE
+  validations:
+  - expression: |-
+      request.namespace == 'platform-prod' &&
+        (request.resource.resource == 'configmaps'
+          ? request.operation == 'CREATE' && has(object.immutable) && object.immutable &&
+            object.metadata.name.matches('^tianshu-baseline-[0-9a-f]{64}$') && !has(object.binaryData)
+          : object.metadata.name in ['tianshu-app-stable','tianshu-app-canary'] &&
+            dyn(object.metadata).all(k, k in ['managedFields','generation'] ||
+              (k in dyn(oldObject.metadata) && dyn(object.metadata)[k] == dyn(oldObject.metadata)[k])) &&
+            dyn(oldObject.metadata).all(k, k in ['managedFields','generation'] || k in dyn(object.metadata)) &&
+            dyn(object.spec).all(k, k == 'template' ||
+              (k in dyn(oldObject.spec) && dyn(object.spec)[k] == dyn(oldObject.spec)[k])) &&
+            dyn(oldObject.spec).all(k, k in dyn(object.spec)) &&
+            object.spec.template.metadata == oldObject.spec.template.metadata &&
+            dyn(object.spec.template.spec).all(k, k == 'volumes' ||
+              (k in dyn(oldObject.spec.template.spec) &&
+               dyn(object.spec.template.spec)[k] == dyn(oldObject.spec.template.spec)[k])) &&
+            dyn(oldObject.spec.template.spec).all(k, k in dyn(object.spec.template.spec)) &&
+            has(object.spec.template.spec.volumes) && has(oldObject.spec.template.spec.volumes) &&
+            size(object.spec.template.spec.volumes) == size(oldObject.spec.template.spec.volumes) &&
+            size(object.spec.template.spec.volumes.filter(v, v.name == 'tianshu-baseline')) == 1 &&
+            object.spec.template.spec.volumes.all(v,
+              oldObject.spec.template.spec.volumes.exists(old,
+                old.name == v.name && (v.name == 'tianshu-baseline'
+                  ? has(v.configMap) && has(old.configMap) &&
+                    v.configMap.name.matches('^tianshu-baseline-[0-9a-f]{64}$') &&
+                    dyn(v).all(k, k == 'configMap' || (k in dyn(old) && dyn(v)[k] == dyn(old)[k])) &&
+                    dyn(old).all(k, k in dyn(v)) &&
+                    dyn(v.configMap).all(k, k == 'name' || (k in dyn(old.configMap) &&
+                        dyn(v.configMap)[k] == dyn(old.configMap)[k])) &&
+                    dyn(old.configMap).all(k, k in dyn(v.configMap))
+                  : v == old))))
+    message: The config publisher may only create immutable baselines and replace the declared ConfigMap volume
+      reference
+  matchConditions:
+  - name: tianshu-publisher
+    expression: request.userInfo.username == 'system:serviceaccount:platform-system:tianshu-config-publisher'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-tianshu-config-write
+spec:
+  policyName: stellar-tianshu-config-write
+  validationActions:
+  - Deny

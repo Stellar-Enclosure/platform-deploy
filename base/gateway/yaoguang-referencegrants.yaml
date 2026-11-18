@@ -1,0 +1,29 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow-yuheng-yaoguang-stable
+  namespace: apps-prod
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: yuheng-routes
+  to:
+  - group: ''
+    kind: Service
+    name: yaoguang-public
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow-yuheng-yaoguang-canary
+  namespace: apps-prod
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: yuheng-routes
+  to:
+  - group: ''
+    kind: Service
+    name: yaoguang-public-canary

@@ -1,0 +1,114 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: apps-prod
+  labels:
+    stellar.io/network-zone: business
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: permission-prod
+  labels:
+    stellar.io/network-zone: platform
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform-prod
+  labels:
+    stellar.io/network-zone: platform
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform-system
+  labels:
+    stellar.io/network-zone: platform
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: edge-system
+  labels:
+    stellar.io/network-zone: platform
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: yuheng-routes
+  labels:
+    stellar.io/network-zone: platform
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability-system
+  labels:
+    stellar.io/network-zone: platform
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: data-system
+  labels:
+    stellar.io/network-zone: platform
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kube-system
+  labels:
+    stellar.io/network-zone: system
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: privileged
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: default
+  labels:
+    stellar.io/network-zone: unassigned
+    stellar.io/policy-owner: platform
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.35
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kube-public
+  labels:
+    stellar.io/network-zone: system
+    stellar.io/policy-owner: platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kube-node-lease
+  labels:
+    stellar.io/network-zone: system
+    stellar.io/policy-owner: platform
