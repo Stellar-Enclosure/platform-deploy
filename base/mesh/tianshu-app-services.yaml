@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-admin-http
+  namespace: platform-prod
+spec:
+  selector:
+    app.kubernetes.io/name: tianshu-admin
+    release: stable
+  ports:
+  - name: http
+    port: 18080
+    targetPort: 19099
+    protocol: TCP
+    appProtocol: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-admin-http-stable
+  namespace: platform-prod
+spec:
+  selector:
+    app.kubernetes.io/name: tianshu-admin
+    release: stable
+  ports:
+  - name: http
+    port: 18080
+    targetPort: 18080
+    protocol: TCP
+    appProtocol: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-admin-http-canary
+  namespace: platform-prod
+spec:
+  selector:
+    app.kubernetes.io/name: tianshu-admin
+    release: canary
+  ports:
+  - name: http
+    port: 18080
+    targetPort: 18080
+    protocol: TCP
+    appProtocol: http
+  type: ClusterIP

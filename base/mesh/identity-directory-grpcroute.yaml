@@ -1,0 +1,54 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: GRPCRoute
+metadata:
+  name: shoubing-identity-directory
+  namespace: permission-prod
+spec:
+  parentRefs:
+  - group: ''
+    kind: Service
+    name: tianquan-shoubing-rpc
+    port: 18122
+  rules:
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: GetTenantMembership
+    filters: &id001
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 95
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-canary
+      port: 18122
+      weight: 5
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: BatchGetIdentityProfiles
+    filters: *id001
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100

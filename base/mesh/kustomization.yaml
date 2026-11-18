@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - identity-directory-services.yaml
+  - identity-directory-grpcroute.yaml
+  - tianshu-app-services.yaml
+  - tianshu-app-httproute.yaml

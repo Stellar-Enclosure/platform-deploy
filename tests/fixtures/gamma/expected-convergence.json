@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "requiredParentConditions": ["Accepted", "ResolvedRefs"],
+  "requiredDataPlaneChecks": ["current-route-generation", "all-serving-node-xds-ack", "active-endpoints", "method-probe", "frontend-detached-probe"],
+  "fallbackTargetPort": 19099,
+  "grpc": {
+    "namespace": "permission-prod",
+    "parentService": "tianquan-shoubing-rpc",
+    "route": "shoubing-identity-directory",
+    "servicePort": 18122,
+    "protocol": "h2c",
+    "weights": {
+      "GetTenantMembership": [95, 5],
+      "BatchGetIdentityProfiles": [100]
+    }
+  },
+  "http": {
+    "namespace": "platform-prod",
+    "parentService": "tianshu-admin-http",
+    "route": "tianshu-app-list-internal",
+    "servicePort": 18080,
+    "protocol": "http",
+    "weights": {
+      "/api/v1/tianshu/apps": [95, 5]
+    }
+  }
+}
