@@ -1,0 +1,18 @@
+# Isolated staging policy candidate from the approved architecture.
+# Register real identities and dependencies through the deployment inventory before activation.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: stellar-all-pods-default-deny
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:io.kubernetes.pod.namespace
+      operator: Exists
+  enableDefaultDeny:
+    ingress: true
+    egress: true
+  ingress:
+  - {}
+  egress:
+  - {}

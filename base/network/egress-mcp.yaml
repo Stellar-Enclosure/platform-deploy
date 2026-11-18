@@ -1,0 +1,32 @@
+# Isolated staging policy candidate from the approved architecture.
+# Register real identities and dependencies through the deployment inventory before activation.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: mcp-access-service-external
+  namespace: apps-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: mcp-access-service
+      k8s:io.cilium.k8s.policy.serviceaccount: mcp-access-service
+      k8s:stellar.io/security-domain: mcp-egress-prod
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+        k8s:io.cilium.k8s.policy.serviceaccount: coredns
+    toPorts:
+    - ports:
+      - port: '53'
+        protocol: ANY
+      rules:
+        dns:
+        - matchName: mcp.tools.example.com
+  - toFQDNs:
+    - matchName: mcp.tools.example.com
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP

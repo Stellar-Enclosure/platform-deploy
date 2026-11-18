@@ -1,0 +1,49 @@
+# Isolated staging policy candidate from the approved architecture.
+# Register real identities and dependencies through the deployment inventory before activation.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tianshu-http-from-validation-probe
+  namespace: platform-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: tianshu-admin
+      k8s:io.cilium.k8s.policy.serviceaccount: tianshu-admin
+      k8s:stellar.io/security-domain: config-prod
+      k8s:stellar.io/network-access: gamma
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: platform-prod
+        k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
+        k8s:io.cilium.k8s.policy.serviceaccount: gamma-http-probe
+        k8s:stellar.io/security-domain: config-prod
+    toPorts:
+    - ports:
+      - port: '18080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: validation-probe-to-tianshu-http
+  namespace: platform-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.cilium.k8s.policy.serviceaccount: gamma-http-probe
+      k8s:stellar.io/security-domain: config-prod
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: platform-prod
+        k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
+        k8s:app.kubernetes.io/name: tianshu-admin
+        k8s:io.cilium.k8s.policy.serviceaccount: tianshu-admin
+        k8s:stellar.io/security-domain: config-prod
+        k8s:stellar.io/network-access: gamma
+    toPorts:
+    - ports:
+      - port: '18080'
+        protocol: TCP

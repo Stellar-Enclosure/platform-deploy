@@ -1,0 +1,5 @@
+# Platform dependency policies are compiled only after owner-approved endpoints and workload bindings exist.
+# This unregistered candidate grants no configuration, token, storage or Redis ID-authority links.
+apiVersion: v1
+kind: List
+items: []

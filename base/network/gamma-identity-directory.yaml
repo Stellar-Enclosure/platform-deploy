@@ -1,0 +1,51 @@
+# Isolated staging policy candidate from the approved architecture.
+# Register real identities and dependencies through the deployment inventory before activation.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: shoubing-rpc-from-jianshen
+  namespace: permission-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: tianquan-shoubing
+      k8s:io.cilium.k8s.policy.serviceaccount: tianquan-shoubing
+      k8s:stellar.io/security-domain: identity-prod
+      k8s:stellar.io/network-access: gamma
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: permission-prod
+        k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
+        k8s:app.kubernetes.io/name: tianquan-jianshen
+        k8s:io.cilium.k8s.policy.serviceaccount: tianquan-jianshen
+        k8s:stellar.io/security-domain: identity-prod
+    toPorts:
+    - ports:
+      - port: '18122'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: jianshen-to-shoubing-rpc
+  namespace: permission-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: tianquan-jianshen
+      k8s:io.cilium.k8s.policy.serviceaccount: tianquan-jianshen
+      k8s:stellar.io/security-domain: identity-prod
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: permission-prod
+        k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
+        k8s:app.kubernetes.io/name: tianquan-shoubing
+        k8s:io.cilium.k8s.policy.serviceaccount: tianquan-shoubing
+        k8s:stellar.io/security-domain: identity-prod
+        k8s:stellar.io/network-access: gamma
+    toPorts:
+    - ports:
+      - port: '18122'
+        protocol: TCP

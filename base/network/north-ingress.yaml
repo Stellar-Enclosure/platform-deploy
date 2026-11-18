@@ -1,0 +1,51 @@
+# Isolated staging policy candidate from the approved architecture.
+# Register real identities and dependencies through the deployment inventory before activation.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: public-gateway-two-steps
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: reserved:ingress
+      operator: Exists
+  ingress:
+  - fromEntities:
+    - world
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: apps-prod
+        k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: business
+        k8s:app.kubernetes.io/name: yaoguang
+        k8s:io.cilium.k8s.policy.serviceaccount: yaoguang
+        k8s:stellar.io/security-domain: knowledge-prod
+        k8s:stellar.io/exposure-tier: public
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: yaoguang-public
+  namespace: apps-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yaoguang
+      k8s:io.cilium.k8s.policy.serviceaccount: yaoguang
+      k8s:stellar.io/security-domain: knowledge-prod
+      k8s:stellar.io/exposure-tier: public
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP

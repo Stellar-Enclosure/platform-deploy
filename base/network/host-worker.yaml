@@ -1,0 +1,157 @@
+# Isolated staging policy candidate from the approved architecture.
+# Register real identities and dependencies through the deployment inventory before activation.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: stellar-worker-host-profile-v1
+spec:
+  nodeSelector:
+    matchLabels:
+      stellar.io/host-firewall-profile: worker-v1
+      stellar.io/cluster-id: stellar-prod
+  ingress:
+  - fromNodes:
+    - &id001
+      matchLabels:
+        stellar.io/cluster-id: stellar-prod
+    toPorts:
+    - ports:
+      - port: '51871'
+        protocol: UDP
+      - port: '8472'
+        protocol: UDP
+      - port: '4240'
+        protocol: TCP
+  - fromEntities:
+    - health
+    toPorts:
+    - ports:
+      - port: '4240'
+        protocol: TCP
+  - fromNodes:
+    - matchLabels:
+        stellar.io/cluster-id: stellar-prod
+      matchExpressions:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+    toPorts:
+    - ports:
+      - port: '10250'
+        protocol: TCP
+  - fromEntities:
+    - kube-apiserver
+    toPorts:
+    - ports:
+      - port: '10250'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: system
+        k8s:io.cilium.k8s.policy.serviceaccount: metrics-server
+    toPorts:
+    - ports:
+      - port: '10250'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: system
+        k8s:io.cilium.k8s.policy.serviceaccount: hubble-relay
+    toPorts:
+    - ports:
+      - port: '4244'
+        protocol: TCP
+  - fromCIDR:
+    - 10.50.0.0/24
+    toPorts:
+    - ports:
+      - port: '22'
+        protocol: TCP
+  - fromNodes:
+    - &id002
+      matchLabels:
+        stellar.io/cluster-id: stellar-prod
+    icmps:
+    - fields:
+      - family: IPv4
+        type: EchoRequest
+  - fromEntities:
+    - health
+    icmps:
+    - fields:
+      - family: IPv4
+        type: EchoRequest
+  egress:
+  - toNodes:
+    - *id001
+    toPorts:
+    - ports:
+      - port: '51871'
+        protocol: UDP
+      - port: '8472'
+        protocol: UDP
+      - port: '4240'
+        protocol: TCP
+  - toEntities:
+    - health
+    toPorts:
+    - ports:
+      - port: '4240'
+        protocol: TCP
+  - toEntities:
+    - kube-apiserver
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+      - port: '6443'
+        protocol: TCP
+  - toCIDR:
+    - 10.40.0.53/32
+    toPorts:
+    - ports:
+      - port: '53'
+        protocol: ANY
+  - toCIDR:
+    - 10.40.0.60/32
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+  - toCIDR:
+    - 10.40.0.123/32
+    toPorts:
+    - ports:
+      - port: '123'
+        protocol: UDP
+  - toEndpoints:
+    - matchLabels:
+        k8s:stellar.io/management-port: '9090'
+    toPorts:
+    - ports:
+      - port: '9090'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+        k8s:io.cilium.k8s.policy.serviceaccount: coredns
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+      - port: '8181'
+        protocol: TCP
+  - toNodes:
+    - *id002
+    icmps:
+    - fields:
+      - family: IPv4
+        type: EchoRequest
+  - toEntities:
+    - health
+    icmps:
+    - fields:
+      - family: IPv4
+        type: EchoRequest

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "environment": "staging",
+  "status": "unregistered",
+  "requiredRules": [
+    "gateway-vip",
+    "gateway-health-checks",
+    "kubernetes-api",
+    "platform-management",
+    "postgresql",
+    "redis",
+    "redis-id-authority",
+    "model-egress",
+    "remote-mcp-egress"
+  ],
+  "requiredRuleFields": [
+    "owner",
+    "originalSourceCIDRs",
+    "visibleSourceCIDRs",
+    "destinationCIDRs",
+    "protocol",
+    "port",
+    "constraintPoint",
+    "evidenceReference"
+  ],
+  "approvedRules": []
+}
