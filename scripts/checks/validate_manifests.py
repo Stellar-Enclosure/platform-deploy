@@ -40,7 +40,7 @@ def load_yaml(data):
     return [doc for doc in documents if doc is not None]
 
 
-def _strict_schema(shape, *, native=False):
+def _strict_schema(shape, *, native=False, close_objects=True):
     if not isinstance(shape, dict):
         return shape
     if shape.get("format") == "int-or-string":
@@ -49,7 +49,8 @@ def _strict_schema(shape, *, native=False):
     for key in ("properties", "definitions", "patternProperties"):
         if key in result:
             result[key] = {
-                name: _strict_schema(value, native=native) for name, value in result[key].items()
+                name: _strict_schema(value, native=native, close_objects=close_objects)
+                for name, value in result[key].items()
             }
     if native and "properties" in shape:
         required = set(shape.get("required", []))
@@ -61,11 +62,17 @@ def _strict_schema(shape, *, native=False):
                 }
     for key in ("allOf", "anyOf", "oneOf"):
         if key in result:
-            result[key] = [_strict_schema(value, native=native) for value in result[key]]
-    for key in ("items", "additionalProperties", "not"):
+            # Kubernetes CRDs declare the full field set beside conditional subschemas.
+            # These branches test selected fields of the same object.
+            complete_branch = close_objects and "properties" not in shape
+            result[key] = [_strict_schema(value, native=native, close_objects=complete_branch)
+                           for value in result[key]]
+    for key in ("items", "additionalProperties"):
         if key in result:
-            result[key] = _strict_schema(result[key], native=native)
-    if ("properties" in shape and "additionalProperties" not in shape
+            result[key] = _strict_schema(result[key], native=native, close_objects=close_objects)
+    if "not" in result:
+        result["not"] = _strict_schema(result["not"], native=native, close_objects=False)
+    if (close_objects and "properties" in shape and "additionalProperties" not in shape
             and not shape.get("x-kubernetes-preserve-unknown-fields")):
         result["additionalProperties"] = False
     if result.pop("nullable", False):

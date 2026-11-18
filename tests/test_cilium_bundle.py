@@ -68,6 +68,26 @@ class CiliumBundleTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unlocked manifest kind"):
             validate_objects([service | {"apiVersion": "unlocked/v1"}], schemas)
 
+    def test_cilium_rule_constraints_do_not_mask_declared_sibling_fields(self):
+        schemas = read_schemas()
+        policy = {
+            "apiVersion": "cilium.io/v2",
+            "kind": "CiliumClusterwideNetworkPolicy",
+            "metadata": {"name": "restrict-api"},
+            "spec": {
+                "endpointSelector": {"matchLabels": {"app": "observer"}},
+                "egress": [{"toEntities": ["kube-apiserver"]}],
+            },
+        }
+        self.assertEqual(validate_objects([policy], schemas), 1)
+        policy["spec"]["unknownField"] = True
+        with self.assertRaisesRegex(ValueError, "additionalProperties"):
+            validate_objects([policy], schemas)
+        policy["spec"].pop("unknownField")
+        policy["spec"].pop("endpointSelector")
+        with self.assertRaisesRegex(ValueError, "violates"):
+            validate_objects([policy], schemas)
+
     def test_duplicate_keys_are_rejected_before_yaml_validation(self):
         with self.assertRaisesRegex(ValueError, "duplicate YAML key"):
             load_yaml("kind: Service\nkind: Secret\n")
