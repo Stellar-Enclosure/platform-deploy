@@ -106,6 +106,29 @@ class NetworkContractTest(unittest.TestCase):
                 self.assertNotIn({"fromEntities": ["world"]}, spec["ingress"])
                 self.assertTrue(all("all" not in rule.get("fromEntities", []) for rule in spec["ingress"]))
 
+    def test_tianshu_api_network_permissions_match_the_projected_rbac_identities(self):
+        policies = resources("platform-api.yaml", "host-control-plane.yaml")
+        egress = policies[("CiliumClusterwideNetworkPolicy", "explicit-platform-kube-api")]["specs"]
+        host = policies[("CiliumClusterwideNetworkPolicy", "stellar-control-plane-host-profile-v1")]["spec"]
+        sa_key = "k8s:io.cilium.k8s.policy.serviceaccount"
+        namespace_key = "k8s:io.kubernetes.pod.namespace"
+        for file in ("tianshu-config-verifier", "tianshu-observer", "tianshu-config-publisher"):
+            with self.subTest(file=file):
+                account = next(obj["metadata"] for obj in yaml.safe_load_all(
+                    (REPO / "base/rbac" / (file + ".yaml")).read_text()) if obj["kind"] == "ServiceAccount")
+                labels = {namespace_key: account["namespace"], sa_key: account["name"],
+                          "k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone": "platform"}
+                rule, = [item for item in egress if item["endpointSelector"].get("matchLabels") == labels]
+                self.assertEqual(rule["egress"], [{"toEntities": ["kube-apiserver"], "toPorts": [{"ports": [
+                    {"port": "443", "protocol": "TCP"}, {"port": "6443", "protocol": "TCP"},
+                ]}]}])
+                ingress, = [item for item in host["ingress"] if {"matchLabels": labels} in item.get("fromEndpoints", [])]
+                self.assertEqual(ingress["toPorts"], [{"ports": [{"port": "6443", "protocol": "TCP"}]}])
+        admitted_names = [item["endpointSelector"].get("matchLabels", {}).get(sa_key) for item in egress]
+        admitted_names += [peer.get("matchLabels", {}).get(sa_key)
+                           for item in host["ingress"] for peer in item.get("fromEndpoints", [])]
+        self.assertNotIn("tianshu-workload-observer", admitted_names)
+
     def test_quarantine_denies_both_directions_even_if_a_peer_allow_exists(self):
         spec = resources("quarantine.yaml")[
             ("CiliumClusterwideNetworkPolicy", "unverified-path-guard-quarantine")

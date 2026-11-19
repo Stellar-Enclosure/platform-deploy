@@ -21,9 +21,23 @@ specs:
         protocol: TCP
 - endpointSelector:
     matchLabels:
-      k8s:io.kubernetes.pod.namespace: platform-prod
+      k8s:io.kubernetes.pod.namespace: platform-system
       k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
-      k8s:io.cilium.k8s.policy.serviceaccount: tianshu-workload-observer
+      k8s:io.cilium.k8s.policy.serviceaccount: tianshu-observer
+  egress:
+  - toEntities:
+    - kube-apiserver
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+      - port: '6443'
+        protocol: TCP
+- endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: platform-system
+      k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
+      k8s:io.cilium.k8s.policy.serviceaccount: tianshu-config-publisher
   egress:
   - toEntities:
     - kube-apiserver
