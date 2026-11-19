@@ -215,12 +215,23 @@ spec:
       - deployments
       operations:
       - UPDATE
+  variables:
+  - name: ownedConfigAnnotations
+    expression: "['stellar.io/config-revision', 'stellar.io/config-content-sha256', 'stellar.io/config-restart-digest']"
+  - name: newTemplateAnnotations
+    expression: "has(object.spec.template.metadata.annotations) ? object.spec.template.metadata.annotations : {}"
+  - name: oldTemplateAnnotations
+    expression: "has(oldObject.spec.template.metadata.annotations) ? oldObject.spec.template.metadata.annotations : {}"
   validations:
   - expression: |-
       request.namespace == 'platform-prod' &&
         (request.resource.resource == 'configmaps'
           ? request.operation == 'CREATE' && has(object.immutable) && object.immutable &&
-            object.metadata.name.matches('^tianshu-baseline-[0-9a-f]{64}$') && !has(object.binaryData)
+            object.metadata.name.matches('^tianshu-baseline-[0-9a-f]{64}$') && !has(object.binaryData) &&
+            has(object.data) && size(object.data) == 1 && 'baseline.json' in object.data &&
+            size(object.data['baseline.json']) > 0 &&
+            (!has(object.metadata.ownerReferences) || size(object.metadata.ownerReferences) == 0) &&
+            (!has(object.metadata.finalizers) || size(object.metadata.finalizers) == 0)
           : object.metadata.name in ['tianshu-app-stable','tianshu-app-canary'] &&
             dyn(object.metadata).all(k, k in ['managedFields','generation'] ||
               (k in dyn(oldObject.metadata) && dyn(object.metadata)[k] == dyn(oldObject.metadata)[k])) &&
@@ -228,7 +239,23 @@ spec:
             dyn(object.spec).all(k, k == 'template' ||
               (k in dyn(oldObject.spec) && dyn(object.spec)[k] == dyn(oldObject.spec)[k])) &&
             dyn(oldObject.spec).all(k, k in dyn(object.spec)) &&
-            object.spec.template.metadata == oldObject.spec.template.metadata &&
+            dyn(object.spec.template.metadata).all(k, k == 'annotations' ||
+              (k in dyn(oldObject.spec.template.metadata) &&
+               dyn(object.spec.template.metadata)[k] == dyn(oldObject.spec.template.metadata)[k])) &&
+            dyn(oldObject.spec.template.metadata).all(k, k == 'annotations' ||
+              k in dyn(object.spec.template.metadata)) &&
+            variables.ownedConfigAnnotations.all(k, k in variables.newTemplateAnnotations) &&
+            variables.newTemplateAnnotations.all(k, k in variables.ownedConfigAnnotations ||
+              (k in variables.oldTemplateAnnotations &&
+               variables.newTemplateAnnotations[k] == variables.oldTemplateAnnotations[k])) &&
+            variables.oldTemplateAnnotations.all(k, k in variables.ownedConfigAnnotations ||
+              k in variables.newTemplateAnnotations) &&
+            variables.newTemplateAnnotations['stellar.io/config-revision'].matches('^[1-9][0-9]{0,18}$') &&
+            int(variables.newTemplateAnnotations['stellar.io/config-revision']) >=
+              ('stellar.io/config-revision' in variables.oldTemplateAnnotations ?
+                int(variables.oldTemplateAnnotations['stellar.io/config-revision']) : 0) &&
+            variables.newTemplateAnnotations['stellar.io/config-content-sha256'].matches('^[0-9a-f]{64}$') &&
+            variables.newTemplateAnnotations['stellar.io/config-restart-digest'].matches('^[0-9a-f]{64}$') &&
             dyn(object.spec.template.spec).all(k, k == 'volumes' ||
               (k in dyn(oldObject.spec.template.spec) &&
                dyn(object.spec.template.spec)[k] == dyn(oldObject.spec.template.spec)[k])) &&
@@ -247,8 +274,7 @@ spec:
                         dyn(v.configMap)[k] == dyn(old.configMap)[k])) &&
                     dyn(old.configMap).all(k, k in dyn(v.configMap))
                   : v == old))))
-    message: The config publisher may only create immutable baselines and replace the declared ConfigMap volume
-      reference
+    message: The config publisher may only create immutable baselines and update the declared template configuration
   matchConditions:
   - name: tianshu-publisher
     expression: request.userInfo.username == 'system:serviceaccount:platform-system:tianshu-config-publisher'

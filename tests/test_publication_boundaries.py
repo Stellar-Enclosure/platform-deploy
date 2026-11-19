@@ -78,6 +78,23 @@ class PublicationBoundaryTest(unittest.TestCase):
             "public-apps.yaml", "yaoguang-services.yaml", "yaoguang-referencegrants.yaml",
         })
 
+    def test_config_publisher_changes_only_owned_template_annotations_and_volume(self):
+        policy = next(d for d in documents("base/admission/publication-boundaries.yaml")
+                      if d["metadata"]["name"] == "stellar-tianshu-config-write"
+                      and d["kind"] == "ValidatingAdmissionPolicy")
+        spec = policy["spec"]
+        variables = {variable["name"]: variable["expression"] for variable in spec.get("variables", [])}
+        self.assertEqual(variables.get("ownedConfigAnnotations"), (
+            "['stellar.io/config-revision', 'stellar.io/config-content-sha256', 'stellar.io/config-restart-digest']"
+        ))
+        expr, = (validation["expression"] for validation in spec["validations"])
+        self.assertIn("variables.newTemplateAnnotations.all", expr)
+        self.assertIn("variables.oldTemplateAnnotations.all", expr)
+        self.assertIn("int(variables.newTemplateAnnotations['stellar.io/config-revision']) >=", expr)
+        self.assertIn("size(object.data) == 1 && 'baseline.json' in object.data", expr)
+        self.assertIn("v.name == 'tianshu-baseline'", expr)
+        self.assertNotIn("object.spec.template.metadata == oldObject.spec.template.metadata", expr)
+
     def test_step_owned_manifests_match_pinned_schemas(self):
         paths = [
             "base/network/namespaces.yaml", "base/gateway/public-apps.yaml",
