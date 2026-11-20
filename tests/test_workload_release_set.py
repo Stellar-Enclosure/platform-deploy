@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,6 +118,142 @@ class WorkloadReleaseSetTest(unittest.TestCase):
             self._write_json(directory / "release-set.lock.json", lock)
             with self.assertRaisesRegex(ReleaseSetError, "prerequisite evidence does not match"):
                 load_release_inputs(directory)
+
+    def test_si_promotion_rejects_marker_only_even_with_matching_digest(self):
+        from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
+
+        with tempfile.TemporaryDirectory() as temp:
+            stage = Path(temp) / "environments/staging"
+            lock = self._registered_inputs(stage)
+            receipt = stage / "evidence/siArtifactPromotion.json"
+            record = json.loads(receipt.read_bytes())
+            marker = {key: record[key] for key in ("environment", "clusterUid", "gate", "result")}
+            lock["evidence"]["siArtifactPromotion"] = self._write_json(receipt, marker)
+            self._write_json(stage / "release-set.lock.json", lock)
+            with self.assertRaisesRegex(ReleaseSetError, "SI artifact promotion"):
+                load_release_inputs(stage)
+
+    def test_si_promotion_rejects_wrong_image_material_with_resealed_receipt(self):
+        from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
+
+        with tempfile.TemporaryDirectory() as temp:
+            stage = Path(temp) / "environments/staging"
+            lock = self._registered_inputs(stage)
+            receipt = stage / "evidence/siArtifactPromotion.json"
+            baseline = json.loads(receipt.read_bytes())
+            consumer = "platform-prod/tianshu-admin-canary"
+            for change, expected in (
+                (lambda row: row.update(context="another-target"), "registered target"),
+                (lambda row: row["artifact"].update(coordinate="top.egon:wrong:0.0.1"), "coordinates"),
+                (lambda row: row["artifact"].update(buildSha256="3" * 64), "reviewed build"),
+                (lambda row: row["artifact"].update(repositoryEvidenceSha256="0" * 64), "digest"),
+                (lambda row: row["consumers"].pop(consumer), "cover all locked SI consumers"),
+                (lambda row: row["consumers"][consumer].update(image="registry.test/si@sha256:" + "2" * 64),
+                 "locked image"),
+                (lambda row: row["consumers"][consumer].update(sourceCommit="2" * 40), "source commit"),
+                (lambda row: row["consumers"][consumer].update(adapterSha256="3" * 64), "wrong adapter bytes"),
+                (lambda row: row["consumers"][consumer].update(imageEvidenceSha256="0" * 64), "missing evidence"),
+            ):
+                with self.subTest(expected=expected):
+                    record = deepcopy(baseline)
+                    change(record)
+                    lock["evidence"]["siArtifactPromotion"] = self._write_json(receipt, record)
+                    self._write_json(stage / "release-set.lock.json", lock)
+                    with self.assertRaisesRegex(ReleaseSetError, expected):
+                        load_release_inputs(stage)
+
+    def test_si_promotion_rechecks_read_back_jar_bytes(self):
+        from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
+        from scripts.evidence.si_artifact_promotion import ADAPTER_PATH
+
+        with tempfile.TemporaryDirectory() as temp:
+            checkout = Path(temp)
+            stage = checkout / "environments/staging"
+            self._registered_inputs(stage)
+            path = checkout / ADAPTER_PATH
+            verified = path.read_bytes()
+
+            with ZipFile(path, "a") as changed:
+                changed.writestr("META-INF/build-tag", "different")
+            with self.assertRaisesRegex(ReleaseSetError, "adapter bytes differ"):
+                load_release_inputs(stage)
+
+            path.write_bytes(verified)
+            catalog = checkout / "outside.jar"
+            path.rename(catalog)
+            path.symlink_to(catalog)
+            with self.assertRaisesRegex(ReleaseSetError, "private staging input"):
+                load_release_inputs(stage)
+            path.unlink()
+            with self.assertRaisesRegex(ReleaseSetError, "read-back JAR is missing"):
+                load_release_inputs(stage)
+
+    def test_si_promotion_requires_a_locked_role_and_immutable_image(self):
+        from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
+
+        with tempfile.TemporaryDirectory() as temp:
+            stage = Path(temp) / "environments/staging"
+            lock = self._registered_inputs(stage)
+            role = next(row for row in lock["workloads"] if row["name"] == "tianji-agent-api")
+            role["image"] = "registry.staging.internal/stellar/tianji-agent-api:latest"
+            self._write_locked_release(stage, lock)
+            with self.assertRaisesRegex(ReleaseSetError, "locked image"):
+                load_release_inputs(stage)
+            lock["workloads"].remove(role)
+            self._write_locked_release(stage, lock)
+            receipt = stage / "evidence/siArtifactPromotion.json"
+            updated = json.loads(receipt.read_bytes())
+            updated["consumers"]["apps-prod/tianji-agent-api"] = {}
+            lock["evidence"]["siArtifactPromotion"] = self._write_json(receipt, updated)
+            self._write_json(stage / "release-set.lock.json", lock)
+            with self.assertRaisesRegex(ReleaseSetError, "release lock omits an SI consumer"):
+                load_release_inputs(stage)
+
+    def test_si_archive_inspector_rejects_retired_and_wrong_packaged_bytes(self):
+        from scripts.evidence.si_artifact_promotion import (
+            ADAPTER_PATH, ARTIFACT, RETIRED_REGISTRATION, VERSION, PromotionError, inspect_adapter, inspect_executable,
+        )
+
+        with tempfile.TemporaryDirectory() as temp:
+            checkout = Path(temp)
+            self._registered_inputs(checkout / "environments/staging")
+            adapter = checkout / ADAPTER_PATH
+            adapter_digest = inspect_adapter(adapter)
+            raw = adapter.read_bytes()
+            boot = checkout / "consumer.jar"
+            nested = f"BOOT-INF/lib/{ARTIFACT}-{VERSION}.jar"
+
+            def archive(files):
+                with ZipFile(boot, "w") as jar:
+                    jar.writestr("org/springframework/boot/loader/launch/JarLauncher.class", b"launcher fixture")
+                    jar.writestr("BOOT-INF/classes/Application.class", b"application fixture")
+                    for name, content in files.items():
+                        jar.writestr(name, content)
+
+            archive({nested: raw})
+            self.assertEqual(inspect_executable(boot, adapter_digest),
+                             {"adapterSha256": adapter_digest, "bootJarSha256": hashlib.sha256(boot.read_bytes()).hexdigest()})
+            for files, expected in (
+                ({}, "exactly the promoted"),
+                ({nested: raw, f"BOOT-INF/lib/{ARTIFACT}-0.0.2.jar": raw}, "exactly the promoted"),
+                ({nested: raw, f"BOOT-INF/lib/{RETIRED_REGISTRATION}-{VERSION}.jar": b"old"}, "retired HTTP"),
+                ({nested: b"other adapter"}, "embedded adapter bytes differ"),
+            ):
+                with self.subTest(expected=expected):
+                    archive(files)
+                    with self.assertRaisesRegex(PromotionError, expected):
+                        inspect_executable(boot, adapter_digest)
+
+            archive({nested: raw})
+            with ZipFile(boot, "a") as jar, self.assertWarns(UserWarning):
+                jar.writestr(nested, raw)
+            with self.assertRaisesRegex(PromotionError, "duplicate entries"):
+                inspect_executable(boot, adapter_digest)
+
+            with ZipFile(adapter, "a") as old:
+                old.writestr("top/egon/cola/component/rpc/tianshu/security/DdcRpcRequestSigner.class", b"old")
+            with self.assertRaisesRegex(PromotionError, "retired DDC"):
+                inspect_adapter(adapter)
 
     def test_guard_prerequisite_rejects_marker_only_even_with_matching_digest(self):
         from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
@@ -550,10 +687,14 @@ class WorkloadReleaseSetTest(unittest.TestCase):
                   for file, content in inventories.items()}
         evidence_dir = directory / "evidence"
         evidence_dir.mkdir()
-        gate = "siArtifactPromotion"
-        gates = {gate: self._write_json(evidence_dir / (gate + ".json"), {"environment": "staging",
-                 "clusterUid": cluster_uid, "gate": gate, "result": "verified"})}
-        lock = registration | {"inputs": inputs, "evidence": gates, "workloads": [{"name": "shoubing-stable"}],
+        from scripts.evidence.si_artifact_promotion import CONSUMERS
+
+        artifacts = [{"namespace": "permission-prod", "name": "shoubing-stable"}]
+        for index, key in enumerate(sorted(CONSUMERS), 1):
+            namespace, name = key.split("/")
+            artifacts.append({"namespace": namespace, "name": name, "sourceCommit": f"{index:040x}",
+                              "image": f"registry.staging.internal/stellar/{name}@sha256:{index:064x}"})
+        lock = registration | {"inputs": inputs, "evidence": {}, "workloads": artifacts,
                                "platformSha256": hashlib.sha256((checkout / "versions.lock.json").read_bytes()).hexdigest()}
         self._write_locked_release(directory, lock)
         return lock
@@ -599,7 +740,40 @@ class WorkloadReleaseSetTest(unittest.TestCase):
                    "clusterUid": cluster["kubeSystemUid"], "gate": "originalDestination", "result": "verified",
                    "scope": "dedicated-staging-candidate", "releaseInputsSha256": release_inputs, "nodes": profiles}
         lock["evidence"]["originalDestination"] = cls._write_json(staging / "evidence/originalDestination.json", payload)
+        cls._write_si_promotion(staging, lock, cluster)
         cls._write_json(staging / "release-set.lock.json", lock)
+
+    @classmethod
+    def _write_si_promotion(cls, staging, lock, cluster):
+        from scripts.evidence.si_artifact_promotion import (
+            ADAPTER_AUTO_CONFIGURATION, ADAPTER_CLASSES, ADAPTER_IMPORTS, ADAPTER_PATH, ADAPTER_PROPERTIES,
+            ADAPTER_PROTO, ARTIFACT, CONSUMERS, COORDINATE, GROUP, SI_METHODS, VERSION,
+        )
+
+        artifact = staging.parent.parent / ADAPTER_PATH
+        artifact.parent.mkdir(parents=True, exist_ok=True)
+        if not artifact.exists():
+            with ZipFile(artifact, "w") as jar:
+                for entry in sorted(ADAPTER_CLASSES):
+                    jar.writestr(entry, "synthetic class packaging fixture")
+                jar.writestr(ADAPTER_PROPERTIES, f"artifactId={ARTIFACT}\ngroupId={GROUP}\nversion={VERSION}\n")
+                jar.writestr(ADAPTER_IMPORTS, ADAPTER_AUTO_CONFIGURATION + "\n")
+                methods = "\n".join(f"rpc {name}(Request) returns (Response);" for name in sorted(SI_METHODS))
+                jar.writestr(ADAPTER_PROTO, methods + "\nSiExecutionBundleProto execution_bundle = 2;\n")
+        digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
+        consumers = {}
+        for row in lock["workloads"]:
+            key = f"{row['namespace']}/{row['name']}"
+            if key in CONSUMERS:
+                consumers[key] = {"image": row["image"], "sourceCommit": row["sourceCommit"], "adapterSha256": digest,
+                                  "bootJarSha256": hashlib.sha256(key.encode()).hexdigest(),
+                                  "imageEvidenceSha256": hashlib.sha256(f"proof:{key}".encode()).hexdigest()}
+        payload = {"schemaVersion": 1, "environment": "staging", "context": cluster["context"],
+                   "clusterUid": cluster["kubeSystemUid"], "gate": "siArtifactPromotion", "result": "verified",
+                   "scope": "staging-registry-promotion", "consumers": consumers,
+                   "artifact": {"coordinate": COORDINATE, "sourceCommit": "8" * 40, "buildSha256": digest,
+                                "repositorySha256": digest, "repositoryEvidenceSha256": "9" * 64}}
+        lock["evidence"]["siArtifactPromotion"] = cls._write_json(staging / "evidence/siArtifactPromotion.json", payload)
 
     @staticmethod
     def _write_configmap(path, data):

@@ -18,6 +18,7 @@ import yaml
 
 from scripts.checks.validate_manifests import load_yaml, read_manifests, read_schemas, validate_objects
 from scripts.evidence.original_destination import GuardEvidenceError, verify_qualification
+from scripts.evidence.si_artifact_promotion import PromotionError, verify_promotion
 from scripts.lib.environment_guard import GuardError, load_registration
 
 
@@ -87,6 +88,12 @@ def _verify_prerequisites(directory, lock, cluster, cluster_data):
                 verify_qualification(record, directory.parent.parent, lock, cluster, cluster_data)
             except GuardEvidenceError as exc:
                 raise ReleaseSetError(f"original-destination qualification failed: {exc}") from exc
+        elif name == "siArtifactPromotion":
+            workloads = _index(_approved_list(lock, "workloads", "image and runtime bindings"), "name")
+            try:
+                verify_promotion(record, directory.parent.parent, cluster, workloads)
+            except PromotionError as exc:
+                raise ReleaseSetError(f"SI artifact promotion failed: {exc}") from exc
 
 
 def load_release_inputs(directory):

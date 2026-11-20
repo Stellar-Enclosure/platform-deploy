@@ -34,6 +34,31 @@ staging_phase --phase crds
 
 The phase command locally reassembles the locked release, checks the pinned Gateway API and Cilium artifacts, and emits a phase summary or a single manifest batch. It uses client-side Kustomize and never calls the cluster API. The approval record must come from an actual staging run. The tool verifies the journal's binding, order and report hashes. Operators demonstrate the underlying checks before recording them.
 
+## SI adapter promotion handoff
+
+Use the existing approved build, Maven promotion and image signature workflow before sealing the release. Compare the promoted `top.egon:stellar-enclosure-component-rpc-tianshu-adapter:0.0.1` bytes read back from the artifact repository with the build selected for promotion. Write the reviewed read-back JAR to `.private/inputs/staging/si-promotion/adapter.jar`. Keep the repository and image provenance observations in the approved evidence store. Promotion evidence comes from the repository read-back after the selected build is released.
+
+For each locked consumer, verify the image signature and source commit for the exact digest reference, then obtain the actual Boot JAR from that verified image. Use the same observation for multiple roles only when their image reference and source commit are identical. Run the offline inspector against that Boot JAR and the saved Maven read-back.
+
+```sh
+: "${STELLAR_SI_CONSUMER_BOOT_JAR:?Set the Boot JAR from the verified image}"
+"$STELLAR_SCHEMA_PYTHON" -m scripts.evidence.si_artifact_promotion \
+  --adapter .private/inputs/staging/si-promotion/adapter.jar \
+  --boot-jar "$STELLAR_SI_CONSUMER_BOOT_JAR"
+```
+
+The inspector prints the Maven coordinate and observed adapter and Boot JAR SHA-256. It verifies the fixed SI wire, packaging and matching nested JAR bytes. The command reads local files and emits measurements. The reviewers bind the observations to the verified repository and image reads.
+
+Seal the reviewed `environments/staging/evidence/siArtifactPromotion.json` by its exact file SHA-256 under `release-set.lock.json.evidence.siArtifactPromotion`. Use these fields.
+
+| Object | Required fields |
+| --- | --- |
+| Receipt | `schemaVersion=1`, `environment=staging`, registered `context` and `clusterUid`, `gate=siArtifactPromotion`, `result=verified`, `scope=staging-registry-promotion`, `artifact`, `consumers` |
+| Maven artifact | `coordinate`, Components `sourceCommit`, `buildSha256`, `repositorySha256`, and `repositoryEvidenceSha256` for the reviewed read-back record |
+| Each consumer | Exact locked `image` digest reference and application `sourceCommit`, measured `bootJarSha256` and `adapterSha256`, and `imageEvidenceSha256` for the approved signature, provenance and extraction observation |
+
+The `consumers` object is keyed by namespace and Deployment name. Include `platform-prod/tianshu-admin-stable`, `platform-prod/tianshu-admin-canary`, `platform-system/tianshu-config`, `platform-system/tianshu-config-publisher`, `platform-system/tianshu-observer`, `platform-prod/yuheng-admin`, `platform-system/yuheng-publisher`, `apps-prod/mcp-access-service`, and `apps-prod/tianji-agent-api`. Include roles reserved at zero replicas. A changed consumer image or source commit requires a reviewed observation for the new bytes and a resealed release.
+
 ## Original-destination candidate handoff
 
 Keep the candidate work on an independently authorized staging foundation with the same registered target, pinned Cilium version and intended Cilium values. The release gate ties this evidence to the input lock before application deployment. Keep the candidate client, backend, policy and cleanup approval narrowly scoped to the experiment.
