@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "scope": "dedicated-staging-candidate",
+  "runtimeStatus": "UNEXECUTED",
+  "supportedProfiles": [],
+  "cases": [
+    {
+      "id": "same-node",
+      "expected": "Stable front reaches the intended backend with a checked pre-translation address.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "cross-node",
+      "expected": "Stable front reaches the remote backend with matching identity and path evidence.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "direct-version-service",
+      "expected": "An authorized client cannot use the version Service as its destination.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "direct-pod",
+      "expected": "An authorized client cannot use the backend Pod address as its destination.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "alias-service",
+      "expected": "An unapproved Service alias to the same backend is denied.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "frontend-weight-cilium",
+      "expected": "The approved original address preserves the expected per-request GAMMA path.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "reserved-port",
+      "expected": "The fallback listener cannot be reached.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "socket-lb-order",
+      "expected": "The hook observes the original address before the exact configured Cilium socket rewrite.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "ipv4-mapped-ipv6",
+      "expected": "IPv4-mapped IPv6 targets are rejected.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "ipv6",
+      "expected": "Approved IPv6 and negative routes meet independent placement and destination assertions.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "scoped-ipv6",
+      "expected": "Scoped IPv6 targets are rejected.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "unconnected-dns",
+      "expected": "A named UDP DNS send is allowed only to the approved resolver and port.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "connected-dns",
+      "expected": "Connected UDP DNS remains tied to its original rule and lease.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "tcp-fast-open",
+      "expected": "A named TCP send is denied without establishing a network path.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "async-connect",
+      "expected": "Async paths execute with verified scope and address semantics or are disabled.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "sendfile-splice",
+      "expected": "Zero-copy and splice paths remain governed or are disabled.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "batch-send",
+      "expected": "Repeated sends in a batch cannot preserve an obsolete authorization across isolation.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "fd-handoff",
+      "expected": "Foreign descriptors and unbound inherited network sockets cannot send.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "child-process",
+      "expected": "Child processes in the governed subtree retain the same policy.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "same-socket-epoch-change",
+      "expected": "An established socket stops sending after a policy change or expiry.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "pod-replacement",
+      "expected": "A replacement Pod cannot inherit the previous authorization.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "cgroup-reuse",
+      "expected": "A new cgroup incarnation cannot use the previous Pod binding.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "service-replacement",
+      "expected": "A recreated Service and reused address require a fresh UID and epoch.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "node-reboot",
+      "expected": "Prior host state conveys no activation after restart.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "route-detached",
+      "expected": "No version endpoint accepts traffic through the stable front after detachment.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "guard-partition",
+      "expected": "New and active connections are isolated when the guard ceases to qualify.",
+      "status": "UNEXECUTED"
+    },
+    {
+      "id": "wireguard-peer-rekey",
+      "expected": "After peer rekey all active cross-node paths requalify or stop serving.",
+      "status": "UNEXECUTED"
+    }
+  ]
+}

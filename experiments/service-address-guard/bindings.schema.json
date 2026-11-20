@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Original-destination candidate binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "mode",
+    "nodeUid",
+    "clusterUid",
+    "bootId",
+    "podUid",
+    "cgroupId",
+    "cgroupLevel",
+    "workloadClass",
+    "incarnation",
+    "policyEpoch",
+    "validFromBootNs",
+    "validUntilBootNs",
+    "targets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mode": {
+      "const": "staging-candidate"
+    },
+    "nodeUid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "not": {
+        "const": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "clusterUid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "not": {
+        "const": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "bootId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "not": {
+        "const": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "podUid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "not": {
+        "const": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "cgroupId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "cgroupLevel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 31
+    },
+    "workloadClass": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "incarnation": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "policyEpoch": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "validFromBootNs": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "validUntilBootNs": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1024,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "family",
+          "address",
+          "protocol",
+          "port",
+          "kind",
+          "targetUid",
+          "targetRevisionSha256"
+        ],
+        "properties": {
+          "family": {
+            "enum": [
+              "IPv4",
+              "IPv6"
+            ]
+          },
+          "address": {
+            "type": "string"
+          },
+          "protocol": {
+            "enum": [
+              "TCP",
+              "UDP"
+            ]
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "not": {
+              "const": 19099
+            }
+          },
+          "kind": {
+            "enum": [
+              "front",
+              "dns",
+              "infra"
+            ]
+          },
+          "targetUid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "not": {
+              "const": "00000000-0000-0000-0000-000000000000"
+            }
+          },
+          "targetRevisionSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "family": {
+                  "const": "IPv4"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "address": {
+                  "format": "ipv4"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "address": {
+                  "format": "ipv6",
+                  "not": {
+                    "pattern": "%"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "dns"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "port": {
+                  "const": 53
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "protocol": {
+                  "const": "TCP"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
