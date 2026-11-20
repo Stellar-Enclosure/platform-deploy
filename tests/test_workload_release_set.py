@@ -1,4 +1,5 @@
 from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -99,7 +100,7 @@ class WorkloadReleaseSetTest(unittest.TestCase):
         from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
 
         with tempfile.TemporaryDirectory() as temp:
-            directory = Path(temp)
+            directory = Path(temp) / 'environments/staging'
             lock = self._registered_inputs(directory)
             self.assertEqual(load_release_inputs(directory)["cluster"].context, "stellar-staging-lab")
 
@@ -116,6 +117,71 @@ class WorkloadReleaseSetTest(unittest.TestCase):
             self._write_json(directory / "release-set.lock.json", lock)
             with self.assertRaisesRegex(ReleaseSetError, "prerequisite evidence does not match"):
                 load_release_inputs(directory)
+
+    def test_guard_prerequisite_rejects_marker_only_even_with_matching_digest(self):
+        from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
+
+        with tempfile.TemporaryDirectory() as temp:
+            checkout = Path(temp)
+            self._complete_checkout(checkout)
+            stage = checkout / "environments/staging"
+            lock_file = stage / "release-set.lock.json"
+            lock = json.loads(lock_file.read_bytes())
+            evidence = stage / "evidence/originalDestination.json"
+            receipt = json.loads(evidence.read_bytes())
+            marker = {key: receipt[key] for key in ("environment", "clusterUid", "gate", "result")}
+            lock["evidence"]["originalDestination"] = self._write_json(evidence, marker)
+            self._write_json(lock_file, lock)
+            with self.assertRaisesRegex(ReleaseSetError, "original-destination"):
+                load_release_inputs(stage)
+
+    def test_guard_prerequisite_rejects_bad_runtime_evidence_with_resealed_bytes(self):
+        from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
+
+        def expired(node):
+            node.update(observedAt="2026-01-01T00:00:00Z", validUntil="2026-01-01T00:00:01Z")
+
+        with tempfile.TemporaryDirectory() as temp:
+            stage = Path(temp) / "environments/staging"
+            lock = self._registered_inputs(stage)
+            receipt_file = stage / "evidence/originalDestination.json"
+            verified = json.loads(receipt_file.read_bytes())
+            changes = (
+                (expired, "expired"),
+                (lambda node: node.update(bootId="d34e2759-0227-4e0f-ac77-23fb933b4b21"), "boot"),
+                (lambda node: node["cases"].pop("direct-pod"), "support matrix"),
+                (lambda node: node["cases"]["direct-pod"].update(unexpectedHandlerHits=1), "outcomes differ"),
+                (lambda node: node["cases"]["cross-node"].update(destinationNodeUid=node["nodeUid"]), "placement"),
+                (lambda node: node["cases"]["alias-service"].update(identitySha256="d" * 64), "scoped client"),
+                (lambda node: node["cases"]["guard-partition"].update(priorConnectionsClosed=False), "connections"),
+                (lambda node: node.update(attachedHooks=["socket_connect"]), "attachments"),
+            )
+            for change, reason in changes:
+                with self.subTest(reason=reason):
+                    receipt = deepcopy(verified)
+                    change(receipt["nodes"]["node-one"])
+                    lock["evidence"]["originalDestination"] = self._write_json(receipt_file, receipt)
+                    self._write_json(stage / "release-set.lock.json", lock)
+                    with self.assertRaisesRegex(ReleaseSetError, reason):
+                        load_release_inputs(stage)
+
+    def test_guard_prerequisite_rejects_reuse_after_guard_or_release_changes(self):
+        from scripts.checks.workload_release_set import ReleaseSetError, load_release_inputs
+
+        with tempfile.TemporaryDirectory() as temp:
+            stage = Path(temp) / "environments/staging"
+            lock = self._registered_inputs(stage)
+            baseline = deepcopy(lock)
+            lock["workloads"][0]["name"] = "changed-workload"
+            self._write_json(stage / "release-set.lock.json", lock)
+            with self.assertRaisesRegex(ReleaseSetError, "current release inputs"):
+                load_release_inputs(stage)
+
+            self._write_json(stage / "release-set.lock.json", baseline)
+            values = stage / "cilium-platform-values.yaml"
+            values.write_bytes(values.read_bytes() + b"\n# different candidate\n")
+            with self.assertRaisesRegex(ReleaseSetError, "current release inputs"):
+                load_release_inputs(stage)
 
     def test_stable_and_canary_bind_exact_workload_identities_ports_and_digests(self):
         from scripts.checks.workload_release_set import ReleaseSetError, validate_workload_bindings
@@ -269,7 +335,7 @@ class WorkloadReleaseSetTest(unittest.TestCase):
             lock = json.loads(inputs.read_text(encoding="utf-8"))
             original_lock = deepcopy(lock)
             lock["workloads"][0]["image"] = "registry.staging.internal/stellar/rejected:latest"
-            self._write_json(inputs, lock)
+            self._write_locked_release(inputs.parent, lock)
             invalid = self._run_release(checkout)
             self.assertEqual(invalid.returncode, 1, invalid.stderr)
             self.assertIn("immutable digest", invalid.stderr)
@@ -278,7 +344,7 @@ class WorkloadReleaseSetTest(unittest.TestCase):
             wrong_probe = deepcopy(original_lock)
             entry = next(item for item in wrong_probe["workloads"] if item["name"] == "yuheng-publisher")
             entry["runtime"]["probeExec"] = "/opt/stellar/alternate"
-            self._write_json(inputs, wrong_probe)
+            self._write_locked_release(inputs.parent, wrong_probe)
             invalid = self._run_release(checkout)
             self.assertEqual(invalid.returncode, 1, invalid.stderr)
             self.assertIn("/opt/stellar/probe", invalid.stderr)
@@ -287,7 +353,7 @@ class WorkloadReleaseSetTest(unittest.TestCase):
             for item in original_lock["workloads"]:
                 if item["name"].endswith("-canary"):
                     item["runtime"].update(replicas=1, minAvailable=1)
-            self._write_json(inputs, original_lock)
+            self._write_locked_release(inputs.parent, original_lock)
             result = self._run_release(checkout)
             self.assertEqual(result.returncode, 0, result.stderr)
             resources = read_manifests(bundle)
@@ -309,14 +375,14 @@ class WorkloadReleaseSetTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertNotIn("kind: ConfigMap", (checkout / ".private/rendered/staging/bundle.yaml").read_text())
             item["bootstrapConfigSha256"] = self._write_configmap(path, original | {"immutable": False})
-            self._write_json(inputs, lock)
+            self._write_locked_release(inputs.parent, lock)
             denied = self._run_release(checkout)
             self.assertEqual(denied.returncode, 1, denied.stderr)
             self.assertIn("does not bind an immutable ConfigMap", denied.stderr)
 
             original["data"]["application.yaml"] = "egon.cola.component.id.machine-id: 0\n"
             item["bootstrapConfigSha256"] = self._write_configmap(path, original)
-            self._write_json(inputs, lock)
+            self._write_locked_release(inputs.parent, lock)
             denied = self._run_release(checkout)
             self.assertEqual(denied.returncode, 1, denied.stderr)
             self.assertIn("static machine ID", denied.stderr)
@@ -337,7 +403,7 @@ class WorkloadReleaseSetTest(unittest.TestCase):
                 with self.subTest(endpoint=endpoint):
                     authority["tlsEndpoints"][0] = endpoint
                     lock["inputs"]["network-inventory.json"] = self._write_json(network_file, network)
-                    self._write_json(lock_file, lock)
+                    self._write_locked_release(lock_file.parent, lock)
                     result = self._run_release(checkout)
                     self.assertEqual(result.returncode, 1, result.stderr)
                     self.assertIn(reason, result.stderr)
@@ -455,30 +521,85 @@ class WorkloadReleaseSetTest(unittest.TestCase):
         records["infra-acl-evidence.json"]["approvedRules"] = list(acl.values())
         lock["inputs"] = {name: self._write_json(staging / name, value) for name, value in records.items()}
         lock["workloads"] = artifacts
-        self._write_json(staging / "release-set.lock.json", lock)
+        self._write_locked_release(staging, lock)
 
     def _registered_inputs(self, directory):
+        from scripts.evidence.original_destination import QUALIFICATION_INPUTS
+
+        checkout = directory.parent.parent
+        for relative in QUALIFICATION_INPUTS:
+            local = checkout / relative
+            if not local.exists():
+                local.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / relative, local)
         cluster_uid = "054f8796-7978-4021-9cba-1ea4f1e7ea41"
         registration = {"schemaVersion": 1, "environment": "staging", "status": "registered"}
+        nodes = {"node-one": "65d34fdb-8ea6-4da0-bfe5-13bdc7a4dce0",
+                 "node-two": "65d34fdb-8ea6-4da0-bfe5-13bdc7a4dce1"}
+        boots = {"node-one": "dd0930fd-69b7-4bf4-8468-bca16f4d5d91",
+                 "node-two": "dd0930fd-69b7-4bf4-8468-bca16f4d5d92"}
         inventories = {
             "cluster.json": {"context": "stellar-staging-lab", "apiServer": "https://10.80.0.11:6443",
-                             "caSha256": "1" * 64, "kubeSystemUid": cluster_uid,
-                             "nodes": {"node-one": "65d34fdb-8ea6-4da0-bfe5-13bdc7a4dce0"}},
+                             "caSha256": "1" * 64, "kubeSystemUid": cluster_uid, "nodes": nodes, "guardBootIds": boots},
             "network-inventory.json": {"approvedDependencies": [{"name": "identity-redis"}]},
             "workload-bindings.json": {"bindings": [{"application": "shoubing"}]},
-            "infra-acl-evidence.json": {"approvedRules": [{"name": "redis-id-authority"}]},
+            "infra-acl-evidence.json": {"approvedRules": [{"name": "identity-redis"}]},
             "id-pools.json": {"pools": [self._identity_pool()]},
         }
         inputs = {file: self._write_json(directory / file, registration | content)
                   for file, content in inventories.items()}
         evidence_dir = directory / "evidence"
         evidence_dir.mkdir()
+        gate = "siArtifactPromotion"
         gates = {gate: self._write_json(evidence_dir / (gate + ".json"), {"environment": "staging",
-                 "clusterUid": cluster_uid, "gate": gate, "result": "verified"})
-                 for gate in ("originalDestination", "siArtifactPromotion")}
-        lock = registration | {"inputs": inputs, "evidence": gates, "workloads": [{"name": "shoubing-stable"}]}
-        self._write_json(directory / "release-set.lock.json", lock)
+                 "clusterUid": cluster_uid, "gate": gate, "result": "verified"})}
+        lock = registration | {"inputs": inputs, "evidence": gates, "workloads": [{"name": "shoubing-stable"}],
+                               "platformSha256": hashlib.sha256((checkout / "versions.lock.json").read_bytes()).hexdigest()}
+        self._write_locked_release(directory, lock)
         return lock
+
+    @classmethod
+    def _write_locked_release(cls, staging, lock):
+        """Reissue synthetic approval after an authorized fixture change."""
+        from scripts.evidence.original_destination import (
+            ALLOWED, CASES, FENCED, HOOKS, MIXED, PAIRED, qualification_inputs,
+        )
+
+        cluster = json.loads((staging / "cluster.json").read_bytes())
+        release_inputs, version = qualification_inputs(staging.parent.parent, lock)
+        now = datetime.now(timezone.utc)
+        profiles = {}
+        for name, node_uid in cluster["nodes"].items():
+            cases = {}
+            for case in sorted(CASES):
+                good, bad = ((1, 0) if case in ALLOWED else (1, 1) if case in MIXED else (0, 1))
+                value = {"proofSha256": hashlib.sha256((name + case).encode()).hexdigest(),
+                         "attempts": good + bad, "admitted": good, "rejected": bad,
+                         "handlerHits": good, "unexpectedHandlerHits": 0, "originalDestinationObserved": True,
+                         "policyVerdictObserved": True}
+                if case in PAIRED:
+                    value["identitySha256"] = hashlib.sha256(name.encode()).hexdigest()
+                if case in FENCED:
+                    value["priorConnectionsClosed"] = True
+                if case == "same-node":
+                    value["destinationNodeUid"] = node_uid
+                if case == "cross-node":
+                    value["destinationNodeUid"] = next(uid for uid in cluster["nodes"].values() if uid != node_uid)
+                cases[case] = value
+            profiles[name] = {
+                "nodeUid": node_uid, "bootId": cluster["guardBootIds"][name], "cgroupMode": "v2",
+                "kernel": "6.12.1", "clangVersion": "22.1.8", "bpftoolVersion": "7.7",
+                "btfSha256": "a" * 64, "candidateObjectSha256": "b" * 64, "policySha256": "c" * 64,
+                "cleanupSha256": "e" * 64, "policyEpoch": "7", "ciliumVersion": version,
+                "attachedHooks": sorted(HOOKS), "cases": cases,
+                "observedAt": (now - timedelta(minutes=1)).isoformat().replace("+00:00", "Z"),
+                "validUntil": (now + timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+            }
+        payload = {"schemaVersion": 1, "environment": "staging", "context": cluster["context"],
+                   "clusterUid": cluster["kubeSystemUid"], "gate": "originalDestination", "result": "verified",
+                   "scope": "dedicated-staging-candidate", "releaseInputsSha256": release_inputs, "nodes": profiles}
+        lock["evidence"]["originalDestination"] = cls._write_json(staging / "evidence/originalDestination.json", payload)
+        cls._write_json(staging / "release-set.lock.json", lock)
 
     @staticmethod
     def _write_configmap(path, data):

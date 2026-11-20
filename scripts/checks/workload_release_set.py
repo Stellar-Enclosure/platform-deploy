@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 import yaml
 
 from scripts.checks.validate_manifests import load_yaml, read_manifests, read_schemas, validate_objects
+from scripts.evidence.original_destination import GuardEvidenceError, verify_qualification
 from scripts.lib.environment_guard import GuardError, load_registration
 
 
@@ -70,7 +71,7 @@ def _approved_list(value, field, name):
     return records
 
 
-def _verify_prerequisites(directory, lock, cluster_uid):
+def _verify_prerequisites(directory, lock, cluster, cluster_data):
     evidence = lock.get("evidence")
     if not isinstance(evidence, dict) or set(evidence) != PREREQUISITE_NAMES:
         raise ReleaseSetError("required release prerequisite evidence is missing")
@@ -78,9 +79,14 @@ def _verify_prerequisites(directory, lock, cluster_uid):
         path = directory / "evidence" / f"{name}.json"
         record, digest = _read_object(path)
         if (evidence[name] != digest or record.get("environment") != "staging"
-                or record.get("clusterUid") != cluster_uid or record.get("gate") != name
+                or record.get("clusterUid") != cluster.kube_system_uid or record.get("gate") != name
                 or record.get("result") != "verified"):
             raise ReleaseSetError(f"prerequisite evidence does not match the staging lock: {name}")
+        if name == "originalDestination":
+            try:
+                verify_qualification(record, directory.parent.parent, lock, cluster, cluster_data)
+            except GuardEvidenceError as exc:
+                raise ReleaseSetError(f"original-destination qualification failed: {exc}") from exc
 
 
 def load_release_inputs(directory):
@@ -114,7 +120,7 @@ def load_release_inputs(directory):
     if cluster != bound_cluster or _read_object(directory / "cluster.json")[1] != expected["cluster.json"]:
         raise ReleaseSetError("staging cluster identity changed during validation")
 
-    _verify_prerequisites(directory, lock, cluster.kube_system_uid)
+    _verify_prerequisites(directory, lock, cluster, actual["cluster.json"])
     return {
         "cluster": cluster,
         "clusterData": actual["cluster.json"],

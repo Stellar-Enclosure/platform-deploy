@@ -73,7 +73,7 @@ class StagingRunnerTest(unittest.TestCase):
         release = json.loads(release_path.read_text(encoding="utf-8"))
         release["inputs"]["cluster.json"] = sha256(inventory_path.read_bytes()).hexdigest()
         release["platformSha256"] = sha256(lock_path.read_bytes()).hexdigest()
-        cls._write_json(release_path, release)
+        test_workload_release_set.WorkloadReleaseSetTest._write_locked_release(stage, release)
         cls.prepared = prepare_run(cls.root, cls.artifacts, inventory["context"], str(uuid4()))
 
     def setUp(self):
@@ -221,6 +221,12 @@ class StagingRunnerTest(unittest.TestCase):
 
     def test_bootstrap_values_cannot_drift_from_the_registered_host_network(self):
         original = self.values_path.read_bytes()
+        stage = self.root / "environments/staging"
+        lock_file = stage / "release-set.lock.json"
+        receipt_file = stage / "evidence/originalDestination.json"
+        original_lock = lock_file.read_bytes()
+        original_receipt = receipt_file.read_bytes()
+        lock = json.loads(original_lock)
         try:
             for overrides, message in (
                 ({"k8sServiceHost": ""}, "Cilium API bootstrap differs"),
@@ -230,10 +236,13 @@ class StagingRunnerTest(unittest.TestCase):
             ):
                 with self.subTest(overrides=overrides):
                     self.values_path.write_text(yaml.safe_dump({**self.values, **overrides}), encoding="utf-8")
+                    test_workload_release_set.WorkloadReleaseSetTest._write_locked_release(stage, lock)
                     with self.assertRaisesRegex(StagingError, message):
                         prepare_run(self.root, self.artifacts, self.run.context, self.run.run_id)
         finally:
             self.values_path.write_bytes(original)
+            receipt_file.write_bytes(original_receipt)
+            lock_file.write_bytes(original_lock)
 
     def test_cluster_pool_ranges_must_match_the_registered_pod_cidrs(self):
         release = load_release_inputs(self.root / "environments/staging")
