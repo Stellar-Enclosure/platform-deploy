@@ -1,10 +1,16 @@
 """Publish structured evidence after rejecting credentials and raw payloads."""
 
 import argparse
+from hashlib import sha256
 import json
 import re
 import tempfile
 from pathlib import Path
+
+if __package__:
+    from .acceptance_contract import ContractError, validate_report
+else:
+    from acceptance_contract import ContractError, validate_report
 
 
 SENSITIVE_KEYS = {
@@ -108,12 +114,17 @@ def _observation(record):
 
 
 def sanitize(record):
-    if not isinstance(record, dict) or type(record.get("schemaVersion")) is not int or record["schemaVersion"] != 1:
+    if not isinstance(record, dict) or type(record.get("schemaVersion")) is not int or record["schemaVersion"] not in (1, 2):
         raise EvidenceError("unsupported evidence schema")
     try:
         _scan(record)
     except RecursionError as exc:
         raise EvidenceError("evidence nesting is too deep") from exc
+    if record["schemaVersion"] == 2:
+        try:
+            return validate_report(record)
+        except ContractError as exc:
+            raise EvidenceError(str(exc)) from exc
     observations = record.get("observations")
     if not isinstance(observations, list) or not observations:
         raise EvidenceError("evidence observations are required")
@@ -133,15 +144,25 @@ def _unique_pairs(pairs):
     return result
 
 
-def _read_checked(path):
-    if path.is_symlink() or not path.is_file() or path.suffix != ".json" or path.stat().st_size > MAX_JSON_BYTES:
+def read_checked_with_digest(path):
+    if path.is_symlink() or not path.is_file() or path.suffix != ".json":
         raise EvidenceError("expected bounded structured JSON evidence files")
     try:
-        obj = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_pairs)
-    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        with path.open("rb") as source:
+            raw = source.read(MAX_JSON_BYTES + 1)
+        if len(raw) > MAX_JSON_BYTES:
+            raise EvidenceError("expected bounded structured JSON evidence files")
+        obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_pairs)
+    except EvidenceError:
+        raise
+    except (OSError, ValueError, RecursionError) as exc:
         raise EvidenceError("could not read structured evidence") from exc
-    return sanitize(obj)
+    return sanitize(obj), sha256(raw).hexdigest()
 
+
+def _read_checked(path):
+    record, _ = read_checked_with_digest(path)
+    return record
 
 def publish(source, target):
     source, target = Path(source), Path(target)
