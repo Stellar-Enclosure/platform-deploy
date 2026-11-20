@@ -17,3 +17,10 @@ cluster.json 默认标记为 unregistered。录入隔离环境时使用显式 co
 私有原始证据存到 .private/，经 scrub.py 检查的结果存到 out/。证据采用受限 JSON 合同，需给出来源、Step、验证模式和 TEST ID。诊断正文、令牌、Cookie、Secret 值及完整抓包不进入发布物。清理日志或证据保留错误分类和脱敏的可观测字段。
 
 节点原始目的地址控制和 WireGuard 仍需隔离 Linux 集群的实测。生产交接须另行使用已经登记的目标、已验收制品及实际维护窗口。此仓初次检出与本地检查均没有部署副作用。
+
+## Staging 验收与交接
+
+- [分阶段部署](docs/operations/staging-runbook.md) 使用 `acceptance/staging.sh` 校验注册目标及当前阶段。
+- [验收证据](docs/evidence/README.md) 定义 TEST-001–016 的报告、脱敏和本地校验。
+- [切换演练](docs/migration/cutover-runbook.md) 与 [恢复手册](docs/migration/rollback-runbook.md) 定义已签署演练、唯一 VIP 与执行权、原生回滚和发号水位。
+- `acceptance/{network,conditions,traffic,wireguard,faults}.sh` 复核固定测试集合的证据。同一运行的完整验收、原始目的地址守卫资格和回滚条件统一在交接门禁核对。

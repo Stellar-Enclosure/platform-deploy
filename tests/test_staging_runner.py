@@ -2,6 +2,8 @@ from copy import deepcopy
 from dataclasses import replace
 from hashlib import sha256
 import json
+import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -207,6 +209,160 @@ class StagingRunnerTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertEqual(result.stdout, "")
         self.assertIn("unregistered", result.stderr)
+
+    def test_persistent_entrypoints_keep_unregistered_checkout_closed(self):
+        common = ["--context", "stellar-staging", "--run-id", str(self.run.run_id)]
+        variants = {
+            "staging": [*common, "--check-complete"],
+            **{name: [*common, "--not-before", "2020-01-01T00:00:00Z",
+                      "--acceptance", "out/evidence/native-staging"]
+               for name in ("network", "conditions", "traffic", "wireguard", "faults")},
+        }
+        for name, args in variants.items():
+            with self.subTest(entrypoint=name):
+                result = subprocess.run(
+                    ["bash", f"acceptance/{name}.sh", *args], cwd=ROOT,
+                    env={**os.environ, "STELLAR_SCHEMA_PYTHON": sys.executable},
+                    capture_output=True, text=True, timeout=10, check=False,
+                )
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("BLOCKED", result.stderr)
+        self.assertFalse((ROOT / "scripts/work").exists())
+
+    def test_guard_binding_requires_current_boot_and_explicit_unique_kernel_targets(self):
+        from scripts.checks.guard_experiment import validate_binding
+        from scripts.evidence.original_destination import GuardEvidenceError
+        from scripts.lib.environment_guard import load_registration
+
+        path = self.root / "environments/staging/cluster.json"
+        identity = load_registration(path)
+        inventory = json.loads(path.read_bytes())
+        boots = inventory["guardBootIds"]
+        boot = boots["node-one"]
+        value = {"schemaVersion": 1, "mode": "staging-candidate", "clusterUid": identity.kube_system_uid,
+                 "nodeUid": dict(identity.nodes)["node-one"], "bootId": boot,
+                 "podUid": str(uuid4()), "cgroupId": "91", "cgroupLevel": 4, "workloadClass": 2,
+                 "incarnation": "7", "policyEpoch": "8", "validFromBootNs": "100", "validUntilBootNs": "200",
+                 "targets": [{"family": "IPv4", "address": "10.71.1.25", "protocol": "TCP", "port": 8080,
+                              "kind": "front", "targetUid": str(uuid4()), "targetRevisionSha256": "a" * 64}]}
+        validate_binding(self.root, value, identity, boots, "node-one", boot, 100)
+        with self.assertRaisesRegex(GuardEvidenceError, "currently observed boot"):
+            validate_binding(self.root, value, identity, boots, "node-one", boots["node-two"], 100)
+        with self.assertRaisesRegex(GuardEvidenceError, "boot-clock lease"):
+            validate_binding(self.root, value, identity, boots, "node-one", boot, 200)
+        duplicate = value | {"targets": [value["targets"][0], value["targets"][0] | {"targetUid": str(uuid4())}]}
+        with self.assertRaisesRegex(GuardEvidenceError, "duplicate target"):
+            validate_binding(self.root, duplicate, identity, boots, "node-one", boot, 101)
+        too_large = value | {"cgroupId": str(1 << 64)}
+        with self.assertRaisesRegex(GuardEvidenceError, "kernel integer range"):
+            validate_binding(self.root, too_large, identity, boots, "node-one", boot, 101)
+
+    def test_guard_candidate_build_directory_requires_private_noninterpreted_destination(self):
+        from scripts.checks.guard_experiment import _private_build_dir
+        from scripts.evidence.original_destination import GuardEvidenceError
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            base = root / ".private/guard-candidate"
+            base.mkdir(parents=True)
+            self.assertEqual(_private_build_dir(root, Path(".private/guard-candidate/node-one")), base / "node-one")
+            (base / "other").symlink_to(root / "not-private")
+            for relative in (".private/guard-candidate/other", ".private/guard-candidate/run`id`",
+                             ".private/guard-candidate/nested/target", "etc/test"):
+                with self.subTest(relative=relative), self.assertRaises(GuardEvidenceError):
+                    _private_build_dir(root, Path(relative))
+
+    def test_guard_candidate_partial_compile_does_not_publish_or_overwrite(self):
+        from scripts.checks.guard_experiment import _build_candidate
+        from scripts.evidence.original_destination import GuardEvidenceError
+
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            output = directory / "candidate"
+
+            def fake_compile(root, target, parameter):
+                scratch = Path(parameter.removeprefix("BUILD_DIR="))
+                scratch.mkdir()
+                (scratch / "vmlinux.h").write_text("synthetic header")
+                (scratch / "candidate.bpf.o").write_bytes(b"synthetic object")
+
+            def expired():
+                raise GuardEvidenceError("expired test lease")
+
+            with patch("scripts.checks.guard_experiment._run_make", fake_compile):
+                with self.assertRaisesRegex(GuardEvidenceError, "expired test"):
+                    _build_candidate(directory, output, expired)
+                self.assertEqual(list(directory.iterdir()), [])
+
+                output.mkdir()
+                sentinel = output / "operator-file"
+                sentinel.write_bytes(b"existing")
+                with self.assertRaises(FileExistsError):
+                    _build_candidate(directory, output, lambda: None)
+                self.assertEqual(sentinel.read_bytes(), b"existing")
+                self.assertEqual(list(directory.iterdir()), [output])
+
+    def test_guard_entrypoints_refuse_unregistered_stage_and_production(self):
+        base = "experiments/service-address-guard"
+        command = ["--context", "stellar-staging", "--synthetic-only"]
+        cases = {"preflight": ["--node", "node-one", "--binding", "missing.json"],
+                 "probe": ["--evidence", "missing.json"]}
+        for script, options in cases.items():
+            for environment in ("staging", "production"):
+                with self.subTest(script=script, environment=environment):
+                    result = subprocess.run(
+                        ["bash", f"{base}/{script}.sh", "--environment", environment, *command, *options],
+                        cwd=ROOT, env={**os.environ, "STELLAR_SCHEMA_PYTHON": sys.executable},
+                        capture_output=True, text=True, timeout=10, check=False,
+                    )
+                    self.assertEqual(result.returncode, 1 if environment == "staging" else 2, result.stderr)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn("not registered" if environment == "staging" else "invalid choice", result.stderr)
+
+    def test_guard_probe_review_binds_receipt_to_current_staging_inputs(self):
+        base = Path("experiments/service-address-guard")
+        shutil.copy2(ROOT / base / "probe.sh", self.root / base / "probe.sh")
+        stage = self.root / "environments/staging"
+        receipt = stage / "evidence/originalDestination.json"
+        evidence = self.run_dir / "reviewed-guard.json"
+        self._write_json(evidence, json.loads(receipt.read_bytes()))
+        command = ["bash", str(base / "probe.sh"), "--context", self.run.context, "--environment", "staging",
+                   "--synthetic-only", "--evidence", str(evidence)]
+
+        def review():
+            return subprocess.run(
+                command, cwd=self.root, env={**os.environ, "STELLAR_SCHEMA_PYTHON": sys.executable},
+                capture_output=True, text=True, timeout=10, check=False,
+            )
+
+        scope = subprocess.run(
+            [*command[:-2], "--input-scope"], cwd=self.root,
+            env={**os.environ, "STELLAR_SCHEMA_PYTHON": sys.executable},
+            capture_output=True, text=True, timeout=10, check=False,
+        )
+        self.assertEqual(scope.returncode, 0, scope.stderr)
+        self.assertEqual(json.loads(scope.stdout)["releaseInputsSha256"],
+                         json.loads(receipt.read_bytes())["releaseInputsSha256"])
+        accepted = review()
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
+        self.assertEqual(json.loads(accepted.stdout)["result"], "reviewed-receipt-matches")
+        changed = json.loads(evidence.read_bytes())
+        changed["nodes"]["node-one"]["cases"].pop("guard-partition")
+        self._write_json(evidence, changed)
+        rejected = review()
+        self.assertEqual(rejected.returncode, 1, rejected.stderr)
+        self.assertIn("support matrix", rejected.stderr)
+        self.assertEqual(rejected.stdout, "")
+
+    def test_rehearsal_entrypoint_cannot_use_production_or_partial_suite(self):
+        for args in (["--environment", "production", "--synthetic-only", "--no-production-dns"],
+                     ["--environment", "staging", "--synthetic-only", "--no-production-dns", "--suite=wireguard"]):
+            with self.subTest(args=args):
+                result = subprocess.run(["bash", "acceptance/cutover-rehearsal.sh", *args],
+                                        cwd=ROOT, capture_output=True, text=True, timeout=10, check=False)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(result.stdout, "")
 
     def test_wrong_context_and_modified_chart_are_refused(self):
         with self.assertRaisesRegex(StagingError, "not the registered staging context"):

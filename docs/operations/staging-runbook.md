@@ -4,7 +4,7 @@ Use one registered Linux staging cluster with synthetic data and a restricted te
 
 ## Verify the target and inputs
 
-1. Record the explicit context, HTTPS API endpoint, CA fingerprint, kube-system UID, every node and its UID, exact device names, Pod and Service CIDRs, IPAM mode, VIP owner and management CIDRs. Compare this inventory with the actual target using the read-only preflight. A workstation Kind cluster or an existing lab context needs its own approval and registration. Keep a dedicated kubeconfig with explicit trust and network access restricted to staging.
+1. Record the explicit context, HTTPS API endpoint, CA fingerprint, kube-system UID, every node, its UID and current boot ID, exact device names, Pod and Service CIDRs, IPAM mode, VIP owner and management CIDRs. Compare this inventory with the actual target using the read-only preflight. A workstation Kind cluster or an existing lab context needs its own approval and registration. Keep a dedicated kubeconfig with explicit trust and network access restricted to staging.
 2. Bind the Step 10 original-destination result and the Step 34 SI artifact promotion to this cluster UID in the immutable release registration. Validate the signed image and configuration references using the existing [workload release procedure](workload-rollout.md). Register the database restore exercise, distinct Redis TLS and ACL roles, the historical ID watermark, the secret references and the operator-approved traffic limits. Keep credentials in their owning Secret store.
 3. Confirm the Kubernetes API is reachable from the control plane and worker host networks before enabling kube-proxy replacement. Bind the installed Kubernetes and Cilium versions to the platform lock. Use the registered API host and port, the exact device list and IPAM mode in `environments/staging/cilium-platform-values.yaml`. For cluster-pool IPAM, set the operator's IPv4 and IPv6 Pod pools to the approved CIDRs. Record matching per-node Pod CIDRs for Kubernetes IPAM. Verify the VIP, registry, DNS, NTP, storage, CSI, webhook and health-check dependencies against the approved inventory.
 4. Confirm that all declared devices support the pinned Cilium dataplane. Prove independent console access for one control-plane and one worker canary, and identify the exact recovery rules before changing host policy. Check that unrelated nodes have no labels that would make them join either canary profile. Keep public DNS and the staging edge closed to general access through Step 56. Confirm no existing business Route is attached before creating or changing the Gateway.
@@ -33,6 +33,33 @@ staging_phase --phase crds
 ```
 
 The phase command locally reassembles the locked release, checks the pinned Gateway API and Cilium artifacts, and emits a phase summary or a single manifest batch. It uses client-side Kustomize and never calls the cluster API. The approval record must come from an actual staging run. The tool verifies the journal's binding, order and report hashes. Operators demonstrate the underlying checks before recording them.
+
+## Original-destination candidate handoff
+
+Keep the candidate work on an independently authorized staging foundation with the same registered target, pinned Cilium version and intended Cilium values. The release gate ties this evidence to the input lock before application deployment. Keep the candidate client, backend, policy and cleanup approval narrowly scoped to the experiment.
+
+Use [the Step 10 candidate](../../experiments/service-address-guard/README.md) and the durable node entrypoints after the environment is registered. The two node commands run locally on the selected Linux worker. Register current boot IDs by node name in `cluster.json.guardBootIds`. Prepare one binding from the candidate schema using the current node identity, local Linux boot clock, Pod binding and approved dependencies. Set `STELLAR_GUARD_BINDING` to its private JSON path and `STELLAR_GUARD_NODE` to the registered node name.
+
+```sh
+bash experiments/service-address-guard/preflight.sh --environment staging --synthetic-only \
+  --context "$STELLAR_STAGING_CONTEXT" --node "$STELLAR_GUARD_NODE" --binding "$STELLAR_GUARD_BINDING"
+
+mkdir -p .private/guard-candidate
+bash experiments/service-address-guard/probe.sh --environment staging --synthetic-only \
+  --context "$STELLAR_STAGING_CONTEXT" --node "$STELLAR_GUARD_NODE" --binding "$STELLAR_GUARD_BINDING" \
+  --build-dir .private/guard-candidate/candidate-worker-one
+```
+
+The first result attests to the local tool, node and binding checks. The second records the output digest of the private candidate build after the boot, lease and BTF are checked again. The worker uses its installed Linux toolchain. The wrappers do not register targets, mutate cluster state, attach hooks or remove quarantine. Use the separate authorized node test procedure and verified guard implementation to produce the runtime observations. Keep the candidate checkout and private evidence locked to the approving owner.
+
+The reviewed `originalDestination.json` includes schema version 1, staging context, cluster UID, `gate=originalDestination`, `result=verified`, `scope=dedicated-staging-candidate`, and the input fingerprint returned by `probe.sh --input-scope` for the selected registered context. For every registered node include its UID, boot ID, exact tool and kernel versions, BTF, compiled object and policy digests, epoch, exact attached hooks, Cilium version, observation freshness window and cleanup evidence digest. Provide all support-matrix cases with original and policy observations, exact attempt and handler counts and a digest referring to the sanitized underlying proof. Verify common source identity for the paired paths, distinct placement for cross-node probes, and closure of prior connections for the fenced paths. The verifier rejects omitted cases, synthetic build status, boot drift and expired evidence. Use the matching [evidence contract](../../scripts/evidence/original_destination.py) for field names and required observations.
+
+```sh
+bash experiments/service-address-guard/probe.sh --environment staging --synthetic-only \
+  --context "$STELLAR_STAGING_CONTEXT" --evidence .private/guard-candidate/reviewed.json
+```
+
+After independent approval, place the unchanged reviewed receipt at `environments/staging/evidence/originalDestination.json` in the controlled release checkout and seal its exact SHA-256 as `release-set.lock.json.evidence.originalDestination`. The offline phase driver verifies the receipt against the current locked inputs and all registered nodes before preparing a phase. If the release inputs or registered boot state change, repeat the qualification where required and start a new locked run. A case that was tested as disabled stays disabled. Retain any unverified or dequalified workloads in quarantine.
 
 ## Deploy in order
 
@@ -100,3 +127,19 @@ Keep raw kubeconfigs, certificate and token values, payloads and authority crede
 On any failed command, unexpected identity, unauthorized Route, node drift or unknown condition, halt the run. Record the current phase with its `inputSha256`, `result` equal to `failed` and any available report references in `checks`. The verifier blocks further batches on that run. Keep the edge and writer fences in place. Preserve pending work, configuration receipts, lease ownership, the last safe ID timestamp and withdrawal tombstones.
 
 Use the approved out-of-band canary rollback when host reachability is impaired. Identify the exact node or resource, verify scope again and restore the last verified rule or quarantined state. A previously validated native release may be restored using its original policy, identity, config and image digests. For the first deployment, leave the scope isolated when no prior native release qualifies. Storage restore and ID recovery proceed through the approved bounded procedure. After the owner reviews the fault and recovery proof, allocate a new run ID and re-verify the target and ordered phases.
+
+## Review the observed paths and rehearsal
+
+Use `bash acceptance/staging.sh` with the same explicit `--context`, `--run-id`, and phase options as `staging_runner`. After all phases complete, collect and publish the reports described in the [acceptance contract](../evidence/README.md). Keep collection tied to the actual staged workloads, service account, listener, node, and traffic configuration. Observe each applicable path at the application and Cilium/host boundaries.
+
+Evidence review runs locally against the checked reports. Each command takes the same `--context`, `--run-id`, `--not-before` UTC time and `--acceptance` directory.
+
+| Entry point | Evidence |
+| --- | --- |
+| `acceptance/network.sh` | Public TLS and management boundaries, Cilium-only inventory, per-path source/host/CIDR controls |
+| `acceptance/conditions.sh` | Completed phase journal, accepted and detached URL generations, current config receipts and runtime inventory |
+| `acceptance/traffic.sh` | Native h2c and logical quota, per-method GAMMA and northbound windows, node acknowledgements and attempts |
+| `acceptance/wireguard.sh` | Same-node plaintext and cross-node wire evidence for all three path classes |
+| `acceptance/faults.sh` | Disconnect, withdrawal, degraded auth/config, microsegmentation and Redis Cluster fault and recovery observations |
+
+A suite result is scoped to its tests. Use the complete [one-time handoff review](../migration/cutover-runbook.md) with the independently signed manifest, all test reports, native fallback and inventory to verify the rehearsal. Keep the production maintenance window under its own authorization.
