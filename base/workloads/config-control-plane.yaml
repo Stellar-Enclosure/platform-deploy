@@ -1,0 +1,220 @@
+# Release-set base. The offline renderer binds images and environment-owned inputs.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianshu-admin
+  namespace: platform-prod
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianshu-admin-stable
+  namespace: platform-prod
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: required
+    stellar.io/readiness-members: readinessState,ddcAuditReadiness
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-admin
+      release: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianshu-admin
+        release: stable
+        stellar.io/security-domain: config-prod
+        stellar.io/management-port: '9090'
+        stellar.io/network-access: gamma
+    spec:
+      serviceAccountName: tianshu-admin
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 18080
+          protocol: TCP
+        - name: grpc
+          containerPort: 19080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        env:
+        - name: TIANSHU_CONFIG_DELIVERY_ENABLED
+          value: 'false'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianshu-admin-canary
+  namespace: platform-prod
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: required
+    stellar.io/readiness-members: readinessState,ddcAuditReadiness
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-admin
+      release: canary
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianshu-admin
+        release: canary
+        stellar.io/security-domain: config-prod
+        stellar.io/management-port: '9090'
+        stellar.io/network-access: gamma
+    spec:
+      serviceAccountName: tianshu-admin
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 18080
+          protocol: TCP
+        - name: grpc
+          containerPort: 19080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        env:
+        - name: TIANSHU_CONFIG_DELIVERY_ENABLED
+          value: 'false'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianshu-config
+  namespace: platform-system
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: required
+    stellar.io/api-projection: tianshu-verifier
+    stellar.io/readiness-members: readinessState,ddcAuditReadiness
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-config
+      release: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianshu-config
+        release: stable
+        stellar.io/security-domain: config-prod
+        stellar.io/management-port: '9090'
+    spec:
+      serviceAccountName: tianshu-config-verifier
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 18080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        env:
+        - name: TIANSHU_CONFIG_DELIVERY_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_RPC_ENABLED
+          value: 'false'
+        - name: TIANSHU_CONFIG_K8S_API_CA_FILE
+          value: /var/run/stellar/kube/ca.crt
+        - name: TIANSHU_CONFIG_K8S_API_TOKEN_FILE
+          value: /var/run/stellar/kube/token
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-config
+  namespace: platform-system
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianshu-config
+    release: stable
+  ports:
+  - name: http
+    port: 80
+    targetPort: 18080
+    appProtocol: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianshu-observer
+  namespace: platform-system
+  annotations:
+    stellar.io/probe-mode: exec
+    stellar.io/id-lease: required
+    stellar.io/api-projection: tianshu-observer
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-observer
+      release: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianshu-observer
+        release: stable
+        stellar.io/security-domain: config-prod
+    spec:
+      serviceAccountName: tianshu-observer
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        args:
+        - --config-observer
+        env:
+        - name: TIANSHU_CONFIG_OBSERVER_API_CA_FILE
+          value: /var/run/stellar/kube/ca.crt
+        - name: TIANSHU_CONFIG_OBSERVER_API_TOKEN_FILE
+          value: /var/run/stellar/kube/token
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianshu-config-publisher
+  namespace: platform-system
+  annotations:
+    stellar.io/probe-mode: exec
+    stellar.io/id-lease: required
+    stellar.io/api-projection: tianshu-publisher
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-config-publisher
+      release: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianshu-config-publisher
+        release: stable
+        stellar.io/security-domain: config-prod
+    spec:
+      serviceAccountName: tianshu-config-publisher
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        args:
+        - --config-publisher
+        env:
+        - name: TIANSHU_CONFIG_PUBLISHER_API_CA_FILE
+          value: /var/run/stellar/kube/ca.crt
+        - name: TIANSHU_CONFIG_PUBLISHER_API_TOKEN_FILE
+          value: /var/run/stellar/kube/token
