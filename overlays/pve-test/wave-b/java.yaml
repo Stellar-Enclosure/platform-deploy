@@ -299,7 +299,7 @@ spec:
           timeoutSeconds: 3
           failureThreshold: 3
       - name: https-edge
-        image: harbor.k8s.internal.egon.top/stage11-platform/nginx-unprivileged@sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:d7f0ee8e0e9f9f0a69443bc9c9819eca8d6b7d1925df9c6b2560dfb0dc0b8ef7
         command:
         - nginx
         - "-g"
