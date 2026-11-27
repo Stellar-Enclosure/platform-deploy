@@ -437,7 +437,7 @@ egon:
               workloadUid: 990aac93-61fb-482d-86d1-4f7d263b0eec
               containerName: application
               podSelector:
-                app.kubernetes.io/name: tianquan-shoubing
+                "[app.kubernetes.io/name]": tianquan-shoubing
                 release: stable
             - targetBindingId: pve-test-tianquan-jianshen
               targetBindingRevision: 1
@@ -463,7 +463,7 @@ egon:
               workloadUid: b9481d8b-e8c5-4c68-b39d-7e43d31b9bd0
               containerName: application
               podSelector:
-                app.kubernetes.io/name: tianquan-jianshen
+                "[app.kubernetes.io/name]": tianquan-jianshen
                 release: stable
           max-config-bytes: "${TIANSHU_MAX_CONFIG_BYTES:1048576}"
           ui-i18n:
