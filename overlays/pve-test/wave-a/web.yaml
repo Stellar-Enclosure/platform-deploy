@@ -13,6 +13,8 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: portal-web
+      annotations:
+        stellar.io/runtime-config-sha256: 31a4661cd3842d4c484c3ee1867b889524e0227b6702e483028a3e5075ee45d1
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -129,7 +131,7 @@ metadata:
   name: portal-web-runtime
   namespace: stellar-web-test
 data:
-  config.js: 'window.STELLAR_CONFIG = Object.freeze({"environment":"test","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top","apiBase":"/api"});
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-portal","resource":"https://portal.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://portal.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","portal:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false}],"activeResource":"tenant-a"}});
 
 '
 ---
@@ -204,6 +206,8 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: tianshu-web
+      annotations:
+        stellar.io/runtime-config-sha256: eb8189855bbd01cbd654368bfaac44592976e6bcdb003d1a237f5c9685c89721
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -320,7 +324,7 @@ metadata:
   name: tianshu-web-runtime
   namespace: stellar-web-test
 data:
-  config.js: 'window.STELLAR_CONFIG = Object.freeze({"environment":"test","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top","apiBase":"/api"});
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-tianshu","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianshu.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianshu:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://tianshu.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://tianshu.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://tianshu.test.stellar.k8s.internal.egon.top","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianshu.test.stellar.k8s.internal.egon.top"}});
 
 '
 ---
@@ -411,6 +415,8 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: tianquan-shoubing-web
+      annotations:
+        stellar.io/runtime-config-sha256: 4197dbe1281834ff4576cf872118ee8753f9594088f399690ad10796450bb119
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -527,7 +533,7 @@ metadata:
   name: tianquan-shoubing-web-runtime
   namespace: stellar-web-test
 data:
-  config.js: 'window.STELLAR_CONFIG = Object.freeze({"environment":"test","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top","apiBase":"/api"});
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-shoubing","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://shoubing.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianquan-shoubing:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://shoubing.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://shoubing.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://shoubing.test.stellar.k8s.internal.egon.top","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://shoubing.test.stellar.k8s.internal.egon.top"}});
 
 '
 ---
@@ -563,6 +569,17 @@ spec:
     - path:
         type: PathPrefix
         value: "/.well-known"
+    backendRefs:
+    - name: tianquan-shoubing
+      port: 18120
+      namespace: stellar-permission-test
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/platform"
+    - path:
+        type: PathPrefix
+        value: "/tenants/119667689788309504"
     backendRefs:
     - name: tianquan-shoubing
       port: 18120
@@ -626,6 +643,8 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: tianquan-jianshen-web
+      annotations:
+        stellar.io/runtime-config-sha256: a34be378a205a6b8a1ebf87da5063efe94b84922a0572d60a413824e88af032e
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -742,7 +761,7 @@ metadata:
   name: tianquan-jianshen-web-runtime
   namespace: stellar-web-test
 data:
-  config.js: 'window.STELLAR_CONFIG = Object.freeze({"environment":"test","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top","apiBase":"/api"});
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-jianshen","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://jianshen.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianquan-jianshen:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://jianshen.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://jianshen.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://jianshen.test.stellar.k8s.internal.egon.top","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://jianshen.test.stellar.k8s.internal.egon.top"}});
 
 '
 ---

@@ -1,0 +1,48 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wave-a-hikari
+  namespace: stellar-platform-test
+data:
+  pool-2.properties: |
+    maximumPoolSize=2
+    minimumIdle=0
+  pool-3.properties: |
+    maximumPoolSize=3
+    minimumIdle=0
+  pool-4.properties: |
+    maximumPoolSize=4
+    minimumIdle=0
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wave-a-hikari
+  namespace: stellar-system-test
+data:
+  pool-2.properties: |
+    maximumPoolSize=2
+    minimumIdle=0
+  pool-3.properties: |
+    maximumPoolSize=3
+    minimumIdle=0
+  pool-4.properties: |
+    maximumPoolSize=4
+    minimumIdle=0
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wave-a-hikari
+  namespace: stellar-permission-test
+data:
+  pool-2.properties: |
+    maximumPoolSize=2
+    minimumIdle=0
+  pool-3.properties: |
+    maximumPoolSize=3
+    minimumIdle=0
+  pool-4.properties: |
+    maximumPoolSize=4
+    minimumIdle=0

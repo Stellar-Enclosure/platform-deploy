@@ -5,6 +5,8 @@ resources:
 - tianshu-migrate.yaml
 - permission-migrations.yaml
 - web.yaml
+- java.yaml
+- java-runtime-infra.yaml
 configMapGenerator:
 - name: tianshu-migration-config
   namespace: stellar-platform-test
@@ -21,3 +23,11 @@ configMapGenerator:
   - connection.json=shoubing-migration-target.json
   options:
     annotations: *1
+- name: tianshu-runtime-persistence
+  namespace: stellar-platform-test
+  files:
+  - tianshu-persistence.yaml
+- name: tianshu-runtime-persistence
+  namespace: stellar-system-test
+  files:
+  - tianshu-persistence.yaml

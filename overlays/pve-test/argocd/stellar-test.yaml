@@ -99,6 +99,24 @@ spec:
     kind: Deployment
     jsonPointers:
     - "/spec/replicas"
+  - group: apps
+    kind: Deployment
+    name: tianquan-shoubing-stable
+    namespace: stellar-permission-test
+    jqPathExpressions:
+    - .spec.template.spec.volumes[] | select(.name == "tianshu-baseline") | .configMap.name
+    - .spec.template.metadata.annotations["stellar.io/config-revision"]
+    - .spec.template.metadata.annotations["stellar.io/config-content-sha256"]
+    - .spec.template.metadata.annotations["stellar.io/config-restart-digest"]
+  - group: apps
+    kind: Deployment
+    name: tianquan-jianshen
+    namespace: stellar-permission-test
+    jqPathExpressions:
+    - .spec.template.spec.volumes[] | select(.name == "tianshu-baseline") | .configMap.name
+    - .spec.template.metadata.annotations["stellar.io/config-revision"]
+    - .spec.template.metadata.annotations["stellar.io/config-content-sha256"]
+    - .spec.template.metadata.annotations["stellar.io/config-restart-digest"]
   syncPolicy:
     automated:
       selfHeal: true
