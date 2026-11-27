@@ -101,7 +101,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: b24c3e3b180a678036a796bb2a8f05ff62755dae90625069323705dc7b396c31
+          value: 0953b86e21d1cc061a6b8130462f46401c387c72d6aa7d83f3a8c07dd6c97f32
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -139,7 +139,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:a54c0e409e6071f1e263ceae4102847582462f66c8797ce8c0fa47cc9de8f199
         startupProbe:
           httpGet:
             port: 9090
@@ -269,7 +269,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:a54c0e409e6071f1e263ceae4102847582462f66c8797ce8c0fa47cc9de8f199
         command:
         - "/bin/sh"
         - "-ec"
@@ -402,7 +402,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: b24c3e3b180a678036a796bb2a8f05ff62755dae90625069323705dc7b396c31
+          value: 0953b86e21d1cc061a6b8130462f46401c387c72d6aa7d83f3a8c07dd6c97f32
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -440,7 +440,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:a54c0e409e6071f1e263ceae4102847582462f66c8797ce8c0fa47cc9de8f199
         startupProbe:
           httpGet:
             port: 9090
@@ -570,7 +570,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:a54c0e409e6071f1e263ceae4102847582462f66c8797ce8c0fa47cc9de8f199
         command:
         - "/bin/sh"
         - "-ec"
@@ -709,7 +709,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: b24c3e3b180a678036a796bb2a8f05ff62755dae90625069323705dc7b396c31
+          value: 0953b86e21d1cc061a6b8130462f46401c387c72d6aa7d83f3a8c07dd6c97f32
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -747,7 +747,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:a54c0e409e6071f1e263ceae4102847582462f66c8797ce8c0fa47cc9de8f199
         startupProbe:
           httpGet:
             port: 9090
@@ -877,7 +877,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:a54c0e409e6071f1e263ceae4102847582462f66c8797ce8c0fa47cc9de8f199
         command:
         - "/bin/sh"
         - "-ec"
@@ -1517,7 +1517,7 @@ spec:
         - name: STELLAR_TIANJI_PROCESS_API_ENABLED
           value: 'false'
         - name: STELLAR_TIANJI_PROCESS_WORKER_ENABLED
-          value: 'true'
+          value: 'false'
         - name: SERVER_PORT
           value: '8080'
         - name: MANAGEMENT_SERVER_PORT

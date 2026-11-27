@@ -58,7 +58,7 @@ spec:
                 operator: Exists
       containers:
       - name: migration
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:a54c0e409e6071f1e263ceae4102847582462f66c8797ce8c0fa47cc9de8f199
         args:
         - migrate-only
         env:

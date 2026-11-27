@@ -30,3 +30,21 @@ spec:
     - ports:
       - port: '443'
         protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-c-worker-identity-egress
+  namespace: stellar-apps-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yaoguang
+      k8s:release: worker
+  egress:
+  - toCIDR:
+    - 172.22.92.202/32
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
