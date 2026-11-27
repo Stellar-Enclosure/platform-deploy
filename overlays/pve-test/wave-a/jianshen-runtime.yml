@@ -527,6 +527,69 @@ egon:
         policy-digest: 9676ab8710861882ad29355a8185de7753544a991daa8581a231015c0abe2c21
         manifest-digest: a333c3e567dbd6b414ba75f0f4248bee79ee99d76a801df19e0111f30b8d9478
         local: false
+      - scope:
+          application-code: yaoguang
+          business-code: xingyuan
+          catalog-scope-id: '81000005'
+          environment: test
+          namespace-code: default
+          tenant-id: '119667689788309504'
+        expected-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        service-client-id: stellar-test-yaoguang-service-tenant-a
+        service-app-id: yaoguang
+        source-business-code: xingyuan
+        source-application-code: yaoguang
+        source-environment: test
+        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        producer-id: yaoguang-java
+        producer-version: '1'
+        artifact-digest: b24c3e3b180a678036a796bb2a8f05ff62755dae90625069323705dc7b396c31
+        policy-digest: dbca3358d15cd74145a1dd83b880fcf2e010b528bc38dc1712003d5ab6b6e068
+        manifest-digest: 3220c00a1865cb819a6a431a7d910a65ea4946f7e580284eed260938e60c0621
+        local: false
+      - scope:
+          application-code: tianji
+          business-code: xingyuan
+          catalog-scope-id: '81000006'
+          environment: test
+          namespace-code: default
+          tenant-id: '119667689788309504'
+        expected-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        service-client-id: stellar-test-tianji-process-service-tenant-a
+        service-app-id: tianji-process
+        source-business-code: xingyuan
+        source-application-code: tianji-process
+        source-environment: test
+        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        producer-id: tianji-process-java
+        producer-version: '1'
+        artifact-digest: 1b453405a3b4a5f209dd60a7efe83ee6e0d5e914a5ef0b462c6af0f067ac9722
+        policy-digest: ea2d4f8e22dac248f7662da528368fdc44fb8b07f8716eeb3e003afffb6e175c
+        manifest-digest: f6338cb65599d93cc8e6ef99bf20af70fb75d1654f84ea3cea7b1f40d1bbac86
+        local: false
+      - scope:
+          application-code: tianji
+          business-code: xingyuan
+          catalog-scope-id: '81000006'
+          environment: test
+          namespace-code: default
+          tenant-id: '119667689788309504'
+        expected-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        service-client-id: stellar-test-tianji-agent-service-tenant-a
+        service-app-id: tianji-agent
+        source-business-code: xingyuan
+        source-application-code: tianji-agent
+        source-environment: test
+        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        producer-id: tianji-agent-java
+        producer-version: '1'
+        artifact-digest: 1134bfb3a8e8f553e1ef16f9f8ca7e29eede7c7a754ec38a0f94f46d39db09be
+        policy-digest: 5cee428ae9188ff85656c4e4797a9ae3afe97798e2502654bbb4a774f0cf92a2
+        manifest-digest: b8284c9837e0661a3b918b6e5a3da9b5f590f8fc70945ffb218bf74a5ed9c102
+        local: false
     permission-catalog:
       metadata:
         bindings:

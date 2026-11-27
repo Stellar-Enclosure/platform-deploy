@@ -9,3 +9,4 @@ resources:
 - reference-grants.yaml
 - wave-a-identity-egress.yaml
 - wave-b-network.yaml
+- wave-c-network.yaml

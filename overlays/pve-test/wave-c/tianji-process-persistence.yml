@@ -1,0 +1,30 @@
+---
+spring:
+  datasource:
+    url: "${SPRING_DATASOURCE_URL}"
+    username: "${SPRING_DATASOURCE_USERNAME}"
+    password: "${SPRING_DATASOURCE_PASSWORD}"
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: "${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:4}"
+      minimum-idle: 0
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: never
+flowable:
+  database-schema: tianji_process
+  database-schema-update: false
+egon:
+  cola:
+    component:
+      transactional-outbox:
+        enabled: true
+        storage:
+          type: JDBC
+          validate-schema: true
+          jdbc:
+            schema: tianji_process
+          mp:
+            auto-initialize-ddl: false

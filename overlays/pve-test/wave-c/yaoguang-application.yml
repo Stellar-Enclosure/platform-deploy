@@ -1,0 +1,294 @@
+---
+spring:
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+    codecs:
+      preferred-json-mapper: jackson2
+  application:
+    name: stellar-enclosure-yaoguang-admin
+  profiles:
+    active: cloud-native
+  autoconfigure:
+    exclude:
+    - org.redisson.spring.starter.RedissonAutoConfigurationV4
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  flyway:
+    enabled: false
+  config:
+    import:
+    - tianshu-baseline:/var/run/tianshu/config/baseline.json
+server:
+  ssl:
+    enabled: false
+  http2:
+    enabled: false
+  forward-headers-strategy: none
+  address: 0.0.0.0
+  port: 8080
+  shutdown: graceful
+springdoc:
+  api-docs:
+    enabled: "${YAOGUANG_ADMIN_HTTP_OPENAPI_ENABLED:false}"
+    version: OPENAPI_3_1
+  group-configs:
+  - group: stellar-enclosure-yaoguang-admin
+    paths-to-match:
+    - "/api/v1/yuheng/admin/knowledge-bases/**"
+    - "/api/v1/yuheng/admin/knowledge-jobs/**"
+    - "/api/v1/yaoguang/auth/bootstrap"
+management:
+  tracing:
+    sampling:
+      probability: "${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:1.0}"
+    export:
+      otlp:
+        enabled: "${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}"
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+  server:
+    port: "${MANAGEMENT_SERVER_PORT:${YAOGUANG_MANAGEMENT_PORT:9090}}"
+    ssl:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+yaoguang:
+  public-http:
+    allowed-origins: https://yaoguang.test.stellar.k8s.internal.egon.top
+  persistence:
+    tenant-id: '119667689788309504'
+    identity-tenant-id: '119667689788309504'
+    service-user-id: stellar-test-yaoguang
+    expected-schema-version: '20261020_001'
+    expected-schema-sha256: '05940539c93447f6ff795cc59cf8a8b30440c80fac63d97850408a3176eb8b25'
+    managed-ddl-enabled: false
+  knowledge:
+    enabled: "${YAOGUANG_KNOWLEDGE_ENABLED:true}"
+    worker-enabled: "${YAOGUANG_KNOWLEDGE_WORKER_ENABLED:false}"
+    model-client:
+      base-url: https://yuheng.test.stellar.k8s.internal.egon.top
+      token-mode: MANAGED_OAUTH
+      service-registration-id: yaoguang-tenant-a
+      resource-uri: https://yuheng.test.stellar.k8s.internal.egon.top/llm
+      scopes:
+      - yuheng:llm:read
+      - yuheng:llm:invoke
+  id-authority:
+    redis:
+      config-file: "/var/run/stellar/id/client.yml"
+egon:
+  cola:
+    platform:
+      tianquan:
+        shoubing:
+          usage-observation:
+            enabled: true
+            receiver: YAOGUANG_ADMIN
+            fallback-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+            allow-local-plaintext: false
+          authority:
+            base-uri: https://shoubing.test.stellar.k8s.internal.egon.top
+            timeout: PT2S
+            bindings:
+              tenant-a:
+                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                registration-id: yaoguang-tenant-a
+                audience: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                context: TENANT
+                tenant-id: '119667689788309504'
+                scopes:
+                - tianquan-shoubing:security-state:resolve
+                - tianquan-shoubing:audit:append
+                source-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+                transport-bindings:
+                  AUTHORITY_RESOLVE:
+                    binding-id: tenant-a-authority-resolve
+                    version: 1
+                  AUTHORITY_AUDIT:
+                    binding-id: tenant-a-authority-audit
+                    version: 1
+              platform:
+                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                registration-id: yaoguang-platform
+                audience: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                context: PLATFORM
+                scopes:
+                - tianquan-shoubing:security-state:resolve
+                - tianquan-shoubing:audit:append
+                source-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+                transport-bindings:
+                  AUTHORITY_RESOLVE:
+                    binding-id: platform-authority-resolve
+                    version: 1
+                  AUTHORITY_AUDIT:
+                    binding-id: platform-authority-audit
+                    version: 1
+          service-client:
+            app-id: yaoguang
+          trusted-issuers:
+            tenant-a:
+              issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+              jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+              realm-key: tenant:119667689788309504
+              realm-type: TENANT
+              tenant-id: '119667689788309504'
+              status: ACTIVE
+              trust-version: '1'
+            platform:
+              issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+              jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json
+              realm-key: platform
+              realm-type: PLATFORM
+              status: ACTIVE
+              trust-version: '1'
+          enabled: 'true'
+          register-filter: false
+          issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+          jwk-set-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+          resource-server-id: stellar-test-yaoguang
+          resource-uri: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+          projection:
+            required: true
+            jwks-file: "/var/run/stellar/identity/jwks.json"
+            service-credentials-file: "/var/run/stellar/identity/service-credentials.json"
+        jianshen:
+          user-scope-policy:
+            enabled: true
+            permission-scopes:
+              "[yuheng:knowledge:admin]":
+              - yuheng:knowledge:admin
+              "[yuheng:knowledge:read]":
+              - yuheng:knowledge:read
+              "[yuheng:knowledge:write]":
+              - yuheng:knowledge:write
+          enabled: true
+          register-filter: false
+          system-code: yaoguang
+          runtime:
+            artifact-digest: "${STELLAR_PERMISSION_ARTIFACT_DIGEST}"
+            catalog-scopes:
+            - catalog-scope-id: '81000005'
+              tenant-id: '119667689788309504'
+              business-code: xingyuan
+              application-code: yaoguang
+              namespace-code: default
+              environment: test
+          authorization:
+            endpoint: https://jianshen.test.stellar.k8s.internal.egon.top
+            fetch-timeout: 5s
+            require-managed-transport: true
+            service-token:
+              enabled: true
+              resource-uri: https://jianshen.test.stellar.k8s.internal.egon.top/api
+              scopes: service:authorization:snapshot,service:authorization:policy
+    component:
+      transactional-outbox:
+        enabled: false
+      cache:
+        enabled: false
+      mybatis-plus:
+        ddl:
+          enabled: false
+        tenant-id:
+          ignored-tables:
+          - ddl_history
+        sharding:
+          enabled: true
+          mode: SHARDING
+          config-style: STRATEGY
+          transaction-default-type: LOCAL
+          data-sources:
+          - name: yaoguang_0
+            logical-name: yaoguang_0
+            role: PRIMARY
+            driver-class-name: org.postgresql.Driver
+            jdbc-url: "${SPRING_DATASOURCE_URL}"
+            username: "${SPRING_DATASOURCE_USERNAME}"
+            password: "${SPRING_DATASOURCE_PASSWORD}"
+          tables:
+            yaoguang_knowledge_base:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_document:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_revision:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_chunk:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_job:
+              type: STANDARD_TENANT_ID
+            yaoguang_wiki_page:
+              type: STANDARD_TENANT_ID
+            yaoguang_wiki_revision:
+              type: STANDARD_TENANT_ID
+            yaoguang_idempotency_record:
+              type: STANDARD_TENANT_ID
+            yaoguang_audit_log:
+              type: STANDARD_TENANT_ID
+            ddl_history:
+              type: SINGLE
+              data-source: yaoguang_0
+              schema: public
+      tianshu:
+        enabled: false
+        delivery:
+          enabled: false
+        baseline:
+          file: "/var/run/tianshu/config/baseline.json"
+          scope:
+            tenant-id: '119667689788309504'
+            biz-code: xingyuan
+            env: test
+            app-code: yaoguang
+            resource-name: application.yml
+          target:
+            binding-id: "${YAOGUANG_CONFIG_TARGET_BINDING_ID}"
+            binding-revision: '1'
+            cluster-id: pveprod
+            kubernetes-namespace: stellar-apps-test
+            workload-uid: "${WORKLOAD_UID}"
+            container-name: application
+      yuheng:
+        openapi:
+          enabled: "${YAOGUANG_ADMIN_HTTP_OPENAPI_ENABLED:false}"
+          published-groups:
+          - stellar-enclosure-yaoguang-admin
+          biz-code: "${YAOGUANG_ADMIN_RESOURCE_BIZ_CODE:xingyuan}"
+          application-code: "${YAOGUANG_ADMIN_RESOURCE_APP_CODE:stellar-enclosure-yaoguang-admin}"
+          resource-uri: "${YAOGUANG_ADMIN_RESOURCE_URI:}"
+          artifact-version: "${YAOGUANG_ADMIN_VERSION:local}"
+          build-id: "${YAOGUANG_ADMIN_BUILD_ID:local}"
+      id:
+        enabled: true
+        redis:
+          enabled: true
+          require-lease: true
+          env: test
+          app: yaoguang
+          lease-duration: 5m
+          renew-interval: 1m
+management.endpoint.health.group.readiness.include:
+- readinessState
+- gatewayAdminAuditReadiness
+mybatis-plus:
+  mapper-locations: classpath*:mybatis/mapper/**/*.xml,classpath*:mapper/**/*.xml
+logging:
+  structured:
+    format:
+      console: "${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}"
+STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE: "/var/run/stellar/id/client.yml"
+STELLAR_SHARED_ID_REDIS_ENDPOINTS: rediss://redis-test-leader.data-test.svc.cluster.local:6379

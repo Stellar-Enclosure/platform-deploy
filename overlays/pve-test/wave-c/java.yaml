@@ -1,0 +1,1744 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: yaoguang
+  namespace: stellar-apps-test
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yaoguang-stable
+  namespace: stellar-apps-test
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: required
+    stellar.io/config-delivery: yaoguang
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  replicas: 2
+  selector:
+    matchLabels: &1
+      app.kubernetes.io/name: yaoguang
+      release: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: yaoguang
+        release: stable
+        stellar.io/security-domain: knowledge-test
+        stellar.io/management-port: '9090'
+        stellar.io/exposure-tier: public
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+    spec:
+      serviceAccountName: yaoguang
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 9090
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
+        - name: YAOGUANG_ADMIN_PORT
+          value: '8080'
+        - name: YAOGUANG_KNOWLEDGE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
+          value: 'false'
+        - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
+          value: "/var/run/stellar/id/client.yml"
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SERVER_PORT
+          value: '8080'
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-runtime-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-runtime-auth
+              key: password
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: b24c3e3b180a678036a796bb2a8f05ff62755dae90625069323705dc7b396c31
+        - name: SPRING_PROFILES_ACTIVE
+          value: cloud-native
+        - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
+          value: pve-test-yaoguang-stable
+        - name: WORKLOAD_UID
+          value: 11d93370-02fa-4f8c-8fa1-23d55016c829
+        - name: YAOGUANG_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YAOGUANG_MANAGED_DDL
+          value: 'false'
+        - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
+          value: "/var/run/stellar/id/client.yml"
+        - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        resources:
+          requests:
+            cpu: 100m
+            memory: 800Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        startupProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 36
+        readinessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/liveness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+          readOnly: true
+        - name: hikari
+          mountPath: "/etc/stellar/hikari"
+          readOnly: true
+        - name: identity
+          mountPath: "/var/run/stellar/identity"
+          readOnly: true
+        - name: identity-config
+          mountPath: "/etc/stellar/identity-config"
+          readOnly: true
+        - name: runtime
+          mountPath: "/etc/stellar/runtime"
+          readOnly: true
+        - name: persistence
+          mountPath: "/etc/stellar/persistence"
+          readOnly: true
+        - name: tmp
+          mountPath: "/tmp"
+        - name: id-authority
+          mountPath: "/var/run/stellar/id"
+          readOnly: true
+        - name: tianshu-baseline
+          mountPath: "/var/run/tianshu/config"
+          readOnly: true
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      terminationGracePeriodSeconds: 35
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: *1
+            topologyKey: kubernetes.io/hostname
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: hikari
+        configMap:
+          name: wave-c-hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-yaoguang-identity
+      - name: identity-config
+        configMap:
+          name: yaoguang-identity-config
+      - name: runtime
+        configMap:
+          name: yaoguang-runtime
+      - name: persistence
+        configMap:
+          name: yaoguang-persistence
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+      - name: id-authority
+        secret:
+          secretName: yaoguang-id-authority
+      - name: tianshu-baseline
+        configMap:
+          name: yaoguang-tianshu-baseline
+      initContainers:
+      - name: prepare-jdk-trust
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+        env: []
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yaoguang-canary
+  namespace: stellar-apps-test
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: required
+    stellar.io/config-delivery: yaoguang
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  replicas: 0
+  selector:
+    matchLabels: &1
+      app.kubernetes.io/name: yaoguang
+      release: canary
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: yaoguang
+        release: canary
+        stellar.io/security-domain: knowledge-test
+        stellar.io/management-port: '9090'
+        stellar.io/exposure-tier: public
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+    spec:
+      serviceAccountName: yaoguang
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 9090
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
+        - name: YAOGUANG_ADMIN_PORT
+          value: '8080'
+        - name: YAOGUANG_KNOWLEDGE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
+          value: 'false'
+        - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
+          value: "/var/run/stellar/id/client.yml"
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SERVER_PORT
+          value: '8080'
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-runtime-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-runtime-auth
+              key: password
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: b24c3e3b180a678036a796bb2a8f05ff62755dae90625069323705dc7b396c31
+        - name: SPRING_PROFILES_ACTIVE
+          value: cloud-native
+        - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
+          value: pve-test-yaoguang-stable
+        - name: WORKLOAD_UID
+          value: 11d93370-02fa-4f8c-8fa1-23d55016c829
+        - name: YAOGUANG_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YAOGUANG_MANAGED_DDL
+          value: 'false'
+        - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
+          value: "/var/run/stellar/id/client.yml"
+        - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        resources:
+          requests:
+            cpu: 100m
+            memory: 800Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        startupProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 36
+        readinessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/liveness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+          readOnly: true
+        - name: hikari
+          mountPath: "/etc/stellar/hikari"
+          readOnly: true
+        - name: identity
+          mountPath: "/var/run/stellar/identity"
+          readOnly: true
+        - name: identity-config
+          mountPath: "/etc/stellar/identity-config"
+          readOnly: true
+        - name: runtime
+          mountPath: "/etc/stellar/runtime"
+          readOnly: true
+        - name: persistence
+          mountPath: "/etc/stellar/persistence"
+          readOnly: true
+        - name: tmp
+          mountPath: "/tmp"
+        - name: id-authority
+          mountPath: "/var/run/stellar/id"
+          readOnly: true
+        - name: tianshu-baseline
+          mountPath: "/var/run/tianshu/config"
+          readOnly: true
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      terminationGracePeriodSeconds: 35
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: *1
+            topologyKey: kubernetes.io/hostname
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: hikari
+        configMap:
+          name: wave-c-hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-yaoguang-identity
+      - name: identity-config
+        configMap:
+          name: yaoguang-identity-config
+      - name: runtime
+        configMap:
+          name: yaoguang-runtime
+      - name: persistence
+        configMap:
+          name: yaoguang-persistence
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+      - name: id-authority
+        secret:
+          secretName: yaoguang-id-authority
+      - name: tianshu-baseline
+        configMap:
+          name: yaoguang-tianshu-baseline
+      initContainers:
+      - name: prepare-jdk-trust
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+        env: []
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: yaoguang-worker
+  namespace: stellar-apps-test
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yaoguang-worker
+  namespace: stellar-apps-test
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: required
+    stellar.io/config-delivery: yaoguang
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &1
+      app.kubernetes.io/name: yaoguang
+      release: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: yaoguang
+        release: worker
+        stellar.io/security-domain: knowledge-test
+        stellar.io/management-port: '9090'
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+    spec:
+      serviceAccountName: yaoguang-worker
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 9090
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
+        - name: YAOGUANG_ADMIN_PORT
+          value: '8080'
+        - name: YAOGUANG_KNOWLEDGE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
+          value: 'true'
+        - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
+          value: "/var/run/stellar/id/client.yml"
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SERVER_PORT
+          value: '8080'
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '3'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-runtime-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-runtime-auth
+              key: password
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: b24c3e3b180a678036a796bb2a8f05ff62755dae90625069323705dc7b396c31
+        - name: SPRING_PROFILES_ACTIVE
+          value: cloud-native
+        - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
+          value: pve-test-yaoguang-worker
+        - name: WORKLOAD_UID
+          value: f092e8d4-188f-4b5c-be63-42e3e019f818
+        - name: YAOGUANG_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YAOGUANG_MANAGED_DDL
+          value: 'false'
+        - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
+          value: "/var/run/stellar/id/client.yml"
+        - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        resources:
+          requests:
+            cpu: 100m
+            memory: 800Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        startupProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 36
+        readinessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/liveness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+          readOnly: true
+        - name: hikari
+          mountPath: "/etc/stellar/hikari"
+          readOnly: true
+        - name: identity
+          mountPath: "/var/run/stellar/identity"
+          readOnly: true
+        - name: identity-config
+          mountPath: "/etc/stellar/identity-config"
+          readOnly: true
+        - name: runtime
+          mountPath: "/etc/stellar/runtime"
+          readOnly: true
+        - name: persistence
+          mountPath: "/etc/stellar/persistence"
+          readOnly: true
+        - name: tmp
+          mountPath: "/tmp"
+        - name: id-authority
+          mountPath: "/var/run/stellar/id"
+          readOnly: true
+        - name: tianshu-baseline
+          mountPath: "/var/run/tianshu/config"
+          readOnly: true
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      terminationGracePeriodSeconds: 35
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: *1
+            topologyKey: kubernetes.io/hostname
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: hikari
+        configMap:
+          name: wave-c-hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-yaoguang-identity
+      - name: identity-config
+        configMap:
+          name: yaoguang-identity-config
+      - name: runtime
+        configMap:
+          name: yaoguang-runtime
+      - name: persistence
+        configMap:
+          name: yaoguang-persistence
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+      - name: id-authority
+        secret:
+          secretName: yaoguang-id-authority
+      - name: tianshu-baseline
+        configMap:
+          name: yaoguang-tianshu-baseline
+      initContainers:
+      - name: prepare-jdk-trust
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:3f5d2ac25621b4590c2259535459cbbf9560130611a29810ad5c97ae56b7fa1f
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+        env: []
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianji-agent-api
+  namespace: stellar-apps-test
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianji-agent-api
+  namespace: stellar-apps-test
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: disabled
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  replicas: 2
+  selector:
+    matchLabels: &1
+      app.kubernetes.io/name: tianji-agent-api
+      release: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianji-agent-api
+        release: stable
+        stellar.io/security-domain: execution-test
+        stellar.io/management-port: '9090'
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      serviceAccountName: tianji-agent-api
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 9090
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: STELLAR_TIANJI_AGENT_API_ENABLED
+          value: 'true'
+        - name: ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS
+          value: 'false'
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_agent
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tianji-pg-runtime-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianji-pg-runtime-auth
+              key: password
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: 1134bfb3a8e8f553e1ef16f9f8ca7e29eede7c7a754ec38a0f94f46d39db09be
+        - name: STELLAR_FLOWABLE_ASYNC_ENABLED
+          value: 'false'
+        resources:
+          requests:
+            cpu: 100m
+            memory: 800Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:f74576c80fc3a58a64c18061de55dc113f26fa0a54d0ec329036a44dfc2d60c4
+        startupProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 36
+        readinessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/liveness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+          readOnly: true
+        - name: hikari
+          mountPath: "/etc/stellar/hikari"
+          readOnly: true
+        - name: identity
+          mountPath: "/var/run/stellar/identity"
+          readOnly: true
+        - name: identity-config
+          mountPath: "/etc/stellar/identity-config"
+          readOnly: true
+        - name: runtime
+          mountPath: "/etc/stellar/runtime"
+          readOnly: true
+        - name: persistence
+          mountPath: "/etc/stellar/persistence"
+          readOnly: true
+        - name: tmp
+          mountPath: "/tmp"
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      terminationGracePeriodSeconds: 35
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: *1
+            topologyKey: kubernetes.io/hostname
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: hikari
+        configMap:
+          name: wave-c-hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-tianji-agent-identity
+      - name: identity-config
+        configMap:
+          name: tianji-agent-identity-config
+      - name: runtime
+        configMap:
+          name: tianji-agent-runtime
+      - name: persistence
+        configMap:
+          name: tianji-agent-persistence
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+      initContainers:
+      - name: prepare-jdk-trust
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:f74576c80fc3a58a64c18061de55dc113f26fa0a54d0ec329036a44dfc2d60c4
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+        env: []
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianji-process-api
+  namespace: stellar-apps-test
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianji-process-api
+  namespace: stellar-apps-test
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: disabled
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  replicas: 2
+  selector:
+    matchLabels: &1
+      app.kubernetes.io/name: tianji-process-api
+      release: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianji-process-api
+        release: stable
+        stellar.io/security-domain: execution-test
+        stellar.io/management-port: '9090'
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      serviceAccountName: tianji-process-api
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 9090
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: STELLAR_TIANJI_PROCESS_API_ENABLED
+          value: 'true'
+        - name: STELLAR_TIANJI_PROCESS_WORKER_ENABLED
+          value: 'false'
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tianji-pg-runtime-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianji-pg-runtime-auth
+              key: password
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: 1b453405a3b4a5f209dd60a7efe83ee6e0d5e914a5ef0b462c6af0f067ac9722
+        - name: STELLAR_FLOWABLE_ASYNC_ENABLED
+          value: 'false'
+        resources:
+          requests:
+            cpu: 100m
+            memory: 800Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        startupProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 36
+        readinessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/liveness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+          readOnly: true
+        - name: hikari
+          mountPath: "/etc/stellar/hikari"
+          readOnly: true
+        - name: identity
+          mountPath: "/var/run/stellar/identity"
+          readOnly: true
+        - name: identity-config
+          mountPath: "/etc/stellar/identity-config"
+          readOnly: true
+        - name: runtime
+          mountPath: "/etc/stellar/runtime"
+          readOnly: true
+        - name: persistence
+          mountPath: "/etc/stellar/persistence"
+          readOnly: true
+        - name: tmp
+          mountPath: "/tmp"
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      terminationGracePeriodSeconds: 35
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: *1
+            topologyKey: kubernetes.io/hostname
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: hikari
+        configMap:
+          name: wave-c-hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-tianji-process-identity
+      - name: identity-config
+        configMap:
+          name: tianji-process-identity-config
+      - name: runtime
+        configMap:
+          name: tianji-process-runtime
+      - name: persistence
+        configMap:
+          name: tianji-process-persistence
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+      initContainers:
+      - name: prepare-jdk-trust
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+        env: []
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianji-flowable-worker
+  namespace: stellar-apps-test
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianji-flowable-worker
+  namespace: stellar-apps-test
+  annotations:
+    stellar.io/probe-mode: http
+    stellar.io/id-lease: disabled
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &1
+      app.kubernetes.io/name: tianji-flowable-worker
+      release: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianji-flowable-worker
+        release: stable
+        stellar.io/security-domain: execution-test
+        stellar.io/management-port: '9090'
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      serviceAccountName: tianji-flowable-worker
+      automountServiceAccountToken: false
+      containers:
+      - name: application
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: management
+          containerPort: 9090
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: STELLAR_TIANJI_PROCESS_API_ENABLED
+          value: 'false'
+        - name: STELLAR_TIANJI_PROCESS_WORKER_ENABLED
+          value: 'true'
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '3'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tianji-pg-runtime-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianji-pg-runtime-auth
+              key: password
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: 1b453405a3b4a5f209dd60a7efe83ee6e0d5e914a5ef0b462c6af0f067ac9722
+        - name: STELLAR_FLOWABLE_ASYNC_ENABLED
+          value: 'true'
+        resources:
+          requests:
+            cpu: 100m
+            memory: 800Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        startupProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 36
+        readinessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/readiness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            port: 9090
+            path: "/actuator/health/liveness"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+          readOnly: true
+        - name: hikari
+          mountPath: "/etc/stellar/hikari"
+          readOnly: true
+        - name: identity
+          mountPath: "/var/run/stellar/identity"
+          readOnly: true
+        - name: identity-config
+          mountPath: "/etc/stellar/identity-config"
+          readOnly: true
+        - name: runtime
+          mountPath: "/etc/stellar/runtime"
+          readOnly: true
+        - name: persistence
+          mountPath: "/etc/stellar/persistence"
+          readOnly: true
+        - name: tmp
+          mountPath: "/tmp"
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      terminationGracePeriodSeconds: 35
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: *1
+            topologyKey: kubernetes.io/hostname
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: hikari
+        configMap:
+          name: wave-c-hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-tianji-process-identity
+      - name: identity-config
+        configMap:
+          name: tianji-process-identity-config
+      - name: runtime
+        configMap:
+          name: tianji-process-runtime
+      - name: persistence
+        configMap:
+          name: tianji-process-persistence
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+      initContainers:
+      - name: prepare-jdk-trust
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk"
+        env: []
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1

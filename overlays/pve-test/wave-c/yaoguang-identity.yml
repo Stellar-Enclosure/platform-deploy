@@ -1,0 +1,228 @@
+---
+egon:
+  cola:
+    platform:
+      tianquan:
+        shoubing:
+          projection:
+            required: true
+            jwks-file: "/var/run/stellar/identity/jwks.json"
+            service-credentials-file: "/var/run/stellar/identity/service-credentials.json"
+          service-client:
+            app-id: yaoguang
+            registration-id: yaoguang-tenant-a
+            tenant-registration-ids:
+              "[119667689788309504]": yaoguang-tenant-a
+            credential-versions:
+              yaoguang-tenant-a: 1
+              yaoguang-platform: 1
+          transport:
+            bindings:
+              tenant-a-shoubing-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-tenant-a
+                operation: TOKEN
+                method: POST
+                path: "/tenants/119667689788309504/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              tenant-a-tianshu-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-tenant-a
+                operation: TOKEN
+                method: POST
+                path: "/tenants/119667689788309504/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              tenant-a-jianshen-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-tenant-a
+                operation: TOKEN
+                method: POST
+                path: "/tenants/119667689788309504/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              tenant-a-authority-resolve:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-tenant-a
+                operation: AUTHORITY_RESOLVE
+                method: POST
+                path: "/internal/v1/identity/security-state:resolve"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              tenant-a-authority-audit:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-tenant-a
+                operation: AUTHORITY_AUDIT
+                method: POST
+                path: "/internal/v1/identity/audit-events"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              platform-shoubing-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-platform
+                operation: TOKEN
+                method: POST
+                path: "/platform/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              platform-tianshu-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-platform
+                operation: TOKEN
+                method: POST
+                path: "/platform/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              platform-jianshen-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-platform
+                operation: TOKEN
+                method: POST
+                path: "/platform/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              platform-authority-resolve:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-platform
+                operation: AUTHORITY_RESOLVE
+                method: POST
+                path: "/internal/v1/identity/security-state:resolve"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              platform-authority-audit:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-platform
+                operation: AUTHORITY_AUDIT
+                method: POST
+                path: "/internal/v1/identity/audit-events"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              tenant-a-jianshen-snapshots:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current
+                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-tenant-a
+                operation: RESOURCE
+                method: GET
+                path: "/internal/v1/authorization/snapshots/current"
+                namespace: stellar-permission-test
+                service: tianquan-jianshen
+                port: 18124
+                transport: HTTP
+              tenant-a-jianshen-policies:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current
+                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                registration-id: yaoguang-tenant-a
+                operation: RESOURCE
+                method: GET
+                path: "/internal/v1/authorization/policies/current"
+                namespace: stellar-permission-test
+                service: tianquan-jianshen
+                port: 18124
+                transport: HTTP
+              tenant-a-model-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm
+                registration-id: yaoguang-tenant-a
+                operation: TOKEN
+                method: POST
+                path: "/tenants/119667689788309504/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              tenant-a-model-model-policies:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://yuheng.test.stellar.k8s.internal.egon.top/v1/model-policies
+                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm
+                registration-id: yaoguang-tenant-a
+                operation: RESOURCE
+                method: GET
+                path: "/v1/model-policies"
+                namespace: stellar-apps-test
+                service: model-access-service
+                port: 8080
+                transport: HTTP
+              tenant-a-model-embeddings:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://yuheng.test.stellar.k8s.internal.egon.top/v1/embeddings
+                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm
+                registration-id: yaoguang-tenant-a
+                operation: RESOURCE
+                method: POST
+                path: "/v1/embeddings"
+                namespace: stellar-apps-test
+                service: model-access-service
+                port: 8080
+                transport: HTTP
+              tenant-a-model-chat-completions:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://yuheng.test.stellar.k8s.internal.egon.top/v1/chat/completions
+                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm
+                registration-id: yaoguang-tenant-a
+                operation: RESOURCE
+                method: POST
+                path: "/v1/chat/completions"
+                namespace: stellar-apps-test
+                service: model-access-service
+                port: 8080
+                transport: HTTP

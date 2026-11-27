@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1",
+  "scope": {
+    "tenantId": "119667689788309504",
+    "bizCode": "xingyuan",
+    "env": "test",
+    "appCode": "yaoguang",
+    "resourceName": "application.yml"
+  },
+  "source": {
+    "configId": "119810040822951936",
+    "revision": "2"
+  },
+  "enabled": true,
+  "contentSha256": "sha256:4584fd92b1dcf31117350963f32b00448b353007fa2e916b2bfdb584887dab5a",
+  "restartDigest": "sha256:9e64d0725d415bbc6c3e3e911e0c24019e0e0d68274801ce89bfc3d645598579",
+  "dependencySnapshotId": null,
+  "rules": [
+    {
+      "key": "yaoguang.knowledge.chunk-overlap",
+      "mode": "RESTART",
+      "valueType": "INTEGER",
+      "schemaRef": null,
+      "nullable": false,
+      "deletionAllowed": false
+    },
+    {
+      "key": "yaoguang.knowledge.chunk-size",
+      "mode": "RESTART",
+      "valueType": "INTEGER",
+      "schemaRef": null,
+      "nullable": false,
+      "deletionAllowed": false
+    },
+    {
+      "key": "yaoguang.knowledge.max-upload-bytes",
+      "mode": "RESTART",
+      "valueType": "INTEGER",
+      "schemaRef": null,
+      "nullable": false,
+      "deletionAllowed": false
+    }
+  ],
+  "targetBindings": [
+    {
+      "bindingId": "pve-test-yaoguang-stable",
+      "bindingRevision": "1",
+      "clusterId": "pveprod",
+      "kubernetesNamespace": "stellar-apps-test",
+      "workloadKind": "Deployment",
+      "workloadName": "yaoguang-stable",
+      "workloadUid": "11d93370-02fa-4f8c-8fa1-23d55016c829",
+      "containerName": "application"
+    },
+    {
+      "bindingId": "pve-test-yaoguang-worker",
+      "bindingRevision": "1",
+      "clusterId": "pveprod",
+      "kubernetesNamespace": "stellar-apps-test",
+      "workloadKind": "Deployment",
+      "workloadName": "yaoguang-worker",
+      "workloadUid": "f092e8d4-188f-4b5c-be63-42e3e019f818",
+      "containerName": "application"
+    }
+  ],
+  "restartValues": {
+    "yaoguang.knowledge.chunk-overlap": 64,
+    "yaoguang.knowledge.chunk-size": 512,
+    "yaoguang.knowledge.max-upload-bytes": 20971520
+  },
+  "hotSeed": {},
+  "startupDependencies": {
+    "tianshu.config-hot-schema": "sha256:e03981b8d0c6aa831c7b927e5eba8bfd6faa879d38591b07d8a232da2e51af53"
+  },
+  "secretReferences": {}
+}

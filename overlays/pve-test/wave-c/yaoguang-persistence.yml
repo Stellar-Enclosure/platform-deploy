@@ -1,0 +1,55 @@
+---
+yaoguang:
+  persistence:
+    tenant-id: '119667689788309504'
+    identity-tenant-id: '119667689788309504'
+    service-user-id: stellar-test-yaoguang
+    expected-schema-version: '20261020_001'
+    expected-schema-sha256: '05940539c93447f6ff795cc59cf8a8b30440c80fac63d97850408a3176eb8b25'
+    managed-ddl-enabled: "${STELLAR_YAOGUANG_MANAGED_DDL:false}"
+egon:
+  cola:
+    component:
+      transactional-outbox:
+        enabled: false
+      mybatis-plus:
+        enabled: true
+        ddl:
+          enabled: "${STELLAR_YAOGUANG_MANAGED_DDL:false}"
+          auto-migrate: false
+        sharding:
+          enabled: true
+          mode: SHARDING
+          config-style: STRATEGY
+          transaction-default-type: LOCAL
+          data-sources:
+          - name: yaoguang_0
+            logical-name: yaoguang_0
+            role: PRIMARY
+            driver-class-name: org.postgresql.Driver
+            jdbc-url: "${SPRING_DATASOURCE_URL}"
+            username: "${SPRING_DATASOURCE_USERNAME}"
+            password: "${SPRING_DATASOURCE_PASSWORD}"
+          tables:
+            yaoguang_knowledge_base:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_document:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_revision:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_chunk:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_job:
+              type: STANDARD_TENANT_ID
+            yaoguang_wiki_page:
+              type: STANDARD_TENANT_ID
+            yaoguang_wiki_revision:
+              type: STANDARD_TENANT_ID
+            yaoguang_idempotency_record:
+              type: STANDARD_TENANT_ID
+            yaoguang_audit_log:
+              type: STANDARD_TENANT_ID
+            ddl_history:
+              type: SINGLE
+              data-source: yaoguang_0
+              schema: public

@@ -1,0 +1,281 @@
+---
+spring:
+  application:
+    name: tianji-process-server
+  autoconfigure:
+    exclude:
+    - org.redisson.spring.starter.RedissonAutoConfigurationV4
+  main:
+    web-application-type: servlet
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: false
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+    codecs:
+      preferred-json-mapper: jackson2
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+flowable:
+  database-schema: tianji_process
+  database-schema-update: false
+  async-executor-activate: "${STELLAR_FLOWABLE_ASYNC_ENABLED:false}"
+  async-history-executor-activate: false
+  check-process-definitions: false
+  cmmn:
+    deploy-resources: false
+  dmn:
+    deploy-resources: false
+  idm:
+    enabled: false
+  eventregistry:
+    enabled: false
+egon:
+  cola:
+    component:
+      id:
+        enabled: false
+      transactional-outbox:
+        storage:
+          type: JDBC
+          jdbc:
+            schema: tianji_process
+          validate-schema: true
+          mp:
+            auto-initialize-ddl: false
+        polling:
+          enabled: false
+        enabled: true
+        cleanup:
+          enabled: false
+      tianshu:
+        si:
+          client:
+            enabled: false
+            env-code: prod
+            cache-ttl: 60s
+            debounce-window: 2s
+            strict-activation-check: true
+    platform:
+      tianquan:
+        shoubing:
+          usage-observation:
+            enabled: true
+            receiver: TIANJI_PROCESS
+            fallback-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+            allow-local-plaintext: false
+          authority:
+            base-uri: https://shoubing.test.stellar.k8s.internal.egon.top
+            timeout: PT2S
+            bindings:
+              tenant-a:
+                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                registration-id: tianji-process-tenant-a
+                audience: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                context: TENANT
+                tenant-id: '119667689788309504'
+                scopes:
+                - tianquan-shoubing:security-state:resolve
+                - tianquan-shoubing:audit:append
+                source-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+                transport-bindings:
+                  AUTHORITY_RESOLVE:
+                    binding-id: tenant-a-authority-resolve
+                    version: 1
+                  AUTHORITY_AUDIT:
+                    binding-id: tenant-a-authority-audit
+                    version: 1
+              platform:
+                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                registration-id: tianji-process-platform
+                audience: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                context: PLATFORM
+                scopes:
+                - tianquan-shoubing:security-state:resolve
+                - tianquan-shoubing:audit:append
+                source-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+                transport-bindings:
+                  AUTHORITY_RESOLVE:
+                    binding-id: platform-authority-resolve
+                    version: 1
+                  AUTHORITY_AUDIT:
+                    binding-id: platform-authority-audit
+                    version: 1
+          service-client:
+            app-id: tianji-process
+          trusted-issuers:
+            tenant-a:
+              issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+              jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+              realm-key: tenant:119667689788309504
+              realm-type: TENANT
+              tenant-id: '119667689788309504'
+              status: ACTIVE
+              trust-version: '1'
+            platform:
+              issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+              jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json
+              realm-key: platform
+              realm-type: PLATFORM
+              status: ACTIVE
+              trust-version: '1'
+          enabled: 'true'
+          register-filter: false
+          issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+          jwk-set-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+          resource-server-id: stellar-test-tianji
+          resource-uri: https://tianji.test.stellar.k8s.internal.egon.top/api
+          projection:
+            required: true
+            jwks-file: "/var/run/stellar/identity/jwks.json"
+            service-credentials-file: "/var/run/stellar/identity/service-credentials.json"
+        jianshen:
+          register-filter: false
+          service-any-scope-resources:
+          - tianji.api.process.instance.get.v2
+          - tianji.api.process.node.execution.list.v2
+          - tianji.api.process.event.receipt.get.v2
+          user-scope-policy:
+            enabled: true
+            permission-scopes:
+              TIANJI_PROCESS_RELEASE_PUBLISH:
+              - tianji:process:publish
+              TIANJI_PROCESS_RELEASE_READ:
+              - tianji:process:release:read
+              TIANJI_PROCESS_RELEASE_ACTIVATE:
+              - tianji:process:activate
+              TIANJI_PROCESS_START:
+              - tianji:process:start
+              TIANJI_PROCESS_READ:
+              - tianji:process:read
+              TIANJI_PROCESS_OBSERVE:
+              - tianji:process:observe
+              TIANJI_PROCESS_EVENT_INGEST:
+              - tianji:process:event:ingest
+              TIANJI_PROCESS_DATA_READ:
+              - tianji:process:data:read
+              TIANJI_PROCESS_DIAGNOSTIC_READ:
+              - tianji:process:diagnostic:read
+              TIANJI_PROCESS_CANCEL:
+              - tianji:process:cancel
+              TIANJI_PROCESS_NODE_RETRY:
+              - tianji:process:node:retry
+              TIANJI_PROCESS_WORKER_RECOVER:
+              - tianji:process:worker-recover
+              TIANJI_DECISION_EXECUTE:
+              - tianji:decision:execute
+              TIANJI_WORKER_ACQUIRE:
+              - tianji:worker:acquire
+              TIANJI_WORKER_REPORT:
+              - tianji:worker:report
+              TIANJI_TASK_READ:
+              - tianji:task:read
+              TIANJI_TASK_CLAIM:
+              - tianji:task:claim
+              TIANJI_TASK_COMPLETE:
+              - tianji:task:complete
+              TIANJI_TASK_TRANSFER:
+              - tianji:task:transfer
+              TIANJI_CASE_START:
+              - tianji:case:start
+              TIANJI_CASE_READ:
+              - tianji:case:read
+              TIANJI_CASE_PLAN_ITEM_ACT:
+              - tianji:case:act
+          system-code: tianji
+          authorization:
+            endpoint: https://jianshen.test.stellar.k8s.internal.egon.top
+            fetch-timeout: 5s
+            require-managed-transport: true
+            service-token:
+              enabled: true
+              resource-uri: https://jianshen.test.stellar.k8s.internal.egon.top/api
+              scopes: service:authorization:snapshot,service:authorization:policy
+          enabled: true
+          runtime:
+            artifact-digest: "${STELLAR_PERMISSION_ARTIFACT_DIGEST}"
+            catalog-scopes:
+            - catalog-scope-id: '81000006'
+              tenant-id: '119667689788309504'
+              business-code: xingyuan
+              application-code: tianji
+              namespace-code: default
+              environment: test
+stellar:
+  tianji:
+    process:
+      api:
+        start-receipt-read-enabled: false
+        enabled: true
+      automation:
+        enabled: false
+      events:
+        enabled: false
+        admission-enabled: false
+        poll-interval: 1s
+      cancellation:
+        enabled: false
+      migration-preflight:
+        enabled: false
+        http-enabled: false
+      worker:
+        enabled: false
+        registrations: []
+        automation-registrations: []
+      worker-recovery:
+        enabled: false
+        trusted-authorities: []
+      cases:
+        enabled: false
+        new-starts-enabled: false
+        sources: []
+        poll-interval: 1s
+        retry-delay: 1s
+        batch-size: 32
+        max-failures: 10
+      approval-verification:
+        enabled: false
+      human-tasks:
+        enabled: false
+        publish-enabled: false
+        completion-metrics-enabled: false
+      agent-results:
+        receive-span-links-enabled: false
+        owner-outcomes-enabled: false
+        lag-metrics-enabled: false
+      agent-bridge:
+        enabled: false
+management:
+  tracing:
+    sampling:
+      probability: "${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:1.0}"
+    export:
+      otlp:
+        enabled: "${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}"
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  server:
+    port: 9090
+    ssl:
+      enabled: false
+  endpoint:
+    health:
+      probes:
+        enabled: true
+logging:
+  structured:
+    format:
+      console: "${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}"
+server:
+  port: 8080
+  shutdown: graceful

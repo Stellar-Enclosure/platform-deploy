@@ -1,0 +1,62 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- migration.yaml
+- java.yaml
+- services.yaml
+- web.yaml
+- hikari.yaml
+- autoscaling.yaml
+configMapGenerator:
+- name: yaoguang-runtime
+  namespace: stellar-apps-test
+  files:
+  - application.yml=yaoguang-application.yml
+- name: yaoguang-identity-config
+  namespace: stellar-apps-test
+  files:
+  - identity.yml=yaoguang-identity.yml
+- name: yaoguang-persistence
+  namespace: stellar-apps-test
+  files:
+  - persistence.yml=yaoguang-persistence.yml
+- name: tianji-agent-runtime
+  namespace: stellar-apps-test
+  files:
+  - application.yml=tianji-agent-application.yml
+- name: tianji-agent-identity-config
+  namespace: stellar-apps-test
+  files:
+  - identity.yml=tianji-agent-identity.yml
+- name: tianji-agent-persistence
+  namespace: stellar-apps-test
+  files:
+  - persistence.yml=tianji-agent-persistence.yml
+- name: tianji-process-runtime
+  namespace: stellar-apps-test
+  files:
+  - application.yml=tianji-process-application.yml
+- name: tianji-process-identity-config
+  namespace: stellar-apps-test
+  files:
+  - identity.yml=tianji-process-identity.yml
+- name: tianji-process-persistence
+  namespace: stellar-apps-test
+  files:
+  - persistence.yml=tianji-process-persistence.yml
+- name: yaoguang-tianshu-baseline
+  namespace: stellar-apps-test
+  files:
+  - baseline.json=yaoguang-baseline.json
+  options:
+    immutable: true
+- name: wave-c-migration-config
+  namespace: stellar-apps-test
+  files:
+  - migration.yml=yaoguang-persistence.yml
+  options:
+    annotations:
+      argocd.argoproj.io/hook: PreSync
+      argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+      argocd.argoproj.io/sync-wave: "-1"

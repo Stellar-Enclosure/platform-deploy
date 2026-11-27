@@ -1,0 +1,455 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yaoguang-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yaoguang-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: yaoguang-web
+      annotations:
+        stellar.io/runtime-config-sha256: 7ac5e8e42368da03cce85662b7c41a140448192df15864c7c010f93bcb5ee6e4
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: yaoguang-web
+            topologyKey: kubernetes.io/hostname
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - name: runtime-config
+        configMap:
+          name: yaoguang-web-runtime
+      containers:
+      - name: nginx
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:088aefa4f98722734d88ce64f1d743b3aabb3687d5e9302343e01cb2c41460c1
+        ports:
+        - name: http
+          containerPort: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 96Mi
+        startupProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+          failureThreshold: 12
+        readinessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 10
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        volumeMounts:
+        - name: runtime-config
+          mountPath: "/srv/app/config.js"
+          subPath: config.js
+          readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yaoguang-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  selector:
+    app.kubernetes.io/name: yaoguang-web
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+    appProtocol: http
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yaoguang-web-runtime
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+data:
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"webOrigin":"https://yaoguang.test.stellar.k8s.internal.egon.top","activeResource":"tenant-a","workspaces":{"yaoguang":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-yaoguang","resource":"https://yaoguang.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://yaoguang.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","yaoguang:entry","yuheng:knowledge:read"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://yaoguang.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","popupRedirectUri":"https://yaoguang.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","browserBound":false}]}},"permissionNamespace":"default","permissionEnvironment":"test"});
+
+'
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: yaoguang-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  parentRefs:
+  - name: stellar-test-gw
+    sectionName: yaoguang-https
+  hostnames:
+  - yaoguang.test.stellar.k8s.internal.egon.top
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/api"
+    backendRefs:
+    - name: yaoguang-public
+      namespace: stellar-apps-test
+      port: 80
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/"
+    backendRefs:
+    - name: yaoguang-web
+      port: 8080
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: yaoguang-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yaoguang-web
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: yaoguang-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: yaoguang-web
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianji-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianji-web
+      annotations:
+        stellar.io/runtime-config-sha256: 54b25ff6dfe5063d482ed4bfd57bcfc62fda73c2dc7afcf83eef483769722eaa
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tianji-web
+            topologyKey: kubernetes.io/hostname
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - name: runtime-config
+        configMap:
+          name: tianji-web-runtime
+      containers:
+      - name: nginx
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a638d85ce7fa000f0df296ae52acc28f0f46bdf028101355e7d7fb5964870a1e
+        ports:
+        - name: http
+          containerPort: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 96Mi
+        startupProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+          failureThreshold: 12
+        readinessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 10
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        volumeMounts:
+        - name: runtime-config
+          mountPath: "/srv/app/config.js"
+          subPath: config.js
+          readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianji-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  selector:
+    app.kubernetes.io/name: tianji-web
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+    appProtocol: http
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tianji-web-runtime
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+data:
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"webOrigin":"https://tianji.test.stellar.k8s.internal.egon.top","activeResource":"tenant-a","resource":"https://tianji.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianji.test.stellar.k8s.internal.egon.top","registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-tianji","resource":"https://tianji.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianji.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianji:entry","tianji:agent:read","tianji:process:read"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://tianji.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","popupRedirectUri":"https://tianji.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","browserBound":false}]},"permissionNamespace":"default","permissionEnvironment":"test"});
+
+'
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: tianji-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  parentRefs:
+  - name: stellar-test-gw
+    sectionName: tianji-https
+  hostnames:
+  - tianji.test.stellar.k8s.internal.egon.top
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/api/tianji/v1/agent-runs"
+    - path:
+        type: PathPrefix
+        value: "/api/tianji/v1/agent-sessions"
+    - path:
+        type: PathPrefix
+        value: "/api/tianji/v1/memories"
+    - path:
+        type: PathPrefix
+        value: "/api/tianji/v1/agent-process-dispatches"
+    - path:
+        type: PathPrefix
+        value: "/api/tianji/v1/agent-checkpoints"
+    - path:
+        type: PathPrefix
+        value: "/api/tianji/v2/agent-definitions"
+    - path:
+        type: PathPrefix
+        value: "/api/tianji/v2/agent-process-dispatches"
+    - path:
+        type: PathPrefix
+        value: "/api/v1/authorization/effective-permissions"
+    backendRefs:
+    - name: tianji-agent-api
+      namespace: stellar-apps-test
+      port: 8080
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/api/tianji"
+    backendRefs:
+    - name: tianji-process-api
+      namespace: stellar-apps-test
+      port: 8080
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/"
+    backendRefs:
+    - name: tianji-web
+      port: 8080
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianji-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-web
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tianji-web
+  namespace: stellar-web-test
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianji-web
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
