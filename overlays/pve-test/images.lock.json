@@ -109,9 +109,9 @@
       "name": "tianshu-admin",
       "repo": "tianshu-service",
       "wave": "A",
-      "commit": "647ac6f32ac1e81280df643e8bf3605dd614bf0e",
-      "pipelineId": 107,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f",
+      "commit": "7e82715f34f4e10f87e9e7d2eb08c9a015f321f8",
+      "pipelineId": 108,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",

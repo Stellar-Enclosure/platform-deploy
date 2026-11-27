@@ -168,6 +168,8 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ARTIFACT_DIGEST
+          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         resources:
           requests:
             cpu: 100m
@@ -215,7 +217,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -318,7 +320,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         command:
         - "/bin/sh"
         - "-ec"
@@ -521,6 +523,8 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ARTIFACT_DIGEST
+          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         resources:
           requests:
             cpu: 100m
@@ -568,7 +572,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -671,7 +675,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         command:
         - "/bin/sh"
         - "-ec"
@@ -877,6 +881,8 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ARTIFACT_DIGEST
+          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         resources:
           requests:
             cpu: 100m
@@ -930,7 +936,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -1047,7 +1053,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         command:
         - "/bin/sh"
         - "-ec"
@@ -1177,6 +1183,8 @@ spec:
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/persistence/tianshu-persistence.yaml
+        - name: STELLAR_WORKER_PROBE_ENABLED
+          value: 'true'
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_NODE_ID
           valueFrom:
             fieldRef:
@@ -1247,6 +1255,8 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ARTIFACT_DIGEST
+          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         resources:
           requests:
             cpu: 50m
@@ -1294,10 +1304,13 @@ spec:
         - name: identity
           mountPath: "/var/run/tianquan/identity"
           readOnly: true
+        - name: process-probe
+          mountPath: "/var/run/stellar/probe"
+          readOnly: false
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         ports:
         - name: management
           containerPort: 9090
@@ -1412,13 +1425,17 @@ spec:
       - name: identity
         secret:
           secretName: stellar-test-tianshu-identity
+      - name: process-probe
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
       - name: jdk-trust
         emptyDir:
           medium: Memory
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         command:
         - "/bin/sh"
         - "-ec"
@@ -1548,6 +1565,8 @@ spec:
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/persistence/tianshu-persistence.yaml
+        - name: STELLAR_WORKER_PROBE_ENABLED
+          value: 'true'
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_NODE_ID
           valueFrom:
             fieldRef:
@@ -1618,6 +1637,8 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ARTIFACT_DIGEST
+          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         resources:
           requests:
             cpu: 50m
@@ -1665,10 +1686,13 @@ spec:
         - name: identity
           mountPath: "/var/run/tianquan/identity"
           readOnly: true
+        - name: process-probe
+          mountPath: "/var/run/stellar/probe"
+          readOnly: false
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         ports:
         - name: management
           containerPort: 9090
@@ -1783,13 +1807,17 @@ spec:
       - name: identity
         secret:
           secretName: stellar-test-tianshu-identity
+      - name: process-probe
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
       - name: jdk-trust
         emptyDir:
           medium: Memory
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:3f9eaec8831bd31a0893540c42f0e8501c59c27a0f3f064622326c97eb40f45f
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
         command:
         - "/bin/sh"
         - "-ec"
@@ -2001,7 +2029,7 @@ spec:
         - name: TIANSHU_TENANT_ID
           value: '119667689788309504'
         - name: TIANQUAN_SHOUBING_BASELINE_VALID_UNTIL
-          value: '2026-11-28T05:47:30Z'
+          value: '2026-11-28T05:55:23Z'
         - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_ID
           value: pve-test-tianquan-shoubing
         - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_REVISION
@@ -2050,8 +2078,6 @@ spec:
           value: '81000002'
         - name: TIANQUAN_SHOUBING_CATALOG_TENANT_ID
           value: '119667689788309504'
-        - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
         - name: TIANQUAN_SHOUBING_RESOURCE_SERVER_ID
           value: stellar-test-shoubing
         - name: TIANQUAN_SHOUBING_MEMBERSHIP_PHYSICAL_CAPACITY
@@ -2068,6 +2094,8 @@ spec:
           value: 'true'
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
+        - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
+          value: d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
         resources:
           requests:
             cpu: 100m
@@ -2462,7 +2490,7 @@ spec:
         - name: TIANSHU_TENANT_ID
           value: '119667689788309504'
         - name: TIANQUAN_SHOUBING_BASELINE_VALID_UNTIL
-          value: '2026-11-28T05:47:30Z'
+          value: '2026-11-28T05:55:23Z'
         - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_ID
           value: pve-test-tianquan-shoubing
         - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_REVISION
@@ -2511,8 +2539,6 @@ spec:
           value: '81000002'
         - name: TIANQUAN_SHOUBING_CATALOG_TENANT_ID
           value: '119667689788309504'
-        - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
         - name: TIANQUAN_SHOUBING_RESOURCE_SERVER_ID
           value: stellar-test-shoubing
         - name: TIANQUAN_SHOUBING_MEMBERSHIP_PHYSICAL_CAPACITY
@@ -2529,6 +2555,8 @@ spec:
           value: 'true'
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
+        - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
+          value: d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
         resources:
           requests:
             cpu: 100m
@@ -2938,6 +2966,8 @@ spec:
           value: service:authorization:snapshot,service:authorization:policy
         - name: TIANQUAN_JIANSHEN_YUHENG_REPORTING_ENABLED
           value: 'false'
+        - name: TIANQUAN_JIANSHEN_ARTIFACT_DIGEST
+          value: 9ef8388ce1dff68fa47933ce97244553c56d5efe1e31d4e8ff8758a70993814a
         resources:
           requests:
             cpu: 100m

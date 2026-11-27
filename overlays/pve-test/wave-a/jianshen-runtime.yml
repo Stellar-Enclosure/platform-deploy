@@ -309,6 +309,13 @@ egon.cola.platform:
         - tianquan-jianshen.api.catalog.versions
         - tianquan-jianshen.api.runtime.userSnapshot
         - tianquan-jianshen.api.runtime.servicePolicy
+        catalog-scopes:
+        - catalog-scope-id: '81000003'
+          tenant-id: '119667689788309504'
+          business-code: permission
+          application-code: tianquan-jianshen
+          namespace-code: default
+          environment: test
       authorization:
         endpoint: "${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT}"
         service-token:
