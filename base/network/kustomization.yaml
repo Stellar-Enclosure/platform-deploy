@@ -1,18 +1,9 @@
-# Used for the offline candidate in this Step. Deployment needs the registered Step 55 environment overlay.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- default-deny.yaml
-- dns.yaml
-- platform-api.yaml
-- north-ingress.yaml
-- management.yaml
+- namespaces.yaml
 - gamma-identity-directory.yaml
 - gamma-tianshu-http.yaml
 - platform-links.yaml
 - egress-model.yaml
 - egress-mcp.yaml
-- reserved-denies.yaml
-- quarantine.yaml
-- host-worker.yaml
-- host-control-plane.yaml

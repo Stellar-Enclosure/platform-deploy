@@ -1,9 +1,0 @@
-# Offline rendering inputs. The staging registry is deliberately unregistered.
-# An admitted staging overlay supplies API bootstrap, IPAM, devices and owner inputs.
-k8sServiceHost: ""
-k8sServicePort: ""
-cluster:
-  name: staging
-  id: 0
-operator:
-  replicas: 2
