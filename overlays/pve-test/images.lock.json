@@ -298,9 +298,9 @@
       "name": "yaoguang-admin",
       "repo": "yaoguang-service",
       "wave": "C",
-      "commit": "b9efbfa0a3f756c29772fc5ac05faa86e8ecd015",
-      "pipelineId": 132,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:face9042f47e1b2a1ea1d258e7ea4e193f1494c6f8b30f106dd616ef3179a642",
+      "commit": "f0ba9cb1f1a71d16af8cb9c9971137728cad75c4",
+      "pipelineId": 133,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",

@@ -40,6 +40,9 @@ spec:
       target:
         type: Utilization
         averageUtilization: 80
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 120
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -82,6 +85,9 @@ spec:
       target:
         type: Utilization
         averageUtilization: 80
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 120
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -124,3 +130,6 @@ spec:
       target:
         type: Utilization
         averageUtilization: 80
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 120
