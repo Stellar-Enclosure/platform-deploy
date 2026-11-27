@@ -543,10 +543,10 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: yaoguang-java
-        producer-version: '2'
-        artifact-digest: '0953b86e21d1cc061a6b8130462f46401c387c72d6aa7d83f3a8c07dd6c97f32'
+        producer-version: '3'
+        artifact-digest: 627c978df0f91c7b437eb7643ee38da4557b174e98066f26b6e7ea168e1e2577
         policy-digest: dbca3358d15cd74145a1dd83b880fcf2e010b528bc38dc1712003d5ab6b6e068
-        manifest-digest: 7232163ddc6d1aea9cdaa2e0339b8efd1675febfdd7a67022b1af73a949f6817
+        manifest-digest: 1ecff6e78c028f9a79dfac43530256b3fbb9e7b09bd47067b54300aeb1afb30f
         local: false
       - scope:
           application-code: tianji
