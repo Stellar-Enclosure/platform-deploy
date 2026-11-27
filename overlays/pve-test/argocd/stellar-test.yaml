@@ -37,6 +37,8 @@ spec:
     kind: GRPCRoute
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
+  - group: gateway.networking.k8s.io
+    kind: ReferenceGrant
   - group: policy
     kind: PodDisruptionBudget
   - group: rbac.authorization.k8s.io
