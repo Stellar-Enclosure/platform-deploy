@@ -120,6 +120,17 @@ egon:
                 - tianquan-shoubing:audit:append
           enabled: "${UNIFIED_IDENTITY_ENABLED:true}"
           register-filter: false
+          rpc:
+            enabled: true
+            provider:
+              enabled: true
+              methods:
+                "[egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource]":
+                  required: true
+                  principal-kind: SERVICE
+                  scope-context: TENANT
+                  expected-resource-uri: "${TIANSHU_RESOURCE_URI}"
+                  required-scopes: [TIANSHU_SI_READ]
           issuer: "${TIANQUAN_SHOUBING_OAUTH_ISSUER:}"
           jwk-set-uri: "${TIANQUAN_SHOUBING_JWK_SET_URI:}"
           resource-server-id: "${TIANSHU_RESOURCE_SERVER_ID:}"
@@ -333,6 +344,18 @@ egon:
             queue-capacity: "${TIANSHU_SI_INDEX_QUEUE_CAPACITY:256}"
             await-termination: "${TIANSHU_SI_INDEX_AWAIT_TERMINATION:10s}"
         admin:
+          si:
+            native-rpc:
+              bindings:
+              - issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+                resource-uri: "${TIANSHU_RESOURCE_URI}"
+                identity-tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+                client-id: stellar-test-yuheng-mcp-service-tenant-a
+                source-biz-code: xingyuan
+                source-app-code: yuheng-mcp
+                source-environment: test
+                methods:
+                  "[egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource]": [default]
           ai:
             optimization:
               enabled: "${TIANSHU_AI_OPTIMIZATION_ENABLED:false}"

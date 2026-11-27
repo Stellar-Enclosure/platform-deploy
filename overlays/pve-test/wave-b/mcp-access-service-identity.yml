@@ -31,6 +31,19 @@ egon:
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
+              tenant-a-tianshu-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                registration-id: yuheng-mcp-tenant-a
+                operation: TOKEN
+                method: POST
+                path: "/tenants/119667689788309504/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
               tenant-a-jianshen-token:
                 version: 1
                 canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
@@ -148,3 +161,39 @@ egon:
                 service: tianquan-jianshen
                 port: 18124
                 transport: HTTP
+          rpc:
+            enabled: true
+            consumer:
+              enabled: true
+              bindings:
+                tianshu-si-resolve:
+                  service-name: egon.tianshu.v1.DdcSiResourceGrpcService
+                  full-method-name: egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource
+                  group: tianshu
+                  version: 1.0.0
+                  process-identity:
+                    "[applicationName]": stellar-enclosure-mcp-access-service
+                    env: test
+                  mode: SERVICE
+                  app-id: yuheng-mcp
+                  resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                  scope-context: TENANT
+                  scopes:
+                  - TIANSHU_SI_READ
+                  transport-binding-id: tianshu-si-catalog
+                  transport-binding-version: 1
+                  tenant-registration-ids:
+                    "[119667689788309504]": yuheng-mcp-tenant-a
+    component:
+      rpc:
+        identity:
+          env: test
+        consumer:
+          bindings:
+            tianshu-si-catalog:
+              version: 1
+              namespace: stellar-platform-test
+              service: tianshu-si-catalog
+              port: 19080
+              methods:
+              - egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource
