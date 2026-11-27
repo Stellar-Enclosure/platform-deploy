@@ -44,7 +44,7 @@ egon:
         shoubing:
           usage-observation:
             enabled: true
-            receiver: TIANJI_AGENT
+            receiver: APPLICATION
             fallback-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
             allow-local-plaintext: false
           authority:
