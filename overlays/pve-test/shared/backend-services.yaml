@@ -1,0 +1,85 @@
+# Stable and control-plane Services from the Wave A workload base.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-config
+  namespace: stellar-system-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianshu-config
+    release: stable
+  ports:
+  - name: http
+    port: 80
+    targetPort: 18080
+    appProtocol: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing-token
+  namespace: stellar-permission-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan-shoubing
+    release: stable
+  ports:
+  - name: http
+    port: 18120
+    targetPort: 18120
+    appProtocol: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-jianshen
+  namespace: stellar-permission-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan-jianshen
+    release: stable
+  ports:
+  - name: http
+    port: 18124
+    targetPort: 18124
+    appProtocol: http
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianshu-admin
+  namespace: stellar-platform-test
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianquan-shoubing
+  namespace: stellar-permission-test
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianquan-jianshen
+  namespace: stellar-permission-test
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing
+  namespace: stellar-permission-test
+spec:
+  selector:
+    app.kubernetes.io/name: tianquan-shoubing
+    release: stable
+  ports:
+  - name: http
+    port: 18120
+    targetPort: 18120
+    appProtocol: http

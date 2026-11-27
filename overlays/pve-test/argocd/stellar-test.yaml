@@ -1,0 +1,108 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: stellar-test
+  namespace: argocd
+spec:
+  sourceRepos:
+  - https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: stellar-platform-test
+  - server: https://kubernetes.default.svc
+    namespace: stellar-system-test
+  - server: https://kubernetes.default.svc
+    namespace: stellar-permission-test
+  - server: https://kubernetes.default.svc
+    namespace: stellar-apps-test
+  - server: https://kubernetes.default.svc
+    namespace: stellar-web-test
+  namespaceResourceWhitelist:
+  - group: ''
+    kind: ConfigMap
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: ServiceAccount
+  - group: apps
+    kind: Deployment
+  - group: autoscaling
+    kind: HorizontalPodAutoscaler
+  - group: batch
+    kind: Job
+  - group: cilium.io
+    kind: CiliumNetworkPolicy
+  - group: gateway.networking.k8s.io
+    kind: GRPCRoute
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+  - group: policy
+    kind: PodDisruptionBudget
+  - group: rbac.authorization.k8s.io
+    kind: Role
+  - group: rbac.authorization.k8s.io
+    kind: RoleBinding
+  clusterResourceWhitelist:
+  - group: rbac.authorization.k8s.io
+    kind: ClusterRole
+  - group: rbac.authorization.k8s.io
+    kind: ClusterRoleBinding
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: stellar-test-shared
+  namespace: argocd
+spec:
+  project: stellar-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/shared
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: stellar-platform-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: stellar-test-wave-a
+  namespace: argocd
+spec:
+  project: stellar-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/wave-a
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: stellar-web-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true

@@ -1,0 +1,667 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-test-network
+  namespace: stellar-platform-test
+spec:
+  endpointSelector: {}
+  ingress:
+  - fromEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '9090'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: '53'
+        protocol: TCP
+      - port: '53'
+        protocol: UDP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '4317'
+        protocol: TCP
+      - port: '4318'
+        protocol: TCP
+  egressDeny:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-prod
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-pg-test-access
+  namespace: stellar-platform-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/pg-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:cnpg.io/cluster: pg-test
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-redis-test-access
+  namespace: stellar-platform-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/redis-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-leader
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-follower
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-rabbitmq-test-access
+  namespace: stellar-platform-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/rabbitmq-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app.kubernetes.io/name: rabbitmq-test
+    toPorts:
+    - ports:
+      - port: '5671'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-test-network
+  namespace: stellar-system-test
+spec:
+  endpointSelector: {}
+  ingress:
+  - fromEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '9090'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: '53'
+        protocol: TCP
+      - port: '53'
+        protocol: UDP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '4317'
+        protocol: TCP
+      - port: '4318'
+        protocol: TCP
+  egressDeny:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-prod
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-pg-test-access
+  namespace: stellar-system-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/pg-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:cnpg.io/cluster: pg-test
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-redis-test-access
+  namespace: stellar-system-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/redis-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-leader
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-follower
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-rabbitmq-test-access
+  namespace: stellar-system-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/rabbitmq-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app.kubernetes.io/name: rabbitmq-test
+    toPorts:
+    - ports:
+      - port: '5671'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-test-network
+  namespace: stellar-permission-test
+spec:
+  endpointSelector: {}
+  ingress:
+  - fromEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '9090'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: '53'
+        protocol: TCP
+      - port: '53'
+        protocol: UDP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '4317'
+        protocol: TCP
+      - port: '4318'
+        protocol: TCP
+  egressDeny:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-prod
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-pg-test-access
+  namespace: stellar-permission-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/pg-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:cnpg.io/cluster: pg-test
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-redis-test-access
+  namespace: stellar-permission-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/redis-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-leader
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-follower
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-rabbitmq-test-access
+  namespace: stellar-permission-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/rabbitmq-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app.kubernetes.io/name: rabbitmq-test
+    toPorts:
+    - ports:
+      - port: '5671'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-test-network
+  namespace: stellar-apps-test
+spec:
+  endpointSelector: {}
+  ingress:
+  - fromEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '9090'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: '53'
+        protocol: TCP
+      - port: '53'
+        protocol: UDP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '4317'
+        protocol: TCP
+      - port: '4318'
+        protocol: TCP
+  egressDeny:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-prod
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-pg-test-access
+  namespace: stellar-apps-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/pg-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:cnpg.io/cluster: pg-test
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-redis-test-access
+  namespace: stellar-apps-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/redis-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-leader
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-follower
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-rabbitmq-test-access
+  namespace: stellar-apps-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/rabbitmq-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app.kubernetes.io/name: rabbitmq-test
+    toPorts:
+    - ports:
+      - port: '5671'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-test-network
+  namespace: stellar-web-test
+spec:
+  endpointSelector: {}
+  ingress:
+  - fromEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  egress:
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: In
+        values:
+        - stellar-platform-test
+        - stellar-system-test
+        - stellar-permission-test
+        - stellar-apps-test
+        - stellar-web-test
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: '53'
+        protocol: TCP
+      - port: '53'
+        protocol: UDP
+  egressDeny:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-prod
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-gateway-8080
+  namespace: stellar-web-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - portal-web
+      - tianshu-web
+      - tianquan-shoubing-web
+      - tianquan-jianshen-web
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-gateway-18080
+  namespace: stellar-platform-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - tianshu-admin
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '18080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-gateway-18120
+  namespace: stellar-permission-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - tianquan-shoubing
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '18120'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-gateway-18124
+  namespace: stellar-permission-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - tianquan-jianshen
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '18124'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-tianshu-kube-api
+  namespace: stellar-system-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: io.cilium.k8s.policy.serviceaccount
+      operator: In
+      values:
+      - tianshu-config-verifier
+      - tianshu-observer
+      - tianshu-config-publisher
+  egress:
+  - toEntities:
+    - kube-apiserver
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+      - port: '6443'
+        protocol: TCP

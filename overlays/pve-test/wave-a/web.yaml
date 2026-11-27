@@ -1,0 +1,812 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-web
+  namespace: stellar-web-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: portal-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: portal-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: portal-web
+            topologyKey: kubernetes.io/hostname
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - name: runtime-config
+        configMap:
+          name: portal-web-runtime
+      containers:
+      - name: nginx
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:45a39e9ded253126a709d584c25d3c4a205f8b5b7322ec95a5016c7d6fd51775
+        ports:
+        - name: http
+          containerPort: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 96Mi
+        startupProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+          failureThreshold: 12
+        readinessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 10
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        volumeMounts:
+        - name: runtime-config
+          mountPath: "/srv/app/config.js"
+          subPath: config.js
+          readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal-web
+  namespace: stellar-web-test
+spec:
+  selector:
+    app.kubernetes.io/name: portal-web
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+    appProtocol: http
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: portal-web-runtime
+  namespace: stellar-web-test
+data:
+  config.js: 'window.STELLAR_CONFIG = Object.freeze({"environment":"test","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top","apiBase":"/api"});
+
+'
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: portal-web
+  namespace: stellar-web-test
+spec:
+  parentRefs:
+  - name: stellar-test-gw
+    sectionName: portal-https
+  hostnames:
+  - portal.test.stellar.k8s.internal.egon.top
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/"
+    backendRefs:
+    - name: portal-web
+      port: 8080
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: portal-web
+  namespace: stellar-web-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: portal-web
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: portal-web
+  namespace: stellar-web-test
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: portal-web
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianshu-web
+  namespace: stellar-web-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianshu-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tianshu-web
+            topologyKey: kubernetes.io/hostname
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - name: runtime-config
+        configMap:
+          name: tianshu-web-runtime
+      containers:
+      - name: nginx
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:fe46bbfb47c849951b2a257e5d150dc598d2a1ca9150c1daedca3fcc6208b76f
+        ports:
+        - name: http
+          containerPort: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 96Mi
+        startupProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+          failureThreshold: 12
+        readinessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 10
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        volumeMounts:
+        - name: runtime-config
+          mountPath: "/srv/app/config.js"
+          subPath: config.js
+          readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-web
+  namespace: stellar-web-test
+spec:
+  selector:
+    app.kubernetes.io/name: tianshu-web
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+    appProtocol: http
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tianshu-web-runtime
+  namespace: stellar-web-test
+data:
+  config.js: 'window.STELLAR_CONFIG = Object.freeze({"environment":"test","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top","apiBase":"/api"});
+
+'
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: tianshu-web
+  namespace: stellar-web-test
+spec:
+  parentRefs:
+  - name: stellar-test-gw
+    sectionName: tianshu-https
+  hostnames:
+  - tianshu.test.stellar.k8s.internal.egon.top
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/api"
+    backendRefs:
+    - name: tianshu-admin-http-stable
+      port: 18080
+      namespace: stellar-platform-test
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/apps"
+    backendRefs:
+    - name: tianshu-admin-http-stable
+      port: 18080
+      namespace: stellar-platform-test
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/"
+    backendRefs:
+    - name: tianshu-web
+      port: 8080
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianshu-web
+  namespace: stellar-web-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-web
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tianshu-web
+  namespace: stellar-web-test
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianshu-web
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianquan-shoubing-web
+  namespace: stellar-web-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianquan-shoubing-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianquan-shoubing-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tianquan-shoubing-web
+            topologyKey: kubernetes.io/hostname
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - name: runtime-config
+        configMap:
+          name: tianquan-shoubing-web-runtime
+      containers:
+      - name: nginx
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:51131157db1f6f1c500a99ed8a2ceb04d118f7d9582e868498e1e24cb6e7f259
+        ports:
+        - name: http
+          containerPort: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 96Mi
+        startupProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+          failureThreshold: 12
+        readinessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 10
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        volumeMounts:
+        - name: runtime-config
+          mountPath: "/srv/app/config.js"
+          subPath: config.js
+          readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing-web
+  namespace: stellar-web-test
+spec:
+  selector:
+    app.kubernetes.io/name: tianquan-shoubing-web
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+    appProtocol: http
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tianquan-shoubing-web-runtime
+  namespace: stellar-web-test
+data:
+  config.js: 'window.STELLAR_CONFIG = Object.freeze({"environment":"test","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top","apiBase":"/api"});
+
+'
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: tianquan-shoubing-web
+  namespace: stellar-web-test
+spec:
+  parentRefs:
+  - name: stellar-test-gw
+    sectionName: shoubing-https
+  hostnames:
+  - shoubing.test.stellar.k8s.internal.egon.top
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/api"
+    backendRefs:
+    - name: tianquan-shoubing
+      port: 18120
+      namespace: stellar-permission-test
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/oauth2"
+    backendRefs:
+    - name: tianquan-shoubing
+      port: 18120
+      namespace: stellar-permission-test
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/.well-known"
+    backendRefs:
+    - name: tianquan-shoubing
+      port: 18120
+      namespace: stellar-permission-test
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/"
+    backendRefs:
+    - name: tianquan-shoubing-web
+      port: 8080
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianquan-shoubing-web
+  namespace: stellar-web-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianquan-shoubing-web
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tianquan-shoubing-web
+  namespace: stellar-web-test
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianquan-shoubing-web
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianquan-jianshen-web
+  namespace: stellar-web-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianquan-jianshen-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianquan-jianshen-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tianquan-jianshen-web
+            topologyKey: kubernetes.io/hostname
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - name: runtime-config
+        configMap:
+          name: tianquan-jianshen-web-runtime
+      containers:
+      - name: nginx
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:ee6649e7a6ca6c4fb0cdf1a648f586174c125573e20c743702b63c0641bd404c
+        ports:
+        - name: http
+          containerPort: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 96Mi
+        startupProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+          failureThreshold: 12
+        readinessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: "/healthz"
+            port: http
+          periodSeconds: 10
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - sleep 8
+        volumeMounts:
+        - name: runtime-config
+          mountPath: "/srv/app/config.js"
+          subPath: config.js
+          readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-jianshen-web
+  namespace: stellar-web-test
+spec:
+  selector:
+    app.kubernetes.io/name: tianquan-jianshen-web
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+    appProtocol: http
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tianquan-jianshen-web-runtime
+  namespace: stellar-web-test
+data:
+  config.js: 'window.STELLAR_CONFIG = Object.freeze({"environment":"test","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top","apiBase":"/api"});
+
+'
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: tianquan-jianshen-web
+  namespace: stellar-web-test
+spec:
+  parentRefs:
+  - name: stellar-test-gw
+    sectionName: jianshen-https
+  hostnames:
+  - jianshen.test.stellar.k8s.internal.egon.top
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/api"
+    backendRefs:
+    - name: tianquan-jianshen
+      port: 18124
+      namespace: stellar-permission-test
+  - matches:
+    - path:
+        type: PathPrefix
+        value: "/"
+    backendRefs:
+    - name: tianquan-jianshen-web
+      port: 8080
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianquan-jianshen-web
+  namespace: stellar-web-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianquan-jianshen-web
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tianquan-jianshen-web
+  namespace: stellar-web-test
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianquan-jianshen-web
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80

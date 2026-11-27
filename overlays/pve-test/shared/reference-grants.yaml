@@ -1,0 +1,57 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: stellar-web-test-backends
+  namespace: stellar-platform-test
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: stellar-web-test
+  to:
+  - group: ''
+    kind: Service
+    name: tianshu-admin-http-stable
+  - group: ''
+    kind: Service
+    name: yuheng-admin
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: stellar-web-test-backends
+  namespace: stellar-permission-test
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: stellar-web-test
+  to:
+  - group: ''
+    kind: Service
+    name: tianquan-shoubing
+  - group: ''
+    kind: Service
+    name: tianquan-jianshen
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: stellar-web-test-backends
+  namespace: stellar-apps-test
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: stellar-web-test
+  to:
+  - group: ''
+    kind: Service
+    name: yaoguang-public
+  - group: ''
+    kind: Service
+    name: tianji-agent-api
+  - group: ''
+    kind: Service
+    name: tianji-process-api
