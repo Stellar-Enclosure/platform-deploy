@@ -67,6 +67,9 @@ spec:
       - name: trust
         configMap:
           name: stellar-internal-ca
+      - name: migration
+        configMap:
+          name: tianshu-migration-config
       containers:
       - name: migrate
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:86c9182feeaab14eb30e2ccd18f188c4e148e04d5618feb123588daa99b33368
@@ -82,6 +85,8 @@ spec:
         - "/app/app.jar"
         - org.springframework.boot.loader.launch.PropertiesLauncher
         - initialize
+        - "--target-config"
+        - "/etc/stellar/migration/tianshu-persistence.yaml"
         env:
         - name: TIANSHU_JDBC_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
@@ -105,4 +110,7 @@ spec:
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: migration
+          mountPath: "/etc/stellar/migration"
           readOnly: true

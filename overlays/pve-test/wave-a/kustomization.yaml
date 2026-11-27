@@ -4,3 +4,13 @@ kind: Kustomization
 resources:
 - tianshu-migrate.yaml
 - web.yaml
+configMapGenerator:
+- name: tianshu-migration-config
+  namespace: stellar-platform-test
+  files:
+  - tianshu-persistence.yaml
+  options:
+    annotations:
+      argocd.argoproj.io/hook: PreSync
+      argocd.argoproj.io/sync-wave: "-1"
+      argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
