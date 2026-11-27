@@ -170,7 +170,7 @@ spec:
         - name: SPRING_RABBITMQ_SSL_VERIFY_HOSTNAME
           value: 'true'
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.jianshen.system-code":"yuheng","egon.cola.platform.tianquan.jianshen.runtime.catalog-scopes":[{"catalog-scope-id":"81000004","tenant-id":"119667689788309504","business-code":"xingyuan","application-code":"yuheng","namespace-code":"default","environment":"test"}],"egon.cola.platform.tianquan.jianshen.runtime.artifact-digest":"c5381e13fe43101ffda41f3719420057e700cf3a9e323401f51b31b66e43bcc7"}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
@@ -227,7 +227,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:25a8f1c43d159907fc9fdb9d46e6c1dcde16dc413169e0d0a83992ae8e14a2d8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:1b70d616b269b40eb31885468232983802bfe8d3eaa9f0fed0b1c66195492ecc
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
@@ -361,7 +361,7 @@ spec:
           name: wave-b-publication-inventory
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:25a8f1c43d159907fc9fdb9d46e6c1dcde16dc413169e0d0a83992ae8e14a2d8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:1b70d616b269b40eb31885468232983802bfe8d3eaa9f0fed0b1c66195492ecc
         command:
         - "/bin/sh"
         - "-ec"
@@ -918,7 +918,7 @@ spec:
         - name: YUHENG_MCP_POSTGRES_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: YUHENG_MCP_TIANQUAN_JIANSHEN_SYSTEM_CODE
-          value: stellar-enclosure-yuheng-mcp-access-service
+          value: yuheng
         - name: YUHENG_MCP_TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
           value: https://jianshen.test.stellar.k8s.internal.egon.top
         - name: YUHENG_MCP_SI_CALLER_APP_CODE
