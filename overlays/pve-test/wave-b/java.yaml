@@ -101,7 +101,7 @@ spec:
           value: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json
         - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
           value: https://jianshen.test.stellar.k8s.internal.egon.top
-        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_TIMEOUT
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: STELLAR_YUHENG_JDBC_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
