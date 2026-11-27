@@ -1937,7 +1937,7 @@ spec:
           protocol: TCP
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Duser.name=10001 -Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
@@ -2400,7 +2400,7 @@ spec:
           protocol: TCP
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Duser.name=10001 -Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
@@ -2864,7 +2864,7 @@ spec:
           protocol: TCP
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Duser.name=10001 -Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native

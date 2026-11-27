@@ -631,5 +631,5 @@ egon.cola.component.tianshu:
     registration-id: "${TIANSHU_CONFIG_REGISTRATION_ID}"
     app-id: "${TIANQUAN_JIANSHEN_SERVICE_APP_ID}"
     pod-uid: "${KUBERNETES_POD_UID}"
-    state-directory: "/var/run/tianshu/state"
+    state-directory: "/var/run/tianshu/state/lkg"
     service-origin: "${TIANSHU_CONFIG_SERVICE_ORIGIN:http://tianshu-config.platform-system.svc.cluster.local}"

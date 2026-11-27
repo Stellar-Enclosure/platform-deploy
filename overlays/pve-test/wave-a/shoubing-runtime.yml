@@ -454,7 +454,7 @@ egon:
           enabled: true
           service-origin: "${TIANSHU_CONFIG_SERVICE_ORIGIN:http://tianshu-config.platform-system.svc.cluster.local}"
           workload-token-file: "${TIANQUAN_SHOUBING_WORKLOAD_TOKEN_FILE:/var/run/tianshu/identity/workload-token}"
-          state-directory: "${TIANQUAN_SHOUBING_CONFIG_STATE_DIRECTORY:/var/run/tianshu/state}"
+          state-directory: "${TIANQUAN_SHOUBING_CONFIG_STATE_DIRECTORY:/var/run/tianshu/state/lkg}"
           pod-uid: "${POD_UID}"
           registration-id: "${TIANQUAN_SHOUBING_CONFIG_REGISTRATION_ID}"
           app-id: "${TIANQUAN_SHOUBING_RBAC_APP_ID}"
