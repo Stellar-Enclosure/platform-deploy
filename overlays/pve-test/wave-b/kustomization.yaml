@@ -14,12 +14,18 @@ configMapGenerator:
   files:
   - application.yml=admin-application.yml
   - persistence.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-admin-runtime
   namespace: stellar-system-test
   files:
   - application.yml=admin-application.yml
   - application-publisher.yml
   - persistence.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-migration-config
   namespace: stellar-platform-test
   files:
@@ -34,23 +40,41 @@ configMapGenerator:
   files:
   - mcp-execution-bindings.json
   - mcp-active-catalog.json
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: yuheng-admin-identity-config
   namespace: stellar-platform-test
   files:
   - identity.yml=yuheng-admin-identity.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: model-access-service-identity-config
   namespace: stellar-apps-test
   files:
   - identity.yml=model-access-service-identity.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: mcp-access-service-identity-config
   namespace: stellar-apps-test
   files:
   - identity.yml=mcp-access-service-identity.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-publication-inventory
   namespace: stellar-platform-test
   files:
   - inventory.json=publication-inventory.json
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-publication-inventory
   namespace: stellar-system-test
   files:
   - inventory.json=publication-inventory.json
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
