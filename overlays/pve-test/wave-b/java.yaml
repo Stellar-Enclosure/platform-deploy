@@ -1025,7 +1025,7 @@ spec:
         - name: YUHENG_MCP_REDIS_ENABLED
           value: 'true'
         - name: YUHENG_MCP_REDIS_CLUSTER_NODES
-          value: rediss://redis-test-leader-0.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-1.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-2.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-0.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-1.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-2.redis-test-follower-headless.data-test.svc.cluster.local:6379
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
         - name: YUHENG_MCP_ARTIFACT_ROOT
           value: "/var/lib/egon-yuheng-mcp"
         - name: YUHENG_MCP_BINDINGS_FILE
@@ -1037,7 +1037,7 @@ spec:
         - name: YUHENG_MCP_CATALOG_SHA256
           value: 9077a9d56cc8fca1ad77b527f1e6cde644674d14129ace56f6f63e65fbaed020
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.jianshen.authorization.service-token.enabled":true,"egon.cola.platform.tianquan.jianshen.authorization.service-token.resource-uri":"https://jianshen.test.stellar.k8s.internal.egon.top/api","egon.cola.platform.tianquan.jianshen.authorization.service-token.scopes":"service:authorization:snapshot,service:authorization:policy","egon.cola.platform.tianquan.jianshen.system-code":"yuheng","egon.cola.platform.tianquan.jianshen.runtime.catalog-scopes":[{"catalog-scope-id":"81000004","tenant-id":"119667689788309504","business-code":"xingyuan","application-code":"yuheng","namespace-code":"default","environment":"test"}],"egon.cola.platform.tianquan.jianshen.runtime.artifact-digest":"df141fba31a1d1f44abf5dd5c444ad506838d8fb09209f75a2b254a9106624bc"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.jianshen.authorization.service-token.enabled":true,"egon.cola.platform.tianquan.jianshen.authorization.service-token.resource-uri":"https://jianshen.test.stellar.k8s.internal.egon.top/api","egon.cola.platform.tianquan.jianshen.authorization.service-token.scopes":"service:authorization:snapshot,service:authorization:policy","egon.cola.platform.tianquan.jianshen.system-code":"yuheng","egon.cola.platform.tianquan.jianshen.runtime.catalog-scopes":[{"catalog-scope-id":"81000004","tenant-id":"119667689788309504","business-code":"xingyuan","application-code":"yuheng","namespace-code":"default","environment":"test"}],"egon.cola.platform.tianquan.jianshen.runtime.artifact-digest":"747a1f4cc689766d0b47cb423fdca44517793a13c392198861f7416304048548"}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
@@ -1104,7 +1104,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:49347992806bb8dc070aa4da4834ca4d00d4765822982fb59736d3c15439908a
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
@@ -1249,7 +1249,7 @@ spec:
           sizeLimit: 512Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:49347992806bb8dc070aa4da4834ca4d00d4765822982fb59736d3c15439908a
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc
         command:
         - "/bin/sh"
         - "-ec"
