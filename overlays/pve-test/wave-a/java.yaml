@@ -2131,11 +2131,11 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: 089a5d63a48a40bd072efd402726c2bf1c93d1d367c591576f7a00e61215ea03
+          value: ee49b009e1b0c5e2db96bcf95956d7d778137137e5e8346319ae09356a5f67b2
         resources:
           requests:
             cpu: 200m
-            memory: 800Mi
+            memory: 900Mi
           limits:
             memory: 1Gi
             cpu: '1'
@@ -2188,7 +2188,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:089a5d63a48a40bd072efd402726c2bf1c93d1d367c591576f7a00e61215ea03
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:ee49b009e1b0c5e2db96bcf95956d7d778137137e5e8346319ae09356a5f67b2
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2308,7 +2308,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:089a5d63a48a40bd072efd402726c2bf1c93d1d367c591576f7a00e61215ea03
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:ee49b009e1b0c5e2db96bcf95956d7d778137137e5e8346319ae09356a5f67b2
         command:
         - "/bin/sh"
         - "-ec"
@@ -2594,7 +2594,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: 089a5d63a48a40bd072efd402726c2bf1c93d1d367c591576f7a00e61215ea03
+          value: ee49b009e1b0c5e2db96bcf95956d7d778137137e5e8346319ae09356a5f67b2
         resources:
           requests:
             cpu: 200m
@@ -2651,7 +2651,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:089a5d63a48a40bd072efd402726c2bf1c93d1d367c591576f7a00e61215ea03
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:ee49b009e1b0c5e2db96bcf95956d7d778137137e5e8346319ae09356a5f67b2
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2771,7 +2771,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:089a5d63a48a40bd072efd402726c2bf1c93d1d367c591576f7a00e61215ea03
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:ee49b009e1b0c5e2db96bcf95956d7d778137137e5e8346319ae09356a5f67b2
         command:
         - "/bin/sh"
         - "-ec"
