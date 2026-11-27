@@ -483,6 +483,21 @@ egon.cola.platform:
           renewal-skew: "${TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_RENEWAL_SKEW:30s}"
 egon:
   tianquan-jianshen:
+    permission-catalog:
+      metadata:
+        bindings:
+          "[81000004]":
+            target:
+              catalog-scope-id: '81000004'
+              tenant-id: '119667689788309504'
+              business-code: xingyuan
+              application-code: yuheng
+              namespace-code: default
+              environment: test
+            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/
+            registration-id: jianshen-tenant-a
+            app-id: tianquan-jianshen
+            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api
     logical-catalog:
       enabled: "${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ENABLED:true}"
       origin: "${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ORIGIN:http://tianshu-admin-http.platform-prod.svc.cluster.local:18080}"
