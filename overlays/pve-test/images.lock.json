@@ -172,9 +172,9 @@
       "name": "model-access-service",
       "repo": "yuheng-service",
       "wave": "B",
-      "commit": "159c6bdf4093679da57c536c0f22c9648326470e",
-      "pipelineId": 122,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:00096477b260e3ae2d96e8b24f5cfd957e5b2393ba7bc849a0d70523e9f3df20",
+      "commit": "cf17f867693c8412295f8f58304c24bd20d785e7",
+      "pipelineId": 123,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",

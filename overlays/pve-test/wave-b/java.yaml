@@ -676,7 +676,7 @@ spec:
         resources:
           requests:
             cpu: 220m
-            memory: 640Mi
+            memory: 768Mi
           limits:
             memory: 880Mi
         securityContext:
@@ -695,7 +695,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:00096477b260e3ae2d96e8b24f5cfd957e5b2393ba7bc849a0d70523e9f3df20
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
@@ -817,7 +817,7 @@ spec:
           name: model-access-service-identity-config
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:00096477b260e3ae2d96e8b24f5cfd957e5b2393ba7bc849a0d70523e9f3df20
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259
         command:
         - "/bin/sh"
         - "-ec"
