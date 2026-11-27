@@ -537,7 +537,7 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/identity-config/identity.yml
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/model-persistence/persistence.yml
         - name: SERVER_PORT
           value: '8080'
         - name: YUHENG_LLM_AUTHORITY_PLATFORM_REGISTRATION_ID
@@ -614,6 +614,9 @@ spec:
         - name: tmp
           mountPath: "/tmp"
           readOnly: false
+        - name: persistence
+          mountPath: "/etc/stellar/model-persistence"
+          readOnly: true
         - name: identity
           mountPath: "/var/run/tianquan/identity"
           readOnly: true
@@ -708,6 +711,9 @@ spec:
       - name: hikari
         configMap:
           name: wave-b-hikari
+      - name: persistence
+        configMap:
+          name: wave-b-model-persistence
       - name: identity
         secret:
           secretName: stellar-test-yuheng-llm-identity

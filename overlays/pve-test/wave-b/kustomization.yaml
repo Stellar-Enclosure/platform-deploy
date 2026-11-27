@@ -43,6 +43,13 @@ configMapGenerator:
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
+- name: wave-b-model-persistence
+  namespace: stellar-apps-test
+  files:
+  - persistence.yml=model-persistence.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: yuheng-admin-identity-config
   namespace: stellar-platform-test
   files:
