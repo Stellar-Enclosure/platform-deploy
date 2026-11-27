@@ -28,25 +28,43 @@ configMapGenerator:
   namespace: stellar-platform-test
   files:
   - tianshu-persistence.yaml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: tianshu-runtime-persistence
   namespace: stellar-system-test
   files:
   - tianshu-persistence.yaml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: tianshu-runtime
   namespace: stellar-platform-test
   files:
   - application.yaml=tianshu-runtime.yml
   - tianshu-publication-policy.json
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: tianshu-runtime
   namespace: stellar-system-test
   files:
   - application.yaml=tianshu-runtime.yml
   - tianshu-publication-policy.json
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: shoubing-runtime
   namespace: stellar-permission-test
   files:
   - application.yaml=shoubing-runtime.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: jianshen-runtime
   namespace: stellar-permission-test
   files:
   - application.yaml=jianshen-runtime.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous

@@ -168,8 +168,14 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ADMIN_JWT_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANSHU_ADMIN_JWT_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_ADMIN_JWT_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
         - name: TIANSHU_ARTIFACT_DIGEST
-          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+          value: 1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         resources:
           requests:
             cpu: 100m
@@ -217,7 +223,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -320,7 +326,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         command:
         - "/bin/sh"
         - "-ec"
@@ -523,8 +529,14 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ADMIN_JWT_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANSHU_ADMIN_JWT_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_ADMIN_JWT_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
         - name: TIANSHU_ARTIFACT_DIGEST
-          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+          value: 1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         resources:
           requests:
             cpu: 100m
@@ -572,7 +584,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -675,7 +687,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         command:
         - "/bin/sh"
         - "-ec"
@@ -881,8 +893,14 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ADMIN_JWT_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANSHU_ADMIN_JWT_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_ADMIN_JWT_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
         - name: TIANSHU_ARTIFACT_DIGEST
-          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+          value: 1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         resources:
           requests:
             cpu: 100m
@@ -936,7 +954,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -1053,7 +1071,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         command:
         - "/bin/sh"
         - "-ec"
@@ -1255,8 +1273,14 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ADMIN_JWT_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANSHU_ADMIN_JWT_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_ADMIN_JWT_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
         - name: TIANSHU_ARTIFACT_DIGEST
-          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+          value: 1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         resources:
           requests:
             cpu: 50m
@@ -1310,7 +1334,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         ports:
         - name: management
           containerPort: 9090
@@ -1435,7 +1459,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         command:
         - "/bin/sh"
         - "-ec"
@@ -1637,8 +1661,14 @@ spec:
           value: 3s
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
           value: 5s
+        - name: TIANSHU_ADMIN_JWT_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANSHU_ADMIN_JWT_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_ADMIN_JWT_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
         - name: TIANSHU_ARTIFACT_DIGEST
-          value: 5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+          value: 1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         resources:
           requests:
             cpu: 50m
@@ -1692,7 +1722,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         ports:
         - name: management
           containerPort: 9090
@@ -1817,7 +1847,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:5102bc24971b4674a4649a38be265a5bac860a20b7833a55a2690a84f05146e8
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1165f5de82fe562b43131ed6d75523dfbf2edb9dbefd34d0bdfa7576931bc8ca
         command:
         - "/bin/sh"
         - "-ec"
