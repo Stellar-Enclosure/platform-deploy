@@ -1,0 +1,340 @@
+{
+  "images": [
+    {
+      "name": "portal-web",
+      "repo": "portal",
+      "wave": "A",
+      "commit": "76d0f608c60b88a262473309ebef204cd3fa73ad",
+      "pipelineId": 85,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:45a39e9ded253126a709d584c25d3c4a205f8b5b7322ec95a5016c7d6fd51775",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Medium",
+        "total": 4,
+        "fixable": 4,
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianquan-jianshen-admin",
+      "repo": "tianquan-jianshen-service",
+      "wave": "A",
+      "commit": "9dba619188b8bf0db733f32c0760c905ede91af4",
+      "pipelineId": 87,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:b8eb14d9cf93b75580d72849ff884fbb3e6667cb8cebab29dd9fdb8779d58257",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "High",
+        "total": 41,
+        "fixable": 16,
+        "critical": 0,
+        "high": 3,
+        "medium": 33,
+        "low": 5,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianquan-jianshen-web",
+      "repo": "tianquan-jianshen-web",
+      "wave": "A",
+      "commit": "9d4629df385dd8f3cf3117ac8d1542f469b2a561",
+      "pipelineId": 90,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:ee6649e7a6ca6c4fb0cdf1a648f586174c125573e20c743702b63c0641bd404c",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Medium",
+        "total": 4,
+        "fixable": 4,
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianquan-shoubing-admin",
+      "repo": "tianquan-shoubing-service",
+      "wave": "A",
+      "commit": "4e32c28e5252de65232f06d3b388ef2d63751a24",
+      "pipelineId": 86,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:f41018134dfe6664df17d9aebd3090b34b3cf073d093eab68b75aab889c4770e",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Critical",
+        "total": 43,
+        "fixable": 18,
+        "critical": 1,
+        "high": 4,
+        "medium": 33,
+        "low": 5,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianquan-shoubing-web",
+      "repo": "tianquan-shoubing-web",
+      "wave": "A",
+      "commit": "3cec5dda86945cfb7343dc310cf226d15c10456d",
+      "pipelineId": 89,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:51131157db1f6f1c500a99ed8a2ceb04d118f7d9582e868498e1e24cb6e7f259",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Medium",
+        "total": 4,
+        "fixable": 4,
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianshu-admin",
+      "repo": "tianshu-service",
+      "wave": "A",
+      "commit": "205005860c4a52df9ebbacae063bb0b73cb3d978",
+      "pipelineId": 84,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:86c9182feeaab14eb30e2ccd18f188c4e148e04d5618feb123588daa99b33368",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "High",
+        "total": 41,
+        "fixable": 16,
+        "critical": 0,
+        "high": 3,
+        "medium": 33,
+        "low": 5,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianshu-web",
+      "repo": "tianshu-web",
+      "wave": "A",
+      "commit": "1f2a83f9f11184c1167351efc120b9871a960673",
+      "pipelineId": 88,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:fe46bbfb47c849951b2a257e5d150dc598d2a1ca9150c1daedca3fcc6208b76f",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Medium",
+        "total": 4,
+        "fixable": 4,
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "mcp-access-service",
+      "repo": "yuheng-service",
+      "wave": "B",
+      "commit": "3de75b90a6a234818f40fb270e11d07510fb2003",
+      "pipelineId": 91,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:08950cd8f2c47e19cd1bd5e2b976d6d389d20015361fbf662cc5c4a576287e2b",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "High",
+        "total": 41,
+        "fixable": 16,
+        "critical": 0,
+        "high": 3,
+        "medium": 33,
+        "low": 5,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "model-access-service",
+      "repo": "yuheng-service",
+      "wave": "B",
+      "commit": "3de75b90a6a234818f40fb270e11d07510fb2003",
+      "pipelineId": 91,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:d7ad6619c6b19873721e93828db31cc4998383056b3373470297545103bafdef",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "High",
+        "total": 41,
+        "fixable": 16,
+        "critical": 0,
+        "high": 3,
+        "medium": 33,
+        "low": 5,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "yuheng-admin",
+      "repo": "yuheng-service",
+      "wave": "B",
+      "commit": "3de75b90a6a234818f40fb270e11d07510fb2003",
+      "pipelineId": 91,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:b274e904d4be6e628dabd0ccf6f9e6b4bc6ff9e17d4a6c5ce4be83e2351c4cf5",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "High",
+        "total": 47,
+        "fixable": 22,
+        "critical": 0,
+        "high": 6,
+        "medium": 35,
+        "low": 6,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "yuheng-web",
+      "repo": "yuheng-web",
+      "wave": "B",
+      "commit": "7966c69e1e63e6740bb9b48fd463cbcf15ef07cb",
+      "pipelineId": 92,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:1a575bf46928388df5556ad49a49faa6829cc16872c11527e950df67f176e6ad",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Medium",
+        "total": 4,
+        "fixable": 4,
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianji-agent-server",
+      "repo": "tianji-service",
+      "wave": "C",
+      "commit": "a7f89722b66ee2e04508fe5c2783512666f87351",
+      "pipelineId": 94,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:4b7f0ec3432fcdc2d0098bb5c4185fdcd82261182ab7911c69716d5483b3fbbc",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Critical",
+        "total": 42,
+        "fixable": 18,
+        "critical": 1,
+        "high": 5,
+        "medium": 31,
+        "low": 5,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianji-process-server",
+      "repo": "tianji-service",
+      "wave": "C",
+      "commit": "a7f89722b66ee2e04508fe5c2783512666f87351",
+      "pipelineId": 94,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:a615b10a7ee1b0fd97d4a41152c394b7aca81ba1fb90b6521658aeb74ac64ff3",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "High",
+        "total": 39,
+        "fixable": 15,
+        "critical": 0,
+        "high": 3,
+        "medium": 31,
+        "low": 5,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "tianji-web",
+      "repo": "tianji-web",
+      "wave": "C",
+      "commit": "9cbcf8868c7e8656de07389ce72eed60d902cd05",
+      "pipelineId": 96,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:1340b24fbe4d3670864b13151781a6bc53150a69a044d2f7b9edbf74efc05c3c",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Medium",
+        "total": 4,
+        "fixable": 4,
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "yaoguang-admin",
+      "repo": "yaoguang-service",
+      "wave": "C",
+      "commit": "78c872b6e156bb8c6dd7ce2b42af7ac7fa592aa5",
+      "pipelineId": 93,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:e91de45fe9c06520cb1e42d4b6e52bbc89930c39ad131ad5d3b46fd93ea8e955",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Critical",
+        "total": 49,
+        "fixable": 24,
+        "critical": 1,
+        "high": 6,
+        "medium": 36,
+        "low": 6,
+        "negligible": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "name": "yaoguang-web",
+      "repo": "yaoguang-web",
+      "wave": "C",
+      "commit": "3ba01238b8dba65202b9144d56db0868b1a99b1d",
+      "pipelineId": 95,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:a9d12b38ea670edb0f6ba2d23e02282bddc274b9f1944ab01d2991964ee2cc7a",
+      "trivySummary": {
+        "status": "Success",
+        "scanner": "Trivy",
+        "severity": "Medium",
+        "total": 4,
+        "fixable": 4,
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "negligible": 0,
+        "unknown": 0
+      }
+    }
+  ]
+}
