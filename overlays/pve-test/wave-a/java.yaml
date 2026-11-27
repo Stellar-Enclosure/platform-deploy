@@ -1969,7 +1969,7 @@ spec:
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: "/etc/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
-          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379,rediss://redis-test-follower.data-test.svc.cluster.local:6379
+          value: rediss://redis-test-leader-0.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-1.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-2.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-0.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-1.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-2.redis-test-follower-headless.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_POSTGRES_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shoubing_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANQUAN_SHOUBING_POSTGRES_USER
@@ -2129,7 +2129,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+          value: 6be9cfb7feb5609c897c4f5935e18a057c5d350e571911a0abc9c709d1e40091
         resources:
           requests:
             cpu: 200m
@@ -2186,7 +2186,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:6be9cfb7feb5609c897c4f5935e18a057c5d350e571911a0abc9c709d1e40091
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2306,7 +2306,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:6be9cfb7feb5609c897c4f5935e18a057c5d350e571911a0abc9c709d1e40091
         command:
         - "/bin/sh"
         - "-ec"
@@ -2430,7 +2430,7 @@ spec:
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: "/etc/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
-          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379,rediss://redis-test-follower.data-test.svc.cluster.local:6379
+          value: rediss://redis-test-leader-0.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-1.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-2.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-0.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-1.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-2.redis-test-follower-headless.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_POSTGRES_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shoubing_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANQUAN_SHOUBING_POSTGRES_USER
@@ -2590,7 +2590,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+          value: 6be9cfb7feb5609c897c4f5935e18a057c5d350e571911a0abc9c709d1e40091
         resources:
           requests:
             cpu: 200m
@@ -2647,7 +2647,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:6be9cfb7feb5609c897c4f5935e18a057c5d350e571911a0abc9c709d1e40091
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2767,7 +2767,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:6be9cfb7feb5609c897c4f5935e18a057c5d350e571911a0abc9c709d1e40091
         command:
         - "/bin/sh"
         - "-ec"
