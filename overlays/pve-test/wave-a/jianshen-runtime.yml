@@ -470,7 +470,7 @@ egon.cola.platform:
         catalog-scopes:
         - catalog-scope-id: '81000003'
           tenant-id: '119667689788309504'
-          business-code: permission
+          business-code: xingyuan
           application-code: tianquan-jianshen
           namespace-code: default
           environment: test
