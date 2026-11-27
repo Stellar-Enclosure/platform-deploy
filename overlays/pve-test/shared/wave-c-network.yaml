@@ -48,3 +48,24 @@ spec:
     - ports:
       - port: '443'
         protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-c-web-gateway
+  namespace: stellar-web-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - yaoguang-web
+      - tianji-web
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
