@@ -483,6 +483,50 @@ egon.cola.platform:
           renewal-skew: "${TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_RENEWAL_SKEW:30s}"
 egon:
   tianquan-jianshen:
+    catalog-runtime:
+      bindings:
+      - scope:
+          catalog-scope-id: '81000004'
+          tenant-id: '119667689788309504'
+          business-code: xingyuan
+          application-code: yuheng
+          namespace-code: default
+          environment: test
+        expected-resource: https://yuheng.test.stellar.k8s.internal.egon.top/api
+        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        service-client-id: stellar-test-yuheng-service-tenant-a
+        service-app-id: yuheng
+        source-business-code: xingyuan
+        source-application-code: yuheng
+        source-environment: test
+        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        producer-id: yuheng-admin-java
+        producer-version: '1'
+        artifact-digest: c5381e13fe43101ffda41f3719420057e700cf3a9e323401f51b31b66e43bcc7
+        policy-digest: cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4
+        manifest-digest: 5387bd29ab86051ace357119e6d8348a6e2cf70f1223d66c0cd68df4aa55a236
+        local: false
+      - scope:
+          catalog-scope-id: '81000004'
+          tenant-id: '119667689788309504'
+          business-code: xingyuan
+          application-code: yuheng
+          namespace-code: default
+          environment: test
+        expected-resource: https://yuheng.test.stellar.k8s.internal.egon.top/mcp
+        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        service-client-id: stellar-test-yuheng-mcp-service-tenant-a
+        service-app-id: yuheng-mcp
+        source-business-code: xingyuan
+        source-application-code: yuheng-mcp
+        source-environment: test
+        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        producer-id: yuheng-mcp-java
+        producer-version: '1'
+        artifact-digest: 747a1f4cc689766d0b47cb423fdca44517793a13c392198861f7416304048548
+        policy-digest: 9676ab8710861882ad29355a8185de7753544a991daa8581a231015c0abe2c21
+        manifest-digest: a333c3e567dbd6b414ba75f0f4248bee79ee99d76a801df19e0111f30b8d9478
+        local: false
     permission-catalog:
       metadata:
         bindings:
