@@ -2143,7 +2143,7 @@ spec:
           value: ee49b009e1b0c5e2db96bcf95956d7d778137137e5e8346319ae09356a5f67b2
         resources:
           requests:
-            cpu: 500m
+            cpu: "1"
             memory: 900Mi
           limits:
             memory: 1Gi
