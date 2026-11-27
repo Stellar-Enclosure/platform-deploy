@@ -95,7 +95,7 @@ spec:
               name: tianshu-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}}}'
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
@@ -456,7 +456,7 @@ spec:
               name: tianshu-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}}}'
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
