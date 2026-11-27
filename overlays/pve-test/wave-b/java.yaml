@@ -216,7 +216,7 @@ spec:
         resources:
           requests:
             cpu: 220m
-            memory: 560Mi
+            memory: 864Mi
           limits:
             memory: 880Mi
         securityContext:
