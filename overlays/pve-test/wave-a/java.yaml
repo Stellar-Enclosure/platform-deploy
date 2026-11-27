@@ -1969,7 +1969,7 @@ spec:
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: "/etc/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
-          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379,rediss://redis-test-follower.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_POSTGRES_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shoubing_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANQUAN_SHOUBING_POSTGRES_USER
@@ -2430,7 +2430,7 @@ spec:
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: "/etc/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
-          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379,rediss://redis-test-follower.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_POSTGRES_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shoubing_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANQUAN_SHOUBING_POSTGRES_USER

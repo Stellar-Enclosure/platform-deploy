@@ -271,6 +271,7 @@ egon:
         redisson:
           client-bean-name: redissonClient
           application: tianquan-shoubing-identity-directory
+          key-prefix: "shoubing:access-guard"
       yuheng:
         openapi:
           enabled: "${TIANQUAN_SHOUBING_HTTP_OPENAPI_ENABLED:false}"
