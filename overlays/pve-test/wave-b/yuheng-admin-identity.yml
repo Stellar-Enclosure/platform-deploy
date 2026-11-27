@@ -13,6 +13,9 @@ egon:
             registration-id: yuheng-tenant-a
             tenant-registration-ids:
               "[119667689788309504]": yuheng-tenant-a
+            credential-versions:
+              yuheng-tenant-a: 1
+              yuheng-platform: 1
           transport:
             bindings:
               tenant-a-shoubing-token:

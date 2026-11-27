@@ -96,6 +96,8 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: MYBATIS_PLUS_MAPPER_LOCATIONS
+          value: classpath*:/mybatis/mapper/**/*.xml,classpath*:mapper/outbox/OutboxMessageMapper.xml
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION

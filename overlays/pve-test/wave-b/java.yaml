@@ -107,6 +107,10 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/runtime/persistence.yml
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MYBATIS_PLUS_MAPPER_LOCATIONS
+          value: classpath*:/mybatis/mapper/**/*.xml,classpath*:mapper/outbox/OutboxMessageMapper.xml
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yml
         - name: SERVER_SSL_ENABLED
@@ -534,6 +538,8 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/identity-config/identity.yml
+        - name: SERVER_PORT
+          value: '8080'
         - name: YUHENG_LLM_AUTHORITY_PLATFORM_REGISTRATION_ID
           value: yuheng-llm-platform
         - name: YUHENG_LLM_AUTHORITY_TENANT_A_REGISTRATION_ID
@@ -547,7 +553,7 @@ spec:
         - name: YUHENG_LLM_CACHE_ENABLED
           value: 'false'
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":false,"yuheng.llm.max-request-bytes":2097152,"yuheng.llm.max-frame-bytes":1048576,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
@@ -891,6 +897,8 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/identity-config/identity.yml
+        - name: SERVER_PORT
+          value: '18084'
         - name: YUHENG_MCP_AUTHORITY_PLATFORM_REGISTRATION_ID
           value: yuheng-mcp-platform
         - name: YUHENG_MCP_AUTHORITY_TENANT_A_REGISTRATION_ID
