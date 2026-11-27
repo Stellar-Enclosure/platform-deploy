@@ -231,6 +231,24 @@ egon.cola.platform:
           scopes: "service:authorization:snapshot,service:authorization:policy"
 egon:
   tianquan-shoubing:
+    foreign-user-authority:
+      bindings:
+      - id: pve-test-jianshen-tianji-agent
+        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        tenant-id: 119667689788309504
+        caller-client-id: stellar-test-jianshen-service-tenant-a
+        caller-app-id: tianquan-jianshen
+        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        target-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+        public-client-id: stellar-test-tianji
+      - id: pve-test-jianshen-tianji-process
+        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        tenant-id: 119667689788309504
+        caller-client-id: stellar-test-jianshen-service-tenant-a
+        caller-app-id: tianquan-jianshen
+        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        target-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity
+        public-client-id: stellar-test-tianji
     shared-redis:
       use-seed-tls-identities: true
       endpoints: "${STELLAR_SHOUBING_REDIS_SEEDS}"

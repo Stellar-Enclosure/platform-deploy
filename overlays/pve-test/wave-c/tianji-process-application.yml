@@ -69,7 +69,7 @@ egon:
             allow-local-plaintext: false
           authority:
             base-uri: https://shoubing.test.stellar.k8s.internal.egon.top
-            timeout: PT2S
+            timeout: PT5S
             bindings:
               tenant-a:
                 issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
@@ -80,7 +80,7 @@ egon:
                 scopes:
                 - tianquan-shoubing:security-state:resolve
                 - tianquan-shoubing:audit:append
-                source-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+                source-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity
                 transport-bindings:
                   AUTHORITY_RESOLVE:
                     binding-id: tenant-a-authority-resolve
@@ -96,7 +96,7 @@ egon:
                 scopes:
                 - tianquan-shoubing:security-state:resolve
                 - tianquan-shoubing:audit:append
-                source-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+                source-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity
                 transport-bindings:
                   AUTHORITY_RESOLVE:
                     binding-id: platform-authority-resolve
@@ -126,8 +126,8 @@ egon:
           register-filter: false
           issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
           jwk-set-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
-          resource-server-id: stellar-test-tianji
-          resource-uri: https://tianji.test.stellar.k8s.internal.egon.top/api
+          resource-server-id: stellar-test-tianji-process
+          resource-uri: https://tianji.test.stellar.k8s.internal.egon.top/process-identity
           projection:
             required: true
             jwks-file: "/var/run/stellar/identity/jwks.json"

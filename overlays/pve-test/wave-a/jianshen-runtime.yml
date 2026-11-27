@@ -99,7 +99,7 @@ egon.cola.platform:
           trust-version: "${TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION}"
       authority:
         base-uri: "${TIANQUAN_SHOUBING_AUTHORITY_BASE_URI}"
-        timeout: PT2S
+        timeout: PT5S
         bindings:
           tenant-a:
             issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
@@ -111,6 +111,40 @@ egon.cola.platform:
             scopes:
             - tianquan-shoubing:security-state:resolve
             - tianquan-shoubing:audit:append
+          tenant-a-tianji-agent:
+            issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+            registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}"
+            source-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+            audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+            context: TENANT
+            tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+            scopes:
+            - tianquan-shoubing:security-state:resolve
+            - tianquan-shoubing:audit:append
+            transport-bindings:
+              AUTHORITY_RESOLVE:
+                binding-id: tenant-a-authority-resolve
+                version: 1
+              AUTHORITY_AUDIT:
+                binding-id: tenant-a-authority-audit
+                version: 1
+          tenant-a-tianji-process:
+            issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+            registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}"
+            source-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity
+            audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+            context: TENANT
+            tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+            scopes:
+            - tianquan-shoubing:security-state:resolve
+            - tianquan-shoubing:audit:append
+            transport-bindings:
+              AUTHORITY_RESOLVE:
+                binding-id: tenant-a-authority-resolve
+                version: 1
+              AUTHORITY_AUDIT:
+                binding-id: tenant-a-authority-audit
+                version: 1
           platform:
             issuer: "${TIANQUAN_SHOUBING_PLATFORM_ISSUER}"
             registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_PLATFORM_REGISTRATION_ID}"
@@ -555,7 +589,7 @@ egon:
           environment: test
           namespace-code: default
           tenant-id: '119667689788309504'
-        expected-resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+        expected-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity
         service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         service-client-id: stellar-test-tianji-process-service-tenant-a
         service-app-id: tianji-process
@@ -564,10 +598,10 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: tianji-process-java
-        producer-version: '1'
-        artifact-digest: 1b453405a3b4a5f209dd60a7efe83ee6e0d5e914a5ef0b462c6af0f067ac9722
-        policy-digest: ea2d4f8e22dac248f7662da528368fdc44fb8b07f8716eeb3e003afffb6e175c
-        manifest-digest: f6338cb65599d93cc8e6ef99bf20af70fb75d1654f84ea3cea7b1f40d1bbac86
+        producer-version: '2'
+        artifact-digest: 5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836
+        policy-digest: fe35e5bd06e91a8ca91cda8fa452cc78c90c797bd60bfe698523c5985241bc5d
+        manifest-digest: 15adc2e27b15f4ba41b2fdc8908583c1c725da4d3e3e57d19a4f0838e82a2e0b
         local: false
       - scope:
           application-code: tianji
@@ -585,10 +619,10 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: tianji-agent-java
-        producer-version: '1'
-        artifact-digest: 1134bfb3a8e8f553e1ef16f9f8ca7e29eede7c7a754ec38a0f94f46d39db09be
+        producer-version: '2'
+        artifact-digest: 766f63a0bb78c04ec713bce04c49212ac5531ac0c24c6d0db5b6e976d45853fc
         policy-digest: 5cee428ae9188ff85656c4e4797a9ae3afe97798e2502654bbb4a774f0cf92a2
-        manifest-digest: b8284c9837e0661a3b918b6e5a3da9b5f590f8fc70945ffb218bf74a5ed9c102
+        manifest-digest: 2154e9a75718546cc8727f5c07412b61113b4eb2cad68b65ccd9106d8f6a3d81
         local: false
     permission-catalog:
       metadata:

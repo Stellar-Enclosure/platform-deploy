@@ -187,7 +187,7 @@ spec:
                 operator: Exists
       containers:
       - name: migration
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         args:
         - migrate-only
         env:
@@ -238,7 +238,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: agent-migration
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:f74576c80fc3a58a64c18061de55dc113f26fa0a54d0ec329036a44dfc2d60c4
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
         args:
         - migrate-only
         env:

@@ -1009,7 +1009,7 @@ spec:
               name: tianji-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: 1134bfb3a8e8f553e1ef16f9f8ca7e29eede7c7a754ec38a0f94f46d39db09be
+          value: 766f63a0bb78c04ec713bce04c49212ac5531ac0c24c6d0db5b6e976d45853fc
         - name: STELLAR_FLOWABLE_ASYNC_ENABLED
           value: 'false'
         resources:
@@ -1035,7 +1035,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:f74576c80fc3a58a64c18061de55dc113f26fa0a54d0ec329036a44dfc2d60c4
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
         startupProbe:
           httpGet:
             port: 9090
@@ -1153,7 +1153,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:f74576c80fc3a58a64c18061de55dc113f26fa0a54d0ec329036a44dfc2d60c4
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
         command:
         - "/bin/sh"
         - "-ec"
@@ -1285,7 +1285,7 @@ spec:
               name: tianji-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: 1b453405a3b4a5f209dd60a7efe83ee6e0d5e914a5ef0b462c6af0f067ac9722
+          value: 5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836
         - name: STELLAR_FLOWABLE_ASYNC_ENABLED
           value: 'false'
         resources:
@@ -1311,7 +1311,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         startupProbe:
           httpGet:
             port: 9090
@@ -1429,7 +1429,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         command:
         - "/bin/sh"
         - "-ec"
@@ -1561,7 +1561,7 @@ spec:
               name: tianji-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: 1b453405a3b4a5f209dd60a7efe83ee6e0d5e914a5ef0b462c6af0f067ac9722
+          value: 5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836
         - name: STELLAR_FLOWABLE_ASYNC_ENABLED
           value: 'true'
         resources:
@@ -1587,7 +1587,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         startupProbe:
           httpGet:
             port: 9090
@@ -1705,7 +1705,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:63f2abe47c66cfcd44f9e098e91c9a3488c2b8571734c2924243ebb0b6b22c86
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         command:
         - "/bin/sh"
         - "-ec"
