@@ -7,6 +7,7 @@ resources:
 - web.yaml
 - java.yaml
 - java-runtime-infra.yaml
+- java-ha.yaml
 configMapGenerator:
 - name: tianshu-migration-config
   namespace: stellar-platform-test
@@ -31,3 +32,13 @@ configMapGenerator:
   namespace: stellar-system-test
   files:
   - tianshu-persistence.yaml
+- name: tianshu-runtime
+  namespace: stellar-platform-test
+  files:
+  - application.yaml=tianshu-runtime.yml
+  - tianshu-publication-policy.json
+- name: tianshu-runtime
+  namespace: stellar-system-test
+  files:
+  - application.yaml=tianshu-runtime.yml
+  - tianshu-publication-policy.json

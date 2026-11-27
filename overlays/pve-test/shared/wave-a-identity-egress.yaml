@@ -1,0 +1,55 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-a-identity-gateway
+  namespace: stellar-platform-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: tianshu-admin
+  egress:
+  - toCIDR:
+    - 172.22.92.202/32
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-a-identity-gateway
+  namespace: stellar-system-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: tianshu-config
+  egress:
+  - toCIDR:
+    - 172.22.92.202/32
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-a-identity-gateway
+  namespace: stellar-permission-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - tianquan-shoubing
+      - tianquan-jianshen
+  egress:
+  - toCIDR:
+    - 172.22.92.202/32
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
