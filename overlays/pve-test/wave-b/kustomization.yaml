@@ -7,6 +7,7 @@ resources:
 - services.yaml
 - web.yaml
 - hikari.yaml
+- admin-backend-tls.yaml
 - publisher.yaml
 configMapGenerator:
 - name: wave-b-admin-runtime
@@ -47,6 +48,20 @@ configMapGenerator:
   namespace: stellar-apps-test
   files:
   - persistence.yml=model-persistence.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
+- name: wave-b-mcp-persistence
+  namespace: stellar-apps-test
+  files:
+  - persistence.yml=mcp-persistence.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
+- name: yuheng-admin-edge-config
+  namespace: stellar-platform-test
+  files:
+  - default.conf=admin-edge-nginx.conf
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous

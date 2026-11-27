@@ -10,10 +10,10 @@ spec:
     app.kubernetes.io/name: yuheng-admin
     release: stable
   ports:
-  - name: http
+  - name: https
     port: 8080
     targetPort: 8080
-    appProtocol: http
+    appProtocol: https
 ---
 apiVersion: v1
 kind: Service

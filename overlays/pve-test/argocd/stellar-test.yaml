@@ -34,6 +34,8 @@ spec:
   - group: cilium.io
     kind: CiliumNetworkPolicy
   - group: gateway.networking.k8s.io
+    kind: BackendTLSPolicy
+  - group: gateway.networking.k8s.io
     kind: GRPCRoute
   - group: gateway.networking.k8s.io
     kind: HTTPRoute

@@ -37,8 +37,8 @@ spec:
       containers:
       - name: application
         ports:
-        - name: http
-          containerPort: 8080
+        - name: https-local
+          containerPort: 8443
           protocol: TCP
         - name: management
           containerPort: 9090
@@ -108,15 +108,15 @@ spec:
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/runtime/persistence.yml
         - name: SERVER_PORT
-          value: '8080'
+          value: '8443'
         - name: MYBATIS_PLUS_MAPPER_LOCATIONS
           value: classpath*:/mybatis/mapper/**/*.xml,classpath*:mapper/outbox/OutboxMessageMapper.xml
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yml
         - name: SERVER_SSL_ENABLED
-          value: 'false'
+          value: 'true'
         - name: YUHENG_ADMIN_TRANSPORT_SECURITY_MODE
-          value: DEVELOPMENT_PLAINTEXT
+          value: MTLS
         - name: YUHENG_ADMIN_CACHE_REDIS_ADDRESS
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_TENANT_A_ISSUER
@@ -149,6 +149,14 @@ spec:
           value: https://jianshen.test.stellar.k8s.internal.egon.top/api
         - name: YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_SCOPES
           value: service:authorization:snapshot,service:authorization:policy
+        - name: SERVER_ADDRESS
+          value: 127.0.0.1
+        - name: SERVER_SSL_CLIENT_AUTH
+          value: need
+        - name: SERVER_SSL_BUNDLE
+          value: yuheng-admin-backend
+        - name: MANAGEMENT_SERVER_ADDRESS
+          value: 0.0.0.0
         - name: YUHENG_ADMIN_CILIUM_ROUTE_NAMESPACE
           value: stellar-web-test
         - name: YUHENG_ADMIN_CILIUM_ALLOW_EMPTY_BOOTSTRAP_INVENTORY
@@ -170,7 +178,7 @@ spec:
         - name: SPRING_RABBITMQ_SSL_VERIFY_HOSTNAME
           value: 'true'
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.jianshen.system-code":"yuheng","egon.cola.platform.tianquan.jianshen.runtime.catalog-scopes":[{"catalog-scope-id":"81000004","tenant-id":"119667689788309504","business-code":"xingyuan","application-code":"yuheng","namespace-code":"default","environment":"test"}],"egon.cola.platform.tianquan.jianshen.runtime.artifact-digest":"c5381e13fe43101ffda41f3719420057e700cf3a9e323401f51b31b66e43bcc7"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"spring.ssl.bundle.pem.yuheng-admin-backend.keystore.certificate":"file:/etc/stellar/admin-server-tls/tls.crt","spring.ssl.bundle.pem.yuheng-admin-backend.keystore.private-key":"file:/etc/stellar/admin-server-tls/tls.key","spring.ssl.bundle.pem.yuheng-admin-backend.truststore.certificate":"file:/etc/stellar/admin-client-trust/tls.crt","egon.cola.platform.tianquan.jianshen.system-code":"yuheng","egon.cola.platform.tianquan.jianshen.runtime.catalog-scopes":[{"catalog-scope-id":"81000004","tenant-id":"119667689788309504","business-code":"xingyuan","application-code":"yuheng","namespace-code":"default","environment":"test"}],"egon.cola.platform.tianquan.jianshen.runtime.artifact-digest":"c5381e13fe43101ffda41f3719420057e700cf3a9e323401f51b31b66e43bcc7"}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
@@ -253,6 +261,12 @@ spec:
         - name: runtime
           mountPath: "/etc/stellar/runtime"
           readOnly: true
+        - name: admin-server-tls
+          mountPath: "/etc/stellar/admin-server-tls"
+          readOnly: true
+        - name: admin-client-trust
+          mountPath: "/etc/stellar/admin-client-trust"
+          readOnly: true
         - name: publication
           mountPath: "/etc/stellar/publication"
           readOnly: true
@@ -284,6 +298,62 @@ spec:
           periodSeconds: 10
           timeoutSeconds: 3
           failureThreshold: 3
+      - name: https-edge
+        image: harbor.k8s.internal.egon.top/stage11-platform/nginx-unprivileged@sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7
+        command:
+        - nginx
+        - "-g"
+        - daemon off;
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+          runAsUser: 101
+          runAsGroup: 101
+        ports:
+        - name: https
+          containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: https
+          timeoutSeconds: 2
+          periodSeconds: 5
+          failureThreshold: 3
+        livenessProbe:
+          tcpSocket:
+            port: https
+          timeoutSeconds: 2
+          periodSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: edge-config
+          mountPath: "/etc/nginx/conf.d/default.conf"
+          readOnly: true
+          subPath: default.conf
+        - name: edge-tls
+          mountPath: "/etc/stellar/edge-tls"
+          readOnly: true
+        - name: proxy-client-tls
+          mountPath: "/etc/stellar/proxy-client-tls"
+          readOnly: true
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: edge-tmp
+          mountPath: "/tmp"
+          readOnly: false
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -356,6 +426,31 @@ spec:
       - name: runtime
         configMap:
           name: wave-b-admin-runtime
+      - name: admin-server-tls
+        secret:
+          secretName: stellar-yuheng-admin-server-tls
+          defaultMode: 288
+      - name: admin-client-trust
+        secret:
+          secretName: stellar-yuheng-admin-proxy-client-tls
+          defaultMode: 288
+          items:
+          - key: tls.crt
+            path: tls.crt
+      - name: edge-tls
+        secret:
+          secretName: stellar-yuheng-admin-edge-tls
+          defaultMode: 288
+      - name: proxy-client-tls
+        secret:
+          secretName: stellar-yuheng-admin-proxy-client-tls
+          defaultMode: 288
+      - name: edge-config
+        configMap:
+          name: yuheng-admin-edge-config
+      - name: edge-tmp
+        emptyDir:
+          sizeLimit: 16Mi
       - name: publication
         configMap:
           name: wave-b-publication-inventory
@@ -902,7 +997,7 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/identity-config/identity.yml
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/mcp-persistence/persistence.yml
         - name: SERVER_PORT
           value: '18084'
         - name: YUHENG_MCP_AUTHORITY_PLATFORM_REGISTRATION_ID
@@ -1032,6 +1127,9 @@ spec:
         - name: identity-config
           mountPath: "/etc/stellar/identity-config"
           readOnly: true
+        - name: persistence
+          mountPath: "/etc/stellar/mcp-persistence"
+          readOnly: true
         - name: mcp-publication
           mountPath: "/etc/stellar/mcp/mcp-execution-bindings.json"
           readOnly: true
@@ -1140,6 +1238,9 @@ spec:
       - name: identity-config
         configMap:
           name: mcp-access-service-identity-config
+      - name: persistence
+        configMap:
+          name: wave-b-mcp-persistence
       - name: mcp-publication
         configMap:
           name: wave-b-mcp-publication
