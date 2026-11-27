@@ -98,6 +98,10 @@ spec:
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/persistence/tianshu-persistence.yaml
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_NODE_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
         - name: STELLAR_CACHE_REDIS_USER
           valueFrom:
             secretKeyRef:
@@ -447,6 +451,10 @@ spec:
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/persistence/tianshu-persistence.yaml
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_NODE_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
         - name: STELLAR_CACHE_REDIS_USER
           valueFrom:
             secretKeyRef:
@@ -799,6 +807,10 @@ spec:
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/persistence/tianshu-persistence.yaml
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_NODE_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
         - name: STELLAR_CACHE_REDIS_USER
           valueFrom:
             secretKeyRef:
@@ -1165,6 +1177,10 @@ spec:
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/persistence/tianshu-persistence.yaml
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_NODE_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
         - name: STELLAR_CACHE_REDIS_USER
           valueFrom:
             secretKeyRef:
@@ -1532,6 +1548,10 @@ spec:
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/persistence/tianshu-persistence.yaml
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_NODE_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
         - name: STELLAR_CACHE_REDIS_USER
           valueFrom:
             secretKeyRef:
@@ -1902,10 +1922,152 @@ spec:
               key: password
         - name: SPRING_APPLICATION_JSON
           value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"shoubing"}'
-        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/runtime/application.yaml
         - name: STELLAR_TIANQUAN_SHOUBING_DDL_MIGRATE_ON_STARTUP
           value: 'false'
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yaml
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: SPRING_DATA_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_SHOUBING_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: STELLAR_SHARED_ID_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: STELLAR_SHARED_ID_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_TENANT_A_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_TENANT_A_JWKS_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_TENANT_A_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_TENANT_A_REALM_KEY
+          value: tenant:119667689788309504
+        - name: TIANQUAN_SHOUBING_TENANT_A_TRUST_VERSION
+          value: '0'
+        - name: TIANQUAN_SHOUBING_PLATFORM_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+        - name: TIANQUAN_SHOUBING_PLATFORM_JWKS_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION
+          value: '0'
+        - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_RESOURCE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_CONFIG_SERVICE_ORIGIN
+          value: http://tianshu-config.stellar-system-test.svc.cluster.local
+        - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
+          value: https://jianshen.test.stellar.k8s.internal.egon.top
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_EXECUTION_TIMEOUT
+          value: 3s
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
+          value: 5s
+        - name: CLUSTER_ID
+          value: pveprod
+        - name: WORKLOAD_UID
+          value: 990aac93-61fb-482d-86d1-4f7d263b0eec
+        - name: STELLAR_SHARED_ID_DOMAIN
+          value: shoubing
+        - name: TIANSHU_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_BASELINE_VALID_UNTIL
+          value: '2026-11-28T05:47:30Z'
+        - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_ID
+          value: pve-test-tianquan-shoubing
+        - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_REVISION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_CONFIG_IDENTITY_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_CONFIG_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_CONFIG_REGISTRATION_ID
+          value: shoubing-tenant-a
+        - name: TIANQUAN_SHOUBING_CONFIG_RESOURCE_URI
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_CONFIG_TOKEN_BINDING_VERSION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_CONFIG_TOKEN_PATH
+          value: "/tenants/119667689788309504/oauth2/token"
+        - name: TIANQUAN_SHOUBING_RBAC_APP_ID
+          value: tianquan-shoubing
+        - name: TIANQUAN_SHOUBING_RBAC_REGISTRATION_ID
+          value: shoubing-tenant-a
+        - name: TIANQUAN_SHOUBING_RBAC_RESOURCE_URI
+          value: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_RBAC_TOKEN_BINDING_VERSION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_RBAC_TOKEN_PATH
+          value: "/tenants/119667689788309504/oauth2/token"
+        - name: TIANQUAN_SHOUBING_TOKEN_SERVICE
+          value: tianquan-shoubing-token
+        - name: TIANQUAN_SHOUBING_TOKEN_SERVICE_NAMESPACE
+          value: stellar-permission-test
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_ID
+          value: stellar-test-v1
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_FILE
+          value: "/etc/stellar/identity/kek"
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_PUBLIC_ORIGIN
+          value: https://shoubing.test.stellar.k8s.internal.egon.top
+        - name: EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID
+          value: '1'
+        - name: EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID
+          value: '1001'
+        - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
+          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_SHOUBING_CATALOG_NAMESPACE
+          value: default
+        - name: TIANQUAN_SHOUBING_CATALOG_SCOPE_ID
+          value: '81000002'
+        - name: TIANQUAN_SHOUBING_CATALOG_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
+          value: sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+        - name: TIANQUAN_SHOUBING_RESOURCE_SERVER_ID
+          value: stellar-test-shoubing
+        - name: TIANQUAN_SHOUBING_MEMBERSHIP_PHYSICAL_CAPACITY
+          value: '100'
+        - name: TIANQUAN_SHOUBING_MEMBERSHIP_QUOTA_CAPACITY
+          value: '50'
+        - name: TIANQUAN_SHOUBING_PROFILES_PHYSICAL_CAPACITY
+          value: '100'
+        - name: TIANQUAN_SHOUBING_PROFILES_QUOTA_CAPACITY
+          value: '50'
+        - name: TIANQUAN_SHOUBING_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: SPRING_DATA_REDIS_SSL_ENABLED
+          value: 'true'
+        - name: SPRING_DATA_REDIS_CLUSTER_NODES
+          value: redis-test-leader.data-test.svc.cluster.local:6379
         resources:
           requests:
             cpu: 100m
@@ -1947,6 +2109,21 @@ spec:
         - name: tianshu-baseline
           mountPath: "/var/run/tianshu/config"
           readOnly: true
+        - name: identity
+          mountPath: "/var/run/tianquan/identity"
+          readOnly: true
+        - name: tianshu-workload-token
+          mountPath: "/var/run/tianshu/identity"
+          readOnly: true
+        - name: tianshu-state
+          mountPath: "/var/run/tianshu/state"
+          readOnly: false
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk-trust"
+          readOnly: true
+        - name: identity-kek
+          mountPath: "/etc/stellar/identity"
+          readOnly: true
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
         startupProbe:
           httpGet:
@@ -1969,6 +2146,13 @@ spec:
           periodSeconds: 10
           timeoutSeconds: 3
           failureThreshold: 3
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - exec java -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStoreType=PKCS12
+          "-Djavax.net.ssl.trustStorePassword=$(cat /etc/stellar/jdk-trust/store-pass)"
+          -jar /app/app.jar "$@"
+        - stellar-java
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -2027,13 +2211,73 @@ spec:
           sizeLimit: 128Mi
       - name: runtime
         configMap:
-          name: tianquan-shoubing-stable-runtime
+          name: shoubing-runtime
       - name: hikari
         configMap:
           name: wave-a-hikari
       - name: tianshu-baseline
         configMap:
           name: tianshu-baseline-awaiting-publication
+      - name: identity
+        secret:
+          secretName: stellar-test-shoubing-identity
+      - name: tianshu-workload-token
+        projected:
+          sources:
+          - serviceAccountToken:
+              audience: tianshu-config
+              expirationSeconds: 3600
+              path: workload-token
+      - name: tianshu-state
+        emptyDir:
+          sizeLimit: 96Mi
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: identity-kek
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
+      - name: projected-kek
+        secret:
+          secretName: stellar-test-shoubing-kek
+      initContainers:
+      - name: prepare-runtime-inputs
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+        command:
+        - "/bin/sh"
+        - "-ec"
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+          install -m0600 /kek-input/key /kek-output/kek
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/output"
+        - name: projected-kek
+          mountPath: "/kek-input"
+          readOnly: true
+        - name: identity-kek
+          mountPath: "/kek-output"
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -2139,10 +2383,152 @@ spec:
               key: password
         - name: SPRING_APPLICATION_JSON
           value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"shoubing"}'
-        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/runtime/application.yaml
         - name: STELLAR_TIANQUAN_SHOUBING_DDL_MIGRATE_ON_STARTUP
           value: 'false'
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yaml
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: SPRING_DATA_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_SHOUBING_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: STELLAR_SHARED_ID_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: STELLAR_SHARED_ID_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_TENANT_A_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_TENANT_A_JWKS_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_TENANT_A_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_TENANT_A_REALM_KEY
+          value: tenant:119667689788309504
+        - name: TIANQUAN_SHOUBING_TENANT_A_TRUST_VERSION
+          value: '0'
+        - name: TIANQUAN_SHOUBING_PLATFORM_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+        - name: TIANQUAN_SHOUBING_PLATFORM_JWKS_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION
+          value: '0'
+        - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_RESOURCE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_CONFIG_SERVICE_ORIGIN
+          value: http://tianshu-config.stellar-system-test.svc.cluster.local
+        - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
+          value: https://jianshen.test.stellar.k8s.internal.egon.top
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_EXECUTION_TIMEOUT
+          value: 3s
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
+          value: 5s
+        - name: CLUSTER_ID
+          value: pveprod
+        - name: WORKLOAD_UID
+          value: 990aac93-61fb-482d-86d1-4f7d263b0eec
+        - name: STELLAR_SHARED_ID_DOMAIN
+          value: shoubing
+        - name: TIANSHU_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_BASELINE_VALID_UNTIL
+          value: '2026-11-28T05:47:30Z'
+        - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_ID
+          value: pve-test-tianquan-shoubing
+        - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_REVISION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_CONFIG_IDENTITY_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_CONFIG_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_CONFIG_REGISTRATION_ID
+          value: shoubing-tenant-a
+        - name: TIANQUAN_SHOUBING_CONFIG_RESOURCE_URI
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_CONFIG_TOKEN_BINDING_VERSION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_CONFIG_TOKEN_PATH
+          value: "/tenants/119667689788309504/oauth2/token"
+        - name: TIANQUAN_SHOUBING_RBAC_APP_ID
+          value: tianquan-shoubing
+        - name: TIANQUAN_SHOUBING_RBAC_REGISTRATION_ID
+          value: shoubing-tenant-a
+        - name: TIANQUAN_SHOUBING_RBAC_RESOURCE_URI
+          value: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_RBAC_TOKEN_BINDING_VERSION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_RBAC_TOKEN_PATH
+          value: "/tenants/119667689788309504/oauth2/token"
+        - name: TIANQUAN_SHOUBING_TOKEN_SERVICE
+          value: tianquan-shoubing-token
+        - name: TIANQUAN_SHOUBING_TOKEN_SERVICE_NAMESPACE
+          value: stellar-permission-test
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_ID
+          value: stellar-test-v1
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_FILE
+          value: "/etc/stellar/identity/kek"
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_PUBLIC_ORIGIN
+          value: https://shoubing.test.stellar.k8s.internal.egon.top
+        - name: EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID
+          value: '1'
+        - name: EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID
+          value: '1001'
+        - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
+          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_SHOUBING_CATALOG_NAMESPACE
+          value: default
+        - name: TIANQUAN_SHOUBING_CATALOG_SCOPE_ID
+          value: '81000002'
+        - name: TIANQUAN_SHOUBING_CATALOG_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
+          value: sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+        - name: TIANQUAN_SHOUBING_RESOURCE_SERVER_ID
+          value: stellar-test-shoubing
+        - name: TIANQUAN_SHOUBING_MEMBERSHIP_PHYSICAL_CAPACITY
+          value: '100'
+        - name: TIANQUAN_SHOUBING_MEMBERSHIP_QUOTA_CAPACITY
+          value: '50'
+        - name: TIANQUAN_SHOUBING_PROFILES_PHYSICAL_CAPACITY
+          value: '100'
+        - name: TIANQUAN_SHOUBING_PROFILES_QUOTA_CAPACITY
+          value: '50'
+        - name: TIANQUAN_SHOUBING_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: SPRING_DATA_REDIS_SSL_ENABLED
+          value: 'true'
+        - name: SPRING_DATA_REDIS_CLUSTER_NODES
+          value: redis-test-leader.data-test.svc.cluster.local:6379
         resources:
           requests:
             cpu: 100m
@@ -2184,6 +2570,21 @@ spec:
         - name: tianshu-baseline
           mountPath: "/var/run/tianshu/config"
           readOnly: true
+        - name: identity
+          mountPath: "/var/run/tianquan/identity"
+          readOnly: true
+        - name: tianshu-workload-token
+          mountPath: "/var/run/tianshu/identity"
+          readOnly: true
+        - name: tianshu-state
+          mountPath: "/var/run/tianshu/state"
+          readOnly: false
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk-trust"
+          readOnly: true
+        - name: identity-kek
+          mountPath: "/etc/stellar/identity"
+          readOnly: true
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
         startupProbe:
           httpGet:
@@ -2206,6 +2607,13 @@ spec:
           periodSeconds: 10
           timeoutSeconds: 3
           failureThreshold: 3
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - exec java -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStoreType=PKCS12
+          "-Djavax.net.ssl.trustStorePassword=$(cat /etc/stellar/jdk-trust/store-pass)"
+          -jar /app/app.jar "$@"
+        - stellar-java
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -2264,13 +2672,73 @@ spec:
           sizeLimit: 128Mi
       - name: runtime
         configMap:
-          name: tianquan-shoubing-canary-runtime
+          name: shoubing-runtime
       - name: hikari
         configMap:
           name: wave-a-hikari
       - name: tianshu-baseline
         configMap:
           name: tianshu-baseline-awaiting-publication
+      - name: identity
+        secret:
+          secretName: stellar-test-shoubing-identity
+      - name: tianshu-workload-token
+        projected:
+          sources:
+          - serviceAccountToken:
+              audience: tianshu-config
+              expirationSeconds: 3600
+              path: workload-token
+      - name: tianshu-state
+        emptyDir:
+          sizeLimit: 96Mi
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: identity-kek
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
+      - name: projected-kek
+        secret:
+          secretName: stellar-test-shoubing-kek
+      initContainers:
+      - name: prepare-runtime-inputs
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:d248f60f49486f5ae396071adb4e7a654883a17b8b0bb2f20bdc5d765b3814f1
+        command:
+        - "/bin/sh"
+        - "-ec"
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+          install -m0600 /kek-input/key /kek-output/kek
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/output"
+        - name: projected-kek
+          mountPath: "/kek-input"
+          readOnly: true
+        - name: identity-kek
+          mountPath: "/kek-output"
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -2374,9 +2842,101 @@ spec:
               key: password
         - name: SPRING_APPLICATION_JSON
           value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"jianshen"}'
-        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/runtime/application.yaml
         - name: STELLAR_TIANQUAN_JIANSHEN_FLYWAY_MIGRATE_ON_STARTUP
+          value: 'false'
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yaml
+        - name: KUBERNETES_POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_TENANT_A_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_TENANT_A_JWKS_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_TENANT_A_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_TENANT_A_REALM_KEY
+          value: tenant:119667689788309504
+        - name: TIANQUAN_SHOUBING_TENANT_A_TRUST_VERSION
+          value: '0'
+        - name: TIANQUAN_SHOUBING_PLATFORM_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+        - name: TIANQUAN_SHOUBING_PLATFORM_JWKS_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION
+          value: '0'
+        - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_RESOURCE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_CONFIG_SERVICE_ORIGIN
+          value: http://tianshu-config.stellar-system-test.svc.cluster.local
+        - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
+          value: https://jianshen.test.stellar.k8s.internal.egon.top
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_EXECUTION_TIMEOUT
+          value: 3s
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
+          value: 5s
+        - name: KUBERNETES_CLUSTER_ID
+          value: pveprod
+        - name: KUBERNETES_CONTAINER_NAME
+          value: application
+        - name: KUBERNETES_WORKLOAD_UID
+          value: b9481d8b-e8c5-4c68-b39d-7e43d31b9bd0
+        - name: TIANSHU_CONFIG_BINDING_ID
+          value: pve-test-tianquan-jianshen
+        - name: TIANSHU_CONFIG_BINDING_REVISION
+          value: '1'
+        - name: TIANSHU_CONFIG_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANSHU_CONFIG_IDENTITY_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANSHU_CONFIG_EXPECTED_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANSHU_CONFIG_CANONICAL_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_CONFIG_REGISTRATION_ID
+          value: jianshen-tenant-a
+        - name: TIANQUAN_JIANSHEN_IDENTITY_PLATFORM_REGISTRATION_ID
+          value: jianshen-platform
+        - name: TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID
+          value: jianshen-tenant-a
+        - name: TIANQUAN_JIANSHEN_SERVICE_APP_ID
+          value: tianquan-jianshen
+        - name: TIANQUAN_JIANSHEN_SERVICE_REGISTRATION_ID
+          value: jianshen-tenant-a
+        - name: TIANQUAN_JIANSHEN_RESOURCE_SERVER_ID
+          value: stellar-test-jianshen
+        - name: TIANQUAN_JIANSHEN_RESOURCE_URI
+          value: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_JIANSHEN_ADVERTISED_HOST
+          value: tianquan-jianshen.stellar-permission-test.svc.cluster.local
+        - name: TIANQUAN_JIANSHEN_DECLARED_HOSTS
+          value: jianshen.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_JIANSHEN_ARTIFACT_VERSION
+          value: 0.0.1
+        - name: TIANQUAN_JIANSHEN_BUILD_ID
+          value: 95f8ec2c71bc4e52e9b6e6178bd649dc491c2d94
+        - name: TIANQUAN_JIANSHEN_COMPONENT_KEYS
+          value: tianquan-jianshen-page
+        - name: TIANQUAN_SHOUBING_RPC_SERVICE_NAMESPACE
+          value: stellar-permission-test
+        - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ORIGIN
+          value: http://tianshu-admin-http.stellar-platform-test.svc.cluster.local:18080
+        - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_RESOURCE_URI
+          value: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_SCOPES
+          value: service:authorization:snapshot,service:authorization:policy
+        - name: TIANQUAN_JIANSHEN_YUHENG_REPORTING_ENABLED
           value: 'false'
         resources:
           requests:
@@ -2419,6 +2979,18 @@ spec:
         - name: tianshu-baseline
           mountPath: "/var/run/tianshu/config"
           readOnly: true
+        - name: identity
+          mountPath: "/var/run/tianquan/identity"
+          readOnly: true
+        - name: tianshu-workload-token
+          mountPath: "/var/run/tianshu/identity"
+          readOnly: true
+        - name: tianshu-state
+          mountPath: "/var/run/tianshu/state"
+          readOnly: false
+        - name: jdk-trust
+          mountPath: "/etc/stellar/jdk-trust"
+          readOnly: true
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9ef8388ce1dff68fa47933ce97244553c56d5efe1e31d4e8ff8758a70993814a
         startupProbe:
           httpGet:
@@ -2441,6 +3013,13 @@ spec:
           periodSeconds: 10
           timeoutSeconds: 3
           failureThreshold: 3
+        command:
+        - "/bin/sh"
+        - "-ec"
+        - exec java -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStoreType=PKCS12
+          "-Djavax.net.ssl.trustStorePassword=$(cat /etc/stellar/jdk-trust/store-pass)"
+          -jar /app/app.jar "$@"
+        - stellar-java
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -2499,13 +3078,60 @@ spec:
           sizeLimit: 128Mi
       - name: runtime
         configMap:
-          name: tianquan-jianshen-runtime
+          name: jianshen-runtime
       - name: hikari
         configMap:
           name: wave-a-hikari
       - name: tianshu-baseline
         configMap:
           name: tianshu-baseline-awaiting-publication
+      - name: identity
+        secret:
+          secretName: stellar-test-jianshen-identity
+      - name: tianshu-workload-token
+        projected:
+          sources:
+          - serviceAccountToken:
+              audience: tianshu-config
+              expirationSeconds: 3600
+              path: workload-token
+      - name: tianshu-state
+        emptyDir:
+          sizeLimit: 96Mi
+      - name: jdk-trust
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      initContainers:
+      - name: prepare-runtime-inputs
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9ef8388ce1dff68fa47933ce97244553c56d5efe1e31d4e8ff8758a70993814a
+        command:
+        - "/bin/sh"
+        - "-ec"
+        args:
+        - |-
+          umask 077
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: jdk-trust
+          mountPath: "/output"
   strategy:
     type: RollingUpdate
     rollingUpdate:

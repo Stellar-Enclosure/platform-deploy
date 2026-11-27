@@ -42,3 +42,11 @@ configMapGenerator:
   files:
   - application.yaml=tianshu-runtime.yml
   - tianshu-publication-policy.json
+- name: shoubing-runtime
+  namespace: stellar-permission-test
+  files:
+  - application.yaml=shoubing-runtime.yml
+- name: jianshen-runtime
+  namespace: stellar-permission-test
+  files:
+  - application.yaml=jianshen-runtime.yml

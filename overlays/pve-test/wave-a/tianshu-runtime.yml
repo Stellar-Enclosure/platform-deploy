@@ -128,6 +128,14 @@ egon:
             required: true
             jwks-file: "/var/run/tianquan/identity/jwks.json"
             service-credentials-file: "/var/run/tianquan/identity/service-credentials.json"
+          service-client:
+            app-id: tianshu
+            registration-id: tianshu-tenant-a
+            tenant-registration-ids:
+              "[119667689788309504]": tianshu-tenant-a
+            credential-versions:
+              tianshu-tenant-a: 1
+              tianshu-platform: 1
         jianshen:
           user-scope-policy:
             enabled: true
