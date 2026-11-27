@@ -2111,14 +2111,12 @@ spec:
           value: "/etc/stellar/identity/kek"
         - name: EGON_TIANQUAN_SHOUBING_OAUTH_PUBLIC_ORIGIN
           value: https://shoubing.test.stellar.k8s.internal.egon.top
-        - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
-          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top,https://yuheng.test.stellar.k8s.internal.egon.top
         - name: EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID
           value: '1'
         - name: EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID
           value: '1001'
         - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
-          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top
+          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top,https://yuheng.test.stellar.k8s.internal.egon.top
         - name: TIANQUAN_SHOUBING_CATALOG_NAMESPACE
           value: default
         - name: TIANQUAN_SHOUBING_CATALOG_SCOPE_ID
@@ -2576,14 +2574,12 @@ spec:
           value: "/etc/stellar/identity/kek"
         - name: EGON_TIANQUAN_SHOUBING_OAUTH_PUBLIC_ORIGIN
           value: https://shoubing.test.stellar.k8s.internal.egon.top
-        - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
-          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top,https://yuheng.test.stellar.k8s.internal.egon.top
         - name: EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID
           value: '1'
         - name: EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID
           value: '1001'
         - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
-          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top
+          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top,https://yuheng.test.stellar.k8s.internal.egon.top
         - name: TIANQUAN_SHOUBING_CATALOG_NAMESPACE
           value: default
         - name: TIANQUAN_SHOUBING_CATALOG_SCOPE_ID
