@@ -233,7 +233,7 @@ egon:
   tianquan-shoubing:
     shared-redis:
       use-seed-tls-identities: true
-      endpoints: "${STELLAR_SHARED_ID_REDIS_ENDPOINTS:}"
+      endpoints: "${STELLAR_SHOUBING_REDIS_SEEDS}"
       username: "${STELLAR_SHARED_ID_REDIS_USERNAME:}"
       password: "${STELLAR_SHARED_ID_REDIS_PASSWORD:}"
       timeout: "${STELLAR_SHARED_ID_REDIS_TIMEOUT:2s}"

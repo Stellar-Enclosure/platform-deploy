@@ -1969,6 +1969,8 @@ spec:
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: "/etc/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        - name: STELLAR_SHOUBING_REDIS_SEEDS
           value: rediss://redis-test-leader-0.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-1.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-2.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-0.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-1.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-2.redis-test-follower-headless.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_POSTGRES_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shoubing_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
@@ -2430,6 +2432,8 @@ spec:
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: "/etc/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        - name: STELLAR_SHOUBING_REDIS_SEEDS
           value: rediss://redis-test-leader-0.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-1.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-2.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-0.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-1.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-2.redis-test-follower-headless.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_POSTGRES_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shoubing_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
