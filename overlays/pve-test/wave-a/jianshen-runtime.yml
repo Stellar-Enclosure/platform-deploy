@@ -684,3 +684,35 @@ logging:
   structured:
     format:
       console: "${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}"
+---
+spring:
+  config:
+    activate:
+      on-profile: cloud-native & !rbac3-catalog-command & !rbac3-platform-bootstrap
+    import: tianshu-baseline:/var/run/tianshu/config/baseline.json
+egon.cola.component.tianshu:
+  enabled: true
+  baseline:
+    scope:
+      tenant-id: "${TIANSHU_CONFIG_TENANT_ID}"
+      biz-code: "${TIANQUAN_JIANSHEN_RESOURCE_BIZ_CODE:permission}"
+      env: "${DEPLOYMENT_ENV}"
+      app-code: "${TIANQUAN_JIANSHEN_RESOURCE_APP_CODE:tianquan-jianshen}"
+      resource-name: application.yml
+    target:
+      binding-id: "${TIANSHU_CONFIG_BINDING_ID}"
+      binding-revision: "${TIANSHU_CONFIG_BINDING_REVISION}"
+      cluster-id: "${KUBERNETES_CLUSTER_ID}"
+      kubernetes-namespace: "${DEPLOYMENT_NAMESPACE}"
+      workload-uid: "${KUBERNETES_WORKLOAD_UID}"
+      container-name: "${KUBERNETES_CONTAINER_NAME}"
+  delivery:
+    enabled: true
+    identity-tenant-id: "${TIANSHU_CONFIG_IDENTITY_TENANT_ID}"
+    expected-issuer: "${TIANSHU_CONFIG_EXPECTED_ISSUER}"
+    canonical-audience: "${TIANSHU_CONFIG_CANONICAL_AUDIENCE}"
+    registration-id: "${TIANSHU_CONFIG_REGISTRATION_ID}"
+    app-id: "${TIANQUAN_JIANSHEN_SERVICE_APP_ID}"
+    pod-uid: "${KUBERNETES_POD_UID}"
+    state-directory: "/var/run/tianshu/state/lkg"
+    service-origin: "${TIANSHU_CONFIG_SERVICE_ORIGIN:http://tianshu-config.platform-system.svc.cluster.local}"
