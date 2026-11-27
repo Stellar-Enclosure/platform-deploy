@@ -3059,6 +3059,9 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
+        - name: jianshen-audit
+          mountPath: "/etc/stellar/jianshen-audit"
+          readOnly: true
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9ef8388ce1dff68fa47933ce97244553c56d5efe1e31d4e8ff8758a70993814a
         startupProbe:
           httpGet:
@@ -3170,6 +3173,9 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 2Mi
+      - name: jianshen-audit
+        secret:
+          secretName: stellar-test-jianshen-audit-cursor
       initContainers:
       - name: prepare-runtime-inputs
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9ef8388ce1dff68fa47933ce97244553c56d5efe1e31d4e8ff8758a70993814a

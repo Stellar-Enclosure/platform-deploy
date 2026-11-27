@@ -134,9 +134,10 @@ egon.cola.platform:
       service-client:
         app-id: "${TIANQUAN_SHOUBING_RBAC_APP_ID}"
         tenant-registration-ids:
-          "[${TIANQUAN_SHOUBING_CATALOG_TENANT_ID}]": "${TIANQUAN_SHOUBING_RBAC_REGISTRATION_ID}"
+          "[119667689788309504]": shoubing-tenant-a
         credential-versions:
-          "[${TIANQUAN_SHOUBING_RBAC_REGISTRATION_ID}]": "${TIANQUAN_SHOUBING_RBAC_CREDENTIAL_VERSION:1}"
+          shoubing-tenant-a: 1
+          shoubing-platform: 1
       rpc:
         enabled: "${TIANQUAN_SHOUBING_RPC_ENABLED:true}"
         provider:

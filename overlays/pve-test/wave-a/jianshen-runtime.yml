@@ -491,6 +491,8 @@ egon:
       command-tenant: "${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_COMMAND_TENANT:}"
     maximum-active-roots: 16
     component-keys: "${TIANQUAN_JIANSHEN_COMPONENT_KEYS}"
+    security:
+      audit-cursor-secret-file: "/etc/stellar/jianshen-audit/cursor-key"
   cola:
     component:
       cache:
