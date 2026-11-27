@@ -1,0 +1,56 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- migration.yaml
+- java.yaml
+- services.yaml
+- web.yaml
+- hikari.yaml
+- publisher.yaml
+configMapGenerator:
+- name: wave-b-admin-runtime
+  namespace: stellar-platform-test
+  files:
+  - application.yml=admin-application.yml
+  - persistence.yml
+- name: wave-b-admin-runtime
+  namespace: stellar-system-test
+  files:
+  - application.yml=admin-application.yml
+  - application-publisher.yml
+  - persistence.yml
+- name: wave-b-migration-config
+  namespace: stellar-platform-test
+  files:
+  - migration.yml=persistence.yml
+  options:
+    annotations:
+      argocd.argoproj.io/hook: PreSync
+      argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+      argocd.argoproj.io/sync-wave: "-1"
+- name: wave-b-mcp-publication
+  namespace: stellar-apps-test
+  files:
+  - mcp-execution-bindings.json
+  - mcp-active-catalog.json
+- name: yuheng-admin-identity-config
+  namespace: stellar-platform-test
+  files:
+  - identity.yml=yuheng-admin-identity.yml
+- name: model-access-service-identity-config
+  namespace: stellar-apps-test
+  files:
+  - identity.yml=model-access-service-identity.yml
+- name: mcp-access-service-identity-config
+  namespace: stellar-apps-test
+  files:
+  - identity.yml=mcp-access-service-identity.yml
+- name: wave-b-publication-inventory
+  namespace: stellar-platform-test
+  files:
+  - inventory.json=publication-inventory.json
+- name: wave-b-publication-inventory
+  namespace: stellar-system-test
+  files:
+  - inventory.json=publication-inventory.json

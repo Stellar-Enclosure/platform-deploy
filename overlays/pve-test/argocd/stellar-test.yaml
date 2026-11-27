@@ -126,3 +126,32 @@ spec:
     - CreateNamespace=false
     - ServerSideApply=true
     - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: stellar-test-wave-b
+  namespace: argocd
+spec:
+  project: stellar-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/wave-b
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: stellar-web-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - /spec/replicas
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true

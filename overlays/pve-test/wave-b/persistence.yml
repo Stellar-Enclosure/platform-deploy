@@ -1,0 +1,216 @@
+---
+yuheng:
+  persistence:
+    tenant-id: '119667689788309504'
+    identity-tenant-id: '119667689788309504'
+    service-user-id: stellar-test-yuheng
+    expected-schema-version: '20261117_004'
+    expected-schema-sha256: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
+    managed-ddl-enabled: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+egon:
+  cola:
+    component:
+      mybatis-plus:
+        enabled: true
+        ddl:
+          enabled: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+          auto-migrate: false
+        sharding:
+          enabled: true
+          mode: SHARDING
+          config-style: STRATEGY
+          transaction-default-type: LOCAL
+          data-sources:
+          - name: primary
+            logical-name: primary
+            role: PRIMARY
+            driver-class-name: org.postgresql.Driver
+            jdbc-url: "${STELLAR_YUHENG_JDBC_URL}"
+            username: "${STELLAR_YUHENG_DB_USER}"
+            password: "${STELLAR_YUHENG_DB_PASSWORD}"
+          tables:
+            gateway_group:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_application:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_application_credential:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_hmac_nonce:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_business_domain:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_entity_domain:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_interface_group:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_operation:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_definition_set:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_operation_definition:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_definition_set_operation:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_route_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_policy_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_release:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_release_content:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_release_attempt:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_release_target:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_release_publication:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_idempotency_record:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_audit_log:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_call_event_summary:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_call_metric_minute:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_call_event_consume_failure:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_server:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_app_artifact:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_remote_provider:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_remote_capability:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_remote_mount_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_resource_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_resource_template_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_prompt_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_task_policy_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_app_binding_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_remote_tool_draft:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_approval:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_task_instance:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_mcp_managed_tool_override:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_openapi_snapshot:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_openapi_sync_state:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_llm_channel:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+            gateway_llm_model:
+              type: STANDARD_TENANT_ID
+              schema: public
+              sharding-column: tenant_id
+        tenant-id:
+          ignored-tables:
+          - egon_cola_outbox_message
+          - ddl_history
+      transactional-outbox:
+        enabled: true
+        storage:
+          type: MYBATIS_PLUS
+          data-source-bean-name: dataSource
+          transaction-manager-bean-name: gatewayTransactionManager
+          validate-schema: true
+          mp:
+            sql-session-factory-bean-name: sqlSessionFactory
+            auto-initialize-ddl: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+            migration-mode: false
+            manifest-resource: db/egon-outbox-mp/manifest.json
+            previous-route-fingerprints: []

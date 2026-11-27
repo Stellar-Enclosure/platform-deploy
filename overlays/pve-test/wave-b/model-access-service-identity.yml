@@ -1,0 +1,95 @@
+---
+egon:
+  cola:
+    platform:
+      tianquan:
+        shoubing:
+          projection:
+            required: true
+            jwks-file: "/var/run/tianquan/identity/jwks.json"
+            service-credentials-file: "/var/run/tianquan/identity/service-credentials.json"
+          service-client:
+            app-id: yuheng-llm
+            registration-id: yuheng-llm-tenant-a
+            tenant-registration-ids:
+              "[119667689788309504]": yuheng-llm-tenant-a
+          transport:
+            bindings:
+              tenant-a-shoubing-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yuheng-llm-tenant-a
+                operation: TOKEN
+                method: POST
+                path: "/tenants/119667689788309504/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              tenant-a-authority-resolve:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yuheng-llm-tenant-a
+                operation: AUTHORITY_RESOLVE
+                method: POST
+                path: "/internal/v1/identity/security-state:resolve"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              tenant-a-authority-audit:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yuheng-llm-tenant-a
+                operation: AUTHORITY_AUDIT
+                method: POST
+                path: "/internal/v1/identity/audit-events"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              platform-shoubing-token:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yuheng-llm-platform
+                operation: TOKEN
+                method: POST
+                path: "/platform/oauth2/token"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              platform-authority-resolve:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yuheng-llm-platform
+                operation: AUTHORITY_RESOLVE
+                method: POST
+                path: "/internal/v1/identity/security-state:resolve"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP
+              platform-authority-audit:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                registration-id: yuheng-llm-platform
+                operation: AUTHORITY_AUDIT
+                method: POST
+                path: "/internal/v1/identity/audit-events"
+                namespace: stellar-permission-test
+                service: tianquan-shoubing-token
+                port: 18120
+                transport: HTTP

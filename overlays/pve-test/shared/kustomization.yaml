@@ -8,3 +8,4 @@ resources:
 - rbac.yaml
 - reference-grants.yaml
 - wave-a-identity-egress.yaml
+- wave-b-network.yaml

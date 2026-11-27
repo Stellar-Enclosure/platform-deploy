@@ -1,0 +1,74 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-b-yuheng-gateway
+  namespace: stellar-platform-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yuheng-admin
+  ingress:
+  - fromEntities: [ingress]
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+  egress:
+  - toCIDR: [172.22.92.202/32]
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-b-yuheng-gateway
+  namespace: stellar-web-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yuheng-web
+  ingress:
+  - fromEntities: [ingress]
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-b-access-test-identity
+  namespace: stellar-apps-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values: [model-access-service, mcp-access-service]
+  egress:
+  - toCIDR: [172.22.92.202/32]
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: wave-b-publisher-kube-api
+  namespace: stellar-system-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.cilium.k8s.policy.serviceaccount: yuheng-publisher
+  egress:
+  - toEntities: [kube-apiserver]
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+      - port: '6443'
+        protocol: TCP
