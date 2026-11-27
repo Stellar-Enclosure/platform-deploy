@@ -228,9 +228,7 @@ egon.cola.platform:
         service-token:
           enabled: "${TIANQUAN_SHOUBING_RBAC_SERVICE_TOKEN_ENABLED:true}"
           resource-uri: "${TIANQUAN_SHOUBING_RBAC_RESOURCE_URI}"
-          scopes:
-          - service:authorization:snapshot
-          - service:authorization:policy
+          scopes: "service:authorization:snapshot,service:authorization:policy"
 egon:
   tianquan-shoubing:
     shared-redis:

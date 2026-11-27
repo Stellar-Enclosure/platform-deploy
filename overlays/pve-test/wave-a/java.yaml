@@ -1928,7 +1928,7 @@ spec:
           protocol: TCP
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=160m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
@@ -2133,9 +2133,9 @@ spec:
         resources:
           requests:
             cpu: 100m
-            memory: 384Mi
+            memory: 640Mi
           limits:
-            memory: 768Mi
+            memory: 1Gi
             cpu: '1'
         securityContext:
           allowPrivilegeEscalation: false
@@ -2389,7 +2389,7 @@ spec:
           protocol: TCP
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=160m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
@@ -2594,9 +2594,9 @@ spec:
         resources:
           requests:
             cpu: 100m
-            memory: 384Mi
+            memory: 640Mi
           limits:
-            memory: 768Mi
+            memory: 1Gi
             cpu: '1'
         securityContext:
           allowPrivilegeEscalation: false
@@ -2850,7 +2850,7 @@ spec:
           protocol: TCP
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=160m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
@@ -3009,9 +3009,9 @@ spec:
         resources:
           requests:
             cpu: 100m
-            memory: 384Mi
+            memory: 640Mi
           limits:
-            memory: 768Mi
+            memory: 1Gi
             cpu: '1'
         securityContext:
           allowPrivilegeEscalation: false

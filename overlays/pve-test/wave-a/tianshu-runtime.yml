@@ -306,6 +306,10 @@ egon:
               resource-uri: "${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI:}"
               scopes: "${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_SCOPES:}"
     component:
+      cache:
+        key-prefix: "cache:tianshu"
+        redis:
+          topic: "cache:tianshu:event"
       tianshu:
         enabled: false
         biz-code: "${TIANSHU_RESOURCE_BIZ_CODE:xingyuan}"
