@@ -2852,6 +2852,11 @@ spec:
         stellar.io/config-restart-digest: c6094cb531f40c3dfe6ffe6f4fdd6f1d63a517246ff1fa69eb3e75739f3ee1dd
     spec:
       serviceAccountName: tianquan-jianshen
+      # Keep the native metadata URL and TLS server name while using the test Gateway ClusterIP.
+      hostAliases:
+      - ip: 192.168.20.108
+        hostnames:
+        - tianshu.test.stellar.k8s.internal.egon.top
       automountServiceAccountToken: false
       containers:
       - name: application
