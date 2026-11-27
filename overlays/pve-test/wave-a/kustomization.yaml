@@ -3,6 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - tianshu-migrate.yaml
+- permission-migrations.yaml
 - web.yaml
 configMapGenerator:
 - name: tianshu-migration-config
@@ -10,7 +11,13 @@ configMapGenerator:
   files:
   - tianshu-persistence.yaml
   options:
-    annotations:
+    annotations: &1
       argocd.argoproj.io/hook: PreSync
       argocd.argoproj.io/sync-wave: "-1"
       argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+- name: shoubing-migration-target
+  namespace: stellar-permission-test
+  files:
+  - connection.json=shoubing-migration-target.json
+  options:
+    annotations: *1

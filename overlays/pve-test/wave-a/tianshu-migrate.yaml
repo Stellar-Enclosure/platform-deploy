@@ -72,7 +72,7 @@ spec:
           name: tianshu-migration-config
       containers:
       - name: migrate
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:86c9182feeaab14eb30e2ccd18f188c4e148e04d5618feb123588daa99b33368
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:be8c6f08a0b45f3810b7a4c060cceb64e44e187360d4a4da09028c23f821e2db
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
