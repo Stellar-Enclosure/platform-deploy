@@ -16,6 +16,8 @@ spec:
       release: stable
   template:
     metadata:
+      annotations:
+        stellar.io/id-authority-revision: "2026-11-27T07:38:23Z"
       labels:
         app.kubernetes.io/name: tianshu-admin
         release: stable
@@ -739,6 +741,8 @@ spec:
       release: stable
   template:
     metadata:
+      annotations:
+        stellar.io/id-authority-revision: "2026-11-27T07:38:23Z"
       labels:
         app.kubernetes.io/name: tianshu-config
         release: stable
@@ -1122,6 +1126,8 @@ spec:
       release: stable
   template:
     metadata:
+      annotations:
+        stellar.io/id-authority-revision: "2026-11-27T07:38:23Z"
       labels:
         app.kubernetes.io/name: tianshu-observer
         release: stable
@@ -1510,6 +1516,8 @@ spec:
       release: stable
   template:
     metadata:
+      annotations:
+        stellar.io/id-authority-revision: "2026-11-27T07:38:23Z"
       labels:
         app.kubernetes.io/name: tianshu-config-publisher
         release: stable
@@ -1908,6 +1916,7 @@ spec:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
       annotations:
+        stellar.io/id-authority-revision: "2026-11-27T07:38:23Z"
         stellar.io/config-revision: '2'
         stellar.io/config-content-sha256: f7815cd40bf89200ff415931185e0e77c5b1d04e3d70a2be9be10d60584c3481
         stellar.io/config-restart-digest: 41f611b436d3c7bea45dfd0f531a0b2d2dfed1cb1c826b5cee361fc9c3781ccd
@@ -2837,6 +2846,7 @@ spec:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
       annotations:
+        stellar.io/id-authority-revision: "2026-11-27T07:38:23Z"
         stellar.io/config-revision: '2'
         stellar.io/config-content-sha256: 2c6569138bee62f32f51d9c92ab15d973e216432304781e10e2cad36ba1ecb2f
         stellar.io/config-restart-digest: c6094cb531f40c3dfe6ffe6f4fdd6f1d63a517246ff1fa69eb3e75739f3ee1dd
