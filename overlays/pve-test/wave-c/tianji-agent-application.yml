@@ -49,7 +49,7 @@ egon:
             allow-local-plaintext: false
           authority:
             base-uri: https://shoubing.test.stellar.k8s.internal.egon.top
-            timeout: PT2S
+            timeout: PT5S
             bindings:
               tenant-a:
                 issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
