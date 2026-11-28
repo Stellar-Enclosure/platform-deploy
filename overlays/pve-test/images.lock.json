@@ -25,9 +25,9 @@
       "name": "tianquan-jianshen-admin",
       "repo": "tianquan-jianshen-service",
       "wave": "A",
-      "commit": "0093edca24a2f377effe1f4c0c2b8fa8f6f6353d",
-      "pipelineId": 180,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:1ed0c3f45d1c2a8b984ed067c7ed49701dacab7fad1c83b8e1266e7501c95026",
+      "commit": "a3b3dc66d9d73fd4c38a0b6064518fde2ce9dc31",
+      "pipelineId": 182,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:8a008477d7e364e2e0eda81eadacc08d9b0e553c75b9316be24815f6e2ba28ba",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
