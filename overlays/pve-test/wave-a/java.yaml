@@ -3035,6 +3035,8 @@ spec:
           value: http://tianshu-admin-http-stable.stellar-platform-test.svc.cluster.local:18080
         - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_AUDIENCE
           value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_TIMEOUT
+          value: PT15S
         - name: TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_RESOURCE_URI
           value: https://jianshen.test.stellar.k8s.internal.egon.top/api
         - name: TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_SCOPES
