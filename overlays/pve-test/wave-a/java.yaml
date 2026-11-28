@@ -2147,7 +2147,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: 097148cb5f40cf46bd7592f390438c184b92e6aa760253433981e3412d0ccb52
+          value: 60011010055735218f61efc0339567b3b31cb477607f8e32c6fcee7fea0cf63e
         resources:
           requests:
             cpu: "2"
@@ -2204,7 +2204,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:dd5744a92646e1bd61d151e22d673edfdb229c59dbe1aeb9e36d3668e1a2f614
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:00cef4732043e3cf5ef36e2fbd6369a9a32459ba1ff1f85225fb9460ac1cdd07
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2324,7 +2324,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:dd5744a92646e1bd61d151e22d673edfdb229c59dbe1aeb9e36d3668e1a2f614
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:00cef4732043e3cf5ef36e2fbd6369a9a32459ba1ff1f85225fb9460ac1cdd07
         command:
         - "/bin/sh"
         - "-ec"
@@ -2617,7 +2617,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: 097148cb5f40cf46bd7592f390438c184b92e6aa760253433981e3412d0ccb52
+          value: 60011010055735218f61efc0339567b3b31cb477607f8e32c6fcee7fea0cf63e
         resources:
           requests:
             cpu: 200m
@@ -2674,7 +2674,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:dd5744a92646e1bd61d151e22d673edfdb229c59dbe1aeb9e36d3668e1a2f614
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:00cef4732043e3cf5ef36e2fbd6369a9a32459ba1ff1f85225fb9460ac1cdd07
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2794,7 +2794,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:dd5744a92646e1bd61d151e22d673edfdb229c59dbe1aeb9e36d3668e1a2f614
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:00cef4732043e3cf5ef36e2fbd6369a9a32459ba1ff1f85225fb9460ac1cdd07
         command:
         - "/bin/sh"
         - "-ec"
@@ -3026,7 +3026,7 @@ spec:
         - name: TIANQUAN_JIANSHEN_ARTIFACT_VERSION
           value: 0.0.1
         - name: TIANQUAN_JIANSHEN_BUILD_ID
-          value: gitlab-154
+          value: gitlab-180
         - name: TIANQUAN_JIANSHEN_COMPONENT_KEYS
           value: tianquan-jianshen-page
         - name: TIANQUAN_SHOUBING_RPC_SERVICE_NAMESPACE
@@ -3044,7 +3044,7 @@ spec:
         - name: TIANQUAN_JIANSHEN_YUHENG_REPORTING_ENABLED
           value: 'false'
         - name: TIANQUAN_JIANSHEN_ARTIFACT_DIGEST
-          value: 564b76868a013634cadf5d806f58e2c4db132aee58a5b4545bce220362266973
+          value: 71e61bca6ce38cb4b1dc8fc071e30d3f57abdda21e4d00b47e810bff23e61d7b
         resources:
           requests:
             cpu: 200m
@@ -3101,7 +3101,7 @@ spec:
         - name: jianshen-audit
           mountPath: "/etc/stellar/jianshen-audit"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:bd582e217cce61eefeee2eb233a71a32dff95e78e7a9471f7fbf500948f466ad
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:1ed0c3f45d1c2a8b984ed067c7ed49701dacab7fad1c83b8e1266e7501c95026
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -3225,7 +3225,7 @@ spec:
           secretName: stellar-test-jianshen-audit-cursor
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:bd582e217cce61eefeee2eb233a71a32dff95e78e7a9471f7fbf500948f466ad
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:1ed0c3f45d1c2a8b984ed067c7ed49701dacab7fad1c83b8e1266e7501c95026
         command:
         - "/bin/sh"
         - "-ec"

@@ -167,6 +167,12 @@ spec:
     - path:
         type: PathPrefix
         value: "/"
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        set:
+        - name: Access-Control-Allow-Origin
+          value: https://portal.test.stellar.k8s.internal.egon.top
     backendRefs:
     - name: yaoguang-web
       port: 8080
@@ -409,6 +415,12 @@ spec:
     - path:
         type: PathPrefix
         value: "/"
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        set:
+        - name: Access-Control-Allow-Origin
+          value: https://portal.test.stellar.k8s.internal.egon.top
     backendRefs:
     - name: tianji-web
       port: 8080

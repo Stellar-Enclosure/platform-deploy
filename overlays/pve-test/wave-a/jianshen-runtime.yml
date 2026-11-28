@@ -111,6 +111,23 @@ egon.cola.platform:
             scopes:
             - tianquan-shoubing:security-state:resolve
             - tianquan-shoubing:audit:append
+          tenant-a-portal:
+            issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+            registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}"
+            source-resource: https://portal.test.stellar.k8s.internal.egon.top/api
+            audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+            context: TENANT
+            tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+            scopes:
+            - tianquan-shoubing:security-state:resolve
+            - tianquan-shoubing:audit:append
+            transport-bindings:
+              AUTHORITY_RESOLVE:
+                binding-id: tenant-a-authority-resolve
+                version: 1
+              AUTHORITY_AUDIT:
+                binding-id: tenant-a-authority-audit
+                version: 1
           tenant-a-tianji-agent:
             issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
             registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}"
@@ -517,6 +534,18 @@ egon.cola.platform:
           renewal-skew: "${TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_RENEWAL_SKEW:30s}"
 egon:
   tianquan-jianshen:
+    portal-directory:
+      enabled: true
+      issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+      tenant-id: '119667689788309504'
+      resource: https://portal.test.stellar.k8s.internal.egon.top/api
+      application-codes:
+      - tianquan-shoubing
+      - tianquan-jianshen
+      - yuheng
+      - tianshu
+      - yaoguang
+      - tianji
     catalog-runtime:
       snapshot-ttl: PT2M
       bindings:
@@ -536,10 +565,10 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: tianquan-jianshen-java
-        producer-version: '1'
-        artifact-digest: 564b76868a013634cadf5d806f58e2c4db132aee58a5b4545bce220362266973
-        manifest-digest: fa9aca80f64200b85568f168d5752e8d3e0d0333206808d8c058b783cc2ccced
-        policy-digest: 1e1937c9ba435c654a6179954b79057e2220da6ab2df54dd7fa7e987e6a46038
+        producer-version: '2'
+        artifact-digest: 71e61bca6ce38cb4b1dc8fc071e30d3f57abdda21e4d00b47e810bff23e61d7b
+        manifest-digest: 536d69a05db086f26b19ae0b8229b72b941941dad709922a212618104ab7371b
+        policy-digest: 984967405d44127c30d0150a7bf61079c33723e76a0c19fe91468025f54140c1
         local: true
       - scope:
           catalog-scope-id: '81000001'
