@@ -1014,12 +1014,12 @@ spec:
               - key: node-role.kubernetes.io/storage
                 operator: DoesNotExist
           preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 80
+          - weight: 1
             preference:
               matchExpressions:
               - key: node-role.kubernetes.io/worker
                 operator: Exists
-          - weight: 20
+          - weight: 100
             preference:
               matchExpressions:
               - key: node-role.kubernetes.io/infra
