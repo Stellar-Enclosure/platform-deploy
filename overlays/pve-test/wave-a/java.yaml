@@ -908,7 +908,7 @@ spec:
         resources:
           requests:
             cpu: 200m
-            memory: 768Mi
+            memory: 900Mi
           limits:
             memory: 1Gi
             cpu: '1'
