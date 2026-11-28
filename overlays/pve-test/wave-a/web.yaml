@@ -482,7 +482,7 @@ spec:
           name: tianquan-shoubing-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:35ef64fef6dc09799b2dcdbd58b1567274f0ee4dc1a30e05fbbf660ba4704fed
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:e6e2945575379dc863dde6e3895783fc86963f579e2014de2a02bcd0600816c3
         ports:
         - name: http
           containerPort: 8080
