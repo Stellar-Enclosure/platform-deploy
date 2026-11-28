@@ -51,7 +51,9 @@ spec:
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
-          value: health,info,metrics,prometheus
+          value: health,info,metrics,prometheus,configprops,beans
+        - name: MANAGEMENT_ENDPOINT_CONFIGPROPS_SHOW_VALUES
+          value: never
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
           value: 'true'
         - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
