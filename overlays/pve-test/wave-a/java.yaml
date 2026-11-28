@@ -1947,6 +1947,10 @@ spec:
           value: '18122'
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
+        - name: STELLAR_RPC_OBSERVABILITY_ENABLED
+          value: 'true'
+        - name: STELLAR_OBSERVABILITY_POOL_METRICS_ENABLED
+          value: 'true'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
           value: health,info,metrics,prometheus
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
@@ -2140,7 +2144,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: a1d14b757f60ae04074e40ec996c3cab494026537d181ef9568d89ffd4219702
+          value: bbb0d06f40c4093693cf12cf568302bbd1ea27ec83debe6e941b5e287b60df31
         resources:
           requests:
             cpu: "2"
@@ -2197,7 +2201,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:815e1c611c876d42577093d7e342fce6ff298d9c8660f9f3b4bdc4faf3d17b9a
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:527fac17904c3335719e1d92579f7f6208ee6a6a31f453867fd7e8089857d1dd
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2317,7 +2321,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:815e1c611c876d42577093d7e342fce6ff298d9c8660f9f3b4bdc4faf3d17b9a
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:527fac17904c3335719e1d92579f7f6208ee6a6a31f453867fd7e8089857d1dd
         command:
         - "/bin/sh"
         - "-ec"
@@ -2410,6 +2414,10 @@ spec:
           value: '18122'
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
+        - name: STELLAR_RPC_OBSERVABILITY_ENABLED
+          value: 'true'
+        - name: STELLAR_OBSERVABILITY_POOL_METRICS_ENABLED
+          value: 'true'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
           value: health,info,metrics,prometheus
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
@@ -2603,7 +2611,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: a1d14b757f60ae04074e40ec996c3cab494026537d181ef9568d89ffd4219702
+          value: bbb0d06f40c4093693cf12cf568302bbd1ea27ec83debe6e941b5e287b60df31
         resources:
           requests:
             cpu: 200m
@@ -2660,7 +2668,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:815e1c611c876d42577093d7e342fce6ff298d9c8660f9f3b4bdc4faf3d17b9a
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:527fac17904c3335719e1d92579f7f6208ee6a6a31f453867fd7e8089857d1dd
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2780,7 +2788,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:815e1c611c876d42577093d7e342fce6ff298d9c8660f9f3b4bdc4faf3d17b9a
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:527fac17904c3335719e1d92579f7f6208ee6a6a31f453867fd7e8089857d1dd
         command:
         - "/bin/sh"
         - "-ec"
