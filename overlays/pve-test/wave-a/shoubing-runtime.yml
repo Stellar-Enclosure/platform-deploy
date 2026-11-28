@@ -258,6 +258,38 @@ egon:
         caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         target-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity
         public-client-id: stellar-test-tianji
+      - id: pve-test-jianshen-tianshu
+        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        tenant-id: 119667689788309504
+        caller-client-id: stellar-test-jianshen-service-tenant-a
+        caller-app-id: tianquan-jianshen
+        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        target-resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        public-client-id: stellar-test-tianshu
+      - id: pve-test-jianshen-shoubing
+        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        tenant-id: 119667689788309504
+        caller-client-id: stellar-test-jianshen-service-tenant-a
+        caller-app-id: tianquan-jianshen
+        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        target-resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        public-client-id: stellar-test-shoubing
+      - id: pve-test-jianshen-yuheng
+        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        tenant-id: 119667689788309504
+        caller-client-id: stellar-test-jianshen-service-tenant-a
+        caller-app-id: tianquan-jianshen
+        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        target-resource: https://yuheng.test.stellar.k8s.internal.egon.top/api
+        public-client-id: stellar-test-yuheng
+      - id: pve-test-jianshen-yaoguang
+        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        tenant-id: 119667689788309504
+        caller-client-id: stellar-test-jianshen-service-tenant-a
+        caller-app-id: tianquan-jianshen
+        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        target-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+        public-client-id: stellar-test-yaoguang
     shared-redis:
       use-seed-tls-identities: true
       endpoints: "${STELLAR_SHOUBING_REDIS_SEEDS}"

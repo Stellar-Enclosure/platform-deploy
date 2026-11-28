@@ -162,6 +162,74 @@ egon.cola.platform:
               AUTHORITY_AUDIT:
                 binding-id: tenant-a-authority-audit
                 version: 1
+          tenant-a-tianshu:
+            issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+            registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}"
+            source-resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+            audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+            context: TENANT
+            tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+            scopes:
+            - tianquan-shoubing:security-state:resolve
+            - tianquan-shoubing:audit:append
+            transport-bindings:
+              AUTHORITY_RESOLVE:
+                binding-id: tenant-a-authority-resolve
+                version: 1
+              AUTHORITY_AUDIT:
+                binding-id: tenant-a-authority-audit
+                version: 1
+          tenant-a-shoubing:
+            issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+            registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}"
+            source-resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+            audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+            context: TENANT
+            tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+            scopes:
+            - tianquan-shoubing:security-state:resolve
+            - tianquan-shoubing:audit:append
+            transport-bindings:
+              AUTHORITY_RESOLVE:
+                binding-id: tenant-a-authority-resolve
+                version: 1
+              AUTHORITY_AUDIT:
+                binding-id: tenant-a-authority-audit
+                version: 1
+          tenant-a-yuheng:
+            issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+            registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}"
+            source-resource: https://yuheng.test.stellar.k8s.internal.egon.top/api
+            audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+            context: TENANT
+            tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+            scopes:
+            - tianquan-shoubing:security-state:resolve
+            - tianquan-shoubing:audit:append
+            transport-bindings:
+              AUTHORITY_RESOLVE:
+                binding-id: tenant-a-authority-resolve
+                version: 1
+              AUTHORITY_AUDIT:
+                binding-id: tenant-a-authority-audit
+                version: 1
+          tenant-a-yaoguang:
+            issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+            registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}"
+            source-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+            audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+            context: TENANT
+            tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+            scopes:
+            - tianquan-shoubing:security-state:resolve
+            - tianquan-shoubing:audit:append
+            transport-bindings:
+              AUTHORITY_RESOLVE:
+                binding-id: tenant-a-authority-resolve
+                version: 1
+              AUTHORITY_AUDIT:
+                binding-id: tenant-a-authority-audit
+                version: 1
           platform:
             issuer: "${TIANQUAN_SHOUBING_PLATFORM_ISSUER}"
             registration-id: "${TIANQUAN_JIANSHEN_IDENTITY_PLATFORM_REGISTRATION_ID}"

@@ -203,6 +203,7 @@ egon:
           system-code: stellar-enclosure-yuheng-admin
           authorization:
             endpoint: "${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT}"
+            fetch-timeout: 5s
             service-token:
               enabled: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_ENABLED:true}"
               resource-uri: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI}"
