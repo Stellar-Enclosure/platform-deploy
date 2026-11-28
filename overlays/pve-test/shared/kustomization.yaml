@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - backend-services.yaml
 - mesh.yaml
+- logical-catalog-mesh.yaml
 - network.yaml
 - rbac.yaml
 - reference-grants.yaml
