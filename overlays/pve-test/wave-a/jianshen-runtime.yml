@@ -520,6 +520,27 @@ egon:
     catalog-runtime:
       bindings:
       - scope:
+          catalog-scope-id: '81000003'
+          tenant-id: '119667689788309504'
+          business-code: xingyuan
+          application-code: tianquan-jianshen
+          namespace-code: default
+          environment: test
+        expected-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        service-client-id: stellar-test-jianshen-service-tenant-a
+        service-app-id: tianquan-jianshen
+        source-business-code: permission
+        source-application-code: tianquan-jianshen
+        source-environment: test
+        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        producer-id: tianquan-jianshen-java
+        producer-version: '1'
+        artifact-digest: 564b76868a013634cadf5d806f58e2c4db132aee58a5b4545bce220362266973
+        manifest-digest: fa9aca80f64200b85568f168d5752e8d3e0d0333206808d8c058b783cc2ccced
+        policy-digest: 1e1937c9ba435c654a6179954b79057e2220da6ab2df54dd7fa7e987e6a46038
+        local: true
+      - scope:
           catalog-scope-id: '81000001'
           tenant-id: '119667689788309504'
           business-code: xingyuan
