@@ -518,6 +518,7 @@ egon.cola.platform:
 egon:
   tianquan-jianshen:
     catalog-runtime:
+      snapshot-ttl: PT2M
       bindings:
       - scope:
           catalog-scope-id: '81000003'
