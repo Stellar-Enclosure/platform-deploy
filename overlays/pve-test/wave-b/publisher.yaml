@@ -41,6 +41,10 @@ spec:
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties"
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
+        - name: STELLAR_OBSERVABILITY_POOL_METRICS_ENABLED
+          value: 'true'
+        - name: STELLAR_WORKER_PROMETHEUS_ENABLED
+          value: 'true'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
           value: health,info,metrics,prometheus
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
@@ -209,7 +213,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:1b70d616b269b40eb31885468232983802bfe8d3eaa9f0fed0b1c66195492ecc
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
@@ -358,7 +362,7 @@ spec:
           name: wave-b-publication-inventory
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:1b70d616b269b40eb31885468232983802bfe8d3eaa9f0fed0b1c66195492ecc
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
         command:
         - "/bin/sh"
         - "-ec"

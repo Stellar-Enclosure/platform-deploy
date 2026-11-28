@@ -192,21 +192,20 @@
       "name": "yuheng-admin",
       "repo": "yuheng-service",
       "wave": "B",
-      "commit": "cf17f867693c8412295f8f58304c24bd20d785e7",
-      "pipelineId": 123,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:1b70d616b269b40eb31885468232983802bfe8d3eaa9f0fed0b1c66195492ecc",
+      "commit": "735fe0c3dc284983e0dadcffebc46227c9d679b0",
+      "pipelineId": 146,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
-        "severity": "High",
-        "total": 47,
-        "fixable": 22,
         "critical": 0,
         "high": 6,
         "medium": 35,
         "low": 6,
         "negligible": 0,
-        "unknown": 0
+        "unknown": 0,
+        "total": 47,
+        "fixable": 22
       }
     },
     {
