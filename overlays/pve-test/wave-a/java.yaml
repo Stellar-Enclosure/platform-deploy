@@ -2118,7 +2118,10 @@ spec:
         - name: EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID
           value: '1'
         - name: EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID
-          value: '1001'
+          valueFrom:
+            secretKeyRef:
+              name: stellar-test-platform-tenant
+              key: management-tenant-id
         - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
           value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top,https://yuheng.test.stellar.k8s.internal.egon.top,https://yaoguang.test.stellar.k8s.internal.egon.top,https://tianji.test.stellar.k8s.internal.egon.top
         - name: TIANQUAN_SHOUBING_CATALOG_NAMESPACE
@@ -2585,7 +2588,10 @@ spec:
         - name: EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID
           value: '1'
         - name: EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID
-          value: '1001'
+          valueFrom:
+            secretKeyRef:
+              name: stellar-test-platform-tenant
+              key: management-tenant-id
         - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
           value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top,https://yuheng.test.stellar.k8s.internal.egon.top,https://yaoguang.test.stellar.k8s.internal.egon.top,https://tianji.test.stellar.k8s.internal.egon.top
         - name: TIANQUAN_SHOUBING_CATALOG_NAMESPACE
