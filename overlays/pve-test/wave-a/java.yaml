@@ -50,8 +50,6 @@ spec:
           value: 'false'
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
-        - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILES_HISTOGRAM_HTTP_SERVER_REQUESTS
-          value: 'true'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
           value: health,info,metrics,prometheus
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
@@ -97,7 +95,7 @@ spec:
               name: tianshu-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}},"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-snapshots":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/snapshots/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-policies":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/policies/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.jianshen.authorization.fetch-timeout":"5s"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}},"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-snapshots":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/snapshots/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-policies":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/policies/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.jianshen.authorization.fetch-timeout":"5s","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
@@ -413,8 +411,6 @@ spec:
           value: 'false'
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
-        - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILES_HISTOGRAM_HTTP_SERVER_REQUESTS
-          value: 'true'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
           value: health,info,metrics,prometheus
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
@@ -460,7 +456,7 @@ spec:
               name: tianshu-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}},"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-snapshots":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/snapshots/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-policies":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/policies/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.jianshen.authorization.fetch-timeout":"5s"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}},"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-snapshots":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/snapshots/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-policies":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/policies/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.jianshen.authorization.fetch-timeout":"5s","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
@@ -1951,8 +1947,6 @@ spec:
           value: '18122'
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
-        - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILES_HISTOGRAM_HTTP_SERVER_REQUESTS
-          value: 'true'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
           value: health,info,metrics,prometheus
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
@@ -2000,7 +1994,7 @@ spec:
               name: shoubing-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"shoubing"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"shoubing","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
         - name: STELLAR_TIANQUAN_SHOUBING_DDL_MIGRATE_ON_STARTUP
           value: 'false'
         - name: SPRING_CONFIG_LOCATION
@@ -2416,8 +2410,6 @@ spec:
           value: '18122'
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
-        - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILES_HISTOGRAM_HTTP_SERVER_REQUESTS
-          value: 'true'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
           value: health,info,metrics,prometheus
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
@@ -2465,7 +2457,7 @@ spec:
               name: shoubing-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"shoubing"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"shoubing","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
         - name: STELLAR_TIANQUAN_SHOUBING_DDL_MIGRATE_ON_STARTUP
           value: 'false'
         - name: SPRING_CONFIG_LOCATION
@@ -2889,8 +2881,6 @@ spec:
           value: '18122'
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
-        - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILES_HISTOGRAM_HTTP_SERVER_REQUESTS
-          value: 'true'
         - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
           value: health,info,metrics,prometheus
         - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
@@ -2936,7 +2926,7 @@ spec:
               name: jianshen-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"jianshen"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"jianshen","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
         - name: STELLAR_TIANQUAN_JIANSHEN_FLYWAY_MIGRATE_ON_STARTUP
           value: 'false'
         - name: SPRING_CONFIG_LOCATION
