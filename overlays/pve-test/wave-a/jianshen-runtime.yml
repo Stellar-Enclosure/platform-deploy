@@ -520,6 +520,27 @@ egon:
     catalog-runtime:
       bindings:
       - scope:
+          catalog-scope-id: '81000001'
+          tenant-id: '119667689788309504'
+          business-code: xingyuan
+          application-code: tianshu
+          namespace-code: default
+          environment: test
+        expected-resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        service-client-id: stellar-test-tianshu-service-tenant-a
+        service-app-id: tianshu
+        source-business-code: xingyuan
+        source-application-code: tianshu
+        source-environment: test
+        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        producer-id: tianshu-java
+        producer-version: '1'
+        artifact-digest: 68c5a147d7bc68d0982eab5b2423de7dd74e434ac04b0574a888a2d7304a2ed3
+        manifest-digest: bd30c275c626c95a693989d7386032f672fa4a7962588c73e3d492a4182cedf7
+        policy-digest: e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193
+        local: false
+      - scope:
           catalog-scope-id: '81000004'
           tenant-id: '119667689788309504'
           business-code: xingyuan
@@ -627,6 +648,18 @@ egon:
     permission-catalog:
       metadata:
         bindings:
+          '[81000001]':
+            target:
+              catalog-scope-id: '81000001'
+              tenant-id: '119667689788309504'
+              business-code: xingyuan
+              application-code: tianshu
+              namespace-code: default
+              environment: test
+            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/
+            registration-id: jianshen-tenant-a
+            app-id: tianquan-jianshen
+            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api
           "[81000004]":
             target:
               catalog-scope-id: '81000004'
