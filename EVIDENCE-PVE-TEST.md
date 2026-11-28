@@ -163,7 +163,7 @@ Tempo 因实际内存接近旧上限导致重启/就绪抖动，受控升级到 
 
 ## 8. 交付、清理和人工测试边界
 
-- 21 个本机 Git 工作树（20 个业务/辅助仓加 `.github` 元仓）归档前均干净；main 与前阶段审计一致，所有 `.git/config` 的修改时间早于本次任务，未出现凭据配置。`infra-sre` 为本地非 Git 目录，仅 Stage12 的授权增量修改，未推送任何远端。`dba` 未部署、未推送；业务 origin 未推送。
+- 工作区内 21 个仓库根工作树（20 个业务/辅助仓加 `.github` 元仓）归档前均干净；main 与前阶段审计一致，所有 `.git/config` 的修改时间早于本次任务，未出现凭据配置。`infra-sre` 为本地非 Git 目录，仅 Stage12 的授权增量修改，未推送任何远端。`dba` 未部署、未推送；业务 origin 未推送。其他既有会话的外部 worktree 保留，没有冒充已逐个审计或清理。
 - 3 个临时 Project Access Token（28/29/30）已经 GitLab 原生 RevokeService 撤销，严格 CA 的 `/api/v4/user` 全返回 401，admin 明文副本已删除；保留原有长期 GitOps/集群凭据，不误撤销。3 个复测 SERVICE token 由原生 revoke 接口接受（200），未落盘。
 - 临时 Maven reader settings、.npmrc、truststore、CA 副本、临时操作/采样 harness 和本轮转发在最终归档/推送后清理；最终清理回执随外部证据包保存。Native catalog 幂等/审计台账保留 0600，台账不保存本轮签发 Token。
 - 取消的测试 USER 在本轮开始的只读核查中为 DISABLED v7、membership DISABLED v3、0 SSO/authorization；本轮未登录或改动该 USER，也未恢复其临时策略/Owner 上下文。
