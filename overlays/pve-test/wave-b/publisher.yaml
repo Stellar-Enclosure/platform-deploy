@@ -26,6 +26,7 @@ spec:
       labels:
         app.kubernetes.io/name: yuheng-publisher
         release: stable
+        stellar.io/management-port: '9090'
         stellar.io/security-domain: routing-test
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
