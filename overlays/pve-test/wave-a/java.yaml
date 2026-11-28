@@ -2144,7 +2144,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: 94365c7266c01de8011bcf2f3a42fffb67ffd8976550d7c6eda821fb6165628f
+          value: 097148cb5f40cf46bd7592f390438c184b92e6aa760253433981e3412d0ccb52
         resources:
           requests:
             cpu: "2"
@@ -2611,7 +2611,7 @@ spec:
         - name: SPRING_DATA_REDIS_CLUSTER_NODES
           value: redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
-          value: 94365c7266c01de8011bcf2f3a42fffb67ffd8976550d7c6eda821fb6165628f
+          value: 097148cb5f40cf46bd7592f390438c184b92e6aa760253433981e3412d0ccb52
         resources:
           requests:
             cpu: 200m
