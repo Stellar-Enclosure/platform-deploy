@@ -27,7 +27,7 @@
       "wave": "A",
       "commit": "254b1a2f73d07dfb5e9b7940b1619525590756d7",
       "pipelineId": 184,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9359a8322a85ffb60ce6fb1be74c3d4e7685937f5effc1b9b497e8320130b07a",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:6a2db24bbdd207a68296167f249ed8e2d282c1d0f95031722c2f41354f23c0a3",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
@@ -69,7 +69,7 @@
       "wave": "A",
       "commit": "8e227ec8105ecbfad4b0b4860f7dfaf690eece8b",
       "pipelineId": 167,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:00cef4732043e3cf5ef36e2fbd6369a9a32459ba1ff1f85225fb9460ac1cdd07",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:8ab578a88cdb3c4c1bd0a7f8dc415e24e77a05c2ea1527a72377b88720857b69",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",

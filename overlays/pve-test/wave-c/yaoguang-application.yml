@@ -69,7 +69,7 @@ management:
       show-details: when-authorized
 yaoguang:
   public-http:
-    allowed-origins: https://yaoguang.test.stellar.k8s.internal.egon.top
+    allowed-origins: https://yaoguang.test.stellar.k8s.internal.egon.top,https://portal.test.stellar.k8s.internal.egon.top
   persistence:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'

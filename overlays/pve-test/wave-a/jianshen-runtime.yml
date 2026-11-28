@@ -633,9 +633,9 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: tianquan-jianshen-java
-        producer-version: '4'
-        artifact-digest: f0627fec2a3de374f1560c9ddbf1bacf17d4774633060acb5f1bd1f7ba5ee20c
-        manifest-digest: e960f4ac179c9718c18b87ed1f8ff7fce6d1b95fb04f53d0c2817ed49f95033a
+        producer-version: '5'
+        artifact-digest: 076f31445ffc643830c8dac83d1edd6d8d128545e7553123178ad70f07e51782
+        manifest-digest: 1dbe35c945cb1538d302eb9609dccdf6557ced8a2fbe0b1da9c9ec4e68429388
         policy-digest: 984967405d44127c30d0150a7bf61079c33723e76a0c19fe91468025f54140c1
         local: true
       - scope:
@@ -660,6 +660,27 @@ egon:
         policy-digest: e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193
         local: false
       - scope:
+          catalog-scope-id: '81000002'
+          tenant-id: '119667689788309504'
+          business-code: xingyuan
+          application-code: tianquan-shoubing
+          namespace-code: default
+          environment: test
+        expected-resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        service-client-id: stellar-test-shoubing-service-tenant-a
+        service-app-id: tianquan-shoubing
+        source-business-code: permission
+        source-application-code: tianquan-shoubing
+        source-environment: test
+        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        producer-id: tianquan-shoubing-java
+        producer-version: '3'
+        artifact-digest: 7664ade6cd6e56d3c601de37b2590e8d4e4bbe94164ad380721334e619b774e8
+        manifest-digest: 657e9d8a35289b9f9f2e382826e05948d58f002b7390e3fbe9953086097f9361
+        policy-digest: 20bf3d3b36bbb8eb7c64a3b12eccea1e2fba79998cdd4e314abcd0d8ecf0ea74
+        local: false
+      - scope:
           catalog-scope-id: '81000004'
           tenant-id: '119667689788309504'
           business-code: xingyuan
@@ -678,7 +699,7 @@ egon:
         producer-version: '2'
         artifact-digest: 8d8b992d36afe6bebf95c05ef5953efc1d6163c2c565607b27d2a1e746e7646d
         policy-digest: cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4
-        manifest-digest: 5387bd29ab86051ace357119e6d8348a6e2cf70f1223d66c0cd68df4aa55a236
+        manifest-digest: f4d6ce49753dbf3d8d854475f04d01beeaef4f6fe999c01f3ba148132e70ae7c
         local: false
       - scope:
           catalog-scope-id: '81000004'
