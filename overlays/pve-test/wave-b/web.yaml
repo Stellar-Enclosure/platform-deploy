@@ -14,7 +14,7 @@ spec:
       labels:
         app.kubernetes.io/name: yuheng-web
       annotations:
-        stellar.io/runtime-config-sha256: 2c0fbbe3d67a10709e3f587245b2b0dc2abbc606c7c894cb98c3c24fee6376dc
+        stellar.io/runtime-config-sha256: c1f2e02a7e7a4bda81c48f9ff4f67a01aa595b01c8a1baa49a4b72397cb13b30
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -67,7 +67,7 @@ spec:
           name: yuheng-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:a303892789b45c1e5b3dc24a2d6e69eb202b53d2c466649768e28304fd185bde
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:7fd4b9531768955eefb0dc9bb342d38ca1782bfb4baa408444f0f29ad5c328cf
         ports:
         - name: http
           containerPort: 8080
@@ -110,6 +110,7 @@ spec:
           mountPath: "/srv/app/config.js"
           subPath: config.js
           readOnly: true
+
 ---
 apiVersion: v1
 kind: Service
@@ -124,6 +125,7 @@ spec:
     port: 8080
     targetPort: http
     appProtocol: http
+
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -131,9 +133,10 @@ metadata:
   name: yuheng-web-runtime
   namespace: stellar-web-test
 data:
-  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"webOrigin":"https://yuheng.test.stellar.k8s.internal.egon.top","activeResource":"tenant-a","workspaces":{"yuheng":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-yuheng","resource":"https://yuheng.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://yuheng.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","yuheng:entry","yuheng:read"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://yuheng.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","popupRedirectUri":"https://yuheng.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","browserBound":false}]},"tianshuConsoleUrl":"https://tianshu.test.stellar.k8s.internal.egon.top/"}});
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"webOrigin":"https://yuheng.test.stellar.k8s.internal.egon.top","activeResource":"tenant-a","workspaces":{"yuheng":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-yuheng","resource":"https://yuheng.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://yuheng.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","yuheng:entry","yuheng:applications:write","yuheng:catalog:write","yuheng:credentials:write","yuheng:drafts:write","yuheng:exposures:reopen","yuheng:exposures:write","yuheng:groups:write","yuheng:llm:read","yuheng:llm:write","yuheng:mcp:approve","yuheng:mcp:read","yuheng:mcp:runtime:read","yuheng:mcp:test","yuheng:mcp:write","yuheng:read","yuheng:releases:write"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://yuheng.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","popupRedirectUri":"https://yuheng.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","browserBound":false,"embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/yuheng/tenant-a"}]},"tianshuConsoleUrl":"https://tianshu.test.stellar.k8s.internal.egon.top/","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
 
 '
+
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -155,6 +158,40 @@ spec:
     - name: yuheng-admin
       namespace: stellar-platform-test
       port: 8080
+    filters:
+    - type: CORS
+      cors:
+        allowOrigins:
+        - https://portal.test.stellar.k8s.internal.egon.top
+        allowMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        allowHeaders:
+        - Authorization
+        - Content-Type
+        - Accept
+        - Idempotency-Key
+        - If-Match
+        - If-None-Match
+        - Last-Event-ID
+        - X-Request-Id
+        - X-Trace-Id
+        - X-Egon-Tianshu-Tenant
+        - X-Egon-Tianji-Tenant
+        - X-Yuheng-Contract-Version
+        - Cache-Control
+        exposeHeaders:
+        - ETag
+        - X-Permission-Decision-Id
+        - X-Yuheng-Contract-Version
+        - X-Request-Id
+        - X-Trace-Id
+        - Content-Disposition
+        maxAge: 600
   - matches:
     - path:
         type: PathPrefix
@@ -168,6 +205,7 @@ spec:
     backendRefs:
     - name: yuheng-web
       port: 8080
+
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -179,6 +217,7 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: yuheng-web
+
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler

@@ -67,7 +67,7 @@ spec:
           name: portal-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:705a5038ed32d74e48d9b02bc6e2a6fc62ef15ce8d9f74f8ffd6fc0ec3c5c6e2
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:f40dfaec3366ceba1d52d0afd46dfd46c9a0cd6abaf4e3c46526d465ddadfcfe
         ports:
         - name: http
           containerPort: 8080
@@ -110,6 +110,7 @@ spec:
           mountPath: "/srv/app/config.js"
           subPath: config.js
           readOnly: true
+
 ---
 apiVersion: v1
 kind: Service
@@ -124,6 +125,7 @@ spec:
     port: 8080
     targetPort: http
     appProtocol: http
+
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -134,6 +136,7 @@ data:
   config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-portal","resource":"https://portal.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://portal.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","portal:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false}],"activeResource":"tenant-a"},"childBindings":{"tianquan-shoubing":{"resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","url":"https://shoubing.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://shoubing.test.stellar.k8s.internal.egon.top/overview"},"tianquan-jianshen":{"resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","url":"https://jianshen.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://jianshen.test.stellar.k8s.internal.egon.top/iam/roles"},"yuheng":{"resource":"https://yuheng.test.stellar.k8s.internal.egon.top/api","url":"https://yuheng.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://yuheng.test.stellar.k8s.internal.egon.top/dashboard"},"tianshu":{"resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","url":"https://tianshu.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://tianshu.test.stellar.k8s.internal.egon.top/registry"},"yaoguang":{"resource":"https://yaoguang.test.stellar.k8s.internal.egon.top/api","url":"https://yaoguang.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://yaoguang.test.stellar.k8s.internal.egon.top/knowledge"},"tianji":{"resource":"https://tianji.test.stellar.k8s.internal.egon.top/api","url":"https://tianji.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://tianji.test.stellar.k8s.internal.egon.top/process-definitions"}},"portalManifest":{"tianquan-shoubing":{"key":"tianquan-shoubing","displayName":"tianquan-shoubing","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","url":"https://shoubing.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://shoubing.test.stellar.k8s.internal.egon.top/overview","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"tianquan-jianshen":{"key":"tianquan-jianshen","displayName":"tianquan-jianshen","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","url":"https://jianshen.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://jianshen.test.stellar.k8s.internal.egon.top/iam/roles","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"yuheng":{"key":"yuheng","displayName":"yuheng","resource":"https://yuheng.test.stellar.k8s.internal.egon.top/api","url":"https://yuheng.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://yuheng.test.stellar.k8s.internal.egon.top/dashboard","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"tianshu":{"key":"tianshu","displayName":"tianshu","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","url":"https://tianshu.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://tianshu.test.stellar.k8s.internal.egon.top/registry","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"yaoguang":{"key":"yaoguang","displayName":"yaoguang","resource":"https://yaoguang.test.stellar.k8s.internal.egon.top/api","url":"https://yaoguang.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://yaoguang.test.stellar.k8s.internal.egon.top/knowledge","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"tianji":{"key":"tianji","displayName":"tianji","resource":"https://tianji.test.stellar.k8s.internal.egon.top/api","url":"https://tianji.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://tianji.test.stellar.k8s.internal.egon.top/process-definitions","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]}},"portalEnvironment":"pve-test"});
 
 '
+
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -162,6 +165,7 @@ spec:
     backendRefs:
     - name: portal-web
       port: 8080
+
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -173,6 +177,7 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: portal-web
+
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -199,6 +204,7 @@ spec:
       target:
         type: Utilization
         averageUtilization: 80
+
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -215,7 +221,7 @@ spec:
       labels:
         app.kubernetes.io/name: tianshu-web
       annotations:
-        stellar.io/runtime-config-sha256: eb8189855bbd01cbd654368bfaac44592976e6bcdb003d1a237f5c9685c89721
+        stellar.io/runtime-config-sha256: 98832aa9616ac62dc287048161e545e3ca74ae789775436762f46fa17cbf02d1
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -268,7 +274,7 @@ spec:
           name: tianshu-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8db8c121f14108a5beeae393c68a77d0d4e2ddde1248a0c8e5de7d8f46574311
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:784f60da30677bff21b954341f4cdac8fe55615b049952e5117633893d58bce3
         ports:
         - name: http
           containerPort: 8080
@@ -311,6 +317,7 @@ spec:
           mountPath: "/srv/app/config.js"
           subPath: config.js
           readOnly: true
+
 ---
 apiVersion: v1
 kind: Service
@@ -325,6 +332,7 @@ spec:
     port: 8080
     targetPort: http
     appProtocol: http
+
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -332,9 +340,10 @@ metadata:
   name: tianshu-web-runtime
   namespace: stellar-web-test
 data:
-  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-tianshu","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianshu.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianshu:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://tianshu.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://tianshu.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://tianshu.test.stellar.k8s.internal.egon.top","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianshu.test.stellar.k8s.internal.egon.top"}});
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-tianshu","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianshu.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianshu:entry","TIANSHU_AI_READ","TIANSHU_AI_WRITE","TIANSHU_CACHE","TIANSHU_I18N_READ","TIANSHU_PUBLISH","TIANSHU_READ","TIANSHU_SI_READ","TIANSHU_SI_WRITE","TIANSHU_WRITE"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://tianshu.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://tianshu.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianshu/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://tianshu.test.stellar.k8s.internal.egon.top","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianshu.test.stellar.k8s.internal.egon.top","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
 
 '
+
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -369,6 +378,40 @@ spec:
     - name: tianshu-admin-http-stable
       port: 18080
       namespace: stellar-platform-test
+    filters:
+    - type: CORS
+      cors:
+        allowOrigins:
+        - https://portal.test.stellar.k8s.internal.egon.top
+        allowMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        allowHeaders:
+        - Authorization
+        - Content-Type
+        - Accept
+        - Idempotency-Key
+        - If-Match
+        - If-None-Match
+        - Last-Event-ID
+        - X-Request-Id
+        - X-Trace-Id
+        - X-Egon-Tianshu-Tenant
+        - X-Egon-Tianji-Tenant
+        - X-Yuheng-Contract-Version
+        - Cache-Control
+        exposeHeaders:
+        - ETag
+        - X-Permission-Decision-Id
+        - X-Yuheng-Contract-Version
+        - X-Request-Id
+        - X-Trace-Id
+        - Content-Disposition
+        maxAge: 600
   - matches:
     - path:
         type: PathPrefix
@@ -377,6 +420,40 @@ spec:
     - name: tianshu-admin-http-stable
       port: 18080
       namespace: stellar-platform-test
+    filters:
+    - type: CORS
+      cors:
+        allowOrigins:
+        - https://portal.test.stellar.k8s.internal.egon.top
+        allowMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        allowHeaders:
+        - Authorization
+        - Content-Type
+        - Accept
+        - Idempotency-Key
+        - If-Match
+        - If-None-Match
+        - Last-Event-ID
+        - X-Request-Id
+        - X-Trace-Id
+        - X-Egon-Tianshu-Tenant
+        - X-Egon-Tianji-Tenant
+        - X-Yuheng-Contract-Version
+        - Cache-Control
+        exposeHeaders:
+        - ETag
+        - X-Permission-Decision-Id
+        - X-Yuheng-Contract-Version
+        - X-Request-Id
+        - X-Trace-Id
+        - Content-Disposition
+        maxAge: 600
   - matches:
     - path:
         type: PathPrefix
@@ -390,6 +467,7 @@ spec:
     backendRefs:
     - name: tianshu-web
       port: 8080
+
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -401,6 +479,7 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-web
+
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -427,6 +506,7 @@ spec:
       target:
         type: Utilization
         averageUtilization: 80
+
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -443,7 +523,7 @@ spec:
       labels:
         app.kubernetes.io/name: tianquan-shoubing-web
       annotations:
-        stellar.io/runtime-config-sha256: 4197dbe1281834ff4576cf872118ee8753f9594088f399690ad10796450bb119
+        stellar.io/runtime-config-sha256: 7250dc11c25a5af3ca9a8212e6ac3fda373fe81c2d6a022e2cd9d4c946da569c
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -496,7 +576,7 @@ spec:
           name: tianquan-shoubing-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:1c6b3d8c0d8070236a88c07e6f5db0974ea2391ca58de6d409cac229ee0279f1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:7608be0694a46733954b3ede55bde8136e495967245017fe33199b3f516e76cd
         ports:
         - name: http
           containerPort: 8080
@@ -539,6 +619,7 @@ spec:
           mountPath: "/srv/app/config.js"
           subPath: config.js
           readOnly: true
+
 ---
 apiVersion: v1
 kind: Service
@@ -553,6 +634,7 @@ spec:
     port: 8080
     targetPort: http
     appProtocol: http
+
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -560,9 +642,10 @@ metadata:
   name: tianquan-shoubing-web-runtime
   namespace: stellar-web-test
 data:
-  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-shoubing","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://shoubing.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianquan-shoubing:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://shoubing.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://shoubing.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://shoubing.test.stellar.k8s.internal.egon.top","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://shoubing.test.stellar.k8s.internal.egon.top"}});
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-shoubing","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://shoubing.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianquan-shoubing:entry","tianquan-shoubing:audit:read","tianquan-shoubing:bootstrap:read","tianquan-shoubing:identity-user:create","tianquan-shoubing:identity-user:password-reset","tianquan-shoubing:identity-user:read","tianquan-shoubing:identity-user:revoke-all","tianquan-shoubing:identity-user:update","tianquan-shoubing:identity:self:read","tianquan-shoubing:identity:self:session-revoke","tianquan-shoubing:oauth-client:create","tianquan-shoubing:oauth-client:read","tianquan-shoubing:oauth-client:update","tianquan-shoubing:resource-server:create","tianquan-shoubing:resource-server:grant","tianquan-shoubing:resource-server:read","tianquan-shoubing:resource-server:status","tianquan-shoubing:signing-key:activate","tianquan-shoubing:signing-key:publish","tianquan-shoubing:signing-key:read","tianquan-shoubing:signing-key:retire","tianquan-shoubing:tenant:manage","tianquan-shoubing:tenant:read"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://shoubing.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://shoubing.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-shoubing/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://shoubing.test.stellar.k8s.internal.egon.top","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://shoubing.test.stellar.k8s.internal.egon.top","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
 
 '
+
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -584,6 +667,40 @@ spec:
     - name: tianquan-shoubing
       port: 18120
       namespace: stellar-permission-test
+    filters:
+    - type: CORS
+      cors:
+        allowOrigins:
+        - https://portal.test.stellar.k8s.internal.egon.top
+        allowMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        allowHeaders:
+        - Authorization
+        - Content-Type
+        - Accept
+        - Idempotency-Key
+        - If-Match
+        - If-None-Match
+        - Last-Event-ID
+        - X-Request-Id
+        - X-Trace-Id
+        - X-Egon-Tianshu-Tenant
+        - X-Egon-Tianji-Tenant
+        - X-Yuheng-Contract-Version
+        - Cache-Control
+        exposeHeaders:
+        - ETag
+        - X-Permission-Decision-Id
+        - X-Yuheng-Contract-Version
+        - X-Request-Id
+        - X-Trace-Id
+        - Content-Disposition
+        maxAge: 600
   - matches:
     - path:
         type: PathPrefix
@@ -624,6 +741,7 @@ spec:
     backendRefs:
     - name: tianquan-shoubing-web
       port: 8080
+
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -635,6 +753,7 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-shoubing-web
+
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -661,6 +780,7 @@ spec:
       target:
         type: Utilization
         averageUtilization: 80
+
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -677,7 +797,7 @@ spec:
       labels:
         app.kubernetes.io/name: tianquan-jianshen-web
       annotations:
-        stellar.io/runtime-config-sha256: a34be378a205a6b8a1ebf87da5063efe94b84922a0572d60a413824e88af032e
+        stellar.io/runtime-config-sha256: 899e03830f447e427fc7f86a6e1b8e2d7ff84d67d121814b72bbff9518f57939
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -730,7 +850,7 @@ spec:
           name: tianquan-jianshen-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2ea81f1192e4f0f488e63f2a393c758f426e57e0f1cdf143e526bdeb1052e8fb
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:d4c266c8772f6fdf0cf815ea90635bf6fb5f76127bef0e19135eef3ae4f50ade
         ports:
         - name: http
           containerPort: 8080
@@ -773,6 +893,7 @@ spec:
           mountPath: "/srv/app/config.js"
           subPath: config.js
           readOnly: true
+
 ---
 apiVersion: v1
 kind: Service
@@ -787,6 +908,7 @@ spec:
     port: 8080
     targetPort: http
     appProtocol: http
+
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -794,9 +916,10 @@ metadata:
   name: tianquan-jianshen-web-runtime
   namespace: stellar-web-test
 data:
-  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-jianshen","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://jianshen.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianquan-jianshen:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://jianshen.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://jianshen.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://jianshen.test.stellar.k8s.internal.egon.top","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://jianshen.test.stellar.k8s.internal.egon.top"}});
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-jianshen","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://jianshen.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianquan-jianshen:entry","system:about:read","system:application:manage","system:application:read","system:audit:read","system:authorization-constraint:manage","system:authorization-constraint:read","system:authorization-runtime:operate","system:authorization-runtime:read","system:authorization-simulation:execute","system:business:read","system:data-rule:manage","system:data-rule:read","system:directory-snapshot:read","system:directory:read","system:directory:sync","system:field-definition:manage","system:field-definition:read","system:field-rule:manage","system:field-rule:read","system:management-policy:manage","system:management-policy:read","system:operation-sod:manage","system:operation-sod:read","system:organization:manage","system:organization:read","system:permission-catalog:activate","system:permission-catalog:manage","system:permission-catalog:read","system:permission:manage","system:permission:read","system:position:manage","system:position:read","system:resource-permission:manage","system:resource-permission:read","system:resource:archive","system:resource:read","system:role-activation:read","system:role-activation:use","system:role-assignment:manage","system:role-inheritance:manage","system:role-permission:manage","system:role-permission:read","system:role-resource:manage","system:role-resource:read","system:role:create","system:role:read","system:role:update","system:user-application-access:read","system:user-business-access:manage","system:user-business-access:read","system:user-organization:manage","system:user-organization:read","system:user-position:manage","system:user-position:read","system:user-status:manage","system:user:manage","system:user:read"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://jianshen.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://jianshen.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-jianshen/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://jianshen.test.stellar.k8s.internal.egon.top","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://jianshen.test.stellar.k8s.internal.egon.top","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
 
 '
+
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -818,6 +941,40 @@ spec:
     - name: tianquan-jianshen
       port: 18124
       namespace: stellar-permission-test
+    filters:
+    - type: CORS
+      cors:
+        allowOrigins:
+        - https://portal.test.stellar.k8s.internal.egon.top
+        allowMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        allowHeaders:
+        - Authorization
+        - Content-Type
+        - Accept
+        - Idempotency-Key
+        - If-Match
+        - If-None-Match
+        - Last-Event-ID
+        - X-Request-Id
+        - X-Trace-Id
+        - X-Egon-Tianshu-Tenant
+        - X-Egon-Tianji-Tenant
+        - X-Yuheng-Contract-Version
+        - Cache-Control
+        exposeHeaders:
+        - ETag
+        - X-Permission-Decision-Id
+        - X-Yuheng-Contract-Version
+        - X-Request-Id
+        - X-Trace-Id
+        - Content-Disposition
+        maxAge: 600
   - matches:
     - path:
         type: PathPrefix
@@ -831,6 +988,7 @@ spec:
     backendRefs:
     - name: tianquan-jianshen-web
       port: 8080
+
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -842,6 +1000,7 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-jianshen-web
+
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
