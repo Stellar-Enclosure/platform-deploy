@@ -1,0 +1,325 @@
+{
+  "verdict": "PARTIAL — per-instance native JVM/Hikari coverage remains incomplete",
+  "effectiveBaseline": {
+    "plan": "PLAN-PVE-TEST.md §3.13–3.14",
+    "planSHA256": "1b825b3ebc2b7514872b41e8c3b4188ee0905d5a723ab4d4bb0bb27c6b5f2bf4",
+    "spec": "Latest user Step6 instruction; USER/Owner automation and further membership credits remain cancelled",
+    "frozenPlanEdited": false
+  },
+  "literalRules": [
+    {
+      "id": 1,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "新增类型为 Configuration、Interceptor、Endpoint 及对应 Test；没有新普通业务载体。",
+      "validation": "三个最终 CI 编译成功，9/9/24 个聚焦测试通过。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 2,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "观测装饰器保留原生 metadata、Bearer、角色、请求体与截止时间；未新增业务层输入。",
+      "validation": "非法 native metadata/凭据、失败/取消、角色隔离及只读工厂行为测试；真实认证拒绝反例。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 3,
+      "applicability": "Not applicable",
+      "status": "N/A",
+      "diffEvidence": "没有新实体、普通 POJO、record、持久化枚举或 Converter。InfoContributor 复用框架投影。",
+      "validation": "审阅三仓最终 Java diff；没有新增模型转换路径。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 4,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "所有新 Spring 配置/Bean 具稳定名称；依赖由有 Qualifier 的 Bean 工厂参数传入；启动事实日志使用 Slf4j。",
+      "validation": "工厂装配、默认关闭、敏感 sentinel 不外泄测试。手工构造的 SDK Interceptor 不属于 Spring 构造注入。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 5,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "JDK、既有 Spring/Micrometer/OpenTelemetry/Hikari API；没有新增工具依赖。",
+      "validation": "三仓 POM/锁定依赖不变；包级导入和原生工厂复用检查。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 6,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "使用 Boot Info/Jackson 与原生 Micrometer scrape；不引入 JSON 框架、业务枚举编码或新 JWT 字段。",
+      "validation": "白名单 InfoContributor 测试；Token、URL、数据源参数不进入观测导出。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 7,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "新增接入开关默认 false；publisher 端点仅匹配既有 NON_WEB/publisher/合法角色。",
+      "validation": "配置开关和角色组合测试；不修改各业务 application profile 的原有权限语义。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 9,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "使用 gRPC Interceptor 装饰器、Spring BeanPostProcessor 与原生 Hikari tracker；没有新增复杂业务流程。",
+      "validation": "上下文关闭、只结束一次、原始返回 Map/异常不变及关闭路径测试。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 10,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "时延、Trace 时间与测试 Duration 使用既有 java.time/SDK；不改生产 deadline、TTL 或采样以外的时间门禁。",
+      "validation": "CallOptions/deadline 原样保留测试；P99 使用秒单位并保持 1 秒/3 分钟。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": 11,
+      "applicability": "Applicable",
+      "status": "PASS",
+      "diffEvidence": "保持既有模块/三层边界和 Egon 原生 JDBC 角色守卫、Outbox、CQE；没有 schema/唯一键/DDL 修改。",
+      "validation": "工厂仅附加供应商指标 tracker，不 unwrap、不反射读取受保护数据源、不新建连接；Native 制品更新 policy/metadata 摘要不变。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    }
+  ],
+  "manualChecks": [
+    {
+      "id": "MC-ARCH-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "应用级接入保持原有包/模块；Stage12 仍由运维受控应用，Argo 不接管数据底座。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-REUSE-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "复用既有 Boot/SDK/Hikari、原生资格/激活接口与锁定 CI 配方；未复制基础库或发布新 Maven 版本。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-DEP-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "最终三仓 POM/公共库坐标、镜像 Dockerfile 源守卫不变。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-NAME-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "行为类型命名与角色一致；没有新模糊 POJO。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-VALID-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "身份/metadata/权限/DDL 校验未移除；非法凭据实际在 handler/额度前拒绝。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-MODEL-001",
+      "applicability": "Not applicable",
+      "status": "N/A",
+      "evidence": "没有新增业务模型、实体继承或 Lombok 构建目标。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-CONVERT-001",
+      "applicability": "Not applicable",
+      "status": "N/A",
+      "evidence": "没有新增跨层模型/JSON 转换；框架 Info 投影使用既有处理链。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-LOG-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "日志/Span 仅导出方法、状态、白名单配置事实；真实凭据扫描单独执行。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-BEAN-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "稳定 Bean 名、Qualifier、默认关闭和现有角色生命周期；无构造/字段注入改造。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-UTIL-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "仅原生 JDK 与既有框架/供应商接入 API；无新工具依赖。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-JSON-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "Boot/Jackson/原始 logstash JSON 保留；Loki 仅增加 structured metadata 别名。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-TIME-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "生产时间预算不变；真实 Span 秒级 histogram 和告警边界单测通过；证据统一 UTC，生成时间另标用户时区。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-CONFIG-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "5 NS、16 私有 digest、CA/PSA/CEL/AppProject 边界与原有 Stage12 157 目标保持。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-PATTERN-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "装饰器/原生策略/工厂接入保持原业务；没有新增业务条件决策链。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-SCOPE-001",
+      "applicability": "Applicable",
+      "status": "PASS",
+      "evidence": "仅 private dev；infra Stage12 本地改动/受控应用；无公网 push、DataProd/dba 部署或 OSD 重启。",
+      "finding": "None",
+      "requiredActionOrException": "None"
+    },
+    {
+      "id": "MC-TEST-001",
+      "applicability": "Applicable",
+      "status": "FAIL",
+      "evidence": "运行门禁多数已通过，但 JVM heap/thread 仅 5/25、Hikari 仅 1/25 有原始 meter，不能将单测或大盘有数替代全实例覆盖。",
+      "finding": "Observability coverage gap",
+      "requiredActionOrException": "Controlled follow-up repair/release decision"
+    },
+    {
+      "id": "MC-BLOCKER-001",
+      "applicability": "Applicable",
+      "status": "FAIL",
+      "evidence": "保留并公开原生指标覆盖缺口及真实 P99 告警；整体不能签全量 PASS。后续需受控源代码修复、重建及真实制品资格更新，不能复用已撤销的天枢发布上下文或恢复已取消 USER/额度流程。",
+      "finding": "Observability coverage gap",
+      "requiredActionOrException": "Controlled follow-up repair/release decision"
+    }
+  ],
+  "sourceValidation": {
+    "finalJavaFocusedTests": {
+      "jianshen": 9,
+      "shoubing": 9,
+      "yuheng": 24
+    },
+    "nativeCIPipelines": [
+      154,
+      152,
+      146
+    ],
+    "alloyCollectionTests": 14,
+    "dashboardTests": 13,
+    "promtoolRules": 71,
+    "stellarFocusedRules": "PASS including Tempo HTTP fallback and RPC exclusion",
+    "alertmanagerRouteCases": 9,
+    "skillResources": "PASS 15 Markdown / 19 resources"
+  },
+  "prototypeDisposition": "36 owned prototype paths deleted/restored; no prototype is a shipped fix",
+  "runtimeClaims": "Only directly measured results are marked passed; USER dual snapshots are explicitly skipped by user",
+  "deliveryCommits": [
+    {
+      "repo": "tianquan-jianshen-service",
+      "sha": "d223a867e247a541980b2322a94ed33718b3266b",
+      "paths": [
+        "stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/IdentityDirectoryRpcTracingConfiguration.java",
+        "stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/IdentityDirectoryRpcTracingInterceptor.java",
+        "stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/IdentityDirectoryRpcTracingInterceptorTest.java",
+        "stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/PhysicalDataSourceMetricsConfigurationTest.java"
+      ]
+    },
+    {
+      "repo": "tianquan-jianshen-service",
+      "sha": "4bc74c692ae8c0f1ae8e3d2ec5be21c586b70993",
+      "paths": [
+        "stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/RuntimeMetricsInfoConfiguration.java",
+        "stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/RuntimeMetricsInfoConfigurationTest.java"
+      ]
+    },
+    {
+      "repo": "tianquan-jianshen-service",
+      "sha": "657b66a4aa3f253e5e7ca40c8d59ca2bfbcdf2a0",
+      "paths": [
+        "stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/RuntimeMetricsInfoConfiguration.java",
+        "stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/RuntimeMetricsInfoConfigurationTest.java"
+      ]
+    },
+    {
+      "repo": "tianquan-shoubing-service",
+      "sha": "4175a675e26b12ba11f04601a96fe532d566e0df",
+      "paths": [
+        "stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/IdentityDirectoryRpcTracingConfiguration.java",
+        "stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/IdentityDirectoryRpcTracingInterceptor.java",
+        "stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/IdentityDirectoryRpcTracingInterceptorTest.java",
+        "stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/PhysicalDataSourceMetricsConfigurationTest.java"
+      ]
+    },
+    {
+      "repo": "tianquan-shoubing-service",
+      "sha": "29631ba1483616b8fa35770dc88679ded3e57058",
+      "paths": [
+        "stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/IdentityDirectoryRpcTracingConfiguration.java",
+        "stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/IdentityDirectoryRpcTracingInterceptorTest.java"
+      ]
+    },
+    {
+      "repo": "yuheng-service",
+      "sha": "ab8dcf754af1ed553c7d1f4b58921e0399280ba3",
+      "paths": [
+        "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayPublisherPrometheusConfiguration.java",
+        "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayPublisherPrometheusEndpoint.java",
+        "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/config/GatewayPublisherPrometheusEndpointTest.java"
+      ]
+    },
+    {
+      "repo": "yuheng-service",
+      "sha": "735fe0c3dc284983e0dadcffebc46227c9d679b0",
+      "paths": [
+        "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/config/observability/PhysicalDataSourceMetricsConfigurationTest.java"
+      ]
+    }
+  ],
+  "sourceGateScope": "Java source gates are passing; final operational observability coverage remains partial. Evidence-only documentation commit does not claim the failed operational gate is complete."
+}

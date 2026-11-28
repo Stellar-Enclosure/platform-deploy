@@ -1,0 +1,719 @@
+{
+  "grafanaTempoLokiRules": {
+    "dashboard": {
+      "title": "Stellar-Enclosure Test",
+      "uid": "stage12-stellar-test",
+      "provisioned": true,
+      "panelCount": 19,
+      "sourceExpressionsMatch": true
+    },
+    "panelQueries": [
+      {
+        "panelId": 1,
+        "refId": "A",
+        "title": "Java 采集可用率",
+        "status": "success",
+        "series": 14,
+        "finiteSeries": 14
+      },
+      {
+        "panelId": 2,
+        "refId": "A",
+        "title": "测试 Pod Ready 占比",
+        "status": "success",
+        "series": 5,
+        "finiteSeries": 5
+      },
+      {
+        "panelId": 3,
+        "refId": "A",
+        "title": "Java HTTP 请求率",
+        "status": "success",
+        "series": 9,
+        "finiteSeries": 9
+      },
+      {
+        "panelId": 4,
+        "refId": "A",
+        "title": "Java HTTP 5xx",
+        "status": "success",
+        "series": 2,
+        "finiteSeries": 2
+      },
+      {
+        "panelId": 5,
+        "refId": "A",
+        "title": "Java HTTP P99",
+        "status": "success",
+        "series": 9,
+        "finiteSeries": 2
+      },
+      {
+        "panelId": 6,
+        "refId": "A",
+        "title": "JVM 老年代占比",
+        "status": "success",
+        "series": 5,
+        "finiteSeries": 5
+      },
+      {
+        "panelId": 7,
+        "refId": "A",
+        "title": "JVM GC 暂停",
+        "status": "success",
+        "series": 2,
+        "finiteSeries": 2
+      },
+      {
+        "panelId": 8,
+        "refId": "A",
+        "title": "JVM 活动线程",
+        "status": "success",
+        "series": 5,
+        "finiteSeries": 5
+      },
+      {
+        "panelId": 9,
+        "refId": "A",
+        "title": "HikariCP 连接占比",
+        "status": "success",
+        "series": 1,
+        "finiteSeries": 1
+      },
+      {
+        "panelId": 10,
+        "refId": "A",
+        "title": "HikariCP 等待线程",
+        "status": "success",
+        "series": 1,
+        "finiteSeries": 1
+      },
+      {
+        "panelId": 11,
+        "refId": "A",
+        "title": "pg-test 连接占比",
+        "status": "success",
+        "series": 1,
+        "finiteSeries": 1
+      },
+      {
+        "panelId": 12,
+        "refId": "A",
+        "title": "redis-test 可达与集群状态",
+        "status": "success",
+        "series": 6,
+        "finiteSeries": 6
+      },
+      {
+        "panelId": 12,
+        "refId": "B",
+        "title": "redis-test 可达与集群状态",
+        "status": "success",
+        "series": 6,
+        "finiteSeries": 6
+      },
+      {
+        "panelId": 13,
+        "refId": "A",
+        "title": "stellar-test RabbitMQ 采集可用率",
+        "status": "success",
+        "series": 3,
+        "finiteSeries": 3
+      },
+      {
+        "panelId": 15,
+        "refId": "edges",
+        "title": "Tempo Service Graph",
+        "status": "success",
+        "series": 1,
+        "finiteSeries": 1,
+        "edges": [
+          {
+            "source": "stellar-observability-probe",
+            "target": "tianquan-shoubing-admin"
+          }
+        ]
+      }
+    ],
+    "correlation": {
+      "lokiErrorsInBoundedSample": 30,
+      "lokiTraceBearingLogSample": 32,
+      "reverseQueryScoped": true,
+      "derivedTraceMatcher": "\"trace(?:_id|Id)\"\\s*:\\s*\"([0-9a-f]{32})\"",
+      "traceProof": {
+        "traceId": "eda56d386dcf3c7ba20539fa4fc8971d",
+        "matchedDerivedField": true,
+        "tempoHttpStatus": 200,
+        "reverseQueryLogEntries": 2
+      }
+    },
+    "rules": [
+      {
+        "name": "StellarTestHTTP5xxHigh",
+        "health": "ok",
+        "state": "inactive"
+      },
+      {
+        "name": "StellarTestHTTPP99High",
+        "health": "ok",
+        "state": "firing"
+      },
+      {
+        "name": "StellarTestPodCrashLoopOrNotReady",
+        "health": "ok",
+        "state": "inactive"
+      },
+      {
+        "name": "StellarTestJVMHeapHigh",
+        "health": "ok",
+        "state": "inactive"
+      },
+      {
+        "name": "StellarTestHikariPoolExhausted",
+        "health": "ok",
+        "state": "inactive"
+      },
+      {
+        "name": "StellarTestFlywayJobFailed",
+        "health": "ok",
+        "state": "inactive"
+      },
+      {
+        "name": "StellarTestArgoCDOutOfSync",
+        "health": "ok",
+        "state": "inactive"
+      }
+    ],
+    "capturedAt": "2026-11-28T04:14:58.941363+00:00"
+  },
+  "rpcGraph": {
+    "traceId": "973219c474575a13de141ef981a6031d",
+    "tempoHTTP": 200,
+    "spanCount": 2,
+    "spans": [
+      {
+        "resource": {
+          "k8s.pod.uid": {
+            "stringValue": "b7cb2580-64db-4a8b-81cb-94a0f09ca35b"
+          },
+          "k8s.namespace.name": {
+            "stringValue": "stellar-permission-test"
+          },
+          "k8s.pod.name": {
+            "stringValue": "stellar-step6-rpc-negative-warm-45dv7"
+          },
+          "service.name": {
+            "stringValue": "stellar-observability-probe"
+          }
+        },
+        "name": "egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles",
+        "kind": "SPAN_KIND_CLIENT",
+        "spanId": "1XWhkZR2X/4=",
+        "parentSpanId": null,
+        "attributes": [
+          {
+            "key": "rpc.method",
+            "value": {
+              "stringValue": "BatchGetIdentityProfiles"
+            }
+          },
+          {
+            "key": "rpc.service",
+            "value": {
+              "stringValue": "egon.tianquan.shoubing.v1.IdentityDirectoryService"
+            }
+          },
+          {
+            "key": "stellar.validation",
+            "value": {
+              "stringValue": "unauthenticated-rpc"
+            }
+          },
+          {
+            "key": "rpc.system",
+            "value": {
+              "stringValue": "grpc"
+            }
+          },
+          {
+            "key": "rpc.grpc.status_code",
+            "value": {
+              "intValue": "16"
+            }
+          }
+        ],
+        "status": {
+          "message": "UNAUTHENTICATED",
+          "code": "STATUS_CODE_ERROR"
+        }
+      },
+      {
+        "resource": {
+          "telemetry.sdk.language": {
+            "stringValue": "java"
+          },
+          "telemetry.sdk.name": {
+            "stringValue": "opentelemetry"
+          },
+          "telemetry.sdk.version": {
+            "stringValue": "1.62.0"
+          },
+          "service.name": {
+            "stringValue": "tianquan-shoubing-admin"
+          }
+        },
+        "name": "egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles",
+        "kind": "SPAN_KIND_SERVER",
+        "spanId": "FwCTSReIz68=",
+        "parentSpanId": "1XWhkZR2X/4=",
+        "attributes": [
+          {
+            "key": "rpc.grpc.status_code",
+            "value": {
+              "intValue": "16"
+            }
+          },
+          {
+            "key": "rpc.method",
+            "value": {
+              "stringValue": "BatchGetIdentityProfiles"
+            }
+          },
+          {
+            "key": "rpc.service",
+            "value": {
+              "stringValue": "egon.tianquan.shoubing.v1.IdentityDirectoryService"
+            }
+          },
+          {
+            "key": "rpc.system",
+            "value": {
+              "stringValue": "grpc"
+            }
+          }
+        ],
+        "status": {
+          "message": "UNAUTHENTICATED",
+          "code": "STATUS_CODE_ERROR"
+        }
+      }
+    ],
+    "graphQuery": "traces_service_graph_request_total{client=\"stellar-observability-probe\"}",
+    "graph": [
+      {
+        "metric": {
+          "__metrics_gen_instance": "tempo-0",
+          "__name__": "traces_service_graph_request_total",
+          "client": "stellar-observability-probe",
+          "server": "tianquan-shoubing-admin",
+          "source": "tempo"
+        },
+        "value": [
+          1795837708.635,
+          "2"
+        ]
+      }
+    ]
+  },
+  "rpcNegativeResult": {
+    "probe": "real-native-rpc-negative",
+    "traceId": "973219c474575a13de141ef981a6031d",
+    "status": "UNAUTHENTICATED",
+    "podUid": "b7cb2580-64db-4a8b-81cb-94a0f09ca35b",
+    "requests": 1,
+    "getTenantMembershipCalls": 0
+  },
+  "rpcProbeCleanup": {
+    "at": "2026-11-28T03:48:57.227764+00:00",
+    "deleted": [
+      {
+        "kind": "Job",
+        "namespace": "stellar-permission-test",
+        "name": "stellar-step6-rpc-negative",
+        "uid": "75b2da75-d7a0-467b-8a62-cb28e766e3ac",
+        "deleted": true
+      },
+      {
+        "kind": "Job",
+        "namespace": "stellar-permission-test",
+        "name": "stellar-step6-rpc-negative-warm",
+        "uid": "119d56d1-301b-4664-a0a3-f6d06a1df8cc",
+        "deleted": true
+      },
+      {
+        "kind": "ServiceAccount",
+        "namespace": "stellar-permission-test",
+        "name": "stellar-step6-rpc-negative",
+        "uid": "5dcfa0bd-2e5a-4b34-b701-0817875e2b62",
+        "deleted": true
+      },
+      {
+        "kind": "ConfigMap",
+        "namespace": "stellar-permission-test",
+        "name": "stellar-step6-rpc-negative",
+        "uid": "55f9c20f-de1e-4a5d-96f1-dcfa6654ae97",
+        "deleted": true
+      },
+      {
+        "kind": "CiliumNetworkPolicy",
+        "namespace": "observability",
+        "name": "stellar-step6-rpc-negative",
+        "uid": "6a6ab05e-3294-458d-ae41-fd4ada45ea2b",
+        "deleted": true
+      },
+      {
+        "kind": "ServiceAccount",
+        "namespace": "stellar-permission-test",
+        "name": "stellar-step6-rpc-negative-warm",
+        "uid": "4c400dae-9571-4adf-950b-404357a20dc0",
+        "deleted": true
+      },
+      {
+        "kind": "ConfigMap",
+        "namespace": "stellar-permission-test",
+        "name": "stellar-step6-rpc-negative-warm",
+        "uid": "b56e0fed-7b56-4064-b8e9-d2bec440ad0e",
+        "deleted": true
+      },
+      {
+        "kind": "CiliumNetworkPolicy",
+        "namespace": "observability",
+        "name": "stellar-step6-rpc-negative-warm",
+        "uid": "43d4253e-86ad-419b-ab20-0ecf31aa1e2f",
+        "deleted": true
+      }
+    ],
+    "nativeAuthUntouched": true,
+    "quotasUntouched": true
+  },
+  "canonicalLogMetadata": {
+    "query": "{namespace=~\"stellar-(platform|system|permission|apps)-test\"} | trace_id!=\"\" | span_id!=\"\"",
+    "rows": [
+      {
+        "namespace": "stellar-apps-test",
+        "pod": "yaoguang-worker-f558b9f6d-w5s2k",
+        "trace_id": "8feb7b6801e819217e209955376eb7a9",
+        "span_id": "e5fa5a626b01837d",
+        "rawJsonTraceId": "8feb7b6801e819217e209955376eb7a9",
+        "rawJsonSpanId": "e5fa5a626b01837d",
+        "metadataMatchedRaw": true
+      },
+      {
+        "namespace": "stellar-permission-test",
+        "pod": "tianquan-jianshen-7dc54d7979-9g948",
+        "trace_id": "9240b05af3de09e45b7dcafcfd11faa2",
+        "span_id": "8428f813aec533c1",
+        "rawJsonTraceId": "9240b05af3de09e45b7dcafcfd11faa2",
+        "rawJsonSpanId": "8428f813aec533c1",
+        "metadataMatchedRaw": true
+      },
+      {
+        "namespace": "stellar-permission-test",
+        "pod": "tianquan-jianshen-7dc54d7979-9g948",
+        "trace_id": "9240b05af3de09e45b7dcafcfd11faa2",
+        "span_id": "8428f813aec533c1",
+        "rawJsonTraceId": "9240b05af3de09e45b7dcafcfd11faa2",
+        "rawJsonSpanId": "8428f813aec533c1",
+        "metadataMatchedRaw": true
+      },
+      {
+        "namespace": "stellar-permission-test",
+        "pod": "tianquan-jianshen-7dc54d7979-9g948",
+        "trace_id": "b25ebec088cc79e9b5e107e1fe6c6138",
+        "span_id": "d2b1a0dd20f52629",
+        "rawJsonTraceId": "b25ebec088cc79e9b5e107e1fe6c6138",
+        "rawJsonSpanId": "d2b1a0dd20f52629",
+        "metadataMatchedRaw": true
+      },
+      {
+        "namespace": "stellar-permission-test",
+        "pod": "tianquan-jianshen-7dc54d7979-p2r4g",
+        "trace_id": "f3d9bccab8c87e25e6156cbf269722a6",
+        "span_id": "3a181c7babb47374",
+        "rawJsonTraceId": "f3d9bccab8c87e25e6156cbf269722a6",
+        "rawJsonSpanId": "3a181c7babb47374",
+        "metadataMatchedRaw": true
+      },
+      {
+        "namespace": "stellar-permission-test",
+        "pod": "tianquan-jianshen-7dc54d7979-p2r4g",
+        "trace_id": "f3d9bccab8c87e25e6156cbf269722a6",
+        "span_id": "3a181c7babb47374",
+        "rawJsonTraceId": "f3d9bccab8c87e25e6156cbf269722a6",
+        "rawJsonSpanId": "3a181c7babb47374",
+        "metadataMatchedRaw": true
+      },
+      {
+        "namespace": "stellar-permission-test",
+        "pod": "tianquan-jianshen-7dc54d7979-p2r4g",
+        "trace_id": "1ca56941211f00604a7cee82330a7fda",
+        "span_id": "d7603b77b557a05b",
+        "rawJsonTraceId": "1ca56941211f00604a7cee82330a7fda",
+        "rawJsonSpanId": "d7603b77b557a05b",
+        "metadataMatchedRaw": true
+      },
+      {
+        "namespace": "stellar-permission-test",
+        "pod": "tianquan-jianshen-7dc54d7979-p2r4g",
+        "trace_id": "1ca56941211f00604a7cee82330a7fda",
+        "span_id": "d7603b77b557a05b",
+        "rawJsonTraceId": "1ca56941211f00604a7cee82330a7fda",
+        "rawJsonSpanId": "d7603b77b557a05b",
+        "metadataMatchedRaw": true
+      }
+    ],
+    "rawLogsUnmodified": true,
+    "traceAttributesAreStructuredMetadataNotStreamLabels": true
+  },
+  "telegram": {
+    "oneCycle": true,
+    "name": "Stage12TelegramAcceptance",
+    "stages": [
+      {
+        "observedAt": "2026-11-28T02:34:20.916204+00:00",
+        "stage": "inactive baseline",
+        "successfulCount": 0.0,
+        "failedCount": 0.0
+      },
+      {
+        "observedAt": "2026-11-28T02:35:23.314439+00:00",
+        "stage": "firing"
+      },
+      {
+        "observedAt": "2026-11-28T02:35:23.323441+00:00",
+        "stage": "firing delivered to Telegram",
+        "successfulDelta": 1,
+        "failedDelta": 0
+      },
+      {
+        "observedAt": "2026-11-28T02:35:23.663966+00:00",
+        "stage": "inactive expression restored",
+        "exactOriginal": true
+      },
+      {
+        "observedAt": "2026-11-28T02:36:53.963872+00:00",
+        "stage": "resolved"
+      },
+      {
+        "observedAt": "2026-11-28T02:36:53.973758+00:00",
+        "stage": "resolved delivered to Telegram",
+        "successfulDelta": 2,
+        "failedDelta": 0
+      }
+    ]
+  },
+  "p99Readback": {
+    "at": "2026-11-28T04:00:38.133932+00:00",
+    "rule": "StellarTestHTTPP99High",
+    "thresholdSeconds": 1,
+    "duration": "3m",
+    "allOtherRulesBytePreserved": true,
+    "promtoolCheck": "Checking /dev/stdin\n  SUCCESS: 71 rules found",
+    "focusedUnitTest": "Processing test file: tests.yaml\n  SUCCESS",
+    "source": "native Micrometer histogram OR real sampled Tempo HTTP SERVER histogram; RPC excluded; seconds unchanged",
+    "rulesSHA256": "8c7085922aee4a275eee38fd8711a0fcfd440ebf3ea038f86d9e89015cdda327",
+    "dashboardSHA256": "da31ece893b7b99443b16f361bff48805f75a1f236e3fa444d459c4f8ccc1183"
+  },
+  "activeStellarAlerts": {
+    "at": "2026-11-28T04:16:44.866068+00:00",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "StellarTestHTTPP99High",
+          "app": "tianquan-shoubing",
+          "cluster": "pveprod-07-04",
+          "component": "stellar-enclosure",
+          "env": "test",
+          "namespace": "stellar-permission-test",
+          "service": "tianquan-shoubing-admin",
+          "severity": "warning"
+        },
+        "annotations": {
+          "dashboard_url": "https://grafana.k8s.internal.egon.top/d/stage12-stellar-test/",
+          "description": "最近 5 分钟的业务 HTTP P99 连续 3 分钟超过 1 秒。优先 Micrometer，缺失时使用完整采样 Tempo HTTP SERVER 秒级直方图；按服务检查主要请求路径和下游耗时。",
+          "runbook_url": "https://prometheus.k8s.internal.egon.top/alerts?search=StellarTestHTTPP99High",
+          "summary": "星垣测试 tianquan-shoubing HTTP P99 超过 1 秒",
+          "value": "2.03"
+        },
+        "state": "firing",
+        "activeAt": "2026-11-28T04:01:01.574210247Z",
+        "value": "2.02752e+00"
+      },
+      {
+        "labels": {
+          "alertname": "StellarTestHTTPP99High",
+          "app": "tianshu-admin",
+          "cluster": "pveprod-07-04",
+          "component": "stellar-enclosure",
+          "env": "test",
+          "namespace": "stellar-platform-test",
+          "service": "stellar-enclosure-tianshu-admin",
+          "severity": "warning"
+        },
+        "annotations": {
+          "dashboard_url": "https://grafana.k8s.internal.egon.top/d/stage12-stellar-test/",
+          "description": "最近 5 分钟的业务 HTTP P99 连续 3 分钟超过 1 秒。优先 Micrometer，缺失时使用完整采样 Tempo HTTP SERVER 秒级直方图；按服务检查主要请求路径和下游耗时。",
+          "runbook_url": "https://prometheus.k8s.internal.egon.top/alerts?search=StellarTestHTTPP99High",
+          "summary": "星垣测试 tianshu-admin HTTP P99 超过 1 秒",
+          "value": "2.01"
+        },
+        "state": "firing",
+        "activeAt": "2026-11-28T04:01:01.574210247Z",
+        "value": "2.00704e+00"
+      }
+    ]
+  },
+  "lightHttpRequests": {
+    "checks": [
+      {
+        "round": 1,
+        "app": "tianshu",
+        "status": 200,
+        "latencyMs": 110.16,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:16.161134+00:00"
+      },
+      {
+        "round": 1,
+        "app": "shoubing",
+        "status": 200,
+        "latencyMs": 50.59,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:16.211777+00:00"
+      },
+      {
+        "round": 1,
+        "app": "jianshen",
+        "status": 401,
+        "latencyMs": 1099.02,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:17.310853+00:00"
+      },
+      {
+        "round": 1,
+        "app": "yuheng",
+        "status": 401,
+        "latencyMs": 2760.42,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:20.071315+00:00"
+      },
+      {
+        "round": 1,
+        "app": "yaoguang",
+        "status": 401,
+        "latencyMs": 1567.14,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:21.638491+00:00"
+      },
+      {
+        "round": 1,
+        "app": "tianji-agent",
+        "status": 401,
+        "latencyMs": 10.64,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:21.649164+00:00"
+      },
+      {
+        "round": 1,
+        "app": "tianji-process",
+        "status": 401,
+        "latencyMs": 16.12,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:21.665325+00:00"
+      },
+      {
+        "round": 1,
+        "app": "model-access-service",
+        "status": 403,
+        "latencyMs": 299.86,
+        "transport": "existing internal HTTP over authenticated Kubernetes TLS tunnel",
+        "at": "2026-11-28T04:01:21.965231+00:00"
+      },
+      {
+        "round": 1,
+        "app": "mcp-access-service",
+        "status": 403,
+        "latencyMs": 106.96,
+        "transport": "existing internal HTTP over authenticated Kubernetes TLS tunnel",
+        "at": "2026-11-28T04:01:22.072271+00:00"
+      },
+      {
+        "round": 2,
+        "app": "tianshu",
+        "status": 200,
+        "latencyMs": 18.29,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:47.090740+00:00"
+      },
+      {
+        "round": 2,
+        "app": "shoubing",
+        "status": 200,
+        "latencyMs": 89.22,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:47.180023+00:00"
+      },
+      {
+        "round": 2,
+        "app": "jianshen",
+        "status": 401,
+        "latencyMs": 1473.34,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:48.653417+00:00"
+      },
+      {
+        "round": 2,
+        "app": "yuheng",
+        "status": 401,
+        "latencyMs": 1776.73,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:50.430194+00:00"
+      },
+      {
+        "round": 2,
+        "app": "yaoguang",
+        "status": 401,
+        "latencyMs": 1503.91,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:51.934148+00:00"
+      },
+      {
+        "round": 2,
+        "app": "tianji-agent",
+        "status": 401,
+        "latencyMs": 12.7,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:51.946889+00:00"
+      },
+      {
+        "round": 2,
+        "app": "tianji-process",
+        "status": 401,
+        "latencyMs": 15.48,
+        "transport": "internal CA verified HTTPS",
+        "at": "2026-11-28T04:01:51.962404+00:00"
+      },
+      {
+        "round": 2,
+        "app": "model-access-service",
+        "status": 403,
+        "latencyMs": 21.58,
+        "transport": "existing internal HTTP over authenticated Kubernetes TLS tunnel",
+        "at": "2026-11-28T04:01:51.984020+00:00"
+      },
+      {
+        "round": 2,
+        "app": "mcp-access-service",
+        "status": 403,
+        "latencyMs": 10.3,
+        "transport": "existing internal HTTP over authenticated Kubernetes TLS tunnel",
+        "at": "2026-11-28T04:01:51.994354+00:00"
+      }
+    ],
+    "rounds": 2,
+    "requests": 18,
+    "credentialsUsed": false,
+    "GetTenantMembershipCalls": 0,
+    "purpose": "Light real public/anonymous HTTP traffic for complete-sampling server latency observations; no claim of authorized business function coverage"
+  }
+}

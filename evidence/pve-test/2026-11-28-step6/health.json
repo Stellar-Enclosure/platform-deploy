@@ -1,0 +1,2588 @@
+{
+  "capturedAt": "2026-11-28T04:06:51.141159+00:00",
+  "total": 39,
+  "ready": 39,
+  "forbidden": [],
+  "nodes": {
+    "worker01": 14,
+    "worker02": 13,
+    "infra02": 7,
+    "infra01": 5
+  },
+  "pods": [
+    {
+      "namespace": "stellar-platform-test",
+      "pod": "tianshu-admin-stable-59b9d89757-9bjb6",
+      "app": "tianshu-admin",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:58ade929f35b3691e04149d640ad0d3006fe21a856d5f04e5717c090e92cd76f"
+      ]
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "pod": "tianshu-admin-stable-59b9d89757-sc96v",
+      "app": "tianshu-admin",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:58ade929f35b3691e04149d640ad0d3006fe21a856d5f04e5717c090e92cd76f"
+      ]
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "pod": "yuheng-admin-574bc5f7b7-d77qj",
+      "app": "yuheng-admin",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+        "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:d7f0ee8e0e9f9f0a69443bc9c9819eca8d6b7d1925df9c6b2560dfb0dc0b8ef7"
+      ]
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "pod": "yuheng-admin-574bc5f7b7-hmnkl",
+      "app": "yuheng-admin",
+      "node": "infra02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+        "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:d7f0ee8e0e9f9f0a69443bc9c9819eca8d6b7d1925df9c6b2560dfb0dc0b8ef7"
+      ]
+    },
+    {
+      "namespace": "stellar-system-test",
+      "pod": "tianshu-config-764d64669b-gs894",
+      "app": "tianshu-config",
+      "node": "infra02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:58ade929f35b3691e04149d640ad0d3006fe21a856d5f04e5717c090e92cd76f"
+      ]
+    },
+    {
+      "namespace": "stellar-system-test",
+      "pod": "tianshu-config-764d64669b-zgxbb",
+      "app": "tianshu-config",
+      "node": "infra01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:58ade929f35b3691e04149d640ad0d3006fe21a856d5f04e5717c090e92cd76f"
+      ]
+    },
+    {
+      "namespace": "stellar-system-test",
+      "pod": "tianshu-config-publisher-789fb77f6-vl2hk",
+      "app": "tianshu-config-publisher",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:58ade929f35b3691e04149d640ad0d3006fe21a856d5f04e5717c090e92cd76f"
+      ]
+    },
+    {
+      "namespace": "stellar-system-test",
+      "pod": "tianshu-observer-56476b5546-7x65r",
+      "app": "tianshu-observer",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 2,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:58ade929f35b3691e04149d640ad0d3006fe21a856d5f04e5717c090e92cd76f"
+      ]
+    },
+    {
+      "namespace": "stellar-system-test",
+      "pod": "yuheng-publisher-78849ccf5f-c59bl",
+      "app": "yuheng-publisher",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3"
+      ]
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "pod": "tianquan-jianshen-6c959848f8-gdhbg",
+      "app": "tianquan-jianshen",
+      "node": "infra01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:bd582e217cce61eefeee2eb233a71a32dff95e78e7a9471f7fbf500948f466ad"
+      ]
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "pod": "tianquan-jianshen-6c959848f8-tlcmq",
+      "app": "tianquan-jianshen",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:bd582e217cce61eefeee2eb233a71a32dff95e78e7a9471f7fbf500948f466ad"
+      ]
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "pod": "tianquan-shoubing-stable-56b4c98b48-bftsw",
+      "app": "tianquan-shoubing",
+      "node": "infra01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:527fac17904c3335719e1d92579f7f6208ee6a6a31f453867fd7e8089857d1dd"
+      ]
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "pod": "tianquan-shoubing-stable-56b4c98b48-dx9lf",
+      "app": "tianquan-shoubing",
+      "node": "infra02",
+      "ready": true,
+      "restarts": 1,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:527fac17904c3335719e1d92579f7f6208ee6a6a31f453867fd7e8089857d1dd"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "mcp-access-service-65db8c6445-hd8sh",
+      "app": "mcp-access-service",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "mcp-access-service-65db8c6445-nmkks",
+      "app": "mcp-access-service",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "model-access-service-74f6f9958f-frw2n",
+      "app": "model-access-service",
+      "node": "infra02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "model-access-service-74f6f9958f-gz9gz",
+      "app": "model-access-service",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "tianji-agent-api-797949f894-lch8m",
+      "app": "tianji-agent-api",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "tianji-agent-api-797949f894-vf948",
+      "app": "tianji-agent-api",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "tianji-flowable-worker-78bf8d94bf-n2lkv",
+      "app": "tianji-flowable-worker",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "tianji-process-api-5d4bd7696f-2d5sv",
+      "app": "tianji-process-api",
+      "node": "infra01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "tianji-process-api-5d4bd7696f-gs6n5",
+      "app": "tianji-process-api",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "yaoguang-stable-7fd649f485-wkrwx",
+      "app": "yaoguang",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "yaoguang-stable-7fd649f485-zzxwd",
+      "app": "yaoguang",
+      "node": "infra02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe"
+      ]
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "yaoguang-worker-f558b9f6d-w5s2k",
+      "app": "yaoguang",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "portal-web-cdc9f4dd-44mps",
+      "app": "portal-web",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 7,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:d7f0ee8e0e9f9f0a69443bc9c9819eca8d6b7d1925df9c6b2560dfb0dc0b8ef7"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "portal-web-cdc9f4dd-cdl5h",
+      "app": "portal-web",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 7,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:d7f0ee8e0e9f9f0a69443bc9c9819eca8d6b7d1925df9c6b2560dfb0dc0b8ef7"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "tianji-web-6f679cc89d-48dgj",
+      "app": "tianji-web",
+      "node": "infra02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a53028363ba905273f213ddb689ed056318de2cab83a8cdabbde696535a44bed"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "tianji-web-6f679cc89d-zgzzt",
+      "app": "tianji-web",
+      "node": "infra01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a53028363ba905273f213ddb689ed056318de2cab83a8cdabbde696535a44bed"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "tianquan-jianshen-web-c8b9f9fc8-khsr9",
+      "app": "tianquan-jianshen-web",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 7,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2ea81f1192e4f0f488e63f2a393c758f426e57e0f1cdf143e526bdeb1052e8fb"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "tianquan-jianshen-web-c8b9f9fc8-zt64b",
+      "app": "tianquan-jianshen-web",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 7,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2ea81f1192e4f0f488e63f2a393c758f426e57e0f1cdf143e526bdeb1052e8fb"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "tianquan-shoubing-web-6c5f579cdd-9gvlz",
+      "app": "tianquan-shoubing-web",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 7,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:35ef64fef6dc09799b2dcdbd58b1567274f0ee4dc1a30e05fbbf660ba4704fed"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "tianquan-shoubing-web-6c5f579cdd-swbkj",
+      "app": "tianquan-shoubing-web",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 7,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:35ef64fef6dc09799b2dcdbd58b1567274f0ee4dc1a30e05fbbf660ba4704fed"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "tianshu-web-65f4cb466b-m4td5",
+      "app": "tianshu-web",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 7,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8db8c121f14108a5beeae393c68a77d0d4e2ddde1248a0c8e5de7d8f46574311"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "tianshu-web-65f4cb466b-qgf4n",
+      "app": "tianshu-web",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 7,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8db8c121f14108a5beeae393c68a77d0d4e2ddde1248a0c8e5de7d8f46574311"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "yaoguang-web-68fdd7d894-mltwc",
+      "app": "yaoguang-web",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:088aefa4f98722734d88ce64f1d743b3aabb3687d5e9302343e01cb2c41460c1"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "yaoguang-web-68fdd7d894-pf2lz",
+      "app": "yaoguang-web",
+      "node": "worker02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:088aefa4f98722734d88ce64f1d743b3aabb3687d5e9302343e01cb2c41460c1"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "yuheng-web-67b599874-lv9hh",
+      "app": "yuheng-web",
+      "node": "worker01",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:a303892789b45c1e5b3dc24a2d6e69eb202b53d2c466649768e28304fd185bde"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "pod": "yuheng-web-67b599874-mjbjr",
+      "app": "yuheng-web",
+      "node": "infra02",
+      "ready": true,
+      "restarts": 0,
+      "images": [
+        "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:a303892789b45c1e5b3dc24a2d6e69eb202b53d2c466649768e28304fd185bde"
+      ]
+    }
+  ],
+  "deployments": [
+    {
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-admin-canary",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-admin-stable",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-admin",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-system-test",
+      "name": "tianshu-config",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-system-test",
+      "name": "tianshu-config-publisher",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "namespace": "stellar-system-test",
+      "name": "tianshu-observer",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "namespace": "stellar-system-test",
+      "name": "yuheng-publisher",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-jianshen",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-shoubing-canary",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-shoubing-stable",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "mcp-access-service",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "model-access-service",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "tianji-agent-api",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "tianji-flowable-worker",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "tianji-process-api",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-canary",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-stable",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-worker",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "portal-web",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianji-web",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianquan-jianshen-web",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianquan-shoubing-web",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianshu-web",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "yaoguang-web",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "yuheng-web",
+      "desired": 2,
+      "ready": 2
+    }
+  ],
+  "hpas": [
+    {
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-admin-stable",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianshu-admin-stable"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T05:46:04Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-28T03:07:43Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T06:47:58Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 34,
+                "averageValue": "69m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 76,
+                "averageValue": "598008Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-11-28T02:28:10Z"
+      }
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-admin",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "yuheng-admin"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T12:13:12Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-28T03:45:00Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T12:33:03Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 4,
+                "averageValue": "11m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 69,
+                "averageValue": "641146Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-11-27T13:21:38Z"
+      }
+    },
+    {
+      "namespace": "stellar-system-test",
+      "name": "tianshu-config",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianshu-config"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T05:46:04Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T14:48:10Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T11:51:11Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 16,
+                "averageValue": "33m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 69,
+                "averageValue": "640158Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-11-27T23:58:52Z"
+      }
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-jianshen",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianquan-jianshen"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T06:13:09Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-28T04:04:23Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T11:52:41Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 56,
+                "averageValue": "113m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 59,
+                "averageValue": "620890Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-11-28T01:05:37Z"
+      }
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-shoubing-stable",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianquan-shoubing-stable"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T06:13:09Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-28T03:46:37Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T12:20:50Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 61,
+                "averageValue": "1236m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 63,
+                "averageValue": "667550Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-11-27T16:59:52Z"
+      }
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "mcp-access-service",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "mcp-access-service"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T12:13:12Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T14:50:41Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T13:01:12Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 8,
+                "averageValue": "19m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 84,
+                "averageValue": "661054Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-11-27T13:35:03Z"
+      }
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "model-access-service",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "model-access-service"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T12:13:12Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T14:49:26Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T12:21:57Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "4m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 71,
+                "averageValue": "565294Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-11-27T12:47:44Z"
+      }
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "tianji-agent-api",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianji-agent-api"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T15:28:02Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T22:40:18Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T15:28:17Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 52,
+                "averageValue": "427314Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "tianji-process-api",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianji-process-api"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T15:28:02Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T22:40:29Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T15:28:32Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 57,
+                "averageValue": "474944Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-stable",
+      "spec": {
+        "behavior": {
+          "scaleDown": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max"
+          },
+          "scaleUp": {
+            "policies": [
+              {
+                "periodSeconds": 15,
+                "type": "Pods",
+                "value": 4
+              },
+              {
+                "periodSeconds": 15,
+                "type": "Percent",
+                "value": 100
+              }
+            ],
+            "selectPolicy": "Max",
+            "stabilizationWindowSeconds": 120
+          }
+        },
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "yaoguang-stable"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T15:12:37Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T16:22:29Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T15:13:52Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 6,
+                "averageValue": "6m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 54,
+                "averageValue": "570964Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-11-27T16:18:29Z"
+      }
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "portal-web",
+      "spec": {
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "portal-web"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T04:18:40Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T11:34:39Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T13:45:05Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 5,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 24,
+                "averageValue": "8140Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianji-web",
+      "spec": {
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianji-web"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T15:28:02Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T22:39:44Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T22:44:00Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 5,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 23,
+                "averageValue": "7760Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianquan-jianshen-web",
+      "spec": {
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianquan-jianshen-web"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T04:18:40Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T11:34:39Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T13:45:05Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 5,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 24,
+                "averageValue": "8012Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianquan-shoubing-web",
+      "spec": {
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianquan-shoubing-web"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T04:18:40Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T11:34:39Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T13:45:05Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 5,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 25,
+                "averageValue": "8Mi"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianshu-web",
+      "spec": {
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "tianshu-web"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T04:18:40Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T11:34:39Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T13:45:05Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 5,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 25,
+                "averageValue": "8202Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "yaoguang-web",
+      "spec": {
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "yaoguang-web"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T15:12:37Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T15:12:52Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T15:17:38Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 5,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 23,
+                "averageValue": "7710Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "yuheng-web",
+      "spec": {
+        "maxReplicas": 4,
+        "metrics": [
+          {
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "averageUtilization": 70,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "name": "memory",
+              "target": {
+                "averageUtilization": 80,
+                "type": "Utilization"
+              }
+            },
+            "type": "Resource"
+          }
+        ],
+        "minReplicas": 2,
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "yuheng-web"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T12:13:12Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T12:13:42Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T14:02:22Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 5,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 23,
+                "averageValue": "7850Ki"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2
+      }
+    }
+  ],
+  "excludedPods": [
+    {
+      "namespace": "stellar-platform-test",
+      "pod": "tianshu-migrate-l5nxk",
+      "phase": "Succeeded"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "pod": "yuheng-migrate-tqfbx",
+      "phase": "Succeeded"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "pod": "jianshen-migrate-r6j84",
+      "phase": "Succeeded"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "pod": "shoubing-migrate-qf2f9",
+      "phase": "Succeeded"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "tianji-migrate-pv97r",
+      "phase": "Succeeded"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "pod": "yaoguang-migrate-49m7s",
+      "phase": "Succeeded"
+    }
+  ],
+  "migrationJobs": [
+    {
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-migrate",
+      "succeeded": 1,
+      "failed": 0
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-migrate",
+      "succeeded": 1,
+      "failed": 0
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "jianshen-migrate",
+      "succeeded": 1,
+      "failed": 0
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "shoubing-migrate",
+      "succeeded": 1,
+      "failed": 0
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "tianji-migrate",
+      "succeeded": 1,
+      "failed": 0
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-migrate",
+      "succeeded": 1,
+      "failed": 0
+    }
+  ],
+  "argocd": [
+    {
+      "name": "stellar-test-shared",
+      "sync": "Synced",
+      "health": "Healthy",
+      "revision": "7fcef8d712622ca3642fc5f651f7d3cebea939b5"
+    },
+    {
+      "name": "stellar-test-wave-a",
+      "sync": "Synced",
+      "health": "Healthy",
+      "revision": "7fcef8d712622ca3642fc5f651f7d3cebea939b5"
+    },
+    {
+      "name": "stellar-test-wave-b",
+      "sync": "Synced",
+      "health": "Healthy",
+      "revision": "7fcef8d712622ca3642fc5f651f7d3cebea939b5"
+    },
+    {
+      "name": "stellar-test-wave-c",
+      "sync": "Synced",
+      "health": "Healthy",
+      "revision": "7fcef8d712622ca3642fc5f651f7d3cebea939b5"
+    }
+  ],
+  "nodeTop": "NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   \ninfra01    2603m        34%      5274Mi          63%         \ninfra02    3778m        50%      6118Mi          73%         \nworker01   322m         4%       6920Mi          56%         \nworker02   750m         10%      8254Mi          67%         \n",
+  "pgTest": {
+    "total": 50,
+    "active": 1,
+    "client": 39,
+    "activeExcludingDiagnostic": 0,
+    "clientExcludingDiagnostic": 38
+  },
+  "ceph": {
+    "fsid": "15168de2-e8b0-11f1-ad19-bc2411da042e",
+    "health": {
+      "status": "HEALTH_WARN",
+      "checks": {
+        "BLUESTORE_SLOW_OP_ALERT": {
+          "severity": "HEALTH_WARN",
+          "summary": {
+            "message": "3 OSD(s) experiencing slow operations in BlueStore",
+            "count": 3
+          },
+          "muted": false
+        }
+      },
+      "mutes": []
+    },
+    "election_epoch": 346,
+    "quorum": [
+      0,
+      1,
+      2
+    ],
+    "quorum_names": [
+      "storage01",
+      "storage02",
+      "storage03"
+    ],
+    "quorum_age": 52059,
+    "monmap": {
+      "epoch": 3,
+      "min_mon_release_name": "tentacle",
+      "num_mons": 3
+    },
+    "osdmap": {
+      "epoch": 304,
+      "num_osds": 3,
+      "num_up_osds": 3,
+      "osd_up_since": 1795779067,
+      "num_in_osds": 3,
+      "osd_in_since": 1795597976,
+      "num_remapped_pgs": 0
+    },
+    "pgmap": {
+      "pgs_by_state": [
+        {
+          "state_name": "active+clean",
+          "count": 88
+        }
+      ],
+      "num_pgs": 88,
+      "num_pools": 11,
+      "num_objects": 11699,
+      "data_bytes": 21885528123,
+      "bytes_used": 67721162752,
+      "bytes_avail": 512086839296,
+      "bytes_total": 579808002048,
+      "read_bytes_sec": 21826,
+      "write_bytes_sec": 1481987,
+      "read_op_per_sec": 16,
+      "write_op_per_sec": 110
+    },
+    "fsmap": {
+      "epoch": 74,
+      "btime": "2026-11-27T11:29:16:771326+0000",
+      "id": 1,
+      "up": 1,
+      "in": 1,
+      "max": 1,
+      "by_rank": [
+        {
+          "filesystem_id": 1,
+          "rank": 0,
+          "name": "cnpl-cephfs.storage01.dwdhaz",
+          "status": "up:active",
+          "gid": 154699
+        }
+      ],
+      "up:standby": 1
+    },
+    "mgrmap": {
+      "available": true,
+      "num_standbys": 1,
+      "modules": [
+        "cephadm",
+        "dashboard",
+        "iostat",
+        "nfs",
+        "nvmeof",
+        "prometheus"
+      ],
+      "services": {
+        "dashboard": "https://172.22.92.107:8443/",
+        "prometheus": "http://172.22.92.107:9283/"
+      }
+    },
+    "servicemap": {
+      "epoch": 760,
+      "modified": "2026-11-28T04:03:21.483790+0000",
+      "services": {
+        "rgw": {
+          "daemons": {
+            "summary": "",
+            "194259": {
+              "start_epoch": 650,
+              "start_stamp": "2026-11-27T11:29:17.593473+0000",
+              "gid": 194259,
+              "addr": "172.22.92.107:0/3991691735",
+              "metadata": {
+                "arch": "x86_64",
+                "ceph_release": "tentacle",
+                "ceph_version": "ceph version 20.2.5 (ed27c686770872022f4c1de04f6b0ac5d5384ded) tentacle (stable - RelWithDebInfo)",
+                "ceph_version_short": "20.2.5",
+                "container_hostname": "storage02",
+                "container_image": "harbor.k8s.internal.egon.top/bootstrap/ceph@sha256:b2f0255d0e2626473e72f2ded7e67dfaf546272f1c6fa699e1aaffce288b6e57",
+                "cpu": "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+                "distro": "centos",
+                "distro_description": "CentOS Stream 9",
+                "distro_version": "9",
+                "frontend_config#0": "beast ssl_endpoint=172.22.92.107:443 ssl_certificate=config://rgw/cert/rgw.business-files",
+                "frontend_type#0": "beast",
+                "hostname": "storage02",
+                "id": "business-files.storage02.ipbsgd",
+                "kernel_description": "#1 SMP PREEMPT_DYNAMIC Mon Nov 23 22:46:38 UTC 2026",
+                "kernel_version": "6.12.0-264.20.1.el10_3.x86_64",
+                "mem_swap_kb": "0",
+                "mem_total_kb": "16039032",
+                "num_handles": "1",
+                "os": "Linux",
+                "pid": "2",
+                "realm_id": "",
+                "realm_name": "",
+                "zone_id": "150cbb7a-559b-406b-ab61-eef7139c87b2",
+                "zone_name": "default",
+                "zonegroup_id": "506a3c33-5cd7-4b80-94a3-4028ea783b58",
+                "zonegroup_name": "default"
+              },
+              "task_status": {}
+            }
+          }
+        }
+      }
+    },
+    "progress_events": {}
+  },
+  "cephDetail": {
+    "status": "HEALTH_WARN",
+    "checks": {
+      "BLUESTORE_SLOW_OP_ALERT": {
+        "severity": "HEALTH_WARN",
+        "summary": {
+          "message": "3 OSD(s) experiencing slow operations in BlueStore",
+          "count": 3
+        },
+        "detail": [
+          {
+            "message": " osd.0 observed slow operation indications in BlueStore"
+          },
+          {
+            "message": " osd.1 observed slow operation indications in BlueStore"
+          },
+          {
+            "message": " osd.2 observed slow operation indications in BlueStore"
+          }
+        ],
+        "muted": false
+      }
+    },
+    "mutes": []
+  }
+}

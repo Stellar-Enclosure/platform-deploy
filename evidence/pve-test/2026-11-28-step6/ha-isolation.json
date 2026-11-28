@@ -1,0 +1,556 @@
+{
+  "ha": {
+    "startedSecondsAgo": 1335.47,
+    "capturedAt": "2026-11-28T02:46:16.340590+00:00",
+    "requests": 5340,
+    "statuses": {
+      "200": 5340
+    },
+    "fiveXX": 0,
+    "exceptions": 0,
+    "invalidJson": 0,
+    "byPhase": {
+      "baseline": {
+        "requests": 160,
+        "statuses": {
+          "200": 160
+        },
+        "fiveXX": 0,
+        "exceptions": 0
+      },
+      "hpa-up-three": {
+        "requests": 636,
+        "statuses": {
+          "200": 636
+        },
+        "fiveXX": 0,
+        "exceptions": 0
+      },
+      "restored-two-steady": {
+        "requests": 428,
+        "statuses": {
+          "200": 428
+        },
+        "fiveXX": 0,
+        "exceptions": 0
+      },
+      "shoubing-eviction": {
+        "requests": 208,
+        "statuses": {
+          "200": 208
+        },
+        "fiveXX": 0,
+        "exceptions": 0
+      },
+      "tianshu-eviction": {
+        "requests": 468,
+        "statuses": {
+          "200": 468
+        },
+        "fiveXX": 0,
+        "exceptions": 0
+      },
+      "wave-a-histogram-rolling": {
+        "requests": 3440,
+        "statuses": {
+          "200": 3440
+        },
+        "fiveXX": 0,
+        "exceptions": 0
+      }
+    },
+    "tls": "internal CA verification enabled",
+    "redirects": "disabled",
+    "retry": "none",
+    "concurrency": 4,
+    "intervalPerWorkerSeconds": 1
+  },
+  "tianshuEviction": {
+    "at": "2026-11-28T02:24:58.041791+00:00",
+    "deployment": "tianshu-admin-stable",
+    "namespace": "stellar-platform-test",
+    "pod": "tianshu-admin-stable-5544b649cc-lj7db",
+    "uid": "c6c52257-9b42-43cb-8cf3-da90e02a3f99",
+    "node": "infra01",
+    "pdbMinAvailable": 1,
+    "disruptionsAllowed": 1,
+    "preStop": "sleep 8",
+    "peerPods": [
+      {
+        "name": "tianshu-admin-stable-5544b649cc-lj7db",
+        "node": "infra01"
+      },
+      {
+        "name": "tianshu-admin-stable-5544b649cc-m2nf7",
+        "node": "worker01"
+      }
+    ],
+    "response": {
+      "kind": "Status",
+      "apiVersion": "v1",
+      "metadata": {},
+      "status": "Success",
+      "code": 201
+    }
+  },
+  "shoubingEviction": {
+    "at": "2026-11-28T02:26:38.045752+00:00",
+    "deployment": "tianquan-shoubing-stable",
+    "namespace": "stellar-permission-test",
+    "pod": "tianquan-shoubing-stable-594d4499ff-87cfk",
+    "uid": "b245e2e4-7027-4f29-ad1d-b8c180d5fcd7",
+    "node": "worker02",
+    "pdbMinAvailable": 1,
+    "disruptionsAllowed": 1,
+    "preStop": "sleep 8",
+    "peerPods": [
+      {
+        "name": "tianquan-shoubing-stable-594d4499ff-87cfk",
+        "node": "worker02"
+      },
+      {
+        "name": "tianquan-shoubing-stable-594d4499ff-hmfpl",
+        "node": "infra01"
+      }
+    ],
+    "response": {
+      "kind": "Status",
+      "apiVersion": "v1",
+      "metadata": {},
+      "status": "Success",
+      "code": 201
+    }
+  },
+  "hpaUp": {
+    "at": "2026-11-28T02:29:46.544467+00:00",
+    "deployment": {
+      "replicas": 3,
+      "ready": 3,
+      "generation": 24
+    },
+    "hpa": {
+      "min": 3,
+      "max": 4,
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T05:46:04Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-28T00:51:03Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T06:47:58Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 26,
+                "averageValue": "53m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          },
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 74,
+                "averageValue": "602740053333m"
+              },
+              "name": "memory"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 3,
+        "desiredReplicas": 3,
+        "lastScaleTime": "2026-11-28T02:28:10Z"
+      }
+    },
+    "argo": {
+      "sync": "Synced",
+      "health": "Healthy",
+      "revision": "083b83e477c164c6d03c1b48ff1261ab5ac4160d",
+      "ignoreDifferences": [
+        {
+          "group": "apps",
+          "jsonPointers": [
+            "/spec/replicas"
+          ],
+          "kind": "Deployment"
+        },
+        {
+          "group": "apps",
+          "jqPathExpressions": [
+            ".spec.template.spec.volumes[] | select(.name == \"tianshu-baseline\") | .configMap.name",
+            ".spec.template.metadata.annotations[\"stellar.io/config-revision\"]",
+            ".spec.template.metadata.annotations[\"stellar.io/config-content-sha256\"]",
+            ".spec.template.metadata.annotations[\"stellar.io/config-restart-digest\"]"
+          ],
+          "kind": "Deployment",
+          "name": "tianquan-shoubing-stable",
+          "namespace": "stellar-permission-test"
+        },
+        {
+          "group": "apps",
+          "jqPathExpressions": [
+            ".spec.template.spec.volumes[] | select(.name == \"tianshu-baseline\") | .configMap.name",
+            ".spec.template.metadata.annotations[\"stellar.io/config-revision\"]",
+            ".spec.template.metadata.annotations[\"stellar.io/config-content-sha256\"]",
+            ".spec.template.metadata.annotations[\"stellar.io/config-restart-digest\"]"
+          ],
+          "kind": "Deployment",
+          "name": "tianquan-jianshen",
+          "namespace": "stellar-permission-test"
+        }
+      ],
+      "syncOptions": [
+        "RespectIgnoreDifferences=true",
+        "CreateNamespace=false",
+        "ServerSideApply=true",
+        "FailOnSharedResource=true"
+      ]
+    }
+  },
+  "hpaRestore": {
+    "at": "2026-11-28T02:43:05.112133+00:00",
+    "before": 3,
+    "after": 2,
+    "ready": 2,
+    "min": 2,
+    "max": 4,
+    "reason": "Restore controlled HPA experiment to GitOps2; fixed per-JVM memory keeps ceil(3*77/80)=3 without traffic redistribution",
+    "hpaThresholdChanged": false,
+    "patchAppliedOnce": true
+  },
+  "tcp": {
+    "startedAt": "2026-11-28T02:23:59.687807+00:00",
+    "observedAt": "2026-11-28T02:24:05.217353+00:00",
+    "source": {
+      "namespace": "stellar-apps-test",
+      "pod": "tianji-agent-api-797949f894-lch8m",
+      "uid": "9ed2e02c-7904-4b5c-b38e-ca004dfff899",
+      "node": "worker01",
+      "ip": "10.244.8.158"
+    },
+    "podUidUnchanged": true,
+    "readyAfter": true,
+    "restartCountsUnchanged": true,
+    "probeSourceSha256": "b2d4b876f277a2d898695414c3c2ce6dcc845cf7fae40f95af8959915bdc1efa",
+    "probe": [
+      {
+        "at": "2026-11-28T02:24:00.552104311Z",
+        "test": "positive",
+        "host": "pg-test-rw.data-test.svc.cluster.local",
+        "resolvedIp": "192.168.20.219",
+        "port": 5432,
+        "connected": true,
+        "elapsedMillis": 53,
+        "exceptionType": "NONE",
+        "payloadBytesWritten": 0
+      },
+      {
+        "at": "2026-11-28T02:24:04.574805363Z",
+        "test": "negative",
+        "host": "pg-app-rw.data-prod.svc.cluster.local",
+        "resolvedIp": "192.168.20.204",
+        "port": 5432,
+        "connected": false,
+        "elapsedMillis": 4009,
+        "exceptionType": "java.net.SocketTimeoutException",
+        "payloadBytesWritten": 0
+      }
+    ],
+    "flowCount": 13,
+    "payloadBytesWritten": 0,
+    "credentialsUsed": false,
+    "sqlSent": false,
+    "specOrPolicyChanged": false,
+    "temporaryPodClassDeleted": true
+  },
+  "networkPolicyProof": {
+    "positiveForwarded": true,
+    "negativePolicyDenied": true,
+    "explicitDenyPolicyProvenance": true,
+    "flows": [
+      {
+        "time": "2026-11-28T02:24:00.550828808Z",
+        "verdict": "FORWARDED",
+        "dropReason": null,
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 39472,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.5.155",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-test",
+        "destinationPod": "pg-test-2",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      },
+      {
+        "time": "2026-11-28T02:24:00.550838172Z",
+        "verdict": "FORWARDED",
+        "dropReason": null,
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 39472,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.5.155",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-test",
+        "destinationPod": "pg-test-2",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      },
+      {
+        "time": "2026-11-28T02:24:00.551196413Z",
+        "verdict": "FORWARDED",
+        "dropReason": null,
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 39472,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.5.155",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-test",
+        "destinationPod": "pg-test-2",
+        "flags": {
+          "ACK": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      },
+      {
+        "time": "2026-11-28T02:24:00.551800271Z",
+        "verdict": "FORWARDED",
+        "dropReason": null,
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 39472,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.5.155",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-test",
+        "destinationPod": "pg-test-2",
+        "flags": {
+          "FIN": true,
+          "ACK": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      },
+      {
+        "time": "2026-11-28T02:24:00.554990717Z",
+        "verdict": "FORWARDED",
+        "dropReason": null,
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 39472,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.5.155",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-test",
+        "destinationPod": "pg-test-2",
+        "flags": {
+          "ACK": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      },
+      {
+        "time": "2026-11-28T02:24:00.571088606Z",
+        "verdict": "DROPPED",
+        "dropReason": "POLICY_DENY",
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 42718,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.6.106",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-prod",
+        "destinationPod": "pg-app-3",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": [
+          {
+            "kind": "CiliumNetworkPolicy",
+            "namespace": "stellar-apps-test",
+            "name": "stellar-test-network",
+            "revision": "565"
+          }
+        ]
+      },
+      {
+        "time": "2026-11-28T02:24:00.571098565Z",
+        "verdict": "DROPPED",
+        "dropReason": "POLICY_DENY",
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 42718,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.6.106",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-prod",
+        "destinationPod": "pg-app-3",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      },
+      {
+        "time": "2026-11-28T02:24:01.619401030Z",
+        "verdict": "DROPPED",
+        "dropReason": "POLICY_DENY",
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 42718,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.6.106",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-prod",
+        "destinationPod": "pg-app-3",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": [
+          {
+            "kind": "CiliumNetworkPolicy",
+            "namespace": "stellar-apps-test",
+            "name": "stellar-test-network",
+            "revision": "565"
+          }
+        ]
+      },
+      {
+        "time": "2026-11-28T02:24:01.619410073Z",
+        "verdict": "DROPPED",
+        "dropReason": "POLICY_DENY",
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 42718,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.6.106",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-prod",
+        "destinationPod": "pg-app-3",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      },
+      {
+        "time": "2026-11-28T02:24:02.643385889Z",
+        "verdict": "DROPPED",
+        "dropReason": "POLICY_DENY",
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 42718,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.6.106",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-prod",
+        "destinationPod": "pg-app-3",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": [
+          {
+            "kind": "CiliumNetworkPolicy",
+            "namespace": "stellar-apps-test",
+            "name": "stellar-test-network",
+            "revision": "565"
+          }
+        ]
+      },
+      {
+        "time": "2026-11-28T02:24:02.643400505Z",
+        "verdict": "DROPPED",
+        "dropReason": "POLICY_DENY",
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 42718,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.6.106",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-prod",
+        "destinationPod": "pg-app-3",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      },
+      {
+        "time": "2026-11-28T02:24:03.667389060Z",
+        "verdict": "DROPPED",
+        "dropReason": "POLICY_DENY",
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 42718,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.6.106",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-prod",
+        "destinationPod": "pg-app-3",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": [
+          {
+            "kind": "CiliumNetworkPolicy",
+            "namespace": "stellar-apps-test",
+            "name": "stellar-test-network",
+            "revision": "565"
+          }
+        ]
+      },
+      {
+        "time": "2026-11-28T02:24:03.667409683Z",
+        "verdict": "DROPPED",
+        "dropReason": "POLICY_DENY",
+        "sourceIp": "10.244.8.158",
+        "sourcePort": 42718,
+        "sourceNamespace": "stellar-apps-test",
+        "sourcePod": "tianji-agent-api-797949f894-lch8m",
+        "destinationIp": "10.244.6.106",
+        "destinationPort": 5432,
+        "destinationNamespace": "data-prod",
+        "destinationPod": "pg-app-3",
+        "flags": {
+          "SYN": true
+        },
+        "direction": "EGRESS",
+        "deniedBy": []
+      }
+    ]
+  }
+}

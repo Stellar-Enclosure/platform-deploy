@@ -1,0 +1,393 @@
+{
+  "runtime": {
+    "at": "2026-11-28T04:07:20.512316+00:00",
+    "namespaceLabelPass": true,
+    "runningReadyBusinessPods": 39,
+    "businessPodCount": 39,
+    "uniqueImageCount": 16,
+    "allImagesPrivateDigestPinned": true,
+    "allBusinessPodsWorkerInfra": true,
+    "allReplicasSpread": true,
+    "allStage13FailurePolicyFail": true,
+    "allStage13BindingDeny": true,
+    "allSixteenImagesExactlyMatchLocalLock": true,
+    "stage13PolicyAndBindingUidsSpecsUnchanged": true,
+    "runtimeRestrictedSecurityContextsPass": true,
+    "allInitImagesPrivateDigestPinned": true
+  },
+  "worktrees": {
+    "repositories": [
+      {
+        "repo": ".github",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-10-21T13:42:11.776482+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "Stellar-Enclosure-COLA",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:08:35.934619+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "Stellar-Enclosure-Components",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:08:35.875228+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "Stellar-Enclosure-Parent",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:08:35.770652+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "ci-templates",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:13:57.366127+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "dba",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-10-28T03:41:57.508411+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "platform-deploy",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:17.826070+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "portal",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:09.873329+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "tianji-service",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:09.849573+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "tianji-web",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:15.166490+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "tianquan-jianshen-service",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:09:39.653048+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "tianquan-jianshen-web",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:13.004569+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "tianquan-shoubing-service",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:09:09.481477+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "tianquan-shoubing-web",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:12.615701+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "tianshu-service",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:09:09.486713+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "tianshu-web",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:09.879629+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "web-sdk",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:09:09.459262+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "yaoguang-service",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:09:39.628340+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "yaoguang-web",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:17.263455+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "yuheng-service",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:09:39.668577+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      },
+      {
+        "repo": "yuheng-web",
+        "configModificationPredatesStep6": true,
+        "configMtimeUtc": "2026-11-27T02:10:14.765724+00:00",
+        "mainMatchesPriorAudit": true,
+        "branchMatchesPriorAudit": true,
+        "dirtyPaths": [],
+        "credentialConfigRiskKeys": []
+      }
+    ],
+    "allConfigFilesPredateTask": true,
+    "allMainUnchanged": true,
+    "allClean": true,
+    "noCredentialConfigRisks": true
+  },
+  "revokedTemporaryProjectTokens": {
+    "ownedTokens": [
+      {
+        "id": 28,
+        "name": "stellar-step6-yuheng-5122c180",
+        "user_id": 17,
+        "project_id": 15,
+        "revoked": true,
+        "nativeService": "ResourceAccessTokens::RevokeService",
+        "capturedAt": "2026-11-28T04:05:37.760784+00:00",
+        "postRevocationAuthenticationStatus": 401,
+        "credentialFileDeleted": true
+      },
+      {
+        "id": 29,
+        "name": "stellar-step6-shou-a55da479",
+        "user_id": 18,
+        "project_id": 13,
+        "revoked": true,
+        "nativeService": "ResourceAccessTokens::RevokeService",
+        "capturedAt": "2026-11-28T04:05:37.799235+00:00",
+        "postRevocationAuthenticationStatus": 401,
+        "credentialFileDeleted": true
+      },
+      {
+        "id": 30,
+        "name": "stellar-step6-jian-5d74ce4d",
+        "user_id": 19,
+        "project_id": 14,
+        "revoked": true,
+        "nativeService": "ResourceAccessTokens::RevokeService",
+        "capturedAt": "2026-11-28T04:05:37.885577+00:00",
+        "postRevocationAuthenticationStatus": 401,
+        "credentialFileDeleted": true
+      }
+    ]
+  },
+  "controlledUserAtTaskStart": {
+    "operator": {
+      "status": "ACTIVE",
+      "identitySub": "119667684801282048"
+    },
+    "ssoHistory": 0,
+    "controlledUser": {
+      "status": "DISABLED",
+      "version": 7,
+      "identitySub": "119923866770141184"
+    },
+    "ownedMembership": {
+      "status": "DISABLED",
+      "version": 3,
+      "tenantId": "119667689788309504"
+    },
+    "activeSsoSessions": 0,
+    "activeAuthorizations": 0,
+    "authorizationHistory": 0,
+    "subjectSecurityStateCount": 2,
+    "operatorOriginalMembership": {
+      "status": "ACTIVE",
+      "version": 0
+    },
+    "allSubjectSecurityStatesDisabled": true,
+    "recordedAt": "2026-11-28T02:25:14.356989+00:00"
+  },
+  "argocdProject": {
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "AppProject",
+    "metadata": {
+      "creationTimestamp": "2026-11-27T04:13:02Z",
+      "generation": 3,
+      "name": "stellar-test",
+      "namespace": "argocd",
+      "resourceVersion": "1586994",
+      "uid": "9db550b5-6f19-4c2d-9386-0f6ed9573022"
+    },
+    "spec": {
+      "clusterResourceWhitelist": [
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "ClusterRoleBinding"
+        }
+      ],
+      "destinations": [
+        {
+          "namespace": "stellar-platform-test",
+          "server": "https://kubernetes.default.svc"
+        },
+        {
+          "namespace": "stellar-system-test",
+          "server": "https://kubernetes.default.svc"
+        },
+        {
+          "namespace": "stellar-permission-test",
+          "server": "https://kubernetes.default.svc"
+        },
+        {
+          "namespace": "stellar-apps-test",
+          "server": "https://kubernetes.default.svc"
+        },
+        {
+          "namespace": "stellar-web-test",
+          "server": "https://kubernetes.default.svc"
+        }
+      ],
+      "namespaceResourceWhitelist": [
+        {
+          "group": "",
+          "kind": "ConfigMap"
+        },
+        {
+          "group": "",
+          "kind": "Service"
+        },
+        {
+          "group": "",
+          "kind": "ServiceAccount"
+        },
+        {
+          "group": "apps",
+          "kind": "Deployment"
+        },
+        {
+          "group": "autoscaling",
+          "kind": "HorizontalPodAutoscaler"
+        },
+        {
+          "group": "batch",
+          "kind": "Job"
+        },
+        {
+          "group": "cilium.io",
+          "kind": "CiliumNetworkPolicy"
+        },
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "GRPCRoute"
+        },
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "HTTPRoute"
+        },
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "ReferenceGrant"
+        },
+        {
+          "group": "policy",
+          "kind": "PodDisruptionBudget"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "Role"
+        },
+        {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "RoleBinding"
+        },
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "BackendTLSPolicy"
+        }
+      ],
+      "sourceRepos": [
+        "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git"
+      ]
+    }
+  },
+  "quota": {
+    "thisRunRefills": 0,
+    "thisRunGetTenantMembershipCalls": 0,
+    "previouslyApprovedRefill": 24,
+    "historicallyUsed": 6,
+    "remainingFrozen": 18
+  }
+}

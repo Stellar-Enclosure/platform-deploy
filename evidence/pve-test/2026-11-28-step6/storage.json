@@ -1,0 +1,808 @@
+{
+  "ceph": {
+    "collectedAt": "2026-11-28T04:02:19.369648+00:00",
+    "health": {
+      "status": "HEALTH_WARN",
+      "checks": {
+        "BLUESTORE_SLOW_OP_ALERT": {
+          "severity": "HEALTH_WARN",
+          "summary": {
+            "message": "3 OSD(s) experiencing slow operations in BlueStore",
+            "count": 3
+          },
+          "detail": [
+            {
+              "message": " osd.0 observed slow operation indications in BlueStore"
+            },
+            {
+              "message": " osd.1 observed slow operation indications in BlueStore"
+            },
+            {
+              "message": " osd.2 observed slow operation indications in BlueStore"
+            }
+          ],
+          "muted": false
+        }
+      },
+      "mutes": []
+    },
+    "osdMap": {
+      "epoch": 304,
+      "num_osds": 3,
+      "num_up_osds": 3,
+      "osd_up_since": 1795779067,
+      "num_in_osds": 3,
+      "osd_in_since": 1795597976,
+      "num_remapped_pgs": 0
+    },
+    "pgMap": {
+      "pgs_by_state": [
+        {
+          "state_name": "active+clean",
+          "count": 88
+        }
+      ],
+      "num_pgs": 88,
+      "num_pools": 11,
+      "num_objects": 11666,
+      "data_bytes": 21868747585,
+      "bytes_used": 67628404736,
+      "bytes_avail": 512179597312,
+      "bytes_total": 579808002048,
+      "read_bytes_sec": 2729,
+      "write_bytes_sec": 1098043,
+      "read_op_per_sec": 0,
+      "write_op_per_sec": 110
+    },
+    "osdPerf": {
+      "pg_ready": true,
+      "osdstats": {
+        "osd_perf_infos": [
+          {
+            "id": 2,
+            "perf_stats": {
+              "commit_latency_ms": 1,
+              "apply_latency_ms": 1,
+              "commit_latency_ns": 1000000,
+              "apply_latency_ns": 1000000
+            }
+          },
+          {
+            "id": 1,
+            "perf_stats": {
+              "commit_latency_ms": 1,
+              "apply_latency_ms": 1,
+              "commit_latency_ns": 1000000,
+              "apply_latency_ns": 1000000
+            }
+          },
+          {
+            "id": 0,
+            "perf_stats": {
+              "commit_latency_ms": 1,
+              "apply_latency_ms": 1,
+              "commit_latency_ns": 1000000,
+              "apply_latency_ns": 1000000
+            }
+          }
+        ]
+      }
+    },
+    "osdMetadata": [
+      {
+        "id": 0,
+        "hostname": "storage01",
+        "bluestore_bdev_dev_node": "/dev/dm-0",
+        "bluestore_bdev_devices": "sdb",
+        "device_ids": "sdb=QEMU_HARDDISK_drive-scsi1"
+      },
+      {
+        "id": 1,
+        "hostname": "storage02",
+        "bluestore_bdev_dev_node": "/dev/dm-0",
+        "bluestore_bdev_devices": "sda",
+        "device_ids": "sda=QEMU_HARDDISK_drive-scsi1"
+      },
+      {
+        "id": 2,
+        "hostname": "storage03",
+        "bluestore_bdev_dev_node": "/dev/dm-0",
+        "bluestore_bdev_devices": "sda",
+        "device_ids": "sda=QEMU_HARDDISK_drive-scsi1"
+      }
+    ],
+    "osdCapacity": [
+      {
+        "id": 0,
+        "name": "osd.0",
+        "device_class": "ssd",
+        "kb": 188739584,
+        "kb_used": 22305808,
+        "kb_avail": 166433776,
+        "utilization": 11.81829880477007,
+        "status": "up"
+      },
+      {
+        "id": 1,
+        "name": "osd.1",
+        "device_class": "ssd",
+        "kb": 188739584,
+        "kb_used": 21771408,
+        "kb_avail": 166968176,
+        "utilization": 11.53515735204757,
+        "status": "up"
+      },
+      {
+        "id": 2,
+        "name": "osd.2",
+        "device_class": "ssd",
+        "kb": 188739584,
+        "kb_used": 21966352,
+        "kb_avail": 166773232,
+        "utilization": 11.638444641268256,
+        "status": "up"
+      }
+    ],
+    "slowCountersBefore": [
+      {
+        "id": 0,
+        "at": "2026-11-28T04:01:56.081838+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 4,
+          "slow_committed_kv_count": 1463,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 697
+        },
+        "osdState": {
+          "op_wip": 0
+        },
+        "opsInFlight": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        }
+      },
+      {
+        "id": 1,
+        "at": "2026-11-28T04:01:56.157044+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 6,
+          "slow_committed_kv_count": 1348,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 659
+        },
+        "osdState": {
+          "op_wip": 0
+        },
+        "opsInFlight": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        }
+      },
+      {
+        "id": 2,
+        "at": "2026-11-28T04:01:56.094796+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 1,
+          "slow_committed_kv_count": 1317,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 774
+        },
+        "osdState": {
+          "op_wip": 2
+        },
+        "opsInFlight": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        }
+      }
+    ],
+    "slowCountersAfter": [
+      {
+        "id": 0,
+        "at": "2026-11-28T04:02:17.192909+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 4,
+          "slow_committed_kv_count": 1463,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 697
+        },
+        "osdState": {
+          "op_wip": 0
+        },
+        "opsInFlight": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        }
+      },
+      {
+        "id": 1,
+        "at": "2026-11-28T04:02:17.141853+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 6,
+          "slow_committed_kv_count": 1348,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 659
+        },
+        "osdState": {
+          "op_wip": 0
+        },
+        "opsInFlight": {
+          "count": 2,
+          "maxAgeSeconds": 0.000314598
+        }
+      },
+      {
+        "id": 2,
+        "at": "2026-11-28T04:02:17.178892+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 1,
+          "slow_committed_kv_count": 1317,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 774
+        },
+        "osdState": {
+          "op_wip": 0
+        },
+        "opsInFlight": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        }
+      }
+    ],
+    "slowCounterDeltas": [
+      {
+        "id": 0,
+        "from": "2026-11-28T04:01:56.081838+00:00",
+        "to": "2026-11-28T04:02:17.192909+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 0,
+          "slow_committed_kv_count": 0,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 0
+        },
+        "opsInFlightBefore": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        },
+        "opsInFlightAfter": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        },
+        "opWipBefore": 0,
+        "opWipAfter": 0
+      },
+      {
+        "id": 1,
+        "from": "2026-11-28T04:01:56.157044+00:00",
+        "to": "2026-11-28T04:02:17.141853+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 0,
+          "slow_committed_kv_count": 0,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 0
+        },
+        "opsInFlightBefore": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        },
+        "opsInFlightAfter": {
+          "count": 2,
+          "maxAgeSeconds": 0.000314598
+        },
+        "opWipBefore": 0,
+        "opWipAfter": 0
+      },
+      {
+        "id": 2,
+        "from": "2026-11-28T04:01:56.094796+00:00",
+        "to": "2026-11-28T04:02:17.178892+00:00",
+        "blueStoreSlow": {
+          "slow_aio_wait_count": 0,
+          "slow_committed_kv_count": 0,
+          "slow_read_onode_meta_count": 0,
+          "slow_read_wait_aio_count": 0
+        },
+        "trackedSlow": {
+          "slow_ops_count": 0
+        },
+        "opsInFlightBefore": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        },
+        "opsInFlightAfter": {
+          "count": 0,
+          "maxAgeSeconds": 0
+        },
+        "opWipBefore": 2,
+        "opWipAfter": 0
+      }
+    ],
+    "guestDiskIo": [
+      {
+        "node": "storage01",
+        "device": "/dev/sdb",
+        "reportedRotational": 0,
+        "deviceModel": "QEMU HARDDISK",
+        "iostatAvailable": false,
+        "samples": [
+          {
+            "fromUtc": "2026-11-28T04:01:55.215237+00:00",
+            "toUtc": "2026-11-28T04:02:05.215495+00:00",
+            "seconds": 10.0,
+            "readsPerSecond": 0.0,
+            "writesPerSecond": 509.986,
+            "readKiBPerSecond": 0.0,
+            "writeKiBPerSecond": 3303.907,
+            "readAwaitMs": null,
+            "writeAwaitMs": 0.215,
+            "utilPercent": 8.36,
+            "averageQueue": 0.154,
+            "inFlightAtEnd": 0
+          },
+          {
+            "fromUtc": "2026-11-28T04:02:05.215495+00:00",
+            "toUtc": "2026-11-28T04:02:15.216221+00:00",
+            "seconds": 10.001,
+            "readsPerSecond": 0.0,
+            "writesPerSecond": 473.766,
+            "readKiBPerSecond": 0.0,
+            "writeKiBPerSecond": 2141.444,
+            "readAwaitMs": null,
+            "writeAwaitMs": 0.174,
+            "utilPercent": 6.39,
+            "averageQueue": 0.116,
+            "inFlightAtEnd": 0
+          }
+        ],
+        "rawDiskstats": [
+          {
+            "at": "2026-11-28T04:01:55.215237+00:00",
+            "mono": 59737.492539945,
+            "fields": [
+              131122,
+              13219,
+              5021000,
+              397756,
+              19135091,
+              2889494,
+              189110320,
+              11523145,
+              0,
+              7570601,
+              16455892,
+              0,
+              0,
+              0,
+              0,
+              8914649,
+              4534990
+            ]
+          },
+          {
+            "at": "2026-11-28T04:02:05.215495+00:00",
+            "mono": 59747.492820611,
+            "fields": [
+              131122,
+              13219,
+              5021000,
+              397756,
+              19140191,
+              2890362,
+              189176400,
+              11524244,
+              0,
+              7571437,
+              16457433,
+              0,
+              0,
+              0,
+              0,
+              8917048,
+              4535432
+            ]
+          },
+          {
+            "at": "2026-11-28T04:02:15.216221+00:00",
+            "mono": 59757.493548707,
+            "fields": [
+              131122,
+              13219,
+              5021000,
+              397756,
+              19144929,
+              2891030,
+              189219232,
+              11525069,
+              0,
+              7572076,
+              16458597,
+              0,
+              0,
+              0,
+              0,
+              8919268,
+              4535772
+            ]
+          }
+        ],
+        "physicalSmartHealthVerified": false
+      },
+      {
+        "node": "storage02",
+        "device": "/dev/sda",
+        "reportedRotational": 0,
+        "deviceModel": "QEMU HARDDISK",
+        "iostatAvailable": false,
+        "samples": [
+          {
+            "fromUtc": "2026-11-28T04:01:55.185526+00:00",
+            "toUtc": "2026-11-28T04:02:05.185842+00:00",
+            "seconds": 10.0,
+            "readsPerSecond": 12.2,
+            "writesPerSecond": 496.484,
+            "readKiBPerSecond": 771.174,
+            "writeKiBPerSecond": 3291.491,
+            "readAwaitMs": 0.607,
+            "writeAwaitMs": 0.23,
+            "utilPercent": 9.21,
+            "averageQueue": 0.163,
+            "inFlightAtEnd": 0
+          },
+          {
+            "fromUtc": "2026-11-28T04:02:05.185842+00:00",
+            "toUtc": "2026-11-28T04:02:15.186564+00:00",
+            "seconds": 10.001,
+            "readsPerSecond": 0.3,
+            "writesPerSecond": 456.866,
+            "readKiBPerSecond": 1.2,
+            "writeKiBPerSecond": 2113.445,
+            "readAwaitMs": 0.333,
+            "writeAwaitMs": 0.192,
+            "utilPercent": 6.44,
+            "averageQueue": 0.12,
+            "inFlightAtEnd": 0
+          }
+        ],
+        "rawDiskstats": [
+          {
+            "at": "2026-11-28T04:01:55.185526+00:00",
+            "mono": 59572.551751281,
+            "fields": [
+              173422,
+              37296,
+              9665096,
+              394813,
+              19160300,
+              2878673,
+              188949232,
+              11718895,
+              0,
+              7749402,
+              16664584,
+              0,
+              0,
+              0,
+              0,
+              8932512,
+              4550875
+            ]
+          },
+          {
+            "at": "2026-11-28T04:02:05.185842+00:00",
+            "mono": 59582.552083405,
+            "fields": [
+              173544,
+              37416,
+              9680520,
+              394887,
+              19165265,
+              2879542,
+              189015064,
+              11720036,
+              0,
+              7750323,
+              16666211,
+              0,
+              0,
+              0,
+              0,
+              8934815,
+              4551287
+            ]
+          },
+          {
+            "at": "2026-11-28T04:02:15.186564+00:00",
+            "mono": 59592.552818093,
+            "fields": [
+              173547,
+              37416,
+              9680544,
+              394888,
+              19169834,
+              2880206,
+              189057336,
+              11720913,
+              0,
+              7750967,
+              16667410,
+              0,
+              0,
+              0,
+              0,
+              8936924,
+              4551608
+            ]
+          }
+        ],
+        "physicalSmartHealthVerified": false
+      },
+      {
+        "node": "storage03",
+        "device": "/dev/sda",
+        "reportedRotational": 0,
+        "deviceModel": "QEMU HARDDISK",
+        "iostatAvailable": false,
+        "samples": [
+          {
+            "fromUtc": "2026-11-28T04:01:55.204412+00:00",
+            "toUtc": "2026-11-28T04:02:05.204682+00:00",
+            "seconds": 10.0,
+            "readsPerSecond": 0.3,
+            "writesPerSecond": 524.984,
+            "readKiBPerSecond": 1.2,
+            "writeKiBPerSecond": 3326.701,
+            "readAwaitMs": 0.333,
+            "writeAwaitMs": 0.212,
+            "utilPercent": 9.76,
+            "averageQueue": 0.158,
+            "inFlightAtEnd": 0
+          },
+          {
+            "fromUtc": "2026-11-28T04:02:05.204682+00:00",
+            "toUtc": "2026-11-28T04:02:15.205416+00:00",
+            "seconds": 10.001,
+            "readsPerSecond": 0.3,
+            "writesPerSecond": 490.164,
+            "readKiBPerSecond": 1.2,
+            "writeKiBPerSecond": 2163.843,
+            "readAwaitMs": 0.333,
+            "writeAwaitMs": 0.175,
+            "utilPercent": 6.67,
+            "averageQueue": 0.122,
+            "inFlightAtEnd": 0
+          }
+        ],
+        "rawDiskstats": [
+          {
+            "at": "2026-11-28T04:01:55.204412+00:00",
+            "mono": 59484.127080427,
+            "fields": [
+              142666,
+              17386,
+              6364848,
+              486310,
+              19352618,
+              2883184,
+              189042040,
+              11204940,
+              0,
+              7642653,
+              16216191,
+              0,
+              0,
+              0,
+              0,
+              9065067,
+              4524940
+            ]
+          },
+          {
+            "at": "2026-11-28T04:02:05.204682+00:00",
+            "mono": 59494.127378745,
+            "fields": [
+              142669,
+              17386,
+              6364872,
+              486311,
+              19357868,
+              2884054,
+              189108576,
+              11206051,
+              0,
+              7643629,
+              16217775,
+              0,
+              0,
+              0,
+              0,
+              9067565,
+              4525411
+            ]
+          },
+          {
+            "at": "2026-11-28T04:02:15.205416+00:00",
+            "mono": 59504.128106017,
+            "fields": [
+              142672,
+              17386,
+              6364896,
+              486312,
+              19362770,
+              2884722,
+              189151856,
+              11206911,
+              0,
+              7644296,
+              16218994,
+              0,
+              0,
+              0,
+              0,
+              9069893,
+              4525770
+            ]
+          }
+        ],
+        "physicalSmartHealthVerified": false
+      }
+    ],
+    "limits": [
+      "Read-only Ceph queries and guest /sys/block diskstats; no restart/clear/mute/config mutation.",
+      "20-second slow-counter window and two10-second guest-device samples do not rule out intermittent latency outside this window.",
+      "QEMU virtual nonrotational devices are not physical SSD SMART/wear evidence; physical health/lifetime is unverified."
+    ]
+  },
+  "physicalSsdSmart": {
+    "at": "2026-11-28T04:09:54.026882+00:00",
+    "host": "ProdPVE92",
+    "device": "/dev/sda",
+    "model": "MTFDDAK960TCB",
+    "capacityBytes": 960197124096,
+    "smartctlExitStatus": 0,
+    "smartStatus": {
+      "passed": true
+    },
+    "temperature": {
+      "current": 23
+    },
+    "powerOnTime": {
+      "hours": 36752
+    },
+    "attributes": [
+      {
+        "id": 5,
+        "name": "Reallocated_Sector_Ct",
+        "normalized": 100,
+        "threshold": 1,
+        "whenFailed": "",
+        "raw": 1
+      },
+      {
+        "id": 9,
+        "name": "Power_On_Hours",
+        "normalized": 100,
+        "threshold": 1,
+        "whenFailed": "",
+        "raw": 36752
+      },
+      {
+        "id": 187,
+        "name": "Reported_Uncorrect",
+        "normalized": 100,
+        "threshold": 0,
+        "whenFailed": "",
+        "raw": 0
+      },
+      {
+        "id": 194,
+        "name": "Temperature_Celsius",
+        "normalized": 77,
+        "threshold": 0,
+        "whenFailed": "",
+        "raw": 214749085719
+      },
+      {
+        "id": 197,
+        "name": "Current_Pending_Sector",
+        "normalized": 100,
+        "threshold": 0,
+        "whenFailed": "",
+        "raw": 0
+      },
+      {
+        "id": 198,
+        "name": "Offline_Uncorrectable",
+        "normalized": 100,
+        "threshold": 0,
+        "whenFailed": "",
+        "raw": 0
+      },
+      {
+        "id": 199,
+        "name": "UDMA_CRC_Error_Count",
+        "normalized": 100,
+        "threshold": 0,
+        "whenFailed": "",
+        "raw": 0
+      },
+      {
+        "id": 202,
+        "name": "Percent_Lifetime_Remain",
+        "normalized": 99,
+        "threshold": 1,
+        "whenFailed": "",
+        "raw": 1
+      },
+      {
+        "id": 246,
+        "name": "Total_LBAs_Written",
+        "normalized": 100,
+        "threshold": 0,
+        "whenFailed": "",
+        "raw": 268109032105
+      }
+    ],
+    "serialNumberOmitted": true,
+    "readOnly": true
+  },
+  "physicalSsdIo": {
+    "host": "ProdPVE92",
+    "device": "/dev/sda",
+    "samples": [
+      {
+        "fromUtc": "2026-11-28T04:09:55.060216+00:00",
+        "toUtc": "2026-11-28T04:10:05.060623+00:00",
+        "seconds": 10.0,
+        "readsPerSecond": 45.198,
+        "writesPerSecond": 1927.724,
+        "readMiBPerSecond": 0.369,
+        "writeMiBPerSecond": 9.055,
+        "readAwaitMs": 0.431,
+        "writeAwaitMs": 0.26,
+        "utilPercent": 12.1,
+        "averageQueue": 0.621,
+        "inFlightAtEnd": 0
+      },
+      {
+        "fromUtc": "2026-11-28T04:10:05.060623+00:00",
+        "toUtc": "2026-11-28T04:10:15.061041+00:00",
+        "seconds": 10.0,
+        "readsPerSecond": 144.094,
+        "writesPerSecond": 1773.825,
+        "readMiBPerSecond": 2.264,
+        "writeMiBPerSecond": 9.929,
+        "readAwaitMs": 0.394,
+        "writeAwaitMs": 0.221,
+        "utilPercent": 11.64,
+        "averageQueue": 0.529,
+        "inFlightAtEnd": 0
+      }
+    ],
+    "readOnly": true,
+    "interpretationBoundary": "Host block-device samples; shared by the VMs; not an independent-disk Ceph failure-domain claim"
+  }
+}

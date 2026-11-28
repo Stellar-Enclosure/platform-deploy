@@ -1,0 +1,797 @@
+{
+  "sourceCommits": {
+    "tianquan-shoubing-service": "29631ba1483616b8fa35770dc88679ded3e57058",
+    "tianquan-jianshen-service": "657b66a4aa3f253e5e7ca40c8d59ca2bfbcdf2a0",
+    "yuheng-service": "735fe0c3dc284983e0dadcffebc46227c9d679b0"
+  },
+  "yuhengNativeUpgrade": {
+    "at": "2026-11-28T04:16:25.856563+00:00",
+    "activation": {
+      "scope": {
+        "catalogScopeId": "81000004",
+        "tenantId": "119667689788309504",
+        "businessCode": "xingyuan",
+        "applicationCode": "yuheng",
+        "namespaceCode": "default",
+        "environment": "test"
+      },
+      "activationVersion": "2",
+      "operationId": "ace5b56e-86ef-520c-99d2-730e560d3a3b",
+      "policyVersion": "7",
+      "createdAt": "2026-11-28T03:48:20.556240Z",
+      "producers": [
+        {
+          "producerId": "yuheng-admin-java",
+          "producerVersion": "2",
+          "sourceVersion": "f4d6ce49753dbf3d8d854475f04d01beeaef4f6fe999c01f3ba148132e70ae7c",
+          "digests": {
+            "policyDigest": "cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4",
+            "metadataDigest": "2fd9b3194bdd10b2e3f365ece592e65bed985b757a8b2af1675938237ae72579",
+            "manifestDigest": "f4d6ce49753dbf3d8d854475f04d01beeaef4f6fe999c01f3ba148132e70ae7c"
+          },
+          "qualificationId": "120007636170457088",
+          "artifactDigest": "8d8b992d36afe6bebf95c05ef5953efc1d6163c2c565607b27d2a1e746e7646d"
+        },
+        {
+          "producerId": "yuheng-llm-java",
+          "producerVersion": "1",
+          "sourceVersion": "8625b3794aa4948e863b3aabaf0600c1a0a5984a5c151e68417da215f40d2624",
+          "digests": {
+            "policyDigest": "133c3727f94732e70bec89bace84301314bd2c4a2298adea424742b2875cd8fd",
+            "metadataDigest": "f9ea5dcfdd12e766d5c2e0d1bc1d395d62b679f6652bab8ec994d689aef6632d",
+            "manifestDigest": "8625b3794aa4948e863b3aabaf0600c1a0a5984a5c151e68417da215f40d2624"
+          },
+          "qualificationId": "120007653597790208",
+          "artifactDigest": "1849079c7f42c020aa6ca1449b960ad418b735ae3473b6bfca66c432bdb20d33"
+        },
+        {
+          "producerId": "yuheng-mcp-java",
+          "producerVersion": "1",
+          "sourceVersion": "a333c3e567dbd6b414ba75f0f4248bee79ee99d76a801df19e0111f30b8d9478",
+          "digests": {
+            "policyDigest": "9676ab8710861882ad29355a8185de7753544a991daa8581a231015c0abe2c21",
+            "metadataDigest": "97e989a6a5e59941cdc11f419bd34595582a293625c385a0a409f772cd5b043e",
+            "manifestDigest": "a333c3e567dbd6b414ba75f0f4248bee79ee99d76a801df19e0111f30b8d9478"
+          },
+          "qualificationId": "120007671226449920",
+          "artifactDigest": "747a1f4cc689766d0b47cb423fdca44517793a13c392198861f7416304048548"
+        },
+        {
+          "producerId": "yuheng-web",
+          "producerVersion": "2",
+          "sourceVersion": "80d4d874846a084445f913183bef48a60d209ede768810bddd4a863c1aa1cd09",
+          "digests": {
+            "policyDigest": "8a7e9a8119dc223920c6112a6247b48bfcef8445016bb814d7ed2b95716e55ed",
+            "metadataDigest": "96b8dc78c299b8351448e9bc946fafa06001f33a5f95edd17b02525cc7d4e682",
+            "manifestDigest": "80d4d874846a084445f913183bef48a60d209ede768810bddd4a863c1aa1cd09"
+          },
+          "qualificationId": "120007684610473984",
+          "artifactDigest": "10769d93cac03240779a6dc1d7d183cb756e74dfaf82b209769b0d6467869226"
+        }
+      ]
+    },
+    "allExpansionFlagsRemainFalse": true,
+    "nonArtifactSemanticsUnchangedForNewAdmin": true,
+    "qualifications": [
+      {
+        "producerId": "yuheng-admin-java",
+        "pipelineId": "146",
+        "artifactDigest": "8d8b992d36afe6bebf95c05ef5953efc1d6163c2c565607b27d2a1e746e7646d",
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+        "qualificationId": "120007636170457088",
+        "deploymentId": "pveprod/stellar-platform-test/75bcdc8d-ae45-404e-8cc9-4c4cb5d54d04/14/cead1201d2bebaedc21d32cd5a19539d92e9fd61",
+        "liveReplicas": [
+          {
+            "name": "yuheng-admin-574bc5f7b7-d77qj",
+            "uid": "9c397aab-d233-4908-b7a0-d063708b4856",
+            "node": "worker01",
+            "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3"
+          },
+          {
+            "name": "yuheng-admin-574bc5f7b7-hmnkl",
+            "uid": "9e3e7a16-9178-45e3-85f2-b3ea1e26db55",
+            "node": "infra02",
+            "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3"
+          }
+        ],
+        "desiredReplicas": 2
+      },
+      {
+        "producerId": "yuheng-llm-java",
+        "pipelineId": "123",
+        "artifactDigest": "1849079c7f42c020aa6ca1449b960ad418b735ae3473b6bfca66c432bdb20d33",
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
+        "qualificationId": "120007653597790208",
+        "deploymentId": "pveprod/stellar-apps-test/6ee76249-e6a0-461f-a6b0-07db3c23923b/9/cead1201d2bebaedc21d32cd5a19539d92e9fd61",
+        "liveReplicas": [
+          {
+            "name": "model-access-service-74f6f9958f-frw2n",
+            "uid": "f10cc256-7a78-4cbb-9c14-9efdfa3382af",
+            "node": "infra02",
+            "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259"
+          },
+          {
+            "name": "model-access-service-74f6f9958f-gz9gz",
+            "uid": "cb5dda66-0da5-4613-88f5-5458a55c50b2",
+            "node": "worker01",
+            "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259"
+          }
+        ],
+        "desiredReplicas": 2
+      },
+      {
+        "producerId": "yuheng-mcp-java",
+        "pipelineId": "123",
+        "artifactDigest": "747a1f4cc689766d0b47cb423fdca44517793a13c392198861f7416304048548",
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc",
+        "qualificationId": "120007671226449920",
+        "deploymentId": "pveprod/stellar-apps-test/a318ad1b-e6e3-45ec-ab61-4036bca9c555/12/cead1201d2bebaedc21d32cd5a19539d92e9fd61",
+        "liveReplicas": [
+          {
+            "name": "mcp-access-service-65db8c6445-hd8sh",
+            "uid": "57684995-cb1b-4bf9-9858-25b8754f6f5e",
+            "node": "worker01",
+            "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc"
+          },
+          {
+            "name": "mcp-access-service-65db8c6445-nmkks",
+            "uid": "f8fa6a09-43f9-4358-882f-fd367a6977dc",
+            "node": "worker02",
+            "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc"
+          }
+        ],
+        "desiredReplicas": 2
+      },
+      {
+        "producerId": "yuheng-web",
+        "pipelineId": "124",
+        "artifactDigest": "10769d93cac03240779a6dc1d7d183cb756e74dfaf82b209769b0d6467869226",
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:a303892789b45c1e5b3dc24a2d6e69eb202b53d2c466649768e28304fd185bde",
+        "qualificationId": "120007684610473984",
+        "deploymentId": "pveprod/stellar-web-test/9e9c5db1-28d6-4021-8b1a-b79a1c290038/2/cead1201d2bebaedc21d32cd5a19539d92e9fd61",
+        "liveReplicas": [
+          {
+            "name": "yuheng-web-67b599874-lv9hh",
+            "uid": "421d27da-cc95-4052-9876-a829006fa556",
+            "node": "worker01",
+            "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:a303892789b45c1e5b3dc24a2d6e69eb202b53d2c466649768e28304fd185bde"
+          },
+          {
+            "name": "yuheng-web-67b599874-mjbjr",
+            "uid": "4234ab82-13cb-4f16-bba8-b70a338cd288",
+            "node": "infra02",
+            "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:a303892789b45c1e5b3dc24a2d6e69eb202b53d2c466649768e28304fd185bde"
+          }
+        ],
+        "desiredReplicas": 2
+      }
+    ],
+    "unchangedDisabledLlmConsumerHasNoRuntimeCatalogClaim": true,
+    "sqlReadOnly": true,
+    "USERCalls": 0,
+    "GetTenantMembershipCalls": 0
+  },
+  "serviceRegression": {
+    "capturedAt": "2026-11-28T04:06:34.911845+00:00",
+    "independentAgentProcessCredentials": true,
+    "strictTls": true,
+    "outOfBandRetries": 0,
+    "checks": [
+      {
+        "name": "yaoguang",
+        "resource": "https://yaoguang.test.stellar.k8s.internal.egon.top/api",
+        "path": "/api/v1/yuheng/admin/knowledge-bases",
+        "anonymous": 401,
+        "authorized": 200,
+        "nativeJsonSchema": true,
+        "latencyMs": 11572.37,
+        "tokenLatencyMs": 837.07
+      },
+      {
+        "name": "tianji-agent",
+        "resource": "https://tianji.test.stellar.k8s.internal.egon.top/api",
+        "path": "/api/tianji/v1/agent-sessions",
+        "anonymous": 401,
+        "authorized": 200,
+        "nativeJsonSchema": true,
+        "latencyMs": 7479.37,
+        "tokenLatencyMs": 1444.04
+      },
+      {
+        "name": "tianji-process",
+        "resource": "https://tianji.test.stellar.k8s.internal.egon.top/process-identity",
+        "path": "/api/tianji/v1/process-instance-correlations?correlationId=step53c-verify&fromInclusive=2026-11-26T00%3A00%3A00Z&toExclusive=2026-11-27T00%3A00%3A00Z",
+        "anonymous": 401,
+        "authorized": 200,
+        "nativeJsonSchema": true,
+        "latencyMs": 4667.55,
+        "tokenLatencyMs": 702.5
+      }
+    ],
+    "crossResourceServiceTokensRejected": true,
+    "finishedAt": "2026-11-28T04:07:03.923201+00:00",
+    "ownedServiceTokenRevocation": [
+      {
+        "client": "yaoguang",
+        "httpStatus": 200,
+        "tokenNotPersisted": true
+      },
+      {
+        "client": "tianji-agent",
+        "httpStatus": 200,
+        "tokenNotPersisted": true
+      },
+      {
+        "client": "tianji-process",
+        "httpStatus": 200,
+        "tokenNotPersisted": true
+      }
+    ]
+  },
+  "https": {
+    "at": "2026-11-28T04:08:32.529379+00:00",
+    "strictTls": true,
+    "redirects": false,
+    "checks": [
+      {
+        "url": "https://portal.test.stellar.k8s.internal.egon.top/",
+        "status": 200,
+        "bytes": 616,
+        "sha256": "01232b6387d7c4ff1ec7ca214bf1a02567a377d87fa554117122cc04588cd67b",
+        "contentType": "text/html",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://portal.test.stellar.k8s.internal.egon.top/config.js",
+        "status": 200,
+        "bytes": 918,
+        "sha256": "31a4661cd3842d4c484c3ee1867b889524e0227b6702e483028a3e5075ee45d1",
+        "contentType": "application/javascript",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://tianshu.test.stellar.k8s.internal.egon.top/",
+        "status": 200,
+        "bytes": 610,
+        "sha256": "89dfcc475468a992d8aad42febc6a619027a530e155f7488201562655049d058",
+        "contentType": "text/html",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://tianshu.test.stellar.k8s.internal.egon.top/config.js",
+        "status": 200,
+        "bytes": 1219,
+        "sha256": "eb8189855bbd01cbd654368bfaac44592976e6bcdb003d1a237f5c9685c89721",
+        "contentType": "application/javascript",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://shoubing.test.stellar.k8s.internal.egon.top/",
+        "status": 200,
+        "bytes": 1271,
+        "sha256": "3d0f8e5935ac135960d7ab5a89b9ca0d153f7cc54ba43ca63ef063b2ad15e095",
+        "contentType": "text/html",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://shoubing.test.stellar.k8s.internal.egon.top/config.js",
+        "status": 200,
+        "bytes": 1237,
+        "sha256": "4197dbe1281834ff4576cf872118ee8753f9594088f399690ad10796450bb119",
+        "contentType": "application/javascript",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://jianshen.test.stellar.k8s.internal.egon.top/",
+        "status": 200,
+        "bytes": 1234,
+        "sha256": "6d044949c75aa261d2d8417d8eb05e7bb03417660e106115da9d2d7d578a6ef5",
+        "contentType": "text/html",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://jianshen.test.stellar.k8s.internal.egon.top/config.js",
+        "status": 200,
+        "bytes": 1237,
+        "sha256": "a34be378a205a6b8a1ebf87da5063efe94b84922a0572d60a413824e88af032e",
+        "contentType": "application/javascript",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://yuheng.test.stellar.k8s.internal.egon.top/",
+        "status": 200,
+        "bytes": 857,
+        "sha256": "410e8a887ddc44236c155f56388986f1eb6cc0f717d1684526b8b0ddc1209da4",
+        "contentType": "text/html",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://yuheng.test.stellar.k8s.internal.egon.top/config.js",
+        "status": 200,
+        "bytes": 1174,
+        "sha256": "2c0fbbe3d67a10709e3f587245b2b0dc2abbc606c7c894cb98c3c24fee6376dc",
+        "contentType": "application/javascript",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://yaoguang.test.stellar.k8s.internal.egon.top/",
+        "status": 200,
+        "bytes": 934,
+        "sha256": "f8ed31e76243cc841db880f1c10dc8b0a223f5904bb2376d6f98bf85efd5323d",
+        "contentType": "text/html",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://yaoguang.test.stellar.k8s.internal.egon.top/config.js",
+        "status": 200,
+        "bytes": 1189,
+        "sha256": "7ac5e8e42368da03cce85662b7c41a140448192df15864c7c010f93bcb5ee6e4",
+        "contentType": "application/javascript",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://tianji.test.stellar.k8s.internal.egon.top/",
+        "status": 200,
+        "bytes": 619,
+        "sha256": "b0e81b00f6396f696fede9ad7e56490743f958cade83adcf40218e4e7c5ef6b0",
+        "contentType": "text/html",
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "url": "https://tianji.test.stellar.k8s.internal.egon.top/config.js",
+        "status": 200,
+        "bytes": 2345,
+        "sha256": "cf53c1c9b7f0e849933338d620be88ddcf4f694618c53b0ea56731dd15a6687b",
+        "contentType": "application/javascript",
+        "cacheControl": "no-cache, must-revalidate"
+      }
+    ]
+  },
+  "ciObservedSchedulingBefore": {
+    "finishedAt": "2026-11-28T03:35:35.618047+00:00",
+    "jobPods": [
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-vb9qzmoh",
+        "uid": "dbb305b9-a482-46c0-965c-2700f36efcaf",
+        "node": "worker01",
+        "phase": "Failed",
+        "created": "2026-11-28T02:56:01Z",
+        "observedAt": "2026-11-28T02:56:15.795290+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-tp4a09ra",
+        "uid": "4607d3ae-38cd-4aa0-9e6b-0f06aaeeba2e",
+        "node": "worker01",
+        "phase": "Failed",
+        "created": "2026-11-28T02:56:15Z",
+        "observedAt": "2026-11-28T02:57:40.128796+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-15-concurrent-0-1zdqsdji",
+        "uid": "cc029468-4715-4ae7-8f29-d2975a87cef3",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T02:57:36Z",
+        "observedAt": "2026-11-28T02:57:49.998528+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-edqswt3m",
+        "uid": "b379bb79-6714-4a0c-8149-e6f14078e7eb",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T02:57:49Z",
+        "observedAt": "2026-11-28T02:58:45.282991+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-15-concurrent-0-lesxhwus",
+        "uid": "dfad79db-5781-4b0d-8df8-e277aa6a1e4b",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T02:58:43Z",
+        "observedAt": "2026-11-28T03:00:05.020011+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-15-concurrent-0-kimolfxz",
+        "uid": "7a480cb6-2b09-458b-ba19-110b54e43a96",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T03:00:02Z",
+        "observedAt": "2026-11-28T03:00:59.826262+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-15-concurrent-0-arn9kdp7",
+        "uid": "eb176a72-12df-41ab-9db1-314be487cdce",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T03:00:57Z",
+        "observedAt": "2026-11-28T03:01:49.562725+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-15-concurrent-0-eimgkuoy",
+        "uid": "eeb74c80-e958-44ce-bb17-61115301d113",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T03:01:50Z",
+        "observedAt": "2026-11-28T03:02:49.047733+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-15-concurrent-0-7yq53ylc",
+        "uid": "fdc28ba3-8f18-447e-882a-db5a62bd9b98",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T03:02:49Z",
+        "observedAt": "2026-11-28T03:03:43.836851+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-15-concurrent-0-jqk8utpr",
+        "uid": "4c62d05e-8cb0-436b-823e-296f449ad1ba",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T03:03:43Z",
+        "observedAt": "2026-11-28T03:04:38.331236+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-13-concurrent-0-y3iailvx",
+        "uid": "5626c0a8-f3f0-436c-8706-fcfdb390bad4",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T03:04:35Z",
+        "observedAt": "2026-11-28T03:04:48.249537+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-13-concurrent-0-86oe808u",
+        "uid": "48c7830f-adf2-425e-9ce8-9084f12279f5",
+        "node": "worker01",
+        "phase": "Running",
+        "created": "2026-11-28T03:04:49Z",
+        "observedAt": "2026-11-28T03:06:17.791249+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-13-concurrent-0-uywquatr",
+        "uid": "3e2b8f6d-9d94-40ce-ae5e-639dd9d8024b",
+        "node": "worker01",
+        "phase": "Failed",
+        "created": "2026-11-28T03:06:18Z",
+        "observedAt": "2026-11-28T03:07:12.554314+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-qgi9pvsc",
+        "uid": "5397c532-dbc7-4b58-9d57-785c7ba9fdc6",
+        "node": null,
+        "phase": "Pending",
+        "created": "2026-11-28T03:14:29Z",
+        "observedAt": "2026-11-28T03:22:33.054327+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-cmcpuvb6",
+        "uid": "896c21a5-3f1f-4bdf-8250-dcc15c022e24",
+        "node": "worker02",
+        "phase": "Failed",
+        "created": "2026-11-28T03:33:44Z",
+        "observedAt": "2026-11-28T03:33:57.436681+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-qkrynnvo",
+        "uid": "b48c68d9-1924-498b-a9ad-f73a004e1ae8",
+        "node": "worker02",
+        "phase": "Running",
+        "created": "2026-11-28T03:33:56Z",
+        "observedAt": "2026-11-28T03:35:06.855758+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-owy90dla",
+        "uid": "43ed22e9-dee1-48c0-aac8-14e4ad511232",
+        "node": "worker02",
+        "phase": "Running",
+        "created": "2026-11-28T03:35:10Z",
+        "observedAt": "2026-11-28T03:35:31.617606+00:00"
+      }
+    ],
+    "forbidden": [],
+    "durationSeconds": 2400.55
+  },
+  "ciObservedSchedulingAfter": {
+    "finishedAt": "2026-11-28T04:02:51.532263+00:00",
+    "jobPods": [
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-b0y72zaz",
+        "uid": "3fc54f65-a9b1-4a51-b0a1-910a2883548e",
+        "node": "worker02",
+        "phase": "Running",
+        "created": "2026-11-28T03:46:13Z",
+        "observedAt": "2026-11-28T03:46:24.484768+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-xkzji641",
+        "uid": "7ea767e4-af6d-4c31-8815-d6978de54418",
+        "node": "worker02",
+        "phase": "Running",
+        "created": "2026-11-28T03:46:26Z",
+        "observedAt": "2026-11-28T03:47:36.358096+00:00"
+      },
+      {
+        "namespace": "ci-build",
+        "pod": "runner-ozc64ygl0-project-14-concurrent-0-pjr2x2ky",
+        "uid": "46ef7573-943c-42aa-b88c-674ca469509f",
+        "node": "worker02",
+        "phase": "Running",
+        "created": "2026-11-28T03:47:39Z",
+        "observedAt": "2026-11-28T03:48:31.771178+00:00"
+      }
+    ],
+    "forbidden": [],
+    "durationSeconds": 1107.63
+  },
+  "prototypeDisposition": {
+    "decision": "Use the existing Tempo HTTP SERVER latency histograms for the P99 acceptance; retain raw-registry root-cause evidence and bounded reproduction outside delivery. No new business image or native publishing privilege needed for this diagnostic alternative.",
+    "paths": [
+      {
+        "path": "tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "restored exact clean baseline"
+      },
+      {
+        "path": "tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "restored exact clean baseline"
+      },
+      {
+        "path": "tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "restored exact clean baseline"
+      },
+      {
+        "path": "tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "restored exact clean baseline"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "restored exact clean baseline"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "restored exact clean baseline"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-model-access-service/src/main/java/top/egon/cola/component/yuheng/llm/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-model-access-service/src/test/java/top/egon/cola/component/yuheng/llm/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-model-access-service/src/main/java/top/egon/cola/component/yuheng/llm/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-model-access-service/src/test/java/top/egon/cola/component/yuheng/llm/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-mcp-access-service/src/main/java/top/egon/cola/component/yuheng/mcp/engine/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-mcp-access-service/src/test/java/top/egon/cola/component/yuheng/mcp/engine/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-mcp-access-service/src/main/java/top/egon/cola/component/yuheng/mcp/engine/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yuheng-service/stellar-enclosure-mcp-access-service/src/test/java/top/egon/cola/component/yuheng/mcp/engine/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yaoguang-service/stellar-enclosure-yaoguang-admin/src/main/java/top/egon/cola/component/yaoguang/admin/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yaoguang-service/stellar-enclosure-yaoguang-admin/src/test/java/top/egon/cola/component/yaoguang/admin/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yaoguang-service/stellar-enclosure-yaoguang-admin/src/main/java/top/egon/cola/component/yaoguang/admin/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "yaoguang-service/stellar-enclosure-yaoguang-admin/src/test/java/top/egon/cola/component/yaoguang/admin/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianji-service/stellar-enclosure-tianji-agent-server/src/main/java/top/egon/cola/platform/tianji/agent/server/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianji-service/stellar-enclosure-tianji-agent-server/src/test/java/top/egon/cola/platform/tianji/agent/server/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianji-service/stellar-enclosure-tianji-agent-server/src/main/java/top/egon/cola/platform/tianji/agent/server/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianji-service/stellar-enclosure-tianji-agent-server/src/test/java/top/egon/cola/platform/tianji/agent/server/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianji-service/stellar-enclosure-tianji-process-server/src/main/java/top/egon/cola/platform/tianji/process/server/config/observability/MetricsBootstrapRecoveryConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianji-service/stellar-enclosure-tianji-process-server/src/test/java/top/egon/cola/platform/tianji/process/server/config/observability/MetricsBootstrapRecoveryConfigurationTest.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianji-service/stellar-enclosure-tianji-process-server/src/main/java/top/egon/cola/platform/tianji/process/server/config/observability/PhysicalDataSourceMetricsConfiguration.java",
+        "action": "deleted owned prototype"
+      },
+      {
+        "path": "tianji-service/stellar-enclosure-tianji-process-server/src/test/java/top/egon/cola/platform/tianji/process/server/config/observability/PhysicalDataSourceMetricsConfigurationTest.java",
+        "action": "deleted owned prototype"
+      }
+    ]
+  },
+  "ciFinalBuilds": [
+    {
+      "repo": "tianquan-jianshen-service",
+      "pipelineId": 154,
+      "commit": "657b66a4aa3f253e5e7ca40c8d59ca2bfbcdf2a0",
+      "allJobsSuccess": true,
+      "jobs": [
+        {
+          "id": 341,
+          "name": "build-image",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/tianquan-jianshen-service/-/jobs/341"
+        },
+        {
+          "id": 340,
+          "name": "verify-build",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/tianquan-jianshen-service/-/jobs/340"
+        },
+        {
+          "id": 339,
+          "name": "stellar-ci-files",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/tianquan-jianshen-service/-/jobs/339"
+        }
+      ]
+    },
+    {
+      "repo": "tianquan-shoubing-service",
+      "pipelineId": 152,
+      "commit": "29631ba1483616b8fa35770dc88679ded3e57058",
+      "allJobsSuccess": true,
+      "jobs": [
+        {
+          "id": 338,
+          "name": "build-image",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/tianquan-shoubing-service/-/jobs/338"
+        },
+        {
+          "id": 337,
+          "name": "verify-build",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/tianquan-shoubing-service/-/jobs/337"
+        },
+        {
+          "id": 336,
+          "name": "stellar-ci-files",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/tianquan-shoubing-service/-/jobs/336"
+        }
+      ]
+    },
+    {
+      "repo": "yuheng-service",
+      "pipelineId": 146,
+      "commit": "735fe0c3dc284983e0dadcffebc46227c9d679b0",
+      "allJobsSuccess": true,
+      "jobs": [
+        {
+          "id": 326,
+          "name": "build-image-mcp-access-service",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/yuheng-service/-/jobs/326"
+        },
+        {
+          "id": 325,
+          "name": "build-image-model-access-service",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/yuheng-service/-/jobs/325"
+        },
+        {
+          "id": 324,
+          "name": "build-image-yuheng-admin",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/yuheng-service/-/jobs/324"
+        },
+        {
+          "id": 323,
+          "name": "verify-build-mcp-access-service",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/yuheng-service/-/jobs/323"
+        },
+        {
+          "id": 322,
+          "name": "verify-build-model-access-service",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/yuheng-service/-/jobs/322"
+        },
+        {
+          "id": 321,
+          "name": "verify-build-yuheng-admin",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/yuheng-service/-/jobs/321"
+        },
+        {
+          "id": 320,
+          "name": "stellar-ci-files",
+          "status": "success",
+          "web_url": "https://gitlab.svc.internal.egon.top/stellar-enclosure/yuheng-service/-/jobs/320"
+        }
+      ]
+    }
+  ]
+}
