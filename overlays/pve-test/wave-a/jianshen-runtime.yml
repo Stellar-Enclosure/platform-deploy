@@ -682,6 +682,30 @@ egon:
             registration-id: jianshen-tenant-a
             app-id: tianquan-jianshen
             resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api
+          '[81000002]':
+            target:
+              catalog-scope-id: '81000002'
+              tenant-id: '119667689788309504'
+              business-code: xingyuan
+              application-code: tianquan-shoubing
+              namespace-code: default
+              environment: test
+            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/
+            registration-id: jianshen-tenant-a
+            app-id: tianquan-jianshen
+            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api
+          '[81000003]':
+            target:
+              catalog-scope-id: '81000003'
+              tenant-id: '119667689788309504'
+              business-code: xingyuan
+              application-code: tianquan-jianshen
+              namespace-code: default
+              environment: test
+            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/
+            registration-id: jianshen-tenant-a
+            app-id: tianquan-jianshen
+            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api
           "[81000004]":
             target:
               catalog-scope-id: '81000004'
