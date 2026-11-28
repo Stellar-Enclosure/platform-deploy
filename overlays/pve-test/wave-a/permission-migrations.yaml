@@ -218,7 +218,7 @@ spec:
           name: stellar-internal-ca
       containers:
       - name: migrate
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:2539a4b39d011e7d8fca09871e63a099b53f66dd5aee00a1f18a07d3d1475bfb
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:42fb2c56c7d7fe893bf0ce4ecbf454245e74da71a30f6c0aa320e39406e62056
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
