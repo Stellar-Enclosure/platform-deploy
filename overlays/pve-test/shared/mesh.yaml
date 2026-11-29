@@ -62,6 +62,81 @@ spec:
       name: tianquan-shoubing-rpc-stable
       port: 18122
       weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: FindTenantIdentityByMobile
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: BatchGetTenantIdentityProfiles
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: SearchTenantIdentitySubjects
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
 ---
 apiVersion: v1
 kind: Service

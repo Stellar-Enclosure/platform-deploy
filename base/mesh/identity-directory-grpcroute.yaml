@@ -52,3 +52,39 @@ spec:
       name: tianquan-shoubing-rpc-stable
       port: 18122
       weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: FindTenantIdentityByMobile
+    filters: *id001
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: BatchGetTenantIdentityProfiles
+    filters: *id001
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: SearchTenantIdentitySubjects
+    filters: *id001
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100

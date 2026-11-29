@@ -289,6 +289,60 @@ egon.cola.platform:
               transport-binding-version: 1
               tenant-registration-ids:
                 "[119667689788309504]": jianshen-tenant-a
+            identity-mobile:
+              service-name: egon.tianquan.shoubing.v1.IdentityDirectoryService
+              group: tianquan-shoubing
+              version: 1.0.0
+              full-method-name: egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile
+              process-identity:
+                "[applicationName]": tianquan-jianshen-admin
+                env: "${egon.cola.component.rpc.identity.env}"
+              mode: SERVICE
+              app-id: "${TIANQUAN_JIANSHEN_SERVICE_APP_ID}"
+              resource-uri: "${TIANQUAN_SHOUBING_RESOURCE_URI}"
+              scope-context: TENANT
+              scopes:
+              - identity:read
+              transport-binding-id: shoubing-identity-directory
+              transport-binding-version: 1
+              tenant-registration-ids:
+                "[119667689788309504]": jianshen-tenant-a
+            identity-tenant-profiles:
+              service-name: egon.tianquan.shoubing.v1.IdentityDirectoryService
+              group: tianquan-shoubing
+              version: 1.0.0
+              full-method-name: egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles
+              process-identity:
+                "[applicationName]": tianquan-jianshen-admin
+                env: "${egon.cola.component.rpc.identity.env}"
+              mode: SERVICE
+              app-id: "${TIANQUAN_JIANSHEN_SERVICE_APP_ID}"
+              resource-uri: "${TIANQUAN_SHOUBING_RESOURCE_URI}"
+              scope-context: TENANT
+              scopes:
+              - identity:read
+              transport-binding-id: shoubing-identity-directory
+              transport-binding-version: 1
+              tenant-registration-ids:
+                "[119667689788309504]": jianshen-tenant-a
+            identity-profile-search:
+              service-name: egon.tianquan.shoubing.v1.IdentityDirectoryService
+              group: tianquan-shoubing
+              version: 1.0.0
+              full-method-name: egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects
+              process-identity:
+                "[applicationName]": tianquan-jianshen-admin
+                env: "${egon.cola.component.rpc.identity.env}"
+              mode: SERVICE
+              app-id: "${TIANQUAN_JIANSHEN_SERVICE_APP_ID}"
+              resource-uri: "${TIANQUAN_SHOUBING_RESOURCE_URI}"
+              scope-context: TENANT
+              scopes:
+              - identity:read
+              transport-binding-id: shoubing-identity-directory
+              transport-binding-version: 1
+              tenant-registration-ids:
+                "[119667689788309504]": jianshen-tenant-a
       resource-server-id: "${TIANQUAN_JIANSHEN_RESOURCE_SERVER_ID}"
       resource-uri: "${TIANQUAN_JIANSHEN_RESOURCE_URI}"
       projection:
@@ -449,6 +503,45 @@ egon.cola.platform:
             operation: RPC
             method: POST
             path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles"
+            namespace: stellar-permission-test
+            service: tianquan-shoubing-rpc
+            port: 18122
+            transport: H2C
+          tenant-a-identity-mobile-rpc:
+            version: 1
+            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile
+            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+            registration-id: jianshen-tenant-a
+            operation: RPC
+            method: POST
+            path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile"
+            namespace: stellar-permission-test
+            service: tianquan-shoubing-rpc
+            port: 18122
+            transport: H2C
+          tenant-a-identity-tenant-profiles-rpc:
+            version: 1
+            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles
+            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+            registration-id: jianshen-tenant-a
+            operation: RPC
+            method: POST
+            path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles"
+            namespace: stellar-permission-test
+            service: tianquan-shoubing-rpc
+            port: 18122
+            transport: H2C
+          tenant-a-identity-profile-search-rpc:
+            version: 1
+            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects
+            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+            registration-id: jianshen-tenant-a
+            operation: RPC
+            method: POST
+            path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects"
             namespace: stellar-permission-test
             service: tianquan-shoubing-rpc
             port: 18122
@@ -897,6 +990,9 @@ egon:
               methods:
               - egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership
               - egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles
+              - egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile
+              - egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles
+              - egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects
           retry-approvals:
             "[egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership]":
               retries: 1
