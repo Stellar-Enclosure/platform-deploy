@@ -726,10 +726,10 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: tianquan-jianshen-java
-        producer-version: '6'
-        artifact-digest: df558453541b2256604e423632389b405cb64f57cf34efb4a35ba5b796ddaa9a
-        manifest-digest: cff3fd92fb64fee12bec3866338fcea2fac82754403be4ae0dab34e9699ac3d1
-        policy-digest: 984967405d44127c30d0150a7bf61079c33723e76a0c19fe91468025f54140c1
+        producer-version: '7'
+        artifact-digest: ac80180bcf9f1d6f21c14c76fd934dcbbf6bd6375669d0e200e24b13a1967464
+        manifest-digest: 8d4abc6b5272c6de7e835494cfeb30bf65b88059d88a3d9fb0cee7c99d6a6d7e
+        policy-digest: 6c3f5928b03cf9ce8b895a0a65a45a26c63fa6e126807321f23ccd346a5ea6c9
         local: true
       - scope:
           catalog-scope-id: '81000001'
@@ -768,10 +768,10 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: tianquan-shoubing-java
-        producer-version: '3'
-        artifact-digest: 7664ade6cd6e56d3c601de37b2590e8d4e4bbe94164ad380721334e619b774e8
-        manifest-digest: 657e9d8a35289b9f9f2e382826e05948d58f002b7390e3fbe9953086097f9361
-        policy-digest: 20bf3d3b36bbb8eb7c64a3b12eccea1e2fba79998cdd4e314abcd0d8ecf0ea74
+        producer-version: '4'
+        artifact-digest: fe7ffd00bb98173177c20219039abc2cbe13b9d91a4f1196ebe3dedae965fdc5
+        manifest-digest: 755fae370898e72fa65d4412a0978a69c0caff4705e8ecd660b8011e4da1bb01
+        policy-digest: 0c999904a460fc451dd9414a32ea79a5f3ef309584fe4729ea97c6ac192fc36e
         local: false
       - scope:
           catalog-scope-id: '81000004'
