@@ -3026,7 +3026,7 @@ spec:
         - name: TIANQUAN_JIANSHEN_ARTIFACT_VERSION
           value: 0.0.1
         - name: TIANQUAN_JIANSHEN_BUILD_ID
-          value: gitlab-184
+          value: gitlab-196
         - name: TIANQUAN_JIANSHEN_COMPONENT_KEYS
           value: tianquan-jianshen-page
         - name: TIANQUAN_SHOUBING_RPC_SERVICE_NAMESPACE
@@ -3044,7 +3044,7 @@ spec:
         - name: TIANQUAN_JIANSHEN_YUHENG_REPORTING_ENABLED
           value: 'false'
         - name: TIANQUAN_JIANSHEN_ARTIFACT_DIGEST
-          value: 076f31445ffc643830c8dac83d1edd6d8d128545e7553123178ad70f07e51782
+          value: df558453541b2256604e423632389b405cb64f57cf34efb4a35ba5b796ddaa9a
         resources:
           requests:
             cpu: 200m
