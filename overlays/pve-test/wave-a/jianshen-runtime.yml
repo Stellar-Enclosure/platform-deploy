@@ -726,9 +726,9 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: tianquan-jianshen-java
-        producer-version: '7'
-        artifact-digest: ac80180bcf9f1d6f21c14c76fd934dcbbf6bd6375669d0e200e24b13a1967464
-        manifest-digest: 8d4abc6b5272c6de7e835494cfeb30bf65b88059d88a3d9fb0cee7c99d6a6d7e
+        producer-version: '8'
+        artifact-digest: 8658f9007c434c8b1d7690debb6864b02caeb49eb106342266ec0d7db0420de2
+        manifest-digest: b71823e4deb13bf5efa64accca22e302fe15898645aa775bd4f7d84c72abccfb
         policy-digest: 6c3f5928b03cf9ce8b895a0a65a45a26c63fa6e126807321f23ccd346a5ea6c9
         local: true
       - scope:
@@ -980,7 +980,7 @@ egon:
           enabled: false
         consumer:
           enabled: "${TIANQUAN_JIANSHEN_RPC_CONSUMER_ENABLED:true}"
-          default-timeout-ms: 1500
+          default-timeout-ms: 5000
           bindings:
             shoubing-identity-directory:
               version: 1

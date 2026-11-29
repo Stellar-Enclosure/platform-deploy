@@ -850,7 +850,7 @@ spec:
           name: tianquan-jianshen-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:e9fff185feec44749fd66452e9724b4880277d8c59c52a6749b4b07479d737dc
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2de4c8d8030719cf0c1eebafbe31525b02a960ee3ee489afd90fb5fb76c5bbdb
         ports:
         - name: http
           containerPort: 8080
