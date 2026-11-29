@@ -3101,7 +3101,7 @@ spec:
         - name: jianshen-audit
           mountPath: "/etc/stellar/jianshen-audit"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:6a2db24bbdd207a68296167f249ed8e2d282c1d0f95031722c2f41354f23c0a3
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:00801ed0176eda15ac643ff0367cf7938c1daa1baa50ff364213094d28e7018e
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -3225,7 +3225,7 @@ spec:
           secretName: stellar-test-jianshen-audit-cursor
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:6a2db24bbdd207a68296167f249ed8e2d282c1d0f95031722c2f41354f23c0a3
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:00801ed0176eda15ac643ff0367cf7938c1daa1baa50ff364213094d28e7018e
         command:
         - "/bin/sh"
         - "-ec"
