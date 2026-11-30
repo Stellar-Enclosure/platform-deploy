@@ -1,0 +1,72 @@
+{
+  "observedAt": "2026-11-30T08:40:00.144740+00:00",
+  "environment": "pve-test",
+  "method": "Documented CUA controls and accessibility state in an isolated in-app browser, using an existing test login",
+  "url": "https://portal.test.stellar.k8s.internal.egon.top/xingyuan/tianshu/registry",
+  "deploymentRevision": "8c7b00a93ec721efff8b79724da315256a3c9429",
+  "frontendCommit": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+  "navigation": {
+    "portalHomeOpenedWhileTianshuWasLoading": true,
+    "existingTianshuTabReopened": true,
+    "userMenuAccessibleDuringSessionCheck": true,
+    "sessionCheckMenuObservation": "Verified during the earlier authenticated session against the identical RouteGuards and PortalLayout source; the renewal-only patch changes the translation loader."
+  },
+  "languageMenu": {
+    "items": [
+      "个人资料",
+      "语言",
+      "退出登录"
+    ],
+    "locales": [
+      "简体中文",
+      "English"
+    ],
+    "checkedStateVerifiedForBoth": true,
+    "finalSelection": "zh-CN"
+  },
+  "renderedTranslations": {
+    "zh-CN": [
+      "服务注册目录",
+      "请选择或输入命名空间",
+      "请选择或输入环境",
+      "请选择或输入应用",
+      "查询",
+      "重置",
+      "服务总数"
+    ],
+    "en-US": [
+      "Service registry",
+      "Select or enter a namespace",
+      "Select or enter an environment",
+      "Select or enter an application",
+      "Search",
+      "Reset",
+      "Total services"
+    ]
+  },
+  "inputPreservation": {
+    "field": "Registry business-domain filter",
+    "testValue": "locale-check-unsaved",
+    "retainedAcrossLanguageChanges": true,
+    "testFilterResetAfterVerification": true,
+    "businessDataSaved": false
+  },
+  "renewal": {
+    "firstPermissionResponseAt": "2026-11-30T08:32:05.203308900Z",
+    "earlyRenewalResponseAt": "2026-11-30T08:33:47.411Z",
+    "firstDeadlineApproximate": "2026-11-30T08:34:05Z",
+    "englishStillRenderedAfterFirstDeadline": true,
+    "subsequentChineseSwitchRendered": true,
+    "successfulPostDeadlineBundleResponsesAt": [
+      "2026-11-30T08:35:49.720583874Z",
+      "2026-11-30T08:35:50.401818423Z"
+    ],
+    "deadlineEvidence": "First-deadline time uses the configured 120-second permission lifetime and observed response time, rather than reading browser credentials or hidden state"
+  },
+  "knownSeparateLimitations": [
+    "Registry service data returns TIANSHU_SERVICE_OBSERVATION_UNAVAILABLE HTTP503 because the test observation inventory has zero bindings.",
+    "The active tianshu-java manifest lacks 13 pre-existing registry observation.* message keys; observation.ready and observation.unavailable remain visible as keys. This release does not register additional message metadata."
+  ],
+  "serverAccessEvidence": "runtime-final.json",
+  "releaseEvidence": "frontend-renewal-release.json"
+}

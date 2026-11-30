@@ -1,0 +1,413 @@
+{
+  "environment": "pve-test",
+  "deploymentObservedAt": "2026-11-30T07:57:25Z",
+  "argoApplication": {
+    "name": "stellar-test-wave-a",
+    "revision": "e44cef16e4d16b2bee0f638dbec38cc4613ae473",
+    "sync": "Synced",
+    "health": "Healthy",
+    "healthSince": "2026-11-30T07:56:33Z",
+    "operation": "Succeeded"
+  },
+  "deployments": [
+    {
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-jianshen",
+      "generation": 69,
+      "observedGeneration": 69,
+      "desired": 4,
+      "updated": 4,
+      "ready": 4,
+      "available": 4,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "runningReadyPodsWithMatchingImageId": [
+        "tianquan-jianshen-84bcd58765-s7p22",
+        "tianquan-jianshen-84bcd58765-sv644",
+        "tianquan-jianshen-84bcd58765-vjdr9",
+        "tianquan-jianshen-84bcd58765-zp6q2"
+      ]
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "portal-web",
+      "generation": 10,
+      "observedGeneration": 10,
+      "desired": 2,
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7c27df6459f7768c848ea4d0f86fbde5ed2167fa379479aa771f4bee62b8aec7"
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianshu-web",
+      "generation": 8,
+      "observedGeneration": 8,
+      "desired": 2,
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:20df181bf75dbc1ba52f5d0ead53a97e70a0804bdc0484536fb0f7e50caf6c51"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-admin-stable",
+      "generation": 39,
+      "observedGeneration": 39,
+      "desired": 4,
+      "updated": 4,
+      "ready": 4,
+      "available": 4,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:aafe1cf6febff1ce0e017a8617d6fee88970fde34243e704a89cf78d534e94c8"
+    }
+  ],
+  "accessEvidence": {
+    "logger": "top.egon.cola.component.common.trace.autoconfigure.TraceServletFilter",
+    "deployment": "stellar-platform-test/tianshu-admin-stable",
+    "windowStartedAt": "2026-11-30T07:50:00Z",
+    "lastObservedRequestAt": "2026-11-30T07:59:58.490112318Z",
+    "requests": [
+      {
+        "at": "2026-11-30T07:51:59.515107076Z",
+        "path": "/api/v1/authorization/effective-permissions",
+        "httpStatus": 200,
+        "traceId": "0eba520c9166e5aeb74f06ad04ebf758"
+      },
+      {
+        "at": "2026-11-30T07:52:13.316661758Z",
+        "path": "/api/v1/tianshu/i18n/admin/bootstrap",
+        "httpStatus": 200,
+        "traceId": "42886c79b55862331d0c85fd0952d294"
+      },
+      {
+        "at": "2026-11-30T07:52:32.398986985Z",
+        "path": "/api/v1/tianshu/i18n/admin/bundle",
+        "httpStatus": 200,
+        "traceId": "24a87681873fd3e0db4637e0e66bb70d"
+      },
+      {
+        "at": "2026-11-30T07:52:48.792051164Z",
+        "path": "/api/v1/tianshu/i18n/admin/bundle",
+        "httpStatus": 200,
+        "traceId": "227463a444c05cc0ad77c7dbdd5060db"
+      },
+      {
+        "at": "2026-11-30T07:53:41.514003325Z",
+        "path": "/api/v1/tianshu/i18n/admin/bundle",
+        "httpStatus": 200,
+        "traceId": "f0b86aa4243a8c048cc58da1bd18e87e"
+      },
+      {
+        "at": "2026-11-30T07:53:41.514112649Z",
+        "path": "/api/v1/tianshu/i18n/admin/bundle",
+        "httpStatus": 200,
+        "traceId": "dc2e4d4dfa82ba142ea6a68e3474ca64"
+      },
+      {
+        "at": "2026-11-30T07:56:34.506624507Z",
+        "path": "/api/v1/authorization/effective-permissions",
+        "httpStatus": 200,
+        "traceId": "ae3f2f0e33183fb29912e1d7d6a2f9ba"
+      },
+      {
+        "at": "2026-11-30T07:56:44.393936591Z",
+        "path": "/api/v1/tianshu/i18n/admin/bootstrap",
+        "httpStatus": 200,
+        "traceId": "fc2207227fcc4c87447cba66750054e8"
+      },
+      {
+        "at": "2026-11-30T07:56:56.74986969Z",
+        "path": "/api/v1/tianshu/i18n/admin/bundle",
+        "httpStatus": 200,
+        "traceId": "632e1ca7b612d9097706868897b8135a"
+      },
+      {
+        "at": "2026-11-30T07:57:16.34348901Z",
+        "path": "/api/v1/tianshu/i18n/admin/bundle",
+        "httpStatus": 200,
+        "traceId": "f5b8acf74a68fe86fd1ce278b1039bb3"
+      },
+      {
+        "at": "2026-11-30T07:58:15.770588834Z",
+        "path": "/api/v1/authorization/effective-permissions",
+        "httpStatus": 200,
+        "traceId": "ceba0dc6c076d3d225c0138877f4a794"
+      },
+      {
+        "at": "2026-11-30T07:59:58.490112318Z",
+        "path": "/api/v1/authorization/effective-permissions",
+        "httpStatus": 200,
+        "traceId": "6a3f7fff6258ce1fbdf2f697b7abc280"
+      }
+    ],
+    "limitation": "The access logger records HTTP status and path. Query values and response bodies are unavailable, so these records cannot establish the requested locale, page code, or returned translations."
+  },
+  "activationProjection": {
+    "database": "tianshu_test",
+    "queryMode": "read-only test replica",
+    "catalogScopeId": "81000001",
+    "activationVersion": 3,
+    "producerCount": 1,
+    "producer": "tianshu-java",
+    "producerVersion": 3,
+    "sourceMessageCounts": {
+      "common": {
+        "en-US": 277,
+        "zh-CN": 277
+      },
+      "tianshu.registry": {
+        "en-US": 19,
+        "zh-CN": 19
+      }
+    },
+    "sourceMessageSamples": [
+      {
+        "pageCode": "common",
+        "key": "scope.namespacePlaceholder",
+        "en-US": "Select or enter a namespace",
+        "zh-CN": "请选择或输入命名空间"
+      },
+      {
+        "pageCode": "tianshu.registry",
+        "key": "title",
+        "en-US": "Service registry",
+        "zh-CN": "服务注册目录"
+      }
+    ]
+  },
+  "registryObservation": {
+    "at": "2026-11-30T07:52:56.754687715Z",
+    "path": "/api/v1/tianshu/registry/services/page",
+    "httpStatus": 503,
+    "traceId": "35b96cf6784185a09d9b9d59d046b4d6",
+    "repeat": {
+      "at": "2026-11-30T07:57:23.999609922Z",
+      "httpStatus": 503,
+      "traceId": "8faca2b2f173298e24479ed1ef3fbc27"
+    },
+    "startupInventoryObservedAt": "2026-11-30T07:56:01.462190196Z",
+    "startupInventoryBindingCount": 0,
+    "configuration": "The Admin deployment has no service observation inventory environment variables or volume mount. The runtime defaults to an empty inventory, for which the Registry list returns TIANSHU_SERVICE_OBSERVATION_UNAVAILABLE."
+  },
+  "frontendRenewalRollout": {
+    "observedAt": "2026-11-30T08:28:41Z",
+    "sdk": "0.1.7",
+    "argoApplication": {
+      "name": "stellar-test-wave-a",
+      "revision": "8c7b00a93ec721efff8b79724da315256a3c9429",
+      "sync": "Synced",
+      "health": "Healthy",
+      "healthSince": "2026-11-30T08:28:01Z",
+      "operation": "Succeeded",
+      "operationFinishedAt": "2026-11-30T08:27:49Z"
+    },
+    "deployment": {
+      "namespace": "stellar-web-test",
+      "name": "tianshu-web",
+      "generation": 9,
+      "observedGeneration": 9,
+      "desired": 2,
+      "updated": 2,
+      "ready": 2,
+      "available": 2,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8fd891688e4bd2c2f60534dc0f03b47aa24bb27ab6d15166bd189aa41e2d50da",
+      "runningReadyPodsWithMatchingImageId": [
+        "tianshu-web-86b696945-b7tgh",
+        "tianshu-web-86b696945-wmj8v"
+      ]
+    },
+    "authorizationReadback": {
+      "queryMode": "read-only test replica after GitOps operation finished",
+      "oauth": {
+        "database": "tianquan_shoubing_test",
+        "inRecovery": true,
+        "publisherClients": [
+          {
+            "status": "DISABLED",
+            "version": 10,
+            "clientId": "stellar-test-tianshu-catalog-deploy-service-platform",
+            "credentialVersion": 4
+          },
+          {
+            "status": "DISABLED",
+            "version": 25,
+            "clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+            "credentialVersion": 4
+          },
+          {
+            "status": "DISABLED",
+            "version": 10,
+            "clientId": "stellar-test-tianshu-catalog-register-service-platform",
+            "credentialVersion": 4
+          },
+          {
+            "status": "DISABLED",
+            "version": 39,
+            "clientId": "stellar-test-tianshu-catalog-register-service-tenant-a",
+            "credentialVersion": 4
+          }
+        ],
+        "publisherResources": [
+          {
+            "id": "119963080161304576",
+            "status": "DISABLED",
+            "version": 8,
+            "resourceServerId": "stellar-test-tianshu-catalog-register"
+          },
+          {
+            "id": "119963080769478656",
+            "status": "DISABLED",
+            "version": 8,
+            "resourceServerId": "stellar-test-tianshu-catalog-deploy"
+          }
+        ],
+        "runtimeOAuthClient": {
+          "status": "ACTIVE",
+          "version": 10766,
+          "clientId": "stellar-test-tianshu-service-tenant-a",
+          "credentialVersion": 1,
+          "hasCatalogReadScope": true,
+          "approvedScopeSetUnchanged": true
+        },
+        "transactionReadOnly": true,
+        "publisherTargetGrants": [
+          {
+            "id": "119963656328650752",
+            "status": "DISABLED",
+            "version": 7,
+            "resourceVersion": 1
+          },
+          {
+            "id": "119963659365326848",
+            "status": "DISABLED",
+            "version": 7,
+            "resourceVersion": 1
+          }
+        ],
+        "runtimeOAuthTargetGrant": {
+          "id": "119671386274562048",
+          "status": "ACTIVE",
+          "version": 1,
+          "grantType": "CLIENT_CREDENTIALS",
+          "resourceVersion": 1,
+          "resourceServerId": "stellar-test-jianshen",
+          "hasCatalogReadScope": true,
+          "approvedScopeSetUnchanged": true
+        }
+      },
+      "catalog": {
+        "database": "tianquan_jianshen_test",
+        "inRecovery": true,
+        "runtimeCatalogGrant": {
+          "id": "120778396118351872",
+          "enabled": true,
+          "version": 0,
+          "clientId": "stellar-test-tianshu-service-tenant-a",
+          "producerId": "tianshu-java",
+          "capabilities": [
+            "READ_DESCRIPTOR"
+          ],
+          "catalogScopeId": "81000001",
+          "allowedSourceRefs": [],
+          "allowPermissionExpansion": false
+        },
+        "transactionReadOnly": true,
+        "publisherCatalogSourceGrants": [
+          {
+            "id": "119963808883879936",
+            "enabled": true,
+            "version": 2,
+            "allowedSourceRefs": [
+              "252cc3fd6a69b3377a3600de1e9607d3b21fcd59"
+            ],
+            "allowPermissionExpansion": false
+          },
+          {
+            "id": "119963808988737536",
+            "enabled": true,
+            "version": 5,
+            "allowedSourceRefs": [
+              "252cc3fd6a69b3377a3600de1e9607d3b21fcd59",
+              "2e432e561f1f5c9aa7bde0d09b01276a6360c675"
+            ],
+            "allowPermissionExpansion": false
+          }
+        ]
+      }
+    },
+    "accessEvidence": {
+      "windowStartedAt": "2026-11-30T08:31:00Z",
+      "lastObservedRequestAt": "2026-11-30T08:35:50.401818423Z",
+      "logger": "top.egon.cola.component.common.trace.autoconfigure.TraceServletFilter",
+      "deployment": "stellar-platform-test/tianshu-admin-stable",
+      "initialPermissionsResponseAt": "2026-11-30T08:32:05.2033089Z",
+      "initialPermissionsResponsePlus120Seconds": "2026-11-30T08:34:05.203Z",
+      "subsequentPermissionsRequests": 2,
+      "bundleSuccessesAfter120SecondMarker": 2,
+      "requests": [
+        {
+          "at": "2026-11-30T08:32:05.2033089Z",
+          "path": "/api/v1/authorization/effective-permissions",
+          "httpStatus": 200,
+          "traceId": "92f9ce1031e36f2a169ca028770d93c0"
+        },
+        {
+          "at": "2026-11-30T08:32:14.872506624Z",
+          "path": "/api/v1/tianshu/i18n/admin/bootstrap",
+          "httpStatus": 200,
+          "traceId": "1e7a04595c79344ef0696c01930a93d3"
+        },
+        {
+          "at": "2026-11-30T08:32:27.083128193Z",
+          "path": "/api/v1/tianshu/i18n/admin/bundle",
+          "httpStatus": 200,
+          "traceId": "a4335a0c68354ea57ac5515b4b274ef4"
+        },
+        {
+          "at": "2026-11-30T08:32:38.897032618Z",
+          "path": "/api/v1/tianshu/i18n/admin/bundle",
+          "httpStatus": 200,
+          "traceId": "cda8d97b34ed3477c06056beceb5f00a"
+        },
+        {
+          "at": "2026-11-30T08:33:45.20816677Z",
+          "path": "/api/v1/tianshu/i18n/admin/bundle",
+          "httpStatus": 200,
+          "traceId": "452b8e8e20b7bfdfa6470aaf9d2fae45"
+        },
+        {
+          "at": "2026-11-30T08:33:45.364326042Z",
+          "path": "/api/v1/tianshu/i18n/admin/bundle",
+          "httpStatus": 200,
+          "traceId": "3eb9700ac831b9e7cb44f18558195dcf"
+        },
+        {
+          "at": "2026-11-30T08:33:47.411324746Z",
+          "path": "/api/v1/authorization/effective-permissions",
+          "httpStatus": 200,
+          "traceId": "0adba1aa0309036056234e9e861b0fd3"
+        },
+        {
+          "at": "2026-11-30T08:35:09.977527074Z",
+          "path": "/api/v1/authorization/effective-permissions",
+          "httpStatus": 200,
+          "traceId": "c2943e0a29a302696de88041461f2d2d"
+        },
+        {
+          "at": "2026-11-30T08:35:49.720583874Z",
+          "path": "/api/v1/tianshu/i18n/admin/bundle",
+          "httpStatus": 200,
+          "traceId": "35d5879cdb293dbe947f84f7a97ca4aa"
+        },
+        {
+          "at": "2026-11-30T08:35:50.401818423Z",
+          "path": "/api/v1/tianshu/i18n/admin/bundle",
+          "httpStatus": 200,
+          "traceId": "35dada62f73c1414d50bd0f682b9fdd8"
+        }
+      ],
+      "limitation": "The access logger omits query values and response bodies. The browser verifies the selected locales and rendered translations."
+    }
+  },
+  "latestRuntimeStage": "frontendRenewalRollout"
+}
