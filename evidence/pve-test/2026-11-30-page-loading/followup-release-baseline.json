@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "environment": "pve-test",
+  "phase": "CLOSED_BASELINE_AWAITING_NEW_ARTIFACT",
+  "releaseWindow": "CLOSED",
+  "catalog": {
+    "grants": [
+      {
+        "id": "119963808883879936",
+        "enabled": true,
+        "version": 4,
+        "clientId": "stellar-test-tianshu-catalog-register-service-tenant-a",
+        "producerId": "tianshu-java",
+        "sourceRefs": [
+          "252cc3fd6a69b3377a3600de1e9607d3b21fcd59"
+        ],
+        "capabilities": [
+          "REGISTER"
+        ],
+        "allowPermissionExpansion": false
+      },
+      {
+        "id": "119963808988737536",
+        "enabled": true,
+        "version": 7,
+        "clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+        "producerId": "tianshu-java",
+        "sourceRefs": [
+          "252cc3fd6a69b3377a3600de1e9607d3b21fcd59",
+          "2e432e561f1f5c9aa7bde0d09b01276a6360c675"
+        ],
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR"
+        ],
+        "allowPermissionExpansion": false
+      },
+      {
+        "id": "120778396118351872",
+        "enabled": true,
+        "version": 0,
+        "clientId": "stellar-test-tianshu-service-tenant-a",
+        "producerId": "tianshu-java",
+        "sourceRefs": [],
+        "capabilities": [
+          "READ_DESCRIPTOR"
+        ],
+        "allowPermissionExpansion": false
+      }
+    ],
+    "status": "ACTIVE",
+    "bizCode": "xingyuan",
+    "scopeId": "81000001",
+    "database": "tianquan_jianshen_test",
+    "tenantId": "119667689788309504",
+    "isReplica": false,
+    "sampledAt": "2026-11-30T11:58:04.818457+00:00",
+    "databaseOid": "17164",
+    "environment": "test",
+    "namespaceCode": "default",
+    "policyVersion": 38,
+    "activeRevision": 4,
+    "applicationCode": "tianshu",
+    "activationVersion": 4,
+    "producerSelection": [
+      {
+        "enabled": true,
+        "sourceRef": "29208178c31ff4778231de9c736bd858dea7b45a",
+        "producerId": "tianshu-java",
+        "policyDigest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193",
+        "producerHead": 4,
+        "producerKind": "JAVA",
+        "artifactDigest": "57be5faee89528599efa958524c14acf73421dd42ddf064737d2115efb912a4c",
+        "manifestDigest": "2c0a3220ff4e00aad60254be4f47473349817c36bfbc05bce7d2477626e820bc",
+        "metadataDigest": "4cd9cb84360d8b6d28cb2f550107039c61d033fa06dc7e3f78e201c23cdf4dc3",
+        "qualificationId": "120849283116929024",
+        "qualificationExpiresAt": "2026-11-30T11:36:53+00:00",
+        "activatedProducerVersion": 4
+      }
+    ],
+    "scopeFenceVersion": 352,
+    "transactionReadOnly": true,
+    "activationOperationId": "5bd567ae-d1fa-52fc-a77a-6dcd7586c72d"
+  },
+  "oauth": {
+    "database": "tianquan_shoubing_test",
+    "isReplica": false,
+    "sampledAt": "2026-11-30T11:58:04.633599+00:00",
+    "databaseOid": "17153",
+    "sharedReceiver": {
+      "id": "119671381786656768",
+      "status": "ACTIVE",
+      "version": 1,
+      "resourceServerId": "stellar-test-jianshen"
+    },
+    "publisherClients": [
+      {
+        "id": "119963077112045568",
+        "scopes": [],
+        "status": "DISABLED",
+        "version": 13,
+        "clientId": "stellar-test-tianshu-catalog-deploy-service-platform",
+        "credentialGeneration": 5
+      },
+      {
+        "id": "119963079272112128",
+        "scopes": [
+          "tianquan-jianshen:permission-catalog:activate",
+          "tianquan-jianshen:permission-catalog:qualify",
+          "tianquan-jianshen:permission-catalog:read"
+        ],
+        "status": "DISABLED",
+        "version": 35,
+        "clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+        "credentialGeneration": 5
+      },
+      {
+        "id": "119963070136918016",
+        "scopes": [],
+        "status": "DISABLED",
+        "version": 13,
+        "clientId": "stellar-test-tianshu-catalog-register-service-platform",
+        "credentialGeneration": 5
+      },
+      {
+        "id": "119963074889064448",
+        "scopes": [
+          "tianquan-jianshen:permission-manifest:register"
+        ],
+        "status": "DISABLED",
+        "version": 47,
+        "clientId": "stellar-test-tianshu-catalog-register-service-tenant-a",
+        "credentialGeneration": 5
+      }
+    ],
+    "runtimeReadGrant": {
+      "status": "ACTIVE",
+      "grantId": "119671386274562048",
+      "clientId": "stellar-test-tianshu-service-tenant-a",
+      "grantStatus": "ACTIVE",
+      "grantVersion": 1,
+      "hasReadScope": true,
+      "grantHasReadScope": true,
+      "credentialGeneration": 1
+    },
+    "transactionReadOnly": true,
+    "publisherTargetGrants": [
+      {
+        "id": "119963656328650752",
+        "scopes": [
+          "tianquan-jianshen:permission-manifest:register"
+        ],
+        "status": "DISABLED",
+        "version": 9,
+        "resourceVersion": 1
+      },
+      {
+        "id": "119963659365326848",
+        "scopes": [
+          "tianquan-jianshen:permission-catalog:activate",
+          "tianquan-jianshen:permission-catalog:qualify",
+          "tianquan-jianshen:permission-catalog:read"
+        ],
+        "status": "DISABLED",
+        "version": 9,
+        "resourceVersion": 1
+      }
+    ],
+    "publisherSourceResources": [
+      {
+        "id": "119963080161304576",
+        "status": "DISABLED",
+        "version": 10,
+        "resourceServerId": "stellar-test-tianshu-catalog-register"
+      },
+      {
+        "id": "119963080769478656",
+        "status": "DISABLED",
+        "version": 10,
+        "resourceServerId": "stellar-test-tianshu-catalog-deploy"
+      }
+    ]
+  },
+  "gitops": {
+    "argoApplication": "stellar-test-wave-a",
+    "revision": "71333068be847135197e1ba96627970028797f34",
+    "sync": "Synced",
+    "health": "Healthy",
+    "operation": "Succeeded",
+    "tianshuAdminStable": {
+      "desired": 4,
+      "ready": 4,
+      "updated": 4,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e"
+    }
+  },
+  "interpretation": "Snapshot from the test database primary with read-only transactions. CAS and credential generations must be freshly verified if the next exact artifact and release receive authorization."
+}

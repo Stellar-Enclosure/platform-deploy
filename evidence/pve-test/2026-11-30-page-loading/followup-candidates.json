@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-30T12:12:50Z",
+  "environment": "pve-test",
+  "phase": "followup-candidate-readback",
+  "tianshuService": {
+    "nativeCi": {
+      "repo": "tianshu-service",
+      "commit": "67825811319e1e6807a69f2e41e9b71ccf0b53cc",
+      "ref": "dev",
+      "devProtected": true,
+      "pipelineId": 259,
+      "pipelineIid": 18,
+      "pipelineSource": "push",
+      "status": "success",
+      "jobs": [
+        {
+          "name": "stellar-ci-files",
+          "id": 599,
+          "status": "success",
+          "failure": null
+        },
+        {
+          "name": "verify-build",
+          "id": 600,
+          "status": "success",
+          "failure": null
+        },
+        {
+          "name": "build-image",
+          "id": 601,
+          "status": "success",
+          "failure": null
+        }
+      ],
+      "verifyJobId": 600,
+      "imageJobId": 601,
+      "image": {
+        "ref": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:a30a65b5f7110b70db9b85aec4b8a2c39c56d29449bba7b583aaf11867dc54b5",
+        "digest": "sha256:a30a65b5f7110b70db9b85aec4b8a2c39c56d29449bba7b583aaf11867dc54b5",
+        "tag": "67825811-18"
+      },
+      "provenance": {
+        "artifact": {
+          "buildId": "gitlab-259",
+          "commit": "67825811319e1e6807a69f2e41e9b71ccf0b53cc",
+          "repository": "tianshu-service",
+          "version": "0.0.1"
+        },
+        "jarSha256": "b322395805648773572d56195f51b40bc08e8b869cc01221d02e8b6ae487b5d4",
+        "jarSize": 174769190,
+        "manifestPath": "META-INF/permissions/manifest-v1.json",
+        "manifestEvidence": {
+          "manifestDigest": "b754ee49ab0d1580f67af86c51c67406e6f9d4b5cb8b1b14e783ab746cd46e9b",
+          "policyDigest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193",
+          "metadataDigest": "4cd9cb84360d8b6d28cb2f550107039c61d033fa06dc7e3f78e201c23cdf4dc3"
+        },
+        "manifestEntrySha256": "b754ee49ab0d1580f67af86c51c67406e6f9d4b5cb8b1b14e783ab746cd46e9b",
+        "executableArtifactEntry": ".stellar-build/app.jar"
+      }
+    },
+    "harbor": {
+      "repo": "tianshu-service",
+      "commit": "67825811319e1e6807a69f2e41e9b71ccf0b53cc",
+      "pipelineId": 259,
+      "imageMatchesNativeCI": true,
+      "platform": "linux/amd64",
+      "tag": "67825811-18",
+      "tagRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin:67825811-18",
+      "tagAndDigestAgree": true,
+      "imageDockerManifestDigest": "sha256:a30a65b5f7110b70db9b85aec4b8a2c39c56d29449bba7b583aaf11867dc54b5",
+      "jarFromImageSha256": "b322395805648773572d56195f51b40bc08e8b869cc01221d02e8b6ae487b5d4",
+      "javaJarLayer": "sha256:37fbec82bf793e27d33f1a68decacf3dce95265192142f80424b38a4f55482b0",
+      "identity": "/app/app.jar"
+    },
+    "manifestComparison": {
+      "scopeId": "81000001",
+      "baselineActivationVersion": 4,
+      "baselineSourceRef": "29208178c31ff4778231de9c736bd858dea7b45a",
+      "baselineManifestDigest": "2c0a3220ff4e00aad60254be4f47473349817c36bfbc05bce7d2477626e820bc",
+      "candidateSourceRef": "67825811319e1e6807a69f2e41e9b71ccf0b53cc",
+      "candidateManifestDigest": "b754ee49ab0d1580f67af86c51c67406e6f9d4b5cb8b1b14e783ab746cd46e9b",
+      "changedFields": [
+        "artifact.buildId",
+        "artifact.commit"
+      ],
+      "fullManifestsEqualWithoutArtifact": true,
+      "officialOfflineValidation": {
+        "status": "VALID",
+        "mode": "PINNED_COMMIT",
+        "policyDigest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193",
+        "metadataDigest": "4cd9cb84360d8b6d28cb2f550107039c61d033fa06dc7e3f78e201c23cdf4dc3",
+        "manifestDigest": "b754ee49ab0d1580f67af86c51c67406e6f9d4b5cb8b1b14e783ab746cd46e9b"
+      },
+      "officialOfflineDiff": {
+        "messages": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "metadataChanged": false,
+        "mode": "PINNED_COMMIT",
+        "permissions": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "policyChanged": false,
+        "resources": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "status": "COMPARED_OFFLINE"
+      },
+      "permissionToolSourceCommit": "cd6695f6d068383c9a764a4b67544b7e131d34de",
+      "permissionContractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+      "policyDigest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193",
+      "metadataDigest": "4cd9cb84360d8b6d28cb2f550107039c61d033fa06dc7e3f78e201c23cdf4dc3"
+    }
+  },
+  "tianshuWeb": {
+    "nativeCi": {
+      "repo": "tianshu-web",
+      "commit": "2a6f1f00aca0126d254e84e9997c11c90553bc84",
+      "ref": "dev",
+      "devProtected": true,
+      "pipelineId": 260,
+      "pipelineIid": 12,
+      "pipelineSource": "push",
+      "status": "success",
+      "jobs": [
+        {
+          "name": "stellar-ci-files",
+          "id": 602,
+          "status": "success",
+          "failure": null
+        },
+        {
+          "name": "verify-build",
+          "id": 603,
+          "status": "success",
+          "failure": null
+        },
+        {
+          "name": "build-image",
+          "id": 604,
+          "status": "success",
+          "failure": null
+        }
+      ],
+      "verifyJobId": 603,
+      "imageJobId": 604,
+      "image": {
+        "ref": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688",
+        "digest": "sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688",
+        "tag": "2a6f1f00-12"
+      },
+      "provenance": {
+        "permissionBuild": {
+          "mode": "PINNED_COMMIT",
+          "artifact": {
+            "buildId": "gitlab-260-603",
+            "commit": "2a6f1f00aca0126d254e84e9997c11c90553bc84",
+            "repository": "tianshu-web",
+            "version": "0.0.1"
+          },
+          "application": {
+            "applicationCode": "tianshu",
+            "businessCode": "xingyuan"
+          },
+          "producerId": "tianshu-web",
+          "manifestDigest": "d412886d30d1594887ad636fedd7c5a5c38ee9fb21c6e3e5e1d3d4b196275819",
+          "policyDigest": "a14a30735e04bcec3d1aef22182a76cc8fecb9d4b5729cb3723d52a913441a28",
+          "metadataDigest": "00753e1653b0a820c0d24c5b5ccee717cbd02453b11ebf1e3b583b60928d6812",
+          "buildEvidenceDigest": "b237d9483a9ebaa7b22080eb4a3bde6bb08908852c357121af1f7274935d0989",
+          "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+        },
+        "distArtifactDigest": "64de553f3d7b3c49a6556ec20dd19fcdc9600ecb8f2a6ad00307b094f26c7b06",
+        "files": [
+          {
+            "path": "assets/index-B5h4HRUd.css",
+            "sha256": "b8215d2c1c1f0544221fd5502c66db5cfc907d46753c506f73c060aa832c7ebc"
+          },
+          {
+            "path": "assets/index-Bs2YBy8Y.js",
+            "sha256": "4ae9f887b88b808cb84df8da9c4fa25974aaa7fad23b455baf58719e6ec12f0e"
+          },
+          {
+            "path": "config.js",
+            "sha256": "d2cea2674455a495adaf2ce64c5ba155c8b382c4d9614d8c86c9689fdc284352"
+          },
+          {
+            "path": "favicon.png",
+            "sha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4"
+          },
+          {
+            "path": "index.html",
+            "sha256": "e047438230ecd6c2ce227d643888beaf81509f4333659eef7229a4e42e7e1cfd"
+          },
+          {
+            "path": "permission-build.json",
+            "sha256": "aec7f1211f6d885ef1148049fbd217b8393d220b0c4997da27138c2a56a531d4"
+          }
+        ],
+        "traceAndArchiveAgree": true
+      }
+    },
+    "harbor": {
+      "repo": "tianshu-web",
+      "commit": "2a6f1f00aca0126d254e84e9997c11c90553bc84",
+      "pipelineId": 260,
+      "imageMatchesNativeCI": true,
+      "imageDigest": "sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688",
+      "imageLayerDigest": "sha256:0ea2c9410b3f8cecbbcfa2f4ddac45b6924339a58e5db4830de807bb31d462d4",
+      "artifactDigest": "64de553f3d7b3c49a6556ec20dd19fcdc9600ecb8f2a6ad00307b094f26c7b06",
+      "files": 6,
+      "permissionBuild": {
+        "application": {
+          "applicationCode": "tianshu",
+          "businessCode": "xingyuan"
+        },
+        "artifact": {
+          "buildId": "gitlab-260-603",
+          "commit": "2a6f1f00aca0126d254e84e9997c11c90553bc84",
+          "repository": "tianshu-web",
+          "version": "0.0.1"
+        },
+        "buildEvidenceDigest": "b237d9483a9ebaa7b22080eb4a3bde6bb08908852c357121af1f7274935d0989",
+        "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+        "dependencyLockSha256": "b57d31973a67dc759f219417081f16c9255432f75e2f4370c583fcd0d12a297f",
+        "manifestDigest": "d412886d30d1594887ad636fedd7c5a5c38ee9fb21c6e3e5e1d3d4b196275819",
+        "metadataDigest": "00753e1653b0a820c0d24c5b5ccee717cbd02453b11ebf1e3b583b60928d6812",
+        "mode": "PINNED_COMMIT",
+        "policyDigest": "a14a30735e04bcec3d1aef22182a76cc8fecb9d4b5729cb3723d52a913441a28",
+        "producerId": "tianshu-web",
+        "schemaVersion": 1,
+        "sourceDigest": "aa73aed250b0334a31eb298de217076d0eb3a9dd0de2e892465fe9e5b5750d89",
+        "toolSourceDigest": "50357d0094cb44080eaf861c494ddc6635e4ae571c62e0fd0b0bad703914eaa3",
+        "workingTreeChanged": false
+      },
+      "tagProof": {
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688",
+        "digest": "sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688",
+        "tag": "2a6f1f00-12",
+        "platform": "linux/amd64",
+        "tagAndDigestAgree": true,
+        "manifestSha256Verified": true
+      }
+    },
+    "manifestComparison": {
+      "baselineSourceRef": "7b672657f9cbf60758b903478595a41d37e4a4c1",
+      "baselinePipelineId": 255,
+      "policyDigest": "a14a30735e04bcec3d1aef22182a76cc8fecb9d4b5729cb3723d52a913441a28",
+      "metadataDigest": "00753e1653b0a820c0d24c5b5ccee717cbd02453b11ebf1e3b583b60928d6812",
+      "policyAndMetadataDigestsMatchPreviousBuild": true
+    }
+  },
+  "localValidation": {
+    "java": {
+      "selectedPermissionProducerTests": 109,
+      "failures": 0,
+      "sharedStarterAndPomUnchanged": true,
+      "independentCodeReview": "No P1/P2 blockers; entrance MethodSecurity, FIELD binding and final fresh fence retained",
+      "postgresql18Probe": "Local isolated production fence SQL/timeout=2 reproduced 57014; transaction 25P02 before rollback; only committed exact projection visible after rollback",
+      "runtimeAcceptance": "Not yet performed for new Java candidate; user restricted release approval required"
+    },
+    "web": {
+      "fullSuiteFiles": 50,
+      "fullSuiteTests": 278,
+      "fullSuiteFailures": 0,
+      "fullSuiteSeconds": 192.54,
+      "focusedTests": 91,
+      "realProviderTransportIntegrationTests": 6,
+      "typecheck": "PASS",
+      "i18nCatalogCheck": "PASS; 18 catalogs / 76 sources",
+      "sourceChanges": "AdminI18nProvider and its regression tests only"
+    }
+  }
+}
