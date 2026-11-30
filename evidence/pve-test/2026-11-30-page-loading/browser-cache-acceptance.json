@@ -1,0 +1,184 @@
+{
+  "webCommit": "2a6f1f00aca0126d254e84e9997c11c90553bc84",
+  "javaActiveProducerVersion": 4,
+  "route": "/namespaces",
+  "cases": [
+    {
+      "case": "switch-to-English",
+      "startedAt": "2026-11-30T12:19:33.741Z",
+      "endedAt": "2026-11-30T12:19:44.217Z",
+      "elapsedMs": 10476,
+      "ready": true,
+      "draftValue": "locale-check-unsaved"
+    },
+    {
+      "case": "switch-to-Chinese",
+      "startedAt": "2026-11-30T12:20:03.834Z",
+      "endedAt": "2026-11-30T12:20:14.912Z",
+      "elapsedMs": 11078,
+      "ready": true,
+      "draftValue": "locale-check-unsaved"
+    },
+    {
+      "case": "cached-language-return",
+      "locale": "English",
+      "startedAt": "2026-11-30T12:20:36.636Z",
+      "endedAt": "2026-11-30T12:20:37.035Z",
+      "elapsedMs": 399,
+      "draftValue": "locale-check-unsaved"
+    },
+    {
+      "case": "cached-language-return",
+      "locale": "\u7b80\u4f53\u4e2d\u6587",
+      "startedAt": "2026-11-30T12:20:37.703Z",
+      "endedAt": "2026-11-30T12:20:38.102Z",
+      "elapsedMs": 399,
+      "draftValue": "locale-check-unsaved"
+    },
+    {
+      "case": "cached-language-return",
+      "locale": "English",
+      "startedAt": "2026-11-30T12:20:38.769Z",
+      "endedAt": "2026-11-30T12:20:39.157Z",
+      "elapsedMs": 388,
+      "draftValue": "locale-check-unsaved"
+    },
+    {
+      "case": "cached-language-return",
+      "locale": "\u7b80\u4f53\u4e2d\u6587",
+      "startedAt": "2026-11-30T12:20:39.821Z",
+      "endedAt": "2026-11-30T12:20:40.217Z",
+      "elapsedMs": 396,
+      "draftValue": "locale-check-unsaved"
+    },
+    {
+      "case": "logout",
+      "startedAt": "2026-11-30T12:22:01.787Z",
+      "observedAt": "2026-11-30T12:22:02.120Z",
+      "protectedControlsVisible": false
+    },
+    {
+      "case": "relogin",
+      "startedAt": "2026-11-30T12:22:35.111Z",
+      "observedAt": "2026-11-30T12:22:37.423Z",
+      "ready": true,
+      "checkedAt": "2026-11-30T12:23:34.448Z",
+      "readyMarker": "Portal home restored with no previous workspace tabs"
+    },
+    {
+      "case": "reopen-namespace-after-logout",
+      "startedAt": "2026-11-30T12:25:11.073Z",
+      "checkedAt": "2026-11-30T12:25:21.362Z",
+      "ready": true,
+      "filterValue": ""
+    },
+    {
+      "case": "return-retained-page",
+      "startedAt": "2026-11-30T12:25:50.583Z",
+      "endedAt": "2026-11-30T12:25:50.758Z",
+      "elapsedMs": 175,
+      "draftValue": "route-cache-unsaved"
+    },
+    {
+      "case": "return-retained-page",
+      "startedAt": "2026-11-30T12:25:50.811Z",
+      "endedAt": "2026-11-30T12:25:50.907Z",
+      "elapsedMs": 96,
+      "draftValue": "route-cache-unsaved"
+    },
+    {
+      "case": "return-retained-page",
+      "startedAt": "2026-11-30T12:25:50.976Z",
+      "endedAt": "2026-11-30T12:25:51.044Z",
+      "elapsedMs": 68,
+      "draftValue": "route-cache-unsaved"
+    }
+  ],
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-30T12:28:28.413336+00:00",
+  "measurement": "Host wall clock from selecting target locale/tab to translated usable search control; same tool call includes action and readiness check; no model turn delay included",
+  "languageCacheHitSummary": {
+    "n": 4,
+    "medianMs": 397.5,
+    "minMs": 388,
+    "maxMs": 399,
+    "newBundleRequestsStartedInHitWindow": 0
+  },
+  "retainedPageSummary": {
+    "n": 3,
+    "medianMs": 96,
+    "minMs": 68,
+    "maxMs": 175,
+    "serverRequestsCompletedDuringSwitches": 0
+  },
+  "network": {
+    "since": "2026-11-30T12:19:30Z",
+    "untilExclusive": "2026-11-30T12:20:43Z",
+    "source": "TraceServletFilter monotonic cost_ms; no request headers, payloads or user identifiers retained",
+    "requests": [
+      {
+        "time": "2026-11-30T12:19:43.426566611Z",
+        "method": "GET",
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 9234
+      },
+      {
+        "time": "2026-11-30T12:19:44.339675952Z",
+        "method": "GET",
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 10147
+      },
+      {
+        "time": "2026-11-30T12:20:11.193233347Z",
+        "method": "GET",
+        "endpoint": "/api/v1/authorization/effective-permissions",
+        "status": 200,
+        "durationMs": 5383
+      },
+      {
+        "time": "2026-11-30T12:20:14.990983821Z",
+        "method": "GET",
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 10618
+      },
+      {
+        "time": "2026-11-30T12:20:15.02735452Z",
+        "method": "GET",
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 10655
+      }
+    ]
+  },
+  "networkTail": {
+    "since": "2026-11-30T12:20:30Z",
+    "untilExclusive": "2026-11-30T12:21:40Z",
+    "source": "TraceServletFilter monotonic cost_ms; no request headers, payloads or user identifiers retained",
+    "requests": [
+      {
+        "time": "2026-11-30T12:21:20.137474924Z",
+        "method": "GET",
+        "endpoint": "/api/v1/authorization/effective-permissions",
+        "status": 200,
+        "durationMs": 4633
+      }
+    ]
+  },
+  "retainedPageNetwork": {
+    "since": "2026-11-30T12:25:49Z",
+    "untilExclusive": "2026-11-30T12:25:52Z",
+    "source": "TraceServletFilter monotonic cost_ms; no request headers, payloads or user identifiers retained",
+    "requests": []
+  },
+  "logoutEvidence": "Protected controls removed immediately; IdP login displayed; fresh login returned Portal home with no previous tabs; reopening namespace filter was empty. Storage prefix deletion and late-response protection also covered by SDK/session tests.",
+  "initialDeepLinkMount": "The first fresh-tab deep-link showed child mount failure; explicit remount reached the page. Server-side cold latency followup Java6782581 is prepared but not yet published.",
+  "limits": [
+    "Cache and retained-page samples cover this one authorized tenant/session, not cross-user runtime isolation.",
+    "API logs omit query parameters, so common/page dimensions inferred from UI scenario; no headers, tokens, user IDs or payloads retained.",
+    "Java6782581 runtime acceptance pending user exact-source restricted release approval.",
+    "Registry has pre-existing observation binding/key problems; this test used namespace filter and did not modify business data."
+  ]
+}

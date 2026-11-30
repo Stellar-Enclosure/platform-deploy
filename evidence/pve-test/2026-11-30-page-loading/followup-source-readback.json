@@ -1,0 +1,60 @@
+{
+  "at": "2026-11-30T12:31:29.467758+00:00",
+  "note": "Java6782581 is a prepared candidate; running Java remains2920817 until separately authorized native release. Web2a6f1f0 is already deployed. Portal unrelated .gitignore/.superdesign/docs work remains unmodified.",
+  "repositories": [
+    {
+      "repo": "web-sdk",
+      "commit": "7edc0d922832fc76ebd2e00b27674a4f579bbdd3",
+      "remoteDev": "7edc0d922832fc76ebd2e00b27674a4f579bbdd3",
+      "worktree": ""
+    },
+    {
+      "repo": "tianshu-service",
+      "commit": "67825811319e1e6807a69f2e41e9b71ccf0b53cc",
+      "remoteDev": "67825811319e1e6807a69f2e41e9b71ccf0b53cc",
+      "worktree": ""
+    },
+    {
+      "repo": "portal",
+      "commit": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+      "remoteDev": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+      "worktree": " M .gitignore\n?? .superdesign/\n?? docs/"
+    },
+    {
+      "repo": "tianshu-web",
+      "commit": "2a6f1f00aca0126d254e84e9997c11c90553bc84",
+      "remoteDev": "2a6f1f00aca0126d254e84e9997c11c90553bc84",
+      "worktree": ""
+    },
+    {
+      "repo": "tianquan-jianshen-web",
+      "commit": "757b86a666d16b3649cec68ae6c787e6292d787f",
+      "remoteDev": "757b86a666d16b3649cec68ae6c787e6292d787f",
+      "worktree": ""
+    },
+    {
+      "repo": "tianquan-shoubing-web",
+      "commit": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+      "remoteDev": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+      "worktree": ""
+    },
+    {
+      "repo": "yuheng-web",
+      "commit": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+      "remoteDev": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+      "worktree": ""
+    },
+    {
+      "repo": "yaoguang-web",
+      "commit": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+      "remoteDev": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+      "worktree": ""
+    },
+    {
+      "repo": "tianji-web",
+      "commit": "e7947ae37e1ba388ababdc88a24506a036f3d6e4",
+      "remoteDev": "e7947ae37e1ba388ababdc88a24506a036f3d6e4",
+      "worktree": ""
+    }
+  ]
+}

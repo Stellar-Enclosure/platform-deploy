@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-30T11:41:53.756372+00:00",
-  "configurationCommit": "71333068be847135197e1ba96627970028797f34",
+  "at": "2026-11-30T12:31:22.783001+00:00",
+  "configurationCommit": "0d4f4e05e63759c3e7b29625b1788c0a7700af39",
   "deployments": [
     {
       "namespace": "stellar-web-test",
@@ -173,14 +173,14 @@
     {
       "namespace": "stellar-web-test",
       "deployment": "tianshu-web",
-      "generation": 11,
-      "observedGeneration": 11,
+      "generation": 12,
+      "observedGeneration": 12,
       "desired": 2,
       "updated": 2,
       "ready": 2,
       "available": 2,
       "images": [
-        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6"
+        "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688"
       ],
       "configMaps": [
         "tianshu-web-runtime",
@@ -188,10 +188,10 @@
       ],
       "pods": [
         {
-          "name": "tianshu-web-df78fd6d6-8f5b7",
-          "uid": "2c33a56d-c36d-4065-98f3-90e0d9d4ddc4",
+          "name": "tianshu-web-547dc8b6dc-4dnh6",
+          "uid": "524d9907-0cc4-4446-a1b3-963c49e609ce",
           "images": [
-            "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6"
+            "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688"
           ],
           "configMaps": [
             "tianshu-web-runtime",
@@ -199,10 +199,10 @@
           ]
         },
         {
-          "name": "tianshu-web-df78fd6d6-m54xk",
-          "uid": "2b74b5fb-b11d-4f5e-bd17-01f6ab3c0997",
+          "name": "tianshu-web-547dc8b6dc-xldfh",
+          "uid": "3c5bc205-86c2-48cf-9127-75021e12b714",
           "images": [
-            "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6"
+            "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688"
           ],
           "configMaps": [
             "tianshu-web-runtime",
@@ -587,21 +587,21 @@
   "argo": [
     {
       "name": "stellar-test-wave-a",
-      "revision": "71333068be847135197e1ba96627970028797f34",
+      "revision": "0d4f4e05e63759c3e7b29625b1788c0a7700af39",
       "sync": "Synced",
       "health": "Healthy",
       "operation": "Succeeded"
     },
     {
       "name": "stellar-test-wave-b",
-      "revision": "71333068be847135197e1ba96627970028797f34",
+      "revision": "0d4f4e05e63759c3e7b29625b1788c0a7700af39",
       "sync": "Synced",
       "health": "Healthy",
       "operation": "Succeeded"
     },
     {
       "name": "stellar-test-wave-c",
-      "revision": "71333068be847135197e1ba96627970028797f34",
+      "revision": "0d4f4e05e63759c3e7b29625b1788c0a7700af39",
       "sync": "Synced",
       "health": "Healthy",
       "operation": "Succeeded"
