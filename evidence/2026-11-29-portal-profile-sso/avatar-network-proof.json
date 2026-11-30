@@ -1,0 +1,69 @@
+{
+  "gitopsRevision": "b3d1b5727a13adc1a7ecf23dac731239275efc22",
+  "checkedAt": "2026-11-30T03:17:03.474459+00:00",
+  "before": {
+    "checkedAt": "2026-11-30T03:15:45.660187+00:00",
+    "sourcePod": "yaoguang-stable-7fff567769-c42wn",
+    "sourceEndpointId": 2853,
+    "destinationNode": "storage02",
+    "destinationIp": "172.22.92.107",
+    "destinationIdentity": 33554437,
+    "tcpConnectExitCode": 124,
+    "dropEvidence": [
+      "xx drop (Policy denied) flow 0x39428515 to endpoint 0, ifindex 1011, file bpf_lxc.c:1656, , identity 9298->33554437: 10.244.8.204:33256 -> 172.22.92.107:443 tcp SYN",
+      "xx drop (Policy denied) flow 0x772a429f to endpoint 0, ifindex 1011, file bpf_lxc.c:1656, , identity 9298->33554437: 10.244.8.204:33256 -> 172.22.92.107:443 tcp SYN",
+      "xx drop (Policy denied) flow 0x5e96623c to endpoint 0, ifindex 1011, file bpf_lxc.c:1656, , identity 9298->33554437: 10.244.8.204:33256 -> 172.22.92.107:443 tcp SYN",
+      "xx drop (Policy denied) flow 0x219941b8 to endpoint 0, ifindex 1011, file bpf_lxc.c:1656, , identity 9298->33554437: 10.244.8.204:33256 -> 172.22.92.107:443 tcp SYN",
+      "xx drop (Policy denied) flow 0x31822f0b to endpoint 0, ifindex 1011, file bpf_lxc.c:1656, , identity 9298->33554437: 10.244.8.204:33256 -> 172.22.92.107:443 tcp SYN"
+    ]
+  },
+  "after": {
+    "policy": "yaoguang-portal-avatar-s3",
+    "namespace": "stellar-apps-test",
+    "spec": {
+      "egress": [
+        {
+          "toNodes": [
+            {
+              "matchLabels": {
+                "kubernetes.io/hostname": "storage02"
+              }
+            }
+          ],
+          "toPorts": [
+            {
+              "ports": [
+                {
+                  "port": "443",
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "endpointSelector": {
+        "matchLabels": {
+          "k8s:app.kubernetes.io/name": "yaoguang",
+          "k8s:release": "stable"
+        }
+      }
+    },
+    "tcpProbes": [
+      {
+        "pod": "yaoguang-stable-7fff567769-c42wn",
+        "node": "worker01",
+        "podIP": "10.244.8.204",
+        "tcpConnectExitCode": 0
+      },
+      {
+        "pod": "yaoguang-stable-7fff567769-ssxvh",
+        "node": "infra01",
+        "podIP": "10.244.3.197",
+        "tcpConnectExitCode": 0
+      }
+    ],
+    "argoSharedRevision": "b3d1b5727a13adc1a7ecf23dac731239275efc22",
+    "argoSharedSync": "Synced"
+  }
+}

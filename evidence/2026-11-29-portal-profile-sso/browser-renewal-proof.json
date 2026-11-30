@@ -1,0 +1,88 @@
+{
+  "observedAt": "2026-11-30T04:57:59.454Z",
+  "method": "Real browser Debugger pause until all signed access tokens expired; no time or token modification",
+  "suspendedSeconds": 283,
+  "allOldTokensExpired": true,
+  "noTokensIssuedDuringPause": true,
+  "draftPreserved": true,
+  "firstBusinessRequestStatus": 200,
+  "resources": [
+    {
+      "resource": "https://portal.test.stellar.k8s.internal.egon.top/api",
+      "renewed": true
+    },
+    {
+      "resource": "https://yaoguang.test.stellar.k8s.internal.egon.top/api",
+      "renewed": true
+    },
+    {
+      "resource": "https://tianji.test.stellar.k8s.internal.egon.top/api",
+      "renewed": true
+    },
+    {
+      "resource": "https://tianji.test.stellar.k8s.internal.egon.top/process-identity",
+      "renewed": true
+    },
+    {
+      "resource": "https://shoubing.test.stellar.k8s.internal.egon.top/api",
+      "renewed": true
+    },
+    {
+      "resource": "https://jianshen.test.stellar.k8s.internal.egon.top/api",
+      "renewed": true
+    },
+    {
+      "resource": "https://yuheng.test.stellar.k8s.internal.egon.top/api",
+      "renewed": true
+    },
+    {
+      "resource": "https://tianshu.test.stellar.k8s.internal.egon.top/api",
+      "renewed": true
+    }
+  ],
+  "retainedMounts": [
+    {
+      "key": "yaoguang",
+      "slotRetained": true,
+      "hostRetained": true
+    },
+    {
+      "key": "tianji",
+      "slotRetained": true,
+      "hostRetained": true
+    },
+    {
+      "key": "tianquan-shoubing",
+      "slotRetained": true,
+      "hostRetained": true
+    },
+    {
+      "key": "tianquan-jianshen",
+      "slotRetained": true,
+      "hostRetained": true
+    },
+    {
+      "key": "yuheng",
+      "slotRetained": true,
+      "hostRetained": true
+    },
+    {
+      "key": "tianshu",
+      "slotRetained": true,
+      "hostRetained": true
+    }
+  ],
+  "tabsAfter": [
+    "个人资料",
+    "知识库与 Wiki · 工作台",
+    "流程编排 · 工作台",
+    "身份与安全 · 工作台",
+    "权限治理 · 工作台",
+    "API 网关 · 工作台",
+    "配置中心 · 工作台"
+  ],
+  "tabsPreserved": true,
+  "pageCount": 1,
+  "path": "/profile",
+  "screenshot": "resumed-with-tabs.png"
+}

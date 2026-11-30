@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-11-30T05:20:28.200Z",
+  "releaseGitopsRevision": "170cba5978073ad3d4883773d0cc2ba1c0846588",
+  "sdkVersion": "0.1.6",
+  "portalUrl": "https://portal.test.stellar.k8s.internal.egon.top/",
+  "profileUrl": "https://portal.test.stellar.k8s.internal.egon.top/profile",
+  "tenantId": "119667689788309504",
+  "status": "core-feature-checks-passed-with-open-runtime-observation",
+  "requirements": {
+    "unifiedLogout": {
+      "status": "passed",
+      "evidence": "browser-logout-proof.json",
+      "directLoginForm": true,
+      "logoutToast": true,
+      "oldUnexpiredResourceTokensRejected": 8
+    },
+    "profile": {
+      "status": "passed",
+      "loadAndSave": true,
+      "saveStatus": 200,
+      "originalEditableValuesRestored": true,
+      "avatar": {
+        "uploadStatus": 201,
+        "downloadStatus": 200,
+        "reloadedPageImageDecoded": true,
+        "headerImageDecoded": true,
+        "fileId": "2228eead-d66e-4694-9687-e54069248977",
+        "sha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4",
+        "cephAndMetadataEvidence": "storage-proof.json",
+        "screenshot": "profile-with-ceph-avatar.png"
+      }
+    },
+    "embeddedApplications": {
+      "status": "passed",
+      "applications": [
+        "yaoguang",
+        "tianji",
+        "tianquan-shoubing",
+        "tianquan-jianshen",
+        "yuheng",
+        "tianshu"
+      ],
+      "sameControlledSubjectAcrossEightResources": true,
+      "noManualConsentOrPopup": true,
+      "actualExpiryRecoveryEvidence": "browser-renewal-proof.json"
+    }
+  },
+  "validationBoundary": {
+    "standaloneConsent": "Standalone consent path preserved and covered by source/protocol validation; final browser run focused on Portal embedding.",
+    "businessPermissions": "No business role/grant expansion; deployment-result.json records original authorization-table aggregate hashes."
+  },
+  "openRuntimeObservation": {
+    "status": "open",
+    "description": "Permission snapshot request chain showed slow successful requests and intermittent HTTP 503 TIANQUAN_JIANSHEN_AUTHORIZATION_UNAVAILABLE during concurrent browser checks. Subsequent sequenced checks returned 200 for all eight resources before logout.",
+    "identityAgentObservedInternalSnapshotSeconds": {
+      "mean": 3.292,
+      "max": 9.4
+    },
+    "consumerFetchBudgetSeconds": 5,
+    "noDatabaseLockWaitObserved": true,
+    "noResourceExhaustionObserved": true,
+    "attribution": "Jianshen Java image was unchanged in this release. Internal latency stages and causal effect of workload were not fully isolated; no timeout/configuration changes were made.",
+    "evidence": [
+      "runtime-latency-diagnostic.json",
+      "runtime-cgroup-diagnostic.json",
+      "runtime-http-metrics.json"
+    ]
+  }
+}

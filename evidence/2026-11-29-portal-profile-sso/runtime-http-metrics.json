@@ -1,0 +1,109 @@
+{
+  "checkedAt": "2026-11-30T05:17:57.282452+00:00",
+  "note": "HTTP counters cumulative since unchanged Java pods started; max values are current published metrics, not a new load test. Hikari/JDBC/Tomcat pool metrics are not exposed.",
+  "pods": [
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-bx5j7",
+      "checkedAt": "2026-11-30T05:17:56.623067+00:00",
+      "activeHttpRequests": [],
+      "http5xxCumulative": [],
+      "httpMaxOverOneSecond": [
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/api/v1/authorization/effective-permissions\"} 5.77887294",
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/internal/v1/authorization/snapshots/current\"} 2.114380789",
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"UNKNOWN\"} 1.888528071"
+      ],
+      "applicationExecutors": [
+        "executor_active_threads{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_active_threads{name=\"outboxDeliveryExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"outboxDeliveryExecutor\"} 0.0"
+      ]
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-ncgl8",
+      "checkedAt": "2026-11-30T05:17:56.733694+00:00",
+      "activeHttpRequests": [],
+      "http5xxCumulative": [],
+      "httpMaxOverOneSecond": [
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/internal/v1/authorization/snapshots/current\"} 2.932216523",
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"UNKNOWN\"} 2.027322037"
+      ],
+      "applicationExecutors": [
+        "executor_active_threads{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_active_threads{name=\"outboxDeliveryExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"outboxDeliveryExecutor\"} 0.0"
+      ]
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-vhw6b",
+      "checkedAt": "2026-11-30T05:17:56.910886+00:00",
+      "activeHttpRequests": [],
+      "http5xxCumulative": [
+        "http_server_requests_seconds_count{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SERVER_ERROR\",status=\"503\",uri=\"UNKNOWN\"} 1"
+      ],
+      "httpMaxOverOneSecond": [
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/internal/v1/authorization/snapshots/current\"} 3.21409534",
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"UNKNOWN\"} 1.878880738"
+      ],
+      "applicationExecutors": [
+        "executor_active_threads{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_active_threads{name=\"outboxDeliveryExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"outboxDeliveryExecutor\"} 0.0"
+      ]
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-wj9d2",
+      "checkedAt": "2026-11-30T05:17:57.033740+00:00",
+      "activeHttpRequests": [],
+      "http5xxCumulative": [],
+      "httpMaxOverOneSecond": [
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/internal/v1/authorization/snapshots/current\"} 1.950346378",
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"UNKNOWN\"} 1.656200119"
+      ],
+      "applicationExecutors": [
+        "executor_active_threads{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_active_threads{name=\"outboxDeliveryExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"outboxDeliveryExecutor\"} 0.0"
+      ]
+    },
+    {
+      "pod": "tianquan-shoubing-stable-5bd965df7d-f7kbn",
+      "checkedAt": "2026-11-30T05:17:57.158833+00:00",
+      "activeHttpRequests": [],
+      "http5xxCumulative": [
+        "http_server_requests_seconds_count{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SERVER_ERROR\",status=\"503\",uri=\"/api/v1/authorization/field-catalog\"} 1",
+        "http_server_requests_seconds_count{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SERVER_ERROR\",status=\"503\",uri=\"UNKNOWN\"} 1"
+      ],
+      "httpMaxOverOneSecond": [
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/api/v1/authorization/effective-permissions\"} 4.262057529",
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"200\",uri=\"UNKNOWN\"} 1.075477015"
+      ],
+      "applicationExecutors": [
+        "executor_active_threads{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_active_threads{name=\"outboxDeliveryExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"outboxDeliveryExecutor\"} 0.0"
+      ]
+    },
+    {
+      "pod": "tianquan-shoubing-stable-5bd965df7d-ltvsp",
+      "checkedAt": "2026-11-30T05:17:57.281584+00:00",
+      "activeHttpRequests": [],
+      "http5xxCumulative": [
+        "http_server_requests_seconds_count{error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SERVER_ERROR\",status=\"503\",uri=\"UNKNOWN\"} 3"
+      ],
+      "httpMaxOverOneSecond": [
+        "http_server_requests_seconds_max{error=\"none\",exception=\"none\",method=\"POST\",outcome=\"SUCCESS\",status=\"200\",uri=\"UNKNOWN\"} 1.365789955"
+      ],
+      "applicationExecutors": [
+        "executor_active_threads{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_active_threads{name=\"outboxDeliveryExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"applicationTaskExecutor\"} 0.0",
+        "executor_queued_tasks{name=\"outboxDeliveryExecutor\"} 0.0"
+      ]
+    }
+  ]
+}

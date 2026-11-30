@@ -1,0 +1,163 @@
+{
+  "checkedAt": "2026-11-30T05:14:23.370877+00:00",
+  "pods": [
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-bx5j7",
+      "uid": "7d235f57-6456-4d47-b52f-fab283eda521",
+      "node": "infra01",
+      "phase": "Running",
+      "createdAt": "2026-11-30T04:13:23Z",
+      "containers": [
+        {
+          "name": "application",
+          "ready": true,
+          "restartCount": 0
+        }
+      ],
+      "events": []
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-ncgl8",
+      "uid": "3614cd25-a8e9-4875-bd0e-4e14ae1ce58e",
+      "node": "worker01",
+      "phase": "Running",
+      "createdAt": "2026-11-30T04:15:05Z",
+      "containers": [
+        {
+          "name": "application",
+          "ready": true,
+          "restartCount": 0
+        }
+      ],
+      "events": []
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-vhw6b",
+      "uid": "7e311fb2-ac75-4de7-bb2c-bfca75a1b224",
+      "node": "infra02",
+      "phase": "Running",
+      "createdAt": "2026-11-30T04:16:39Z",
+      "containers": [
+        {
+          "name": "application",
+          "ready": true,
+          "restartCount": 0
+        }
+      ],
+      "events": []
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-wj9d2",
+      "uid": "87595d93-3329-499a-9c17-cc9736a0055e",
+      "node": "worker02",
+      "phase": "Running",
+      "createdAt": "2026-11-30T04:11:48Z",
+      "containers": [
+        {
+          "name": "application",
+          "ready": true,
+          "restartCount": 0
+        }
+      ],
+      "events": []
+    },
+    {
+      "pod": "tianquan-shoubing-stable-5bd965df7d-f7kbn",
+      "uid": "23883a5a-50f5-4f76-8c2a-8cded0a78f09",
+      "node": "infra01",
+      "phase": "Running",
+      "createdAt": "2026-11-30T04:12:40Z",
+      "containers": [
+        {
+          "name": "application",
+          "ready": true,
+          "restartCount": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp": "2026-11-30T05:00:00.217942196Z",
+          "level": "ERROR",
+          "message": "OAuth retention batch failed realmKey=platform failureType=OptimisticLockingFailureException",
+          "stackHead": "org.springframework.dao.OptimisticLockingFailureException: OAuth realm changed before browser retention cleanup\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.purgeBrowserState(OAuthRetentionServiceImpl.java:158)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.cleanExpiredBatch(OAuthRetentionServiceImpl.java:135)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.lambda$cleanExpired$0(OAuthRetentionServiceImpl.java:93)\n\tat org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:137)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.cleanExpired(OAuthRetentionServiceImpl.java:93)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.cleanExpiredAllRealms(OAuthRetentionServiceImpl.java:104)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)\n\tat org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)\n\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)\n\tat org.springframework.validation.beanvalidation.MethodValidationInterceptor.invoke(MethodValidationInterceptor.java:172)\n\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)\n\tat org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl$$SpringCGLIB$$0.cleanExpiredAllRealms(<generated>)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:128)\n\tat org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$1(ScheduledMethodRunnable.java:122)\n\tat io.micrometer.observation.Observation.observe(Observation.java:569)\n\tat org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:122)\n\tat org.springframewor",
+          "traceId": "607ce135b2fb95cdd665c00e920c57c4"
+        },
+        {
+          "timestamp": "2026-11-30T05:00:30.244585748Z",
+          "level": "ERROR",
+          "message": "Unexpected error occurred in scheduled task",
+          "stackHead": "org.springframework.dao.OptimisticLockingFailureException: OAuth realm changed before browser retention cleanup\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.purgeBrowserState(OAuthRetentionServiceImpl.java:158)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.cleanExpiredBatch(OAuthRetentionServiceImpl.java:135)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.lambda$cleanExpired$0(OAuthRetentionServiceImpl.java:93)\n\tat org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:137)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.cleanExpired(OAuthRetentionServiceImpl.java:93)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl.cleanExpiredAllRealms(OAuthRetentionServiceImpl.java:104)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)\n\tat org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)\n\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)\n\tat org.springframework.validation.beanvalidation.MethodValidationInterceptor.invoke(MethodValidationInterceptor.java:172)\n\tat org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)\n\tat org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)\n\tat top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthRetentionServiceImpl$$SpringCGLIB$$0.cleanExpiredAllRealms(<generated>)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:128)\n\tat org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$1(ScheduledMethodRunnable.java:122)\n\tat io.micrometer.observation.Observation.observe(Observation.java:569)\n\tat org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:122)\n\tat org.springframewor",
+          "traceId": null
+        }
+      ]
+    },
+    {
+      "pod": "tianquan-shoubing-stable-5bd965df7d-ltvsp",
+      "uid": "92651dd2-31a1-4b26-a456-dc269701ef59",
+      "node": "worker02",
+      "phase": "Running",
+      "createdAt": "2026-11-30T04:11:49Z",
+      "containers": [
+        {
+          "name": "application",
+          "ready": true,
+          "restartCount": 0
+        }
+      ],
+      "events": [
+        {
+          "timestamp": "2026-11-30T05:00:26.19372121Z",
+          "level": "ERROR",
+          "message": "OAuth retention batch failed realmKey=tenant:119667689788309504 failureType=MyBatisSystemException",
+          "stackHead": "org.mybatis.spring.MyBatisSystemException: \n### Error querying database.  Cause: jakarta.validation.ConstraintViolationException: updateUserId: must not be null, createUserId: must not be null, updateTime: must not be null, createTime: must not be null, tenantId: must not be null\n### The error may exist in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/mapper/oauth/OAuthDeviceSessionMapper.xml]\n### The error may involve top.egon.cola.platform.tianquan.shoubing.admin.oauth.dao.OAuthDeviceSessionMapper.selectRetainedCandidates\n### The error occurred while handling results\n### SQL: SELECT s.id, s.version FROM tianquan_oauth.oauth_device_session s WHERE s.tenant_id = ? AND s.deleted_at IS NULL AND s.expires_at <= ? AND NOT EXISTS (SELECT 1 FROM tianquan_oauth.oauth_authentication a WHERE a.tenant_id = ? AND a.jti_digest = s.authentication_jti_digest AND a.deleted_at IS NULL AND a.expires_at > ? AND a.tenant_id = 119667689788309504) AND NOT EXISTS (SELECT 1 FROM tianquan_oauth.oauth_authorization g WHERE g.tenant_id = ? AND g.device_session_id = s.id AND g.deleted_at IS NULL AND g.tenant_id = 119667689788309504) AND s.tenant_id = 119667689788309504 ORDER BY s.id LIMIT ?\n### Cause: jakarta.validation.ConstraintViolationException: updateUserId: must not be null, createUserId: must not be null, updateTime: must not be null, createTime: must not be null, tenantId: must not be null\n\tat org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:101)\n\tat org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:362)\n\tat jdk.proxy2/jdk.proxy2.$Proxy156.selectList(Unknown Source)\n\tat org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:209)\n\tat com.baomidou.mybatisplus.core.override.MybatisMapperMethod.executeForMany(MybatisMapperMethod.java:186)\n\tat com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:99)\n\tat com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:156)\n\tat com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:93)\n\tat jdk.proxy2/jdk.proxy2.$Proxy235.selectRetainedCandidates(Unknown Source)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)\n\t",
+          "traceId": "fba2861a36c2d96f0835c146cf917505"
+        },
+        {
+          "timestamp": "2026-11-30T05:00:26.212980617Z",
+          "level": "ERROR",
+          "message": "Unexpected error occurred in scheduled task",
+          "stackHead": "org.mybatis.spring.MyBatisSystemException: \n### Error querying database.  Cause: jakarta.validation.ConstraintViolationException: updateUserId: must not be null, createUserId: must not be null, updateTime: must not be null, createTime: must not be null, tenantId: must not be null\n### The error may exist in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/mapper/oauth/OAuthDeviceSessionMapper.xml]\n### The error may involve top.egon.cola.platform.tianquan.shoubing.admin.oauth.dao.OAuthDeviceSessionMapper.selectRetainedCandidates\n### The error occurred while handling results\n### SQL: SELECT s.id, s.version FROM tianquan_oauth.oauth_device_session s WHERE s.tenant_id = ? AND s.deleted_at IS NULL AND s.expires_at <= ? AND NOT EXISTS (SELECT 1 FROM tianquan_oauth.oauth_authentication a WHERE a.tenant_id = ? AND a.jti_digest = s.authentication_jti_digest AND a.deleted_at IS NULL AND a.expires_at > ? AND a.tenant_id = 119667689788309504) AND NOT EXISTS (SELECT 1 FROM tianquan_oauth.oauth_authorization g WHERE g.tenant_id = ? AND g.device_session_id = s.id AND g.deleted_at IS NULL AND g.tenant_id = 119667689788309504) AND s.tenant_id = 119667689788309504 ORDER BY s.id LIMIT ?\n### Cause: jakarta.validation.ConstraintViolationException: updateUserId: must not be null, createUserId: must not be null, updateTime: must not be null, createTime: must not be null, tenantId: must not be null\n\tat org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:101)\n\tat org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:362)\n\tat jdk.proxy2/jdk.proxy2.$Proxy156.selectList(Unknown Source)\n\tat org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:209)\n\tat com.baomidou.mybatisplus.core.override.MybatisMapperMethod.executeForMany(MybatisMapperMethod.java:186)\n\tat com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:99)\n\tat com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:156)\n\tat com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:93)\n\tat jdk.proxy2/jdk.proxy2.$Proxy235.selectRetainedCandidates(Unknown Source)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)\n\t",
+          "traceId": null
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-bx5j7",
+      "checkedAt": "2026-11-30T05:15:16.632735+00:00",
+      "prometheusStatus": 200,
+      "poolAndThreadsMetrics": []
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-ncgl8",
+      "checkedAt": "2026-11-30T05:15:16.747733+00:00",
+      "prometheusStatus": 200,
+      "poolAndThreadsMetrics": []
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-vhw6b",
+      "checkedAt": "2026-11-30T05:15:16.854027+00:00",
+      "prometheusStatus": 200,
+      "poolAndThreadsMetrics": []
+    },
+    {
+      "pod": "tianquan-jianshen-6bb5dd9858-wj9d2",
+      "checkedAt": "2026-11-30T05:15:16.971071+00:00",
+      "prometheusStatus": 200,
+      "poolAndThreadsMetrics": []
+    },
+    {
+      "pod": "tianquan-shoubing-stable-5bd965df7d-f7kbn",
+      "checkedAt": "2026-11-30T05:15:17.086859+00:00",
+      "prometheusStatus": 200,
+      "poolAndThreadsMetrics": []
+    },
+    {
+      "pod": "tianquan-shoubing-stable-5bd965df7d-ltvsp",
+      "checkedAt": "2026-11-30T05:15:17.201300+00:00",
+      "prometheusStatus": 200,
+      "poolAndThreadsMetrics": []
+    }
+  ]
+}

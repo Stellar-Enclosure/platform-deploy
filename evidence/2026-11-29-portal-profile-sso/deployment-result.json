@@ -1,0 +1,445 @@
+{
+  "gitopsRevision": "170cba5978073ad3d4883773d0cc2ba1c0846588",
+  "checkedAt": "2026-11-30T04:50:12.765444+00:00",
+  "argoApplications": [
+    {
+      "name": "stellar-test-shared",
+      "sync": "Synced",
+      "revision": "170cba5978073ad3d4883773d0cc2ba1c0846588",
+      "health": "Healthy"
+    },
+    {
+      "name": "stellar-test-wave-a",
+      "sync": "Synced",
+      "revision": "170cba5978073ad3d4883773d0cc2ba1c0846588",
+      "health": "Healthy"
+    },
+    {
+      "name": "stellar-test-wave-b",
+      "sync": "Synced",
+      "revision": "170cba5978073ad3d4883773d0cc2ba1c0846588",
+      "health": "Healthy"
+    },
+    {
+      "name": "stellar-test-wave-c",
+      "sync": "Synced",
+      "revision": "170cba5978073ad3d4883773d0cc2ba1c0846588",
+      "health": "Healthy"
+    }
+  ],
+  "images": [
+    {
+      "name": "portal-web",
+      "namespace": "stellar-web-test",
+      "deployment": "portal-web",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:8c7152ab125bd96c6e6fa13cab8c024991ad537145c0be36375b5ac298657112",
+      "pipelineId": 238,
+      "commit": "a2f17f431c8f937115630438306dd0c3fc79bef0",
+      "podsReady": "2/2",
+      "podUids": [
+        "e65799a6-c76f-448f-8f9b-16d6b4863538",
+        "43a92978-83b5-4761-81b9-95ef41b77c0f"
+      ],
+      "runtimeImageIdsVerified": true
+    },
+    {
+      "name": "tianquan-jianshen-web",
+      "namespace": "stellar-web-test",
+      "deployment": "tianquan-jianshen-web",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:c89975234519ff4fe01d6c1a0893aaad738c63aa8ade3bab5b1e368c2c9073fb",
+      "pipelineId": 240,
+      "commit": "3b915d2d73d08c8fa8958a19054922b02a511f79",
+      "podsReady": "2/2",
+      "podUids": [
+        "72cc6d3a-7b3b-4be8-88b3-ec5c150a8bcf",
+        "5f51244e-3350-464d-9375-c4162978f058"
+      ],
+      "runtimeImageIdsVerified": true
+    },
+    {
+      "name": "tianquan-shoubing-admin",
+      "namespace": "stellar-permission-test",
+      "deployment": "tianquan-shoubing-stable",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+      "pipelineId": 236,
+      "commit": "9ae7e6a0fd53a108cdfde26bc785bc58890feea7",
+      "podsReady": "2/2",
+      "podUids": [
+        "23883a5a-50f5-4f76-8c2a-8cded0a78f09",
+        "92651dd2-31a1-4b26-a456-dc269701ef59"
+      ],
+      "runtimeImageIdsVerified": true
+    },
+    {
+      "name": "tianquan-shoubing-web",
+      "namespace": "stellar-web-test",
+      "deployment": "tianquan-shoubing-web",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:ee5f3ee34c5d6013649050f416e468def518f0ce694c57027916c7a36ed9f88a",
+      "pipelineId": 239,
+      "commit": "a976f6172d1c4a2d9b7516d28e98ebd03dfc41a9",
+      "podsReady": "2/2",
+      "podUids": [
+        "9327f3de-7c27-4972-9618-d7e19b74c4d5",
+        "5dc8434b-88da-494a-9b6b-ab3e7358a28a"
+      ],
+      "runtimeImageIdsVerified": true
+    },
+    {
+      "name": "tianshu-web",
+      "namespace": "stellar-web-test",
+      "deployment": "tianshu-web",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:fe0a763aa46cdb373eedc0164c7e00dc801e27d892a7aed5f644ba5773726c23",
+      "pipelineId": 241,
+      "commit": "c4d28df084b9d4c3a7768faad16179ba29235303",
+      "podsReady": "2/2",
+      "podUids": [
+        "edac5404-3484-4ef7-910a-2db7fe38c9c1",
+        "0474818a-f275-406e-af33-01289115b7e2"
+      ],
+      "runtimeImageIdsVerified": true
+    },
+    {
+      "name": "yuheng-web",
+      "namespace": "stellar-web-test",
+      "deployment": "yuheng-web",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:ecd77839869b8a5c531e6e96978dd6275a7707a439d0d8db87b1576a1876bbfc",
+      "pipelineId": 242,
+      "commit": "3dba2ee15db806e0c6a305bdc80cf57d6cdfa0fc",
+      "podsReady": "2/2",
+      "podUids": [
+        "27764ace-da70-48b2-bbef-8649a27b4706",
+        "30535514-af3b-4574-824d-f80943d9d449"
+      ],
+      "runtimeImageIdsVerified": true
+    },
+    {
+      "name": "tianji-web",
+      "namespace": "stellar-web-test",
+      "deployment": "tianji-web",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:e2df5b86d292f5ae068a3cb0f519d833d0c3b24f6e914435737ad2bd1ea3559b",
+      "pipelineId": 244,
+      "commit": "a5f686ba20d95c40ecbb3006ab04b9cc815b1b33",
+      "podsReady": "2/2",
+      "podUids": [
+        "de4d1814-05c4-404e-b668-299ae6955c38",
+        "350d0a17-effa-4a30-8518-edd1c845930e"
+      ],
+      "runtimeImageIdsVerified": true
+    },
+    {
+      "name": "yaoguang-admin",
+      "namespace": "stellar-apps-test",
+      "deployment": "yaoguang-stable",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+      "pipelineId": 235,
+      "commit": "1eb3803bfc4edac314a14c409efd00180fb8a011",
+      "podsReady": "2/2",
+      "podUids": [
+        "73b0dbda-7c96-4bc5-9fbf-62db518752bb",
+        "b637e3f3-ed82-4f4c-b217-716ea2e9576f"
+      ],
+      "runtimeImageIdsVerified": true
+    },
+    {
+      "name": "yaoguang-web",
+      "namespace": "stellar-web-test",
+      "deployment": "yaoguang-web",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:cd08330cf25e59c07acb647e7b6c437b48bc9b1358a8f9428cb571dd36c2a465",
+      "pipelineId": 243,
+      "commit": "b605083ef47f33b2f4041f7cbb81179f1bd2ceed",
+      "podsReady": "2/2",
+      "podUids": [
+        "4abc6e31-11af-4d43-9ba5-7a7d745619f5",
+        "6ed76e5a-a4c1-4627-9c7a-f2c8a1bbebff"
+      ],
+      "runtimeImageIdsVerified": true
+    }
+  ],
+  "yaoguangWorkerReady": "1/1",
+  "centralForeignBindings": {
+    "checkedAt": "2026-11-30T04:49:37.880824+00:00",
+    "gitopsRevision": "170cba5978073ad3d4883773d0cc2ba1c0846588",
+    "desired": 4,
+    "updated": 4,
+    "ready": 4,
+    "available": 4,
+    "pods": [
+      {
+        "pod": "tianquan-jianshen-6bb5dd9858-bx5j7",
+        "uid": "7d235f57-6456-4d47-b52f-fab283eda521",
+        "bindings": [
+          {
+            "producer-id": "tianquan-shoubing-java",
+            "producer-version": "7",
+            "artifact-digest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+            "manifest-digest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+            "policy-digest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e"
+          },
+          {
+            "producer-id": "yaoguang-java",
+            "producer-version": "7",
+            "artifact-digest": "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530",
+            "manifest-digest": "f9a3c19255dc1c24ade5ccafcd87fb250014b93c32fe36bccaae8ee4096cf434",
+            "policy-digest": "92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b"
+          }
+        ]
+      },
+      {
+        "pod": "tianquan-jianshen-6bb5dd9858-ncgl8",
+        "uid": "3614cd25-a8e9-4875-bd0e-4e14ae1ce58e",
+        "bindings": [
+          {
+            "producer-id": "tianquan-shoubing-java",
+            "producer-version": "7",
+            "artifact-digest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+            "manifest-digest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+            "policy-digest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e"
+          },
+          {
+            "producer-id": "yaoguang-java",
+            "producer-version": "7",
+            "artifact-digest": "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530",
+            "manifest-digest": "f9a3c19255dc1c24ade5ccafcd87fb250014b93c32fe36bccaae8ee4096cf434",
+            "policy-digest": "92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b"
+          }
+        ]
+      },
+      {
+        "pod": "tianquan-jianshen-6bb5dd9858-vhw6b",
+        "uid": "7e311fb2-ac75-4de7-bb2c-bfca75a1b224",
+        "bindings": [
+          {
+            "producer-id": "tianquan-shoubing-java",
+            "producer-version": "7",
+            "artifact-digest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+            "manifest-digest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+            "policy-digest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e"
+          },
+          {
+            "producer-id": "yaoguang-java",
+            "producer-version": "7",
+            "artifact-digest": "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530",
+            "manifest-digest": "f9a3c19255dc1c24ade5ccafcd87fb250014b93c32fe36bccaae8ee4096cf434",
+            "policy-digest": "92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b"
+          }
+        ]
+      },
+      {
+        "pod": "tianquan-jianshen-6bb5dd9858-wj9d2",
+        "uid": "87595d93-3329-499a-9c17-cc9736a0055e",
+        "bindings": [
+          {
+            "producer-id": "tianquan-shoubing-java",
+            "producer-version": "7",
+            "artifact-digest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+            "manifest-digest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+            "policy-digest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e"
+          },
+          {
+            "producer-id": "yaoguang-java",
+            "producer-version": "7",
+            "artifact-digest": "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530",
+            "manifest-digest": "f9a3c19255dc1c24ade5ccafcd87fb250014b93c32fe36bccaae8ee4096cf434",
+            "policy-digest": "92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b"
+          }
+        ]
+      }
+    ],
+    "sameFourPodUidsAsPreviousJava7Rollout": true
+  },
+  "finalFrontendOnlyUpdate": {
+    "javaImagesUnchanged": true,
+    "javaPodUidsUnchanged": true,
+    "centralFourPodUidsUnchanged": true
+  },
+  "migrationAndGrants": {
+    "checkedAt": "2026-11-30T04:50:15.078946+00:00",
+    "jobs": [
+      {
+        "name": "shoubing-migrate",
+        "namespace": "stellar-permission-test",
+        "uid": "4ecbd727-e94a-41dc-9bbf-9d9137e5981a",
+        "succeeded": 1,
+        "completionTime": "2026-11-30T04:47:24Z",
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a"
+      },
+      {
+        "name": "yaoguang-migrate",
+        "namespace": "stellar-apps-test",
+        "uid": "2e3cb4f9-685a-46a8-9df6-bf191d476f10",
+        "succeeded": 1,
+        "completionTime": "2026-11-30T04:47:19Z",
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e"
+      },
+      {
+        "name": "yaoguang-portal-avatar-runtime-grants",
+        "namespace": "stellar-apps-test",
+        "uid": "d7d8f4bf-de9f-4ad7-9838-9e4fddb2844b",
+        "succeeded": 1,
+        "completionTime": "2026-11-30T04:47:41Z",
+        "imageRef": "harbor.k8s.internal.egon.top/bootstrap/pveprod-10/postgresql@sha256:864f6c9626b93c04f4cd2b684f95b0625b1ae54129ed4330f9f1b60f2ff8a629"
+      }
+    ],
+    "avatarTable": {
+      "table": "public.yaoguang_portal_avatar_t0",
+      "owner": "yaoguang_owner",
+      "runtimeRole": "yaoguang_runtime",
+      "select": true,
+      "insert": true,
+      "update": false,
+      "delete": false,
+      "truncate": false,
+      "expectedSchemaVersion": "20261129_001",
+      "expectedSchemaSha256": "98577ea91fe752565db4ea5bb49a2d6a1c77d0f52cc97a266480dc875e087940",
+      "runtimeExactSchemaGate": "UP"
+    }
+  },
+  "producers": [
+    {
+      "catalogScopeId": "81000002",
+      "producerId": "tianquan-shoubing-java",
+      "producerVersion": "7",
+      "artifactDigest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+      "policyDigest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e",
+      "metadataDigest": "a53fb6d53a73e68433bf01012bf09712141c146f7a6f434cfc7a5ff4ba18073a",
+      "manifestDigest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+      "sourceReceiptId": "120738435199340544",
+      "qualificationId": "120747821527420928",
+      "readinessCheckedAt": "2026-11-30T04:48:43Z",
+      "sourceCommit": "9ae7e6a0fd53a108cdfde26bc785bc58890feea7",
+      "buildId": "gitlab-236"
+    },
+    {
+      "catalogScopeId": "81000002",
+      "producerId": "tianquan-shoubing-web",
+      "producerVersion": "5",
+      "artifactDigest": "fbde25c23d515dd771be2844027d1bcf8ec65010677ee6a489760aa7ed51ac20",
+      "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+      "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+      "manifestDigest": "35b1e628f2bdedc6a4057fc587db0f66ccc189ba07dd147d5255b49fdba050d5",
+      "sourceReceiptId": "120746707100839936",
+      "qualificationId": "120747831644082176",
+      "readinessCheckedAt": "2026-11-30T04:48:45Z",
+      "sourceCommit": "a976f6172d1c4a2d9b7516d28e98ebd03dfc41a9",
+      "buildId": "gitlab-239-540"
+    },
+    {
+      "catalogScopeId": "81000005",
+      "producerId": "yaoguang-java",
+      "producerVersion": "7",
+      "artifactDigest": "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530",
+      "policyDigest": "92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b",
+      "metadataDigest": "2842411cb1d38c3115ed6e2bb75a1dd583ea8d052b60a91561072e5b09fab752",
+      "manifestDigest": "f9a3c19255dc1c24ade5ccafcd87fb250014b93c32fe36bccaae8ee4096cf434",
+      "sourceReceiptId": "120730619906568192",
+      "qualificationId": "120747916650041344",
+      "readinessCheckedAt": "2026-11-30T04:49:06Z",
+      "sourceCommit": "1eb3803bfc4edac314a14c409efd00180fb8a011",
+      "buildId": "gitlab-235"
+    },
+    {
+      "catalogScopeId": "81000005",
+      "producerId": "yaoguang-web",
+      "producerVersion": "4",
+      "artifactDigest": "ac121fb133a9348e68ff9e71129b48f0bea3baae7155772ace189fe4aa90cdd9",
+      "policyDigest": "d4a8cc12139df2c5af84d09086cfe0d7a8adb4a733f76f955c0db9b65a1a3587",
+      "metadataDigest": "b3dae323a32267349d94938cb2697d88c5c5ef8d9a42326191e9e747a418bbc3",
+      "manifestDigest": "85d715469452c108811334dcf7601e8e7b26fe4cd5970bdcf9d4abe5ea38658d",
+      "sourceReceiptId": "120746913506725888",
+      "qualificationId": "120747927286796288",
+      "readinessCheckedAt": "2026-11-30T04:49:08Z",
+      "sourceCommit": "b605083ef47f33b2f4041f7cbb81179f1bd2ceed",
+      "buildId": "gitlab-243-552"
+    }
+  ],
+  "activations": [
+    {
+      "catalogScopeId": "81000002",
+      "activationVersion": "9",
+      "policyVersion": "33",
+      "operationId": "963d5679-e4ca-4f90-b237-203eb438c037",
+      "createdAt": "2026-11-30T04:48:47.424620Z",
+      "nativeActor": "SERVICE"
+    },
+    {
+      "catalogScopeId": "81000005",
+      "activationVersion": "5",
+      "policyVersion": "34",
+      "operationId": "1cc205df-7b6e-465e-aab0-4ae9a6e450df",
+      "createdAt": "2026-11-30T04:49:10.422749Z",
+      "nativeActor": "SERVICE"
+    }
+  ],
+  "activeSelectionsVerifiedAgainstDatabase": true,
+  "yaoguangServiceExpansionFlagsRemainFalse": true,
+  "businessAuthorizationIntegrity": {
+    "checkedAt": "2026-11-30T04:50:18.352267+00:00",
+    "tablesUnchanged": [
+      "rbac3_auto_assignment_rule",
+      "rbac3_data_rule",
+      "rbac3_field_rule",
+      "rbac3_role",
+      "rbac3_role_closure",
+      "rbac3_role_inheritance",
+      "rbac3_service_permission",
+      "rbac3_user_role_assignment"
+    ],
+    "rowDataEmitted": false
+  },
+  "ciResize": {
+    "checkedAt": "2026-11-30T04:49:38.030321+00:00",
+    "temporaryPodsRemaining": 0,
+    "runnerResourceTemplateUnchanged": true,
+    "runnerResourceTemplate": {
+      "memory_request": "2Gi",
+      "memory_limit": "6Gi",
+      "helper_memory_request": "64Mi"
+    },
+    "memoryOverrideMaxAllowedPresent": false,
+    "taskResizedPodCount": 37,
+    "finalSdkAndSevenSpasResizedPodCount": 23,
+    "evidenceFile": "ci-pod-resize-evidence.json"
+  },
+  "sdkRelease": {
+    "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+    "version": "0.1.6",
+    "integrity": "sha512-vVykmlY/BJt3Dxzp4kabUqV5X8ou16BW0DPgieogo+rIVceA7sscVPRb39mZInkhVFXfYY8jFCgf1nnGxcPFzg==",
+    "publisherCommit": "df145d941439f60fe00837e67522a4d87a44f1af",
+    "pipelineId": 237,
+    "publishJobId": 535,
+    "pipelineStatus": "success",
+    "consumerLockCount": 7,
+    "registryVerificationOwner": "auth_sdk"
+  },
+  "browserValidation": {
+    "status": "passed",
+    "scope": "Core Portal profile/avatar, first-party embedded entry, real-expiry recovery and global logout",
+    "evidence": "browser-result.json",
+    "oldUnexpiredTokensRejected": 8,
+    "realExpiryPauseSeconds": 283,
+    "openRuntimeObservation": "Permission snapshot latency and intermittent 503 remain recorded in browser-result.json; no Jianshen Java performance changes were included."
+  },
+  "publisherCleanup": {
+    "checkedAt": "2026-11-30T04:53:14.442030+00:00",
+    "temporaryCredentialFilePresent": false,
+    "nativeRevocationProofSha256": "b10a9670c9894001e919897480506967ab3f4c33c1c19e6fbd43552c1787ee2a",
+    "revocationVerifiedByPublisherOwner": true,
+    "negativeTokenChecks": [
+      {
+        "clientId": "stellar-test-browser-shoubing-publisher-platform",
+        "status": 401
+      },
+      {
+        "clientId": "stellar-test-browser-shoubing-publisher-tenant-a",
+        "status": 401
+      }
+    ],
+    "verifiedGenerations": {
+      "stellar-test-browser-shoubing-publisher-platform": 10,
+      "stellar-test-browser-shoubing-publisher-tenant-a": 10
+    },
+    "temporaryPublisherJobsSecretsRemaining": 0
+  },
+  "storageProofFile": "storage-proof.json",
+  "avatarNetworkProofFile": "avatar-network-proof.json"
+}

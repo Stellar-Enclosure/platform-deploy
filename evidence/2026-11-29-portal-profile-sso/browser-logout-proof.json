@@ -1,0 +1,138 @@
+{
+  "startedAt": "2026-11-30T05:16:55.463Z",
+  "transport": "actual browser fetch; requests sequenced to measure each original credential",
+  "menu": [
+    "个人资料",
+    "退出登录"
+  ],
+  "before": [
+    {
+      "resource": "https://portal.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/portal/profile",
+      "status": 200,
+      "expiresInSeconds": 299
+    },
+    {
+      "resource": "https://yaoguang.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 200,
+      "expiresInSeconds": 256
+    },
+    {
+      "resource": "https://tianji.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 200,
+      "expiresInSeconds": 258
+    },
+    {
+      "resource": "https://shoubing.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 200,
+      "expiresInSeconds": 258
+    },
+    {
+      "resource": "https://jianshen.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 200,
+      "expiresInSeconds": 258
+    },
+    {
+      "resource": "https://yuheng.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 200,
+      "expiresInSeconds": 263
+    },
+    {
+      "resource": "https://tianshu.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 200,
+      "expiresInSeconds": 256
+    },
+    {
+      "resource": "https://tianji.test.stellar.k8s.internal.egon.top/process-identity",
+      "path": "/api/tianji/v1/authorization/effective-permissions",
+      "status": 200,
+      "expiresInSeconds": 221
+    }
+  ],
+  "loginFormVisible": true,
+  "toastSeen": true,
+  "passwordVisible": true,
+  "location": {
+    "origin": "https://shoubing.test.stellar.k8s.internal.egon.top",
+    "path": "/tenants/119667689788309504/login"
+  },
+  "noReloginButton": true,
+  "logoutResponses": [
+    {
+      "kind": "logout",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "kind": "logout",
+      "method": "POST",
+      "status": 204
+    }
+  ],
+  "after": [
+    {
+      "resource": "https://portal.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/portal/profile",
+      "status": 401,
+      "expiresInSeconds": 186
+    },
+    {
+      "resource": "https://yaoguang.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 401,
+      "code": "IDENTITY_STATE_REJECTED",
+      "expiresInSeconds": 148
+    },
+    {
+      "resource": "https://tianji.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 401,
+      "code": "IDENTITY_STATE_REJECTED",
+      "expiresInSeconds": 155
+    },
+    {
+      "resource": "https://shoubing.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 401,
+      "code": "IDENTITY_STATE_REJECTED",
+      "expiresInSeconds": 165
+    },
+    {
+      "resource": "https://jianshen.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 401,
+      "code": "IDENTITY_STATE_REJECTED",
+      "expiresInSeconds": 169
+    },
+    {
+      "resource": "https://yuheng.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 401,
+      "code": "IDENTITY_STATE_REJECTED",
+      "expiresInSeconds": 180
+    },
+    {
+      "resource": "https://tianshu.test.stellar.k8s.internal.egon.top/api",
+      "path": "/api/v1/authorization/effective-permissions",
+      "status": 401,
+      "code": "IDENTITY_STATE_REJECTED",
+      "expiresInSeconds": 184
+    },
+    {
+      "resource": "https://tianji.test.stellar.k8s.internal.egon.top/process-identity",
+      "path": "/api/tianji/v1/authorization/effective-permissions",
+      "status": 401,
+      "code": "IDENTITY_STATE_REJECTED",
+      "expiresInSeconds": 153
+    }
+  ],
+  "allOldTokensRejected": true,
+  "status": "passed",
+  "checkedAt": "2026-11-30T05:18:49.548Z"
+}

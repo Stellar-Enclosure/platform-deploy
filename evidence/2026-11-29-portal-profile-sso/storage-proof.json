@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-11-30T03:19:55.014405+00:00",
+  "fileId": "3f1818cd-b6af-4995-a435-7a25ab379c44",
+  "sourceFile": "web-sdk/assets/favicon.png",
+  "sourceSha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4",
+  "sourceBytes": 865346,
+  "metadata": {
+    "rowId": "120724959311126528",
+    "fileId": "3f1818cd-b6af-4995-a435-7a25ab379c44",
+    "identityTenantId": "119667689788309504",
+    "fileName": "favicon.png",
+    "contentType": "image/png",
+    "sizeBytes": 865346,
+    "objectKey": "yaoguang/portal-avatar/119667689788309504/3f1818cd-b6af-4995-a435-7a25ab379c44",
+    "sha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4"
+  },
+  "metadataOwnerAndTenantMatchedControlledBrowserSubject": true,
+  "rawObjectRead": {
+    "endpoint": "https://s3.svc.internal.egon.top",
+    "bucket": "business-files",
+    "httpStatus": 200,
+    "bytes": 865346,
+    "sha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4"
+  },
+  "sourceMetadataAndRawObjectMatch": true,
+  "networkPolicyGitopsRevision": "b3d1b5727a13adc1a7ecf23dac731239275efc22",
+  "dataTenantId": "119667689788309504",
+  "finalFileId": "2228eead-d66e-4694-9687-e54069248977",
+  "finalFile": {
+    "checkedAt": "2026-11-30T03:48:55.736201+00:00",
+    "fileId": "2228eead-d66e-4694-9687-e54069248977",
+    "metadata": {
+      "rowId": "120732103586582528",
+      "dataTenantId": "119667689788309504",
+      "identityTenantId": "119667689788309504",
+      "fileId": "2228eead-d66e-4694-9687-e54069248977",
+      "fileName": "favicon.png",
+      "contentType": "image/png",
+      "sizeBytes": 865346,
+      "objectKey": "yaoguang/portal-avatar/119667689788309504/2228eead-d66e-4694-9687-e54069248977",
+      "sha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4"
+    },
+    "sourceSha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4",
+    "metadataOwnerAndTenantMatchedControlledBrowserSubject": true,
+    "rawObjectRead": {
+      "bucket": "business-files",
+      "httpStatus": 200,
+      "bytes": 865346,
+      "sha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4"
+    },
+    "sourceMetadataAndRawObjectMatch": true,
+    "browserApplicationProof": {
+      "postStatus": 201,
+      "profileSaveStatus": 200,
+      "getStatus": 200,
+      "contentType": "image/png",
+      "bytes": 865346,
+      "sha256": "d9ab84f0d20c5022ecc7cad0e179413fe1aad2ff598d73ead1015274a3d578a4",
+      "decodedImageHasNaturalWidth": true,
+      "verificationSource": "parent observed actual browser UI and response bytes"
+    }
+  }
+}
