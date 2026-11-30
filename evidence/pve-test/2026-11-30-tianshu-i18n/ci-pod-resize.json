@@ -1,0 +1,80 @@
+{
+  "scope": "Two exact frontend source commits only; Pending generated CI Pods; no Runner template changes",
+  "oldRequest": "2Gi",
+  "newRequest": "1Gi",
+  "unchangedLimit": "6Gi",
+  "records": [
+    {
+      "pod": "runner-ozc64ygl0-project-19-concurrent-0-qa8a7n88",
+      "uid": "2e0311f4-68f8-4bd6-9bad-ff65a8797129",
+      "sourceCommit": "c1e0f5ed19ed16667fd3330a62f0e3eff712eba9",
+      "pipelineId": "246",
+      "jobId": "560",
+      "oldMemoryRequest": "2Gi",
+      "newMemoryRequest": "1Gi",
+      "limit": "6Gi",
+      "success": true,
+      "time": "2026-11-30T06:54:31.103382+00:00"
+    },
+    {
+      "pod": "runner-ozc64ygl0-project-18-concurrent-0-xuhdk6xp",
+      "uid": "77f0a8d9-9bc1-471f-9c41-9e762e349915",
+      "sourceCommit": "0b6f92748795a137b36701b45646bf40ab3920b3",
+      "pipelineId": "245",
+      "jobId": "558",
+      "oldMemoryRequest": "2Gi",
+      "newMemoryRequest": "1Gi",
+      "limit": "6Gi",
+      "success": true,
+      "time": "2026-11-30T06:56:33.073928+00:00"
+    },
+    {
+      "pod": "runner-ozc64ygl0-project-18-concurrent-0-k14bswk1",
+      "uid": "7d2fc654-33c0-4720-bfdc-c606f54507a1",
+      "sourceCommit": "0b6f92748795a137b36701b45646bf40ab3920b3",
+      "pipelineId": "245",
+      "jobId": "563",
+      "oldMemoryRequest": "2Gi",
+      "newMemoryRequest": "1Gi",
+      "limit": "6Gi",
+      "success": true,
+      "time": "2026-11-30T06:56:18.878851+00:00"
+    },
+    {
+      "pod": "runner-ozc64ygl0-project-19-concurrent-0-1cwx0dlx",
+      "uid": "c044ef5a-1e97-42ea-92ee-e736d4e1582d",
+      "sourceCommit": "c1e0f5ed19ed16667fd3330a62f0e3eff712eba9",
+      "pipelineId": "246",
+      "jobId": "562",
+      "oldMemoryRequest": "2Gi",
+      "newMemoryRequest": "1Gi",
+      "limit": "6Gi",
+      "success": true,
+      "time": "2026-11-30T06:55:53.503191+00:00"
+    },
+    {
+      "pod": "runner-ozc64ygl0-project-19-concurrent-0-df3mbqjr",
+      "uid": "d2aa0d70-035b-4cd7-bddc-e89291a32c2a",
+      "sourceCommit": "c1e0f5ed19ed16667fd3330a62f0e3eff712eba9",
+      "pipelineId": "246",
+      "jobId": "561",
+      "oldMemoryRequest": "2Gi",
+      "newMemoryRequest": "1Gi",
+      "limit": "6Gi",
+      "success": true,
+      "time": "2026-11-30T06:54:50.612673+00:00"
+    },
+    {
+      "pod": "runner-ozc64ygl0-project-18-concurrent-0-uh6j101x",
+      "uid": "dd56f72b-f58c-4a57-a421-dc5033c69b74",
+      "sourceCommit": "0b6f92748795a137b36701b45646bf40ab3920b3",
+      "pipelineId": "245",
+      "jobId": "559",
+      "oldMemoryRequest": "2Gi",
+      "newMemoryRequest": "1Gi",
+      "limit": "6Gi",
+      "success": true,
+      "time": "2026-11-30T06:57:16.333172+00:00"
+    }
+  ]
+}

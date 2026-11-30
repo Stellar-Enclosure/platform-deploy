@@ -4,9 +4,9 @@
       "name": "portal-web",
       "repo": "portal",
       "wave": "A",
-      "commit": "a2f17f431c8f937115630438306dd0c3fc79bef0",
-      "pipelineId": 238,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:8c7152ab125bd96c6e6fa13cab8c024991ad537145c0be36375b5ac298657112",
+      "commit": "0b6f92748795a137b36701b45646bf40ab3920b3",
+      "pipelineId": 245,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7c27df6459f7768c848ea4d0f86fbde5ed2167fa379479aa771f4bee62b8aec7",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -91,9 +91,9 @@
       "name": "tianshu-web",
       "repo": "tianshu-web",
       "wave": "A",
-      "commit": "c4d28df084b9d4c3a7768faad16179ba29235303",
-      "pipelineId": 241,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:fe0a763aa46cdb373eedc0164c7e00dc801e27d892a7aed5f644ba5773726c23",
+      "commit": "c1e0f5ed19ed16667fd3330a62f0e3eff712eba9",
+      "pipelineId": 246,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:20df181bf75dbc1ba52f5d0ead53a97e70a0804bdc0484536fb0f7e50caf6c51",
       "trivySummary": {
         "status": "NotObserved"
       }

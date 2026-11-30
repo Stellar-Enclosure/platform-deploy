@@ -1,0 +1,23 @@
+{
+  "portal": {
+    "commit": "0b6f92748795a137b36701b45646bf40ab3920b3",
+    "pipelineId": 245,
+    "status": "success",
+    "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7c27df6459f7768c848ea4d0f86fbde5ed2167fa379479aa771f4bee62b8aec7"
+  },
+  "tianshuWeb": {
+    "commit": "c1e0f5ed19ed16667fd3330a62f0e3eff712eba9",
+    "pipelineId": 246,
+    "status": "success",
+    "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:20df181bf75dbc1ba52f5d0ead53a97e70a0804bdc0484536fb0f7e50caf6c51"
+  },
+  "buildMode": "PINNED_COMMIT",
+  "sourceWorkingTreeChanged": false,
+  "harborReadback": "tag and digest agree",
+  "platform": "linux/amd64",
+  "localTests": {
+    "portal": 82,
+    "tianshuWeb": 273
+  },
+  "backendImageUnchanged": true
+}

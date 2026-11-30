@@ -67,7 +67,7 @@ spec:
           name: portal-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:8c7152ab125bd96c6e6fa13cab8c024991ad537145c0be36375b5ac298657112
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7c27df6459f7768c848ea4d0f86fbde5ed2167fa379479aa771f4bee62b8aec7
         ports:
         - name: http
           containerPort: 8080
@@ -290,7 +290,7 @@ spec:
           name: tianshu-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:fe0a763aa46cdb373eedc0164c7e00dc801e27d892a7aed5f644ba5773726c23
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:20df181bf75dbc1ba52f5d0ead53a97e70a0804bdc0484536fb0f7e50caf6c51
         ports:
         - name: http
           containerPort: 8080

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "environment": "pve-test",
+  "operationId": "ed585d16-78a6-4931-9d72-1d47f1cd9b06",
+  "actor": "ops",
+  "target": {
+    "tenantId": "119667689788309504",
+    "catalogScopeId": "81000001",
+    "businessCode": "xingyuan",
+    "namespaceCode": "default",
+    "environment": "test",
+    "applicationCode": "tianshu",
+    "producerId": "tianshu-java",
+    "issuer": "https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504",
+    "clientId": "stellar-test-tianshu-service-tenant-a",
+    "resourceUri": "https://jianshen.test.stellar.k8s.internal.egon.top/api"
+  },
+  "rbac": {
+    "database": "tianquan_jianshen_test",
+    "databaseOid": "17164",
+    "grantId": "120778396118351872",
+    "createdAt": "2026-11-30T06:50:13.962732Z",
+    "version": 0,
+    "enabled": true,
+    "capabilities": ["READ_DESCRIPTOR"],
+    "allowedSourceRefs": [],
+    "allowPermissionExpansion": false,
+    "verifiedOnPrimaryAndReplica": true
+  },
+  "oauth": {
+    "database": "tianquan_shoubing_test",
+    "databaseOid": "17153",
+    "resourceServerId": "stellar-test-jianshen",
+    "grantId": "119671386274562048",
+    "grantType": "CLIENT_CREDENTIALS",
+    "resourceVersion": 1,
+    "grantVersionBefore": 0,
+    "grantVersionAfter": 1,
+    "clientVersionBefore": 10273,
+    "clientVersionAtReadback": 10296,
+    "credentialVersionBefore": 1,
+    "credentialVersionAfter": 1,
+    "addedScope": "tianquan-jianshen:permission-catalog:read",
+    "clientScopesBefore": [
+      "service:authorization:policy",
+      "service:authorization:snapshot",
+      "tianquan-shoubing:audit:append",
+      "tianquan-shoubing:security-state:resolve"
+    ],
+    "clientScopesAfter": [
+      "service:authorization:policy",
+      "service:authorization:snapshot",
+      "tianquan-jianshen:permission-catalog:read",
+      "tianquan-shoubing:audit:append",
+      "tianquan-shoubing:security-state:resolve"
+    ],
+    "resourceGrantScopesBefore": [
+      "service:authorization:policy",
+      "service:authorization:snapshot"
+    ],
+    "resourceGrantScopesAfter": [
+      "service:authorization:policy",
+      "service:authorization:snapshot",
+      "tianquan-jianshen:permission-catalog:read"
+    ],
+    "existingShoubingResourceGrantVersionAtReadback": 0,
+    "publisherClientAtReadback": {
+      "clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+      "status": "DISABLED",
+      "credentialVersion": 3
+    },
+    "audit": {
+      "id": "120778918846038016",
+      "type": "IDENTITY_PERMISSION_SCOPE_EXTENDED",
+      "reason": "TIANSHU_CATALOG_DESCRIPTOR_READ",
+      "result": "SUCCESS",
+      "occurredAt": "2026-11-30T06:52:18.195855Z"
+    },
+    "execution": {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+      "extensionSha256": "08eaa3311ba9727c8c1e42e32ad9e3153437847e1fbd4f29c60f2a68473b57f7",
+      "firstAttempt": "ROLLED_BACK_AUDIT_SCHEMA_VERSION_MISSING",
+      "finalAttempt": "COMMITTED_AND_READ_BACK"
+    }
+  },
+  "runtimeToken": {
+    "verifiedAt": "2026-11-30T06:54:37.364375Z",
+    "pod": "tianshu-admin-stable-55d4c9865d-8tc6g",
+    "registrationId": "tianshu-tenant-a",
+    "credentialVersion": 1,
+    "transport": "tianquan-shoubing-token.stellar-permission-test.svc.cluster.local:18120",
+    "httpStatus": 200,
+    "responseScope": "tianquan-jianshen:permission-catalog:read"
+  },
+  "runtimeDescriptor": {
+    "verifiedAt": "2026-11-30T06:57:11Z",
+    "gitOpsRevision": "c4121a3529d5ba4b919400c706c6a0544f0e35d2",
+    "pod": "tianshu-admin-stable-548b594665-rdkx5",
+    "strictCaAndHostnameValidation": true,
+    "authenticatedHttpStatus": 200,
+    "anonymousHttpStatus": 401,
+    "anonymousContentType": "application/json",
+    "catalogScopeId": "81000001",
+    "activationVersion": "2",
+    "producerCount": 1
+  },
+  "cleanup": {
+    "namespace": "stellar-permission-test",
+    "uidPreconditionsVerified": true,
+    "remainingTemporaryJobsOrConfigMaps": 0,
+    "deleted": [
+      {"kind": "Job", "name": "stellar-test-tianshu-reader-ed585d16", "uid": "1cb79ca4-ba2a-481c-8fc5-dcee010a28ac"},
+      {"kind": "ConfigMap", "name": "stellar-test-tianshu-reader-ed585d16", "uid": "d8a433bb-b33c-4ed0-8f62-970a92bad384"},
+      {"kind": "Job", "name": "stellar-test-tianshu-reader-ed585d16-2", "uid": "06babb5b-f545-4217-a999-882a265f63fe"},
+      {"kind": "ConfigMap", "name": "stellar-test-tianshu-reader-ed585d16-2", "uid": "9afe598c-dd27-468f-aaaa-09f47f5c7419"}
+    ]
+  }
+}
