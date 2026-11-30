@@ -67,7 +67,7 @@ spec:
           name: portal-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:f7bd28e5b0825d9f8df586f702011c9678e81d863e0663d1a7a73501e2bafdc1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:0aa12ae127e8415bbdcff3e5b56ed086e74288e2adbc45bcc54dd6bc11344916
         ports:
         - name: http
           containerPort: 8080

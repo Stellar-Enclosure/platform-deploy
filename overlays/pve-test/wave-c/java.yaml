@@ -113,7 +113,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: baa2f7f8c0d4b2e79d5a559e2c858daf4c69c5711f4490f8aeb33aaa378230f4
+          value: 6370619207634bd18a07dd7e9abfd9ad057daf8e42de942928d3ed0a4c9e5fb1
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -151,7 +151,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:e11e703576e8410045a35b1e534947ade59af1c2ab0d235a46f48bd7c90a5712
         startupProbe:
           httpGet:
             port: 9090
@@ -281,7 +281,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:e11e703576e8410045a35b1e534947ade59af1c2ab0d235a46f48bd7c90a5712
         command:
         - "/bin/sh"
         - "-ec"
@@ -414,7 +414,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: baa2f7f8c0d4b2e79d5a559e2c858daf4c69c5711f4490f8aeb33aaa378230f4
+          value: 6370619207634bd18a07dd7e9abfd9ad057daf8e42de942928d3ed0a4c9e5fb1
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -452,7 +452,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:e11e703576e8410045a35b1e534947ade59af1c2ab0d235a46f48bd7c90a5712
         startupProbe:
           httpGet:
             port: 9090
@@ -582,7 +582,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:e11e703576e8410045a35b1e534947ade59af1c2ab0d235a46f48bd7c90a5712
         command:
         - "/bin/sh"
         - "-ec"
@@ -721,7 +721,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: baa2f7f8c0d4b2e79d5a559e2c858daf4c69c5711f4490f8aeb33aaa378230f4
+          value: 6370619207634bd18a07dd7e9abfd9ad057daf8e42de942928d3ed0a4c9e5fb1
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -759,7 +759,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:e11e703576e8410045a35b1e534947ade59af1c2ab0d235a46f48bd7c90a5712
         startupProbe:
           httpGet:
             port: 9090
@@ -889,7 +889,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:e11e703576e8410045a35b1e534947ade59af1c2ab0d235a46f48bd7c90a5712
         command:
         - "/bin/sh"
         - "-ec"
