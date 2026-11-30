@@ -299,7 +299,8 @@ egon:
           runtime:
             artifact-digest: "${TIANSHU_ARTIFACT_DIGEST:}"
             catalog-scopes:
-            - catalog-scope-id: "${TIANSHU_CATALOG_SCOPE_ID}"
+            - &tianshu-catalog-scope
+              catalog-scope-id: "${TIANSHU_CATALOG_SCOPE_ID}"
               tenant-id: "${TIANSHU_CATALOG_TENANT_ID}"
               business-code: xingyuan
               application-code: tianshu
@@ -328,6 +329,15 @@ egon:
         env: "${DEPLOYMENT_ENV:local}"
         namespace: "${DEPLOYMENT_NAMESPACE:default}"
         max-config-bytes: "${TIANSHU_MAX_CONFIG_BYTES:1048576}"
+        catalog-authority:
+          bindings:
+            '[81000001]':
+              target: *tianshu-catalog-scope
+              producer-id: tianshu-java
+              base-uri: https://jianshen.test.stellar.k8s.internal.egon.top/
+              resource-uri: "${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI}"
+              registration-id: "${TIANSHU_IDENTITY_TENANT_A_REGISTRATION_ID}"
+              app-id: tianshu
         si:
           vector-dimensions: "${TIANSHU_SI_VECTOR_DIMENSIONS:1536}"
           rrf-k: "${TIANSHU_SI_RRF_K:60}"
@@ -491,7 +501,7 @@ egon:
           max-config-bytes: "${TIANSHU_MAX_CONFIG_BYTES:1048576}"
           ui-i18n:
             biz-code: "${TIANSHU_RESOURCE_BIZ_CODE:xingyuan}"
-            namespace-code: "${DEPLOYMENT_NAMESPACE:default}"
+            namespace-code: "${TIANSHU_CATALOG_NAMESPACE}"
             env: "${DEPLOYMENT_ENV:local}"
             app-code: "${TIANSHU_RESOURCE_APP_CODE:tianshu}"
           registration:

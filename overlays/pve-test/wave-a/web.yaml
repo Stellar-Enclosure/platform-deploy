@@ -949,6 +949,16 @@ spec:
   hostnames:
   - jianshen.test.stellar.k8s.internal.egon.top
   rules:
+  # Tianshu reads its activation descriptor through the existing SERVICE-only API.
+  - matches:
+    - method: GET
+      path:
+        type: PathPrefix
+        value: "/internal/v1/permission-catalogs/81000001/activations"
+    backendRefs:
+    - name: tianquan-jianshen
+      port: 18124
+      namespace: stellar-permission-test
   - matches:
     - path:
         type: PathPrefix

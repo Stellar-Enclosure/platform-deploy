@@ -1,0 +1,24 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: stellar-test-tianshu-catalog-ingress
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: reserved:ingress
+      operator: Exists
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:app.kubernetes.io/name: tianshu-admin
+        k8s:io.cilium.k8s.policy.serviceaccount: tianshu-admin
+        k8s:io.kubernetes.pod.namespace: stellar-platform-test
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+      rules:
+        http:
+        - method: GET
+          host: '^jianshen[.]test[.]stellar[.]k8s[.]internal[.]egon[.]top(:443)?$'
+          path: '^/internal/v1/permission-catalogs/81000001/activations/[1-9][0-9]{0,18}(\?.*)?$'

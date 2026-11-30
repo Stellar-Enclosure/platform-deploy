@@ -28,6 +28,11 @@ spec:
         access.platform-data.egon.top/redis-test: 'true'
     spec:
       serviceAccountName: tianshu-admin
+      # Keep the catalog authority URI and TLS server name on the test Gateway ClusterIP.
+      hostAliases:
+      - ip: 192.168.20.108
+        hostnames:
+        - jianshen.test.stellar.k8s.internal.egon.top
       automountServiceAccountToken: false
       containers:
       - name: application
@@ -389,6 +394,11 @@ spec:
         access.platform-data.egon.top/redis-test: 'true'
     spec:
       serviceAccountName: tianshu-admin
+      # Keep the catalog authority URI and TLS server name on the test Gateway ClusterIP.
+      hostAliases:
+      - ip: 192.168.20.108
+        hostnames:
+        - jianshen.test.stellar.k8s.internal.egon.top
       automountServiceAccountToken: false
       containers:
       - name: application
