@@ -1,0 +1,771 @@
+{
+  "schemaVersion": 1,
+  "environment": "pve-test",
+  "testTenant": "119667689788309504",
+  "status": "CLOSED",
+  "approvedCandidates": [
+    {
+      "catalogScopeId": "81000001",
+      "producer": "tianshu-java",
+      "commit": "29208178c31ff4778231de9c736bd858dea7b45a",
+      "pipelineId": 251,
+      "preActivationRevision": 3
+    },
+    {
+      "catalogScopeId": "81000002",
+      "producer": "tianquan-shoubing-web",
+      "commit": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+      "pipelineId": 254,
+      "preActivationRevision": 9,
+      "retainedJavaProducerVersion": 7
+    },
+    {
+      "catalogScopeId": "81000005",
+      "producer": "yaoguang-web",
+      "commit": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+      "pipelineId": 252,
+      "preActivationRevision": 5,
+      "retainedJavaProducerVersion": 7
+    }
+  ],
+  "nativeOwner": {
+    "type": "One scoped native Shoubing owner supervisor using existing test database/identity services",
+    "jarSha256": "6ae841fe7a9575bf4db677f9a1dd3a25ebe2dfaec810acfd961fc149058cf12f",
+    "recoverOperationId": "eb7ef201-4553-456e-99cc-90e339516743",
+    "windowOpenedAt": "2026-11-30T11:21:55.843030+00:00",
+    "autoRetireAt": "2026-11-30T12:09:27.018877+00:00",
+    "expiresAt": "2026-11-30T12:11:27.018877+00:00",
+    "testPrimarySchemaFenced": true,
+    "revokeOperationId": "dfa01d17-400d-4263-9b3f-eed4497baf48",
+    "closeRequestedAt": "2026-11-30T11:32:20Z",
+    "closedAt": "2026-11-30T11:32:49.875534+00:00"
+  },
+  "openReadback": {
+    "oauth": {
+      "clients": [
+        {
+          "client_id": "stellar-test-browser-shoubing-publisher-platform",
+          "credential_version": 11,
+          "status": "ACTIVE",
+          "version": 30
+        },
+        {
+          "client_id": "stellar-test-browser-shoubing-publisher-tenant-a",
+          "credential_version": 11,
+          "status": "ACTIVE",
+          "version": 124
+        },
+        {
+          "client_id": "stellar-test-tianshu-catalog-deploy-service-platform",
+          "credential_version": 5,
+          "status": "ACTIVE",
+          "version": 12
+        },
+        {
+          "client_id": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+          "credential_version": 5,
+          "status": "ACTIVE",
+          "version": 27
+        },
+        {
+          "client_id": "stellar-test-tianshu-catalog-register-service-platform",
+          "credential_version": 5,
+          "status": "ACTIVE",
+          "version": 12
+        },
+        {
+          "client_id": "stellar-test-tianshu-catalog-register-service-tenant-a",
+          "credential_version": 5,
+          "status": "ACTIVE",
+          "version": 41
+        },
+        {
+          "client_id": "stellar-test-yaoguang-catalog-deploy-service-platform",
+          "credential_version": 1,
+          "status": "ACTIVE",
+          "version": 0
+        },
+        {
+          "client_id": "stellar-test-yaoguang-catalog-deploy-service-tenant-a",
+          "credential_version": 2,
+          "status": "ACTIVE",
+          "version": 17
+        },
+        {
+          "client_id": "stellar-test-yaoguang-catalog-register-service-platform",
+          "credential_version": 1,
+          "status": "ACTIVE",
+          "version": 0
+        },
+        {
+          "client_id": "stellar-test-yaoguang-catalog-register-service-tenant-a",
+          "credential_version": 2,
+          "status": "ACTIVE",
+          "version": 93
+        }
+      ],
+      "resources": [
+        {
+          "id": "119671381786656768",
+          "resource_server_id": "stellar-test-jianshen",
+          "status": "ACTIVE",
+          "version": 1
+        },
+        {
+          "id": "119806485850791936",
+          "resource_server_id": "stellar-test-yaoguang-catalog-register",
+          "status": "ACTIVE",
+          "version": 1
+        },
+        {
+          "id": "119806486224084992",
+          "resource_server_id": "stellar-test-yaoguang-catalog-deploy",
+          "status": "ACTIVE",
+          "version": 1
+        },
+        {
+          "id": "119963080161304576",
+          "resource_server_id": "stellar-test-tianshu-catalog-register",
+          "status": "ACTIVE",
+          "version": 9
+        },
+        {
+          "id": "119963080769478656",
+          "resource_server_id": "stellar-test-tianshu-catalog-deploy",
+          "status": "ACTIVE",
+          "version": 9
+        },
+        {
+          "id": "120027978157416448",
+          "resource_server_id": "stellar-test-browser-shoubing-publisher",
+          "status": "ACTIVE",
+          "version": 21
+        }
+      ],
+      "targetGrants": [
+        {
+          "id": "119806808745091072",
+          "resource_version": 1,
+          "status": "ACTIVE",
+          "version": 0
+        },
+        {
+          "id": "119806809084829696",
+          "resource_version": 1,
+          "status": "ACTIVE",
+          "version": 0
+        },
+        {
+          "id": "119963656328650752",
+          "resource_version": 1,
+          "status": "ACTIVE",
+          "version": 8
+        },
+        {
+          "id": "119963659365326848",
+          "resource_version": 1,
+          "status": "ACTIVE",
+          "version": 8
+        },
+        {
+          "id": "120028573312376832",
+          "resource_version": 1,
+          "status": "ACTIVE",
+          "version": 20
+        }
+      ]
+    },
+    "catalog": [
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:open",
+        "capabilities": [
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-tianshu-catalog-register-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119963808883879936",
+        "producer": "tianshu-java",
+        "refs": [
+          "29208178c31ff4778231de9c736bd858dea7b45a"
+        ],
+        "scope": "81000001",
+        "version": 3
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:open",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119963808988737536",
+        "producer": "tianshu-java",
+        "refs": [
+          "29208178c31ff4778231de9c736bd858dea7b45a"
+        ],
+        "scope": "81000001",
+        "version": 6
+      },
+      {
+        "actor": "ops",
+        "capabilities": [
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-tianshu-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "120778396118351872",
+        "producer": "tianshu-java",
+        "refs": [],
+        "scope": "81000001",
+        "version": 0
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:open",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-browser-shoubing-publisher-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "120028131446648832",
+        "producer": "tianquan-shoubing-java",
+        "refs": [
+          "9ae7e6a0fd53a108cdfde26bc785bc58890feea7"
+        ],
+        "scope": "81000002",
+        "version": 1
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:open",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR",
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-browser-shoubing-publisher-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "120028131568283648",
+        "producer": "tianquan-shoubing-web",
+        "refs": [
+          "e2c889cbb75ae9ba2b8f620de8088c2658f774e9"
+        ],
+        "scope": "81000002",
+        "version": 1
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:open",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-yaoguang-catalog-deploy-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119808650988277760",
+        "producer": "yaoguang-java",
+        "refs": [
+          "1eb3803bfc4edac314a14c409efd00180fb8a011"
+        ],
+        "scope": "81000005",
+        "version": 3
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:open",
+        "capabilities": [
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-yaoguang-catalog-register-service-tenant-a",
+        "enabled": false,
+        "expansion": false,
+        "id": "119808651055386624",
+        "producer": "yaoguang-java",
+        "refs": [
+          "refs/heads/dev"
+        ],
+        "scope": "81000005",
+        "version": 1
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:open",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-yaoguang-catalog-deploy-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119808651147661312",
+        "producer": "yaoguang-web",
+        "refs": [
+          "4f03b4955e0459e7c30e4fe02a06583583cb8caf"
+        ],
+        "scope": "81000005",
+        "version": 3
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:open",
+        "capabilities": [
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-yaoguang-catalog-register-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119808651172827136",
+        "producer": "yaoguang-web",
+        "refs": [
+          "4f03b4955e0459e7c30e4fe02a06583583cb8caf"
+        ],
+        "scope": "81000005",
+        "version": 1
+      }
+    ]
+  },
+  "openingCleanup": [
+    {
+      "kind": "job",
+      "name": "stellar-performance-owner-recover-eb7ef201",
+      "uid": "da774cdd-e979-4d8c-8ea7-ddcecb020578"
+    },
+    {
+      "kind": "secret",
+      "name": "stellar-performance-owner-recover-eb7ef201-input",
+      "uid": "756d47bc-87c4-4c83-854e-14069b162b6d"
+    }
+  ],
+  "activeAfterClose": [
+    {
+      "scope": "81000001",
+      "members": [
+        {
+          "producerId": "tianshu-java",
+          "artifactDigest": "57be5faee89528599efa958524c14acf73421dd42ddf064737d2115efb912a4c",
+          "producerVersion": 4,
+          "qualificationId": "120849283116929024"
+        }
+      ],
+      "revision": 4,
+      "createdAt": "2026-11-30T11:32:00.815899+00:00",
+      "operationId": "5bd567ae-d1fa-52fc-a77a-6dcd7586c72d",
+      "activationVersion": 4
+    },
+    {
+      "scope": "81000002",
+      "members": [
+        {
+          "producerId": "tianquan-shoubing-java",
+          "artifactDigest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+          "producerVersion": 7,
+          "qualificationId": "120847956840255488"
+        },
+        {
+          "producerId": "tianquan-shoubing-web",
+          "artifactDigest": "1fb1ec4d40b65f1a22fa6835a123ee67e93bdf8ffb8caecd02a9268bc2d8fe34",
+          "producerVersion": 6,
+          "qualificationId": "120847958983544832"
+        }
+      ],
+      "revision": 10,
+      "createdAt": "2026-11-30T11:26:43.866823+00:00",
+      "operationId": "dd52c0eb-0b96-5ec1-9a31-6628cbb91a67",
+      "activationVersion": 10
+    },
+    {
+      "scope": "81000005",
+      "members": [
+        {
+          "producerId": "yaoguang-java",
+          "artifactDigest": "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530",
+          "producerVersion": 7,
+          "qualificationId": "120847989295779840"
+        },
+        {
+          "producerId": "yaoguang-web",
+          "artifactDigest": "4cd36e15dd6d812d480f849ebb5b1371ee3fe723b997924254fac7398baa6332",
+          "producerVersion": 5,
+          "qualificationId": "120847990596014080"
+        }
+      ],
+      "revision": 6,
+      "createdAt": "2026-11-30T11:26:52.885979+00:00",
+      "operationId": "72b4582a-f633-5604-b920-d92aa6ecad59",
+      "activationVersion": 6
+    }
+  ],
+  "finalReadback": {
+    "oauth": {
+      "clients": [
+        {
+          "client_id": "stellar-test-browser-shoubing-publisher-platform",
+          "credential_version": 11,
+          "status": "DISABLED",
+          "version": 31
+        },
+        {
+          "client_id": "stellar-test-browser-shoubing-publisher-tenant-a",
+          "credential_version": 11,
+          "status": "DISABLED",
+          "version": 136
+        },
+        {
+          "client_id": "stellar-test-tianshu-catalog-deploy-service-platform",
+          "credential_version": 5,
+          "status": "DISABLED",
+          "version": 13
+        },
+        {
+          "client_id": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+          "credential_version": 5,
+          "status": "DISABLED",
+          "version": 35
+        },
+        {
+          "client_id": "stellar-test-tianshu-catalog-register-service-platform",
+          "credential_version": 5,
+          "status": "DISABLED",
+          "version": 13
+        },
+        {
+          "client_id": "stellar-test-tianshu-catalog-register-service-tenant-a",
+          "credential_version": 5,
+          "status": "DISABLED",
+          "version": 47
+        },
+        {
+          "client_id": "stellar-test-yaoguang-catalog-deploy-service-platform",
+          "credential_version": 1,
+          "status": "ACTIVE",
+          "version": 0
+        },
+        {
+          "client_id": "stellar-test-yaoguang-catalog-deploy-service-tenant-a",
+          "credential_version": 2,
+          "status": "ACTIVE",
+          "version": 23
+        },
+        {
+          "client_id": "stellar-test-yaoguang-catalog-register-service-platform",
+          "credential_version": 1,
+          "status": "ACTIVE",
+          "version": 0
+        },
+        {
+          "client_id": "stellar-test-yaoguang-catalog-register-service-tenant-a",
+          "credential_version": 2,
+          "status": "ACTIVE",
+          "version": 95
+        }
+      ],
+      "resources": [
+        {
+          "id": "119671381786656768",
+          "resource_server_id": "stellar-test-jianshen",
+          "status": "ACTIVE",
+          "version": 1
+        },
+        {
+          "id": "119806485850791936",
+          "resource_server_id": "stellar-test-yaoguang-catalog-register",
+          "status": "ACTIVE",
+          "version": 1
+        },
+        {
+          "id": "119806486224084992",
+          "resource_server_id": "stellar-test-yaoguang-catalog-deploy",
+          "status": "ACTIVE",
+          "version": 1
+        },
+        {
+          "id": "119963080161304576",
+          "resource_server_id": "stellar-test-tianshu-catalog-register",
+          "status": "DISABLED",
+          "version": 10
+        },
+        {
+          "id": "119963080769478656",
+          "resource_server_id": "stellar-test-tianshu-catalog-deploy",
+          "status": "DISABLED",
+          "version": 10
+        },
+        {
+          "id": "120027978157416448",
+          "resource_server_id": "stellar-test-browser-shoubing-publisher",
+          "status": "DISABLED",
+          "version": 22
+        }
+      ],
+      "targetGrants": [
+        {
+          "id": "119806808745091072",
+          "resource_version": 1,
+          "status": "ACTIVE",
+          "version": 0
+        },
+        {
+          "id": "119806809084829696",
+          "resource_version": 1,
+          "status": "ACTIVE",
+          "version": 0
+        },
+        {
+          "id": "119963656328650752",
+          "resource_version": 1,
+          "status": "DISABLED",
+          "version": 9
+        },
+        {
+          "id": "119963659365326848",
+          "resource_version": 1,
+          "status": "DISABLED",
+          "version": 9
+        },
+        {
+          "id": "120028573312376832",
+          "resource_version": 1,
+          "status": "DISABLED",
+          "version": 21
+        }
+      ]
+    },
+    "catalog": [
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:close",
+        "capabilities": [
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-tianshu-catalog-register-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119963808883879936",
+        "producer": "tianshu-java",
+        "refs": [
+          "252cc3fd6a69b3377a3600de1e9607d3b21fcd59"
+        ],
+        "scope": "81000001",
+        "version": 4
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:close",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119963808988737536",
+        "producer": "tianshu-java",
+        "refs": [
+          "252cc3fd6a69b3377a3600de1e9607d3b21fcd59",
+          "2e432e561f1f5c9aa7bde0d09b01276a6360c675"
+        ],
+        "scope": "81000001",
+        "version": 7
+      },
+      {
+        "actor": "ops",
+        "capabilities": [
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-tianshu-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "120778396118351872",
+        "producer": "tianshu-java",
+        "refs": [],
+        "scope": "81000001",
+        "version": 0
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:close",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR",
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-browser-shoubing-publisher-tenant-a",
+        "enabled": true,
+        "expansion": true,
+        "id": "120028131446648832",
+        "producer": "tianquan-shoubing-java",
+        "refs": [
+          "refs/heads/dev"
+        ],
+        "scope": "81000002",
+        "version": 2
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:close",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR",
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-browser-shoubing-publisher-tenant-a",
+        "enabled": true,
+        "expansion": true,
+        "id": "120028131568283648",
+        "producer": "tianquan-shoubing-web",
+        "refs": [
+          "refs/heads/dev"
+        ],
+        "scope": "81000002",
+        "version": 2
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:close",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-yaoguang-catalog-deploy-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119808650988277760",
+        "producer": "yaoguang-java",
+        "refs": [
+          "refs/heads/dev"
+        ],
+        "scope": "81000005",
+        "version": 4
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:close",
+        "capabilities": [
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-yaoguang-catalog-register-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119808651055386624",
+        "producer": "yaoguang-java",
+        "refs": [
+          "refs/heads/dev"
+        ],
+        "scope": "81000005",
+        "version": 2
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:close",
+        "capabilities": [
+          "ACTIVATE",
+          "QUALIFY_DEPLOYMENT",
+          "READ_DESCRIPTOR"
+        ],
+        "clientId": "stellar-test-yaoguang-catalog-deploy-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119808651147661312",
+        "producer": "yaoguang-web",
+        "refs": [
+          "refs/heads/dev"
+        ],
+        "scope": "81000005",
+        "version": 4
+      },
+      {
+        "actor": "ops:page-loading:eb7ef201-4553-456e-99cc-90e339516743:close",
+        "capabilities": [
+          "REGISTER"
+        ],
+        "clientId": "stellar-test-yaoguang-catalog-register-service-tenant-a",
+        "enabled": true,
+        "expansion": false,
+        "id": "119808651172827136",
+        "producer": "yaoguang-web",
+        "refs": [
+          "refs/heads/dev"
+        ],
+        "scope": "81000005",
+        "version": 2
+      }
+    ],
+    "catalogGrantSettingsMatchBaseline": true,
+    "runtimeOAuth": {
+      "status": "ACTIVE",
+      "clientId": "stellar-test-tianshu-service-tenant-a",
+      "grantType": "CLIENT_CREDENTIALS",
+      "allowedScopes": [
+        "service:authorization:policy",
+        "service:authorization:snapshot",
+        "tianquan-jianshen:permission-catalog:read",
+        "tianquan-shoubing:audit:append",
+        "tianquan-shoubing:security-state:resolve"
+      ],
+      "targetGrantId": "119671386274562048",
+      "targetGrantScope": [
+        "service:authorization:policy",
+        "service:authorization:snapshot",
+        "tianquan-jianshen:permission-catalog:read"
+      ],
+      "credentialVersion": 1,
+      "targetGrantStatus": "ACTIVE",
+      "targetGrantVersion": 1
+    }
+  },
+  "cleanup": {
+    "uidPreconditionsVerified": true,
+    "revoked": {
+      "operationId": "dfa01d17-400d-4263-9b3f-eed4497baf48",
+      "recoveryOperationId": "eb7ef201-4553-456e-99cc-90e339516743",
+      "disabledClients": 6,
+      "disabledSourceResources": 3,
+      "disabledTargetGrants": 3
+    },
+    "negativeTokenChecks": [
+      {
+        "clientId": "stellar-test-tianshu-catalog-register-service-tenant-a",
+        "httpStatus": 401,
+        "oauthError": "invalid_client"
+      },
+      {
+        "clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a",
+        "httpStatus": 401,
+        "oauthError": "invalid_client"
+      },
+      {
+        "clientId": "stellar-test-browser-shoubing-publisher-tenant-a",
+        "httpStatus": 401,
+        "oauthError": "invalid_client"
+      }
+    ],
+    "remainingTemporaryJobOrSecretCount": 0,
+    "remainingOwnerPlaintextCopies": 0,
+    "deleted": [
+      {
+        "kind": "job",
+        "name": "stellar-performance-owner-recover-eb7ef201",
+        "uid": "da774cdd-e979-4d8c-8ea7-ddcecb020578"
+      },
+      {
+        "kind": "secret",
+        "name": "stellar-performance-owner-recover-eb7ef201-input",
+        "uid": "756d47bc-87c4-4c83-854e-14069b162b6d"
+      },
+      {
+        "kind": "job",
+        "name": "stellar-performance-owner-revoke-dfa01d17",
+        "uid": "e83d9856-7ac6-42d5-85ef-f5ffafaee72e"
+      },
+      {
+        "kind": "secret",
+        "name": "stellar-performance-owner-revoke-dfa01d17-input",
+        "uid": "09913980-debb-4b29-b6bb-41069c1711aa"
+      }
+    ]
+  }
+}

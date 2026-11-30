@@ -1,0 +1,104 @@
+{
+  "at": "2026-11-30T11:27:30.992565+00:00",
+  "httpsCertificateValidation": true,
+  "results": [
+    {
+      "host": "portal",
+      "entry": {
+        "content-type": "text/html",
+        "etag": "\"6b0d596c-268\"",
+        "cache-control": "no-cache, must-revalidate"
+      },
+      "hashedScriptPath": "/assets/index-1aM7Oj6p.js",
+      "hashedScript": {
+        "content-type": "application/javascript",
+        "etag": "\"6b0d596c-1332e9\""
+      },
+      "hashedCacheValid": false
+    },
+    {
+      "host": "tianshu",
+      "entry": {
+        "content-type": "text/html",
+        "etag": "\"6b0d58ca-262\"",
+        "cache-control": "no-cache, must-revalidate"
+      },
+      "hashedScriptPath": "/assets/index-1S-kWrC0.js",
+      "hashedScript": {
+        "content-type": "application/javascript",
+        "etag": "\"6b0d58ca-1aef65\""
+      },
+      "hashedCacheValid": false
+    },
+    {
+      "host": "jianshen",
+      "entry": {
+        "content-type": "text/html",
+        "etag": "\"6b0d59ee-4d2\"",
+        "cache-control": "no-cache, must-revalidate"
+      },
+      "hashedScriptPath": "/assets/index-DWQL6fVr.js",
+      "hashedScript": {
+        "content-type": "application/javascript",
+        "etag": "\"6b0d59ee-62c8a\""
+      },
+      "hashedCacheValid": false
+    },
+    {
+      "host": "shoubing",
+      "entry": {
+        "content-type": "text/html",
+        "etag": "\"6b0d58ac-4f7\"",
+        "cache-control": "no-cache, must-revalidate"
+      },
+      "hashedScriptPath": "/assets/index-LHfE4MEh.js",
+      "hashedScript": {
+        "content-type": "application/javascript",
+        "etag": "\"6b0d58ac-7a39\""
+      },
+      "hashedCacheValid": false
+    },
+    {
+      "host": "yuheng",
+      "entry": {
+        "content-type": "text/html",
+        "etag": "\"6b0d598d-359\"",
+        "cache-control": "no-cache, must-revalidate"
+      },
+      "hashedScriptPath": "/assets/index-CG22smKn.js",
+      "hashedScript": {
+        "content-type": "application/javascript",
+        "etag": "\"6b0d598d-229c8\""
+      },
+      "hashedCacheValid": false
+    },
+    {
+      "host": "yaoguang",
+      "entry": {
+        "content-type": "text/html",
+        "etag": "\"6b0d580a-3a6\"",
+        "cache-control": "no-cache, must-revalidate"
+      },
+      "hashedScriptPath": "/assets/index-BkuNBr77.js",
+      "hashedScript": {
+        "content-type": "application/javascript",
+        "etag": "\"6b0d580a-11d87\""
+      },
+      "hashedCacheValid": false
+    },
+    {
+      "host": "tianji",
+      "entry": {
+        "content-type": "text/html",
+        "etag": "\"6b0d57ea-26b\"",
+        "cache-control": "no-cache, must-revalidate"
+      },
+      "hashedScriptPath": "/assets/index-DU1orIq7.js",
+      "hashedScript": {
+        "content-type": "application/javascript",
+        "etag": "\"6b0d57ea-17e2fe\""
+      },
+      "hashedCacheValid": false
+    }
+  ]
+}

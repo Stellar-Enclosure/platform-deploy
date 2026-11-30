@@ -81,9 +81,9 @@
       "name": "tianshu-web",
       "repo": "tianshu-web",
       "wave": "A",
-      "commit": "7b672657f9cbf60758b903478595a41d37e4a4c1",
-      "pipelineId": 255,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6",
+      "commit": "2a6f1f00aca0126d254e84e9997c11c90553bc84",
+      "pipelineId": 260,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688",
       "trivySummary": {
         "status": "NotObserved"
       }

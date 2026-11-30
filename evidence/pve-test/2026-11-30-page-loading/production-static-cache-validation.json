@@ -1,0 +1,640 @@
+{
+  "environment": "pve-test",
+  "observedAt": "2026-11-30T11:34:40.350817+00:00",
+  "recordedAt": "2026-11-30T11:35:39.553912+00:00",
+  "gitopsRevision": "71333068be847135197e1ba96627970028797f34",
+  "beforeChange": "static-cache-readback.json",
+  "argoApplications": [
+    {
+      "wave": "stellar-test-wave-a",
+      "revision": "71333068be847135197e1ba96627970028797f34",
+      "sync": "Synced",
+      "health": "Progressing",
+      "healthMessage": "Caused by apps/Deployment:stellar-permission-test/tianquan-jianshen"
+    },
+    {
+      "wave": "stellar-test-wave-b",
+      "revision": "71333068be847135197e1ba96627970028797f34",
+      "sync": "Synced",
+      "health": "Healthy",
+      "healthMessage": null
+    },
+    {
+      "wave": "stellar-test-wave-c",
+      "revision": "71333068be847135197e1ba96627970028797f34",
+      "sync": "Synced",
+      "health": "Healthy",
+      "healthMessage": null
+    }
+  ],
+  "httpsCertificateValidation": true,
+  "proxyBypassed": true,
+  "webReleaseImagesMatchPinnedDigests": true,
+  "directPodNginxSyntaxChecksPassed": 14,
+  "directPodHttpChecksPassed": 160,
+  "gatewayHttpsChecksPassed": 95,
+  "applications": [
+    {
+      "application": "portal-web",
+      "host": "portal.test.stellar.k8s.internal.egon.top",
+      "wave": "wave-a",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9",
+      "configMap": "wave-a-spa-nginx-7745fc47h7",
+      "servingConfigSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+      "readyReplicas": 2,
+      "replicas": [
+        {
+          "pod": "portal-web-7c774645c4-pvm5z",
+          "podUid": "95fd9ef6-3470-4132-8ec0-f97ff991a2ba",
+          "node": "infra01",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        },
+        {
+          "pod": "portal-web-7c774645c4-xlg7l",
+          "podUid": "e6f81e9f-a160-4727-9bf1-7eefacd22cf0",
+          "node": "infra02",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        }
+      ],
+      "httpsChecks": {
+        "root": {
+          "status": 200,
+          "cacheControl": "no-cache, must-revalidate"
+        },
+        "entry": {
+          "path": "/index.html",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "runtimeConfig": {
+          "path": "/config.js",
+          "status": 200,
+          "conditionalStatus": 200,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate",
+          "conditionalValidatorChanged": true
+        },
+        "hashedJavascript": {
+          "path": "/assets/index-1aM7Oj6p.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "hashedStylesheet": {
+          "path": "/assets/index-D86P8s8e.css",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "missingAndHiddenPaths": [
+          {
+            "path": "/assets/cache-validation-nonexistent-23A0d_A7.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/.cache-validation.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/%2ecache-validation/x.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/.git/config",
+            "status": 404,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "application": "tianshu-web",
+      "host": "tianshu.test.stellar.k8s.internal.egon.top",
+      "wave": "wave-a",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6",
+      "configMap": "wave-a-spa-nginx-7745fc47h7",
+      "servingConfigSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+      "readyReplicas": 2,
+      "replicas": [
+        {
+          "pod": "tianshu-web-df78fd6d6-8f5b7",
+          "podUid": "2c33a56d-c36d-4065-98f3-90e0d9d4ddc4",
+          "node": "worker02",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        },
+        {
+          "pod": "tianshu-web-df78fd6d6-m54xk",
+          "podUid": "2b74b5fb-b11d-4f5e-bd17-01f6ab3c0997",
+          "node": "worker01",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        }
+      ],
+      "httpsChecks": {
+        "root": {
+          "status": 200,
+          "cacheControl": "no-cache, must-revalidate"
+        },
+        "entry": {
+          "path": "/index.html",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "runtimeConfig": {
+          "path": "/config.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "hashedJavascript": {
+          "path": "/assets/index-1S-kWrC0.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "hashedStylesheet": {
+          "path": "/assets/index-B5h4HRUd.css",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "missingAndHiddenPaths": [
+          {
+            "path": "/assets/cache-validation-nonexistent-23A0d_A7.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/.cache-validation.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/%2ecache-validation/x.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/.git/config",
+            "status": 404,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "application": "tianquan-shoubing-web",
+      "host": "shoubing.test.stellar.k8s.internal.egon.top",
+      "wave": "wave-a",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d",
+      "configMap": "shoubing-spa-nginx-66bg82fbmc",
+      "servingConfigSha256": "ba3958c979f26273dfe7a76a5ac3c9e62296b72f485a9d6da5e07cfa74d1d502",
+      "readyReplicas": 2,
+      "replicas": [
+        {
+          "pod": "tianquan-shoubing-web-5df4d846c7-4qtbx",
+          "podUid": "8bedb9f2-db5a-4855-a909-e34f13c3689b",
+          "node": "worker02",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 14
+        },
+        {
+          "pod": "tianquan-shoubing-web-5df4d846c7-tpv9w",
+          "podUid": "f1578b45-86a2-412c-a623-c0247926896f",
+          "node": "worker01",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 14
+        }
+      ],
+      "httpsChecks": {
+        "root": {
+          "status": 200,
+          "cacheControl": "no-cache, must-revalidate"
+        },
+        "entry": {
+          "path": "/index.html",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "runtimeConfig": {
+          "path": "/config.js",
+          "status": 200,
+          "conditionalStatus": 200,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate",
+          "conditionalValidatorChanged": true
+        },
+        "hashedJavascript": {
+          "path": "/assets/index-LHfE4MEh.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "hashedStylesheet": {
+          "path": "/assets/index-B5BXDqMa.css",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "missingAndHiddenPaths": [
+          {
+            "path": "/assets/cache-validation-nonexistent-23A0d_A7.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/.cache-validation.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/%2ecache-validation/x.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/.git/config",
+            "status": 404,
+            "cacheControl": null
+          }
+        ],
+        "loginAssets": [
+          {
+            "path": "/auth-assets/stellar-login.css",
+            "status": 200,
+            "conditionalStatus": 304,
+            "cacheControl": "public, no-cache, must-revalidate",
+            "conditionalCacheControl": "public, no-cache, must-revalidate",
+            "contentTypeOptions": "nosniff"
+          },
+          {
+            "path": "/auth-assets/stellar-login.js",
+            "status": 200,
+            "conditionalStatus": 304,
+            "cacheControl": "public, no-cache, must-revalidate",
+            "conditionalCacheControl": "public, no-cache, must-revalidate",
+            "contentTypeOptions": "nosniff"
+          }
+        ]
+      }
+    },
+    {
+      "application": "tianquan-jianshen-web",
+      "host": "jianshen.test.stellar.k8s.internal.egon.top",
+      "wave": "wave-a",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88",
+      "configMap": "wave-a-spa-nginx-7745fc47h7",
+      "servingConfigSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+      "readyReplicas": 2,
+      "replicas": [
+        {
+          "pod": "tianquan-jianshen-web-88499fc99-njc9z",
+          "podUid": "2e7d4ced-5fea-4c41-bf20-6aae1bd1bb25",
+          "node": "worker01",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        },
+        {
+          "pod": "tianquan-jianshen-web-88499fc99-r4sxt",
+          "podUid": "d829b73f-890e-4a3b-b1b6-7499717bf819",
+          "node": "worker02",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        }
+      ],
+      "httpsChecks": {
+        "root": {
+          "status": 200,
+          "cacheControl": "no-cache, must-revalidate"
+        },
+        "entry": {
+          "path": "/index.html",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "runtimeConfig": {
+          "path": "/config.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "hashedJavascript": {
+          "path": "/assets/index-DWQL6fVr.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "hashedStylesheet": {
+          "path": "/assets/index-B5BXDqMa.css",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "missingAndHiddenPaths": [
+          {
+            "path": "/assets/cache-validation-nonexistent-23A0d_A7.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/.cache-validation.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/%2ecache-validation/x.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/.git/config",
+            "status": 404,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "application": "yuheng-web",
+      "host": "yuheng.test.stellar.k8s.internal.egon.top",
+      "wave": "wave-b",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99",
+      "configMap": "wave-b-spa-nginx-7745fc47h7",
+      "servingConfigSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+      "readyReplicas": 2,
+      "replicas": [
+        {
+          "pod": "yuheng-web-7bfd6b5465-7k5np",
+          "podUid": "05aef8c5-f226-459c-a7e3-eb3647b86724",
+          "node": "infra02",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        },
+        {
+          "pod": "yuheng-web-7bfd6b5465-zjx5d",
+          "podUid": "e074b2ad-11fd-4d6d-8c2a-e83794d45c57",
+          "node": "worker01",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        }
+      ],
+      "httpsChecks": {
+        "root": {
+          "status": 200,
+          "cacheControl": "no-cache, must-revalidate"
+        },
+        "entry": {
+          "path": "/index.html",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "runtimeConfig": {
+          "path": "/config.js",
+          "status": 200,
+          "conditionalStatus": 200,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate",
+          "conditionalValidatorChanged": true
+        },
+        "hashedJavascript": {
+          "path": "/assets/index-CG22smKn.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "hashedStylesheet": {
+          "path": "/assets/index-B5BXDqMa.css",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "missingAndHiddenPaths": [
+          {
+            "path": "/assets/cache-validation-nonexistent-23A0d_A7.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/.cache-validation.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/%2ecache-validation/x.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/.git/config",
+            "status": 404,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "application": "yaoguang-web",
+      "host": "yaoguang.test.stellar.k8s.internal.egon.top",
+      "wave": "wave-c",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:2e9f4c1c0348128aecc69eb14eaaa38e70dc03d2aa62ba624a7ea09b1b13a977",
+      "configMap": "wave-c-spa-nginx-7745fc47h7",
+      "servingConfigSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+      "readyReplicas": 2,
+      "replicas": [
+        {
+          "pod": "yaoguang-web-5488cc78dc-2th57",
+          "podUid": "c8dfee0e-78cc-4397-a7b2-03d95ac6b9ea",
+          "node": "infra01",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:2e9f4c1c0348128aecc69eb14eaaa38e70dc03d2aa62ba624a7ea09b1b13a977",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        },
+        {
+          "pod": "yaoguang-web-5488cc78dc-w2fv9",
+          "podUid": "052c4c63-d607-4f3d-9bc9-56b2a5a0747c",
+          "node": "infra02",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:2e9f4c1c0348128aecc69eb14eaaa38e70dc03d2aa62ba624a7ea09b1b13a977",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        }
+      ],
+      "httpsChecks": {
+        "root": {
+          "status": 200,
+          "cacheControl": "no-cache, must-revalidate"
+        },
+        "entry": {
+          "path": "/index.html",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "runtimeConfig": {
+          "path": "/config.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "hashedJavascript": {
+          "path": "/assets/index-BkuNBr77.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "hashedStylesheet": {
+          "path": "/assets/index-B5BXDqMa.css",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "missingAndHiddenPaths": [
+          {
+            "path": "/assets/cache-validation-nonexistent-23A0d_A7.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/.cache-validation.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/%2ecache-validation/x.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/.git/config",
+            "status": 404,
+            "cacheControl": null
+          }
+        ]
+      }
+    },
+    {
+      "application": "tianji-web",
+      "host": "tianji.test.stellar.k8s.internal.egon.top",
+      "wave": "wave-c",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16",
+      "configMap": "wave-c-spa-nginx-7745fc47h7",
+      "servingConfigSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+      "readyReplicas": 2,
+      "replicas": [
+        {
+          "pod": "tianji-web-dc5975658-75tmv",
+          "podUid": "da4b6bf2-09db-4159-b2f3-357502ac5c86",
+          "node": "worker01",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        },
+        {
+          "pod": "tianji-web-dc5975658-wbzrs",
+          "podUid": "4863737e-aad0-458a-993c-07f9fa25ff81",
+          "node": "infra01",
+          "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16",
+          "nginxSyntaxValid": true,
+          "directHttpChecks": 11
+        }
+      ],
+      "httpsChecks": {
+        "root": {
+          "status": 200,
+          "cacheControl": "no-cache, must-revalidate"
+        },
+        "entry": {
+          "path": "/index.html",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "runtimeConfig": {
+          "path": "/config.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "no-cache, must-revalidate",
+          "conditionalCacheControl": "no-cache, must-revalidate"
+        },
+        "hashedJavascript": {
+          "path": "/assets/index-DU1orIq7.js",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "hashedStylesheet": {
+          "path": "/assets/index-DsaMRk96.css",
+          "status": 200,
+          "conditionalStatus": 304,
+          "cacheControl": "public, max-age=31536000, immutable",
+          "conditionalCacheControl": "public, max-age=31536000, immutable"
+        },
+        "missingAndHiddenPaths": [
+          {
+            "path": "/assets/cache-validation-nonexistent-23A0d_A7.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/.cache-validation.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/assets/%2ecache-validation/x.js",
+            "status": 404,
+            "cacheControl": null
+          },
+          {
+            "path": "/.git/config",
+            "status": 404,
+            "cacheControl": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# 测试环境页面加载性能修复的受限发布审核稿
+# 测试环境页面加载性能修复的受限发布记录
 
 本稿覆盖测试租户 `119667689788309504` 的三个目录，业务、命名空间和环境分别为 `xingyuan`、`default`、`test`。三个精确候选均已通过原生 CI 和不可变制品核验。用户已明确批准本轮“执行本次三个目录受限发布并完成全局修复”，按本稿范围执行。上一轮对天枢 `d62b180045b60e3fe691a1b57d584cb18149fb5c` 的受限授权已收尾，本轮使用新的候选、CAS 和操作 ID。[上一轮授权收尾](../../evidence/pve-test/2026-11-30-tianshu-i18n/publisher-window.json)
 
@@ -16,7 +16,7 @@
 | `tianquan-shoubing-web` | `c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a` |
 | `yaoguang-web` | `6c1e09debcce4339ce9171bcdeefc9050ba81973ba508608671ed2026cd6f743` |
 
-两个 Web 候选的完整 Manifest 按精确源码与 CI 构建复核，生产者模式均为 `FULL`，`clearIntent=false`。其余五个前端在不改变目录生产者的独立 GitOps 批次发布，天枢当前 Java 和守柄、瑶光当前 Web 镜像保留到本稿获得授权。[实现提交](../../evidence/pve-test/2026-11-30-page-loading/implementation-commits.json) [SDK、天枢候选证据](../../evidence/pve-test/2026-11-30-page-loading/release-candidates.json)
+两个 Web 候选的完整 Manifest 按精确源码与 CI 构建复核，生产者模式均为 `FULL`，`clearIntent=false`。其余五个前端在不改变目录生产者的独立 GitOps 批次发布，天枢 Java 和守柄、瑶光 Web 在本稿授权后先注册到 READY，再按精确镜像部署和签发资格。[实现提交](../../evidence/pve-test/2026-11-30-page-loading/implementation-commits.json) [SDK、天枢候选证据](../../evidence/pve-test/2026-11-30-page-loading/release-candidates.json)
 
 | 目录 | 已读活动版本与 CAS 基线 | 本次完整集合 |
 | --- | --- | --- |

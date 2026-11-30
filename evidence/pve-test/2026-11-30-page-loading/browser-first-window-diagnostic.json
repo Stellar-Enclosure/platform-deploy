@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T11:50:18.694103+00:00",
+  "source": "Tianshu admin TraceServletFilter monotonic cost_ms",
+  "scope": "Server trace completion windows supplied by the active browser observer.",
+  "caveats": [
+    "Start times estimated from trace timestamp minus monotonic endpoint cost; intervals describe server requests.",
+    "Server traces identify endpoints without query parameters. Bundle page codes/locale and per-user attribution require the browser observer.",
+    "No matching server request in a window indicates no matching trace in these observed pods during that window."
+  ],
+  "windows": [
+    {
+      "name": "first-portal-entry-registry",
+      "startInclusive": "2026-11-30T11:40:20Z",
+      "endExclusive": "2026-11-30T11:41:20Z",
+      "requestCount": 7,
+      "requestsByEndpoint": {
+        "/api/v1/authorization/effective-permissions": 1,
+        "/api/v1/tianshu/i18n/admin/bootstrap": 1,
+        "/api/v1/tianshu/i18n/admin/bundle": 2,
+        "/api/v1/tianshu/i18n/public/bundle": 3
+      },
+      "requestsByStatus": {
+        "200": 5,
+        "503": 2
+      },
+      "failuresByEndpoint": {
+        "/api/v1/tianshu/i18n/admin/bootstrap": 1,
+        "/api/v1/tianshu/i18n/admin/bundle": 1
+      },
+      "intersectingRequestIntervals": [
+        {
+          "requestIndexes": [
+            3,
+            4
+          ],
+          "estimatedOverlapMs": 5497
+        },
+        {
+          "requestIndexes": [
+            3,
+            5
+          ],
+          "estimatedOverlapMs": 5495
+        },
+        {
+          "requestIndexes": [
+            4,
+            5
+          ],
+          "estimatedOverlapMs": 13712
+        },
+        {
+          "requestIndexes": [
+            4,
+            6
+          ],
+          "estimatedOverlapMs": 7
+        },
+        {
+          "requestIndexes": [
+            5,
+            6
+          ],
+          "estimatedOverlapMs": 7
+        }
+      ],
+      "totalEndpointTimeMs": 45881,
+      "firstEstimatedStartToLastResponseMs": 28031,
+      "requests": [
+        {
+          "endpoint": "/api/v1/tianshu/i18n/public/bundle",
+          "time": "2026-11-30T11:40:39.496352359Z",
+          "status": 200,
+          "cost_ms": 41
+        },
+        {
+          "endpoint": "/api/v1/tianshu/i18n/public/bundle",
+          "time": "2026-11-30T11:40:39.604872699Z",
+          "status": 200,
+          "cost_ms": 45
+        },
+        {
+          "endpoint": "/api/v1/authorization/effective-permissions",
+          "time": "2026-11-30T11:40:47.442081624Z",
+          "status": 200,
+          "cost_ms": 6720
+        },
+        {
+          "endpoint": "/api/v1/tianshu/i18n/admin/bootstrap",
+          "time": "2026-11-30T11:40:53.170364579Z",
+          "status": 503,
+          "cost_ms": 5543
+        },
+        {
+          "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+          "time": "2026-11-30T11:41:01.387632118Z",
+          "status": 503,
+          "cost_ms": 13714
+        },
+        {
+          "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+          "time": "2026-11-30T11:41:07.486192319Z",
+          "status": 200,
+          "cost_ms": 19811
+        },
+        {
+          "endpoint": "/api/v1/tianshu/i18n/public/bundle",
+          "time": "2026-11-30T11:40:53.260221835Z",
+          "status": 200,
+          "cost_ms": 7
+        }
+      ]
+    },
+    {
+      "name": "browser-reload-registry",
+      "startInclusive": "2026-11-30T11:44:41.445Z",
+      "endExclusive": "2026-11-30T11:45:05.793Z",
+      "requestCount": 5,
+      "requestsByEndpoint": {
+        "/api/v1/authorization/effective-permissions": 1,
+        "/api/v1/tianshu/i18n/admin/bootstrap": 1,
+        "/api/v1/tianshu/i18n/public/bundle": 3
+      },
+      "requestsByStatus": {
+        "200": 4,
+        "503": 1
+      },
+      "failuresByEndpoint": {
+        "/api/v1/tianshu/i18n/admin/bootstrap": 1
+      },
+      "intersectingRequestIntervals": [
+        {
+          "requestIndexes": [
+            0,
+            1
+          ],
+          "estimatedOverlapMs": 24
+        }
+      ],
+      "totalEndpointTimeMs": 11474,
+      "firstEstimatedStartToLastResponseMs": 12864,
+      "requests": [
+        {
+          "endpoint": "/api/v1/tianshu/i18n/public/bundle",
+          "time": "2026-11-30T11:44:46.581016928Z",
+          "status": 200,
+          "cost_ms": 47
+        },
+        {
+          "endpoint": "/api/v1/tianshu/i18n/public/bundle",
+          "time": "2026-11-30T11:44:46.579720894Z",
+          "status": 200,
+          "cost_ms": 24
+        },
+        {
+          "endpoint": "/api/v1/authorization/effective-permissions",
+          "time": "2026-11-30T11:44:53.687494174Z",
+          "status": 200,
+          "cost_ms": 5895
+        },
+        {
+          "endpoint": "/api/v1/tianshu/i18n/admin/bootstrap",
+          "time": "2026-11-30T11:44:59.302845852Z",
+          "status": 503,
+          "cost_ms": 5502
+        },
+        {
+          "endpoint": "/api/v1/tianshu/i18n/public/bundle",
+          "time": "2026-11-30T11:44:59.398428792Z",
+          "status": 200,
+          "cost_ms": 6
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "coldCatalogProjection": {
+      "result": "A concurrent bundle received HTTP 503 with QueryTimeoutException. Another bundle succeeded in the same window.",
+      "code": "TIANSHU_I18N_PERSISTENCE_UNAVAILABLE",
+      "sqlState": "57014",
+      "cancelledAt": "2026-11-30T11:41:00.685Z",
+      "statementTemplate": "UPDATE ddc_biz SET version=version+1, update_user_id=?, update_time=? WHERE tenant_id=? AND id=? AND version=? AND enabled=true AND deleted_at IS NULL",
+      "mapper": "DdcMetadataScopeMapper.fenceBiz",
+      "activeProjectionCreatedAt": "2026-11-30T11:40:59.087757Z"
+    },
+    "bootstrap": {
+      "result": "Both browser windows returned HTTP 503 from the mapped admin bootstrap route. The second failed with the active projection already present.",
+      "authorizationSnapshotAggregate": "Observed 3 Jianshen HTTP 200 snapshots with IOException and approximately 5.069 to 5.326 seconds per response aggregate.",
+      "clientFetchBudgetMs": 5000,
+      "exactResponseCode": "UNOBSERVED"
+    }
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "environment": "pve-test",
+  "gitopsRevisionShort": "7133306",
+  "runtimeBoundary": "Tianquan Jianshen and TianShu Admin stable application containers",
+  "measurements": {
+    "realChromeReloadAt": "2026-11-30T11:51:55.334Z",
+    "reloadAccessLog": {
+      "source": "TraceServletFilter System.nanoTime cost_ms",
+      "requests": [
+        {
+          "at": "2026-11-30T11:52:05.702136631Z",
+          "path": "/api/v1/authorization/effective-permissions",
+          "status": 200,
+          "durationMs": 4656
+        },
+        {
+          "at": "2026-11-30T11:52:17.650098047Z",
+          "path": "/api/v1/tianshu/i18n/admin/bootstrap",
+          "status": 200,
+          "durationMs": 11769
+        },
+        {
+          "at": "2026-11-30T11:52:24.031240585Z",
+          "path": "/api/v1/tianshu/i18n/admin/bundle",
+          "status": 200,
+          "durationMs": 18105
+        },
+        {
+          "at": "2026-11-30T11:52:24.337884371Z",
+          "path": "/api/v1/tianshu/i18n/admin/bundle",
+          "status": 200,
+          "durationMs": 18413
+        },
+        {
+          "at": "2026-11-30T11:52:54.818179748Z",
+          "path": "/api/v1/authorization/effective-permissions",
+          "status": 200,
+          "durationMs": 4242
+        }
+      ],
+      "firstNavigationRequests": 4,
+      "firstNavigationHttpStatus": 200,
+      "bundleRequestsRanConcurrentlyWithBootstrap": true,
+      "bootstrapAndBundleStartSpreadMs": 46,
+      "lastInitialBundleResponseSecondsAfterBrowserReloadApprox": 29.004,
+      "limitations": "Request names, statuses and server durations were captured. Page readiness and bundle query values were not logged. The final permissions request in the list is later than the initial four-request sequence."
+    },
+    "cgroup": {
+      "metricSource": "Linux cgroup v2 counters read directly in each application container, without altering limits",
+      "testedCpuLimitCores": 1,
+      "testedCpuRequestMillicores": 200,
+      "baselineWindow": {
+        "windowReadyAt": "2026-11-30T11:51:15.745522+00:00",
+        "plannedObservationSeconds": 28
+      },
+      "baselinePodReadbacks": [
+        {
+          "pod": "tianquan-jianshen-57788d978-d9hf6",
+          "namespace": "stellar-permission-test",
+          "from": "2026-11-30T11:51:15.257509+00:00",
+          "through": "2026-11-30T11:51:44.193145+00:00",
+          "durationSeconds": 28.49,
+          "meanCores": 0.0939,
+          "throttledPeriodPct": 1.4,
+          "memoryMiB": [
+            761.5,
+            763.9
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 2675060,
+            "nr_periods": 221,
+            "nr_throttled": 3,
+            "throttled_usec": 134597,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianquan-jianshen-57788d978-m4wg9",
+          "namespace": "stellar-permission-test",
+          "from": "2026-11-30T11:51:15.257762+00:00",
+          "through": "2026-11-30T11:51:44.113457+00:00",
+          "durationSeconds": 28.41,
+          "meanCores": 0.0722,
+          "throttledPeriodPct": 1.4,
+          "memoryMiB": [
+            740.2,
+            740.2
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 2050993,
+            "nr_periods": 212,
+            "nr_throttled": 3,
+            "throttled_usec": 57719,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianquan-jianshen-57788d978-r9kws",
+          "namespace": "stellar-permission-test",
+          "from": "2026-11-30T11:51:15.257948+00:00",
+          "through": "2026-11-30T11:51:44.164011+00:00",
+          "durationSeconds": 28.46,
+          "meanCores": 0.0463,
+          "throttledPeriodPct": 0,
+          "memoryMiB": [
+            715.9,
+            717.1
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 1316320,
+            "nr_periods": 223,
+            "nr_throttled": 0,
+            "throttled_usec": 0,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianquan-jianshen-57788d978-w6dfk",
+          "namespace": "stellar-permission-test",
+          "from": "2026-11-30T11:51:15.259866+00:00",
+          "through": "2026-11-30T11:51:44.128875+00:00",
+          "durationSeconds": 28.45,
+          "meanCores": 0.0765,
+          "throttledPeriodPct": 0.9,
+          "memoryMiB": [
+            786.9,
+            788.3
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 2176886,
+            "nr_periods": 227,
+            "nr_throttled": 2,
+            "throttled_usec": 50840,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-hj9jd",
+          "namespace": "stellar-platform-test",
+          "from": "2026-11-30T11:51:15.261882+00:00",
+          "through": "2026-11-30T11:51:44.229288+00:00",
+          "durationSeconds": 28.53,
+          "meanCores": 0.0503,
+          "throttledPeriodPct": 0,
+          "memoryMiB": [
+            855.3,
+            857.5
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 1433729,
+            "nr_periods": 214,
+            "nr_throttled": 0,
+            "throttled_usec": 0,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-kwjz7",
+          "namespace": "stellar-platform-test",
+          "from": "2026-11-30T11:51:15.262092+00:00",
+          "through": "2026-11-30T11:51:44.110282+00:00",
+          "durationSeconds": 28.4,
+          "meanCores": 0.033,
+          "throttledPeriodPct": 0.5,
+          "memoryMiB": [
+            672,
+            672.8
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 937853,
+            "nr_periods": 206,
+            "nr_throttled": 1,
+            "throttled_usec": 9528,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-rhhnx",
+          "namespace": "stellar-platform-test",
+          "from": "2026-11-30T11:51:15.262510+00:00",
+          "through": "2026-11-30T11:51:44.188461+00:00",
+          "durationSeconds": 28.44,
+          "meanCores": 0.0314,
+          "throttledPeriodPct": 0,
+          "memoryMiB": [
+            600.4,
+            600.5
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 893661,
+            "nr_periods": 207,
+            "nr_throttled": 0,
+            "throttled_usec": 0,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-v7qkd",
+          "namespace": "stellar-platform-test",
+          "from": "2026-11-30T11:51:15.262741+00:00",
+          "through": "2026-11-30T11:51:44.205789+00:00",
+          "durationSeconds": 28.56,
+          "meanCores": 0.0313,
+          "throttledPeriodPct": 0,
+          "memoryMiB": [
+            734.1,
+            734.6
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 895004,
+            "nr_periods": 221,
+            "nr_throttled": 0,
+            "throttled_usec": 0,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        }
+      ],
+      "secondWindow": {
+        "startedAt": "2026-11-30T11:52:26.141465+00:00",
+        "duration": 28
+      },
+      "secondPodReadbacks": [
+        {
+          "pod": "tianquan-jianshen-57788d978-d9hf6",
+          "from": "2026-11-30T11:52:25.694006+00:00",
+          "through": "2026-11-30T11:52:54.645081+00:00",
+          "wallSeconds": 28.52,
+          "cores": 0.1028,
+          "throttledPct": 1.3,
+          "memoryMiB": [
+            765.5,
+            767.5
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 2933260,
+            "nr_periods": 234,
+            "nr_throttled": 3,
+            "throttled_usec": 41175,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianquan-jianshen-57788d978-m4wg9",
+          "from": "2026-11-30T11:52:25.694250+00:00",
+          "through": "2026-11-30T11:52:54.740170+00:00",
+          "wallSeconds": 28.6,
+          "cores": 0.1448,
+          "throttledPct": 4.9,
+          "memoryMiB": [
+            741.4,
+            741.1
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 4142294,
+            "nr_periods": 246,
+            "nr_throttled": 12,
+            "throttled_usec": 612286,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianquan-jianshen-57788d978-r9kws",
+          "from": "2026-11-30T11:52:25.694463+00:00",
+          "through": "2026-11-30T11:52:54.748542+00:00",
+          "wallSeconds": 28.62,
+          "cores": 0.0459,
+          "throttledPct": 0,
+          "memoryMiB": [
+            716.9,
+            716.8
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 1314167,
+            "nr_periods": 212,
+            "nr_throttled": 0,
+            "throttled_usec": 0,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianquan-jianshen-57788d978-w6dfk",
+          "from": "2026-11-30T11:52:25.695680+00:00",
+          "through": "2026-11-30T11:52:54.681714+00:00",
+          "wallSeconds": 28.55,
+          "cores": 0.0692,
+          "throttledPct": 1.7,
+          "memoryMiB": [
+            788.2,
+            789.1
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 1976830,
+            "nr_periods": 240,
+            "nr_throttled": 4,
+            "throttled_usec": 56798,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-hj9jd",
+          "from": "2026-11-30T11:52:25.697070+00:00",
+          "through": "2026-11-30T11:52:54.683489+00:00",
+          "wallSeconds": 28.55,
+          "cores": 0.0531,
+          "throttledPct": 0,
+          "memoryMiB": [
+            857.5,
+            859.6
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 1517403,
+            "nr_periods": 244,
+            "nr_throttled": 0,
+            "throttled_usec": 0,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-kwjz7",
+          "from": "2026-11-30T11:52:25.700018+00:00",
+          "through": "2026-11-30T11:52:54.754226+00:00",
+          "wallSeconds": 28.61,
+          "cores": 0.1066,
+          "throttledPct": 0.4,
+          "memoryMiB": [
+            730.3,
+            731.3
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 3049123,
+            "nr_periods": 230,
+            "nr_throttled": 1,
+            "throttled_usec": 19822,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-rhhnx",
+          "from": "2026-11-30T11:52:25.700753+00:00",
+          "through": "2026-11-30T11:52:54.748346+00:00",
+          "wallSeconds": 28.61,
+          "cores": 0.091,
+          "throttledPct": 0.4,
+          "memoryMiB": [
+            707.8,
+            707.7
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 2602129,
+            "nr_periods": 246,
+            "nr_throttled": 1,
+            "throttled_usec": 32865,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-v7qkd",
+          "from": "2026-11-30T11:52:25.702791+00:00",
+          "through": "2026-11-30T11:52:54.740839+00:00",
+          "wallSeconds": 28.62,
+          "cores": 0.0582,
+          "throttledPct": 0.4,
+          "memoryMiB": [
+            735.2,
+            735.2
+          ],
+          "memoryLimitMiB": 1024,
+          "delta": {
+            "usage_usec": 1665635,
+            "nr_periods": 235,
+            "nr_throttled": 1,
+            "throttled_usec": 17,
+            "memory_oom": 0,
+            "memory_oom_kill": 0,
+            "memory_high": 0
+          }
+        }
+      ],
+      "temporalInterpretation": "Neither counter window overlaps the initial burst at 11:52:05.881–11:52:24.338 UTC. The second window begins about 1.36 seconds after the final initial bundle response and overlaps the later permission request.",
+      "highestJianshenMeanCores": 0.1448,
+      "highestJianshenThrottledPeriodPct": 4.9,
+      "highestJianshenThrottledUsecDelta": 612286,
+      "highestTianshuMeanCores": 0.1066,
+      "highestTianshuThrottledPeriodPct": 0.5,
+      "observedOomEventsInEitherWindow": 0
+    },
+    "prometheusHistoricalCounters": {
+      "counts": {
+        "container_cpu_usage_seconds_total": 6,
+        "container_cpu_cfs_periods_total": 0,
+        "container_cpu_cfs_throttled_periods_total": 0,
+        "container_cpu_cfs_throttled_seconds_total": 0
+      },
+      "highestResolution": "Selected historical CPU series had samples about one minute apart and some had only one sample.",
+      "cpuUsageSeries": [
+        {
+          "metric": "container_cpu_usage_seconds_total",
+          "pod": "tianquan-jianshen-57788d978-d9hf6",
+          "sourceJob": "kubelet-cadvisor",
+          "samplePoints": [
+            [
+              "2026-11-30T11:52:03.886000+00:00",
+              151.054441
+            ]
+          ]
+        },
+        {
+          "metric": "container_cpu_usage_seconds_total",
+          "pod": "tianshu-admin-stable-6566d954d7-kwjz7",
+          "sourceJob": "kubelet-cadvisor",
+          "samplePoints": [
+            [
+              "2026-11-30T11:51:33.515000+00:00",
+              157.336069
+            ],
+            [
+              "2026-11-30T11:52:46.970000+00:00",
+              168.9637
+            ]
+          ]
+        },
+        {
+          "metric": "container_cpu_usage_seconds_total",
+          "pod": "tianshu-admin-stable-6566d954d7-v7qkd",
+          "sourceJob": "kubelet-cadvisor",
+          "samplePoints": [
+            [
+              "2026-11-30T11:52:08.050000+00:00",
+              160.425321
+            ]
+          ]
+        },
+        {
+          "metric": "container_cpu_usage_seconds_total",
+          "pod": "tianquan-jianshen-57788d978-m4wg9",
+          "sourceJob": "kubelet-cadvisor",
+          "samplePoints": [
+            [
+              "2026-11-30T11:51:38.508000+00:00",
+              159.934282
+            ],
+            [
+              "2026-11-30T11:52:38.119000+00:00",
+              167.405965
+            ]
+          ]
+        },
+        {
+          "metric": "container_cpu_usage_seconds_total",
+          "pod": "tianquan-jianshen-57788d978-r9kws",
+          "sourceJob": "kubelet-cadvisor",
+          "samplePoints": [
+            [
+              "2026-11-30T11:51:49.453000+00:00",
+              178.290417
+            ]
+          ]
+        },
+        {
+          "metric": "container_cpu_usage_seconds_total",
+          "pod": "tianshu-admin-stable-6566d954d7-rhhnx",
+          "sourceJob": "kubelet-cadvisor",
+          "samplePoints": [
+            [
+              "2026-11-30T11:51:49.163000+00:00",
+              149.750844
+            ],
+            [
+              "2026-11-30T11:52:57.076000+00:00",
+              161.608677
+            ]
+          ]
+        }
+      ],
+      "limitation": "No matching CFS throttling series were returned. Historical cAdvisor samples are too sparse to isolate the initial reload burst."
+    },
+    "memoryAndPool": {
+      "tianshuMemoryMiBEnvelope": [
+        600.4,
+        859.6
+      ],
+      "memoryLimitMiB": 1024,
+      "databaseSampleAt": "2026-11-30T11:51:53.746Z",
+      "sessionsByRuntimeRole": {
+        "jianshen_runtime": {
+          "idle": 15,
+          "active": 0
+        },
+        "tianshu_runtime": {
+          "idle": 14,
+          "active": 0
+        },
+        "shoubing_runtime": {
+          "idle": 6,
+          "active": 0
+        }
+      },
+      "jianshenConfiguredHikariPoolMaxPerPod": 4,
+      "limitation": "The database point sample predates the reload. GC and Hikari wait counters were unavailable from the inspected runtime metrics.",
+      "jianshenMemoryMiBEnvelope": [
+        715.9,
+        789.1
+      ]
+    },
+    "nodes": [
+      {
+        "name": "infra01",
+        "sampledCpuMillicores": 2664,
+        "sampledCpuPercent": 35,
+        "memoryRequestsPercent": 98,
+        "cpuRequestsPercent": 65
+      },
+      {
+        "name": "infra02",
+        "sampledCpuMillicores": 657,
+        "sampledCpuPercent": 8,
+        "memoryRequestsPercent": 86,
+        "cpuRequestsPercent": 41
+      },
+      {
+        "name": "worker01",
+        "sampledCpuMillicores": 468,
+        "sampledCpuPercent": 6,
+        "memoryRequestsPercent": 85,
+        "cpuRequestsPercent": 31
+      },
+      {
+        "name": "worker02",
+        "sampledCpuMillicores": 1081,
+        "sampledCpuPercent": 14,
+        "memoryRequestsPercent": 92,
+        "cpuRequestsPercent": 63
+      }
+    ]
+  },
+  "assessment": {
+    "currentEvidence": "No sustained CPU pressure, memory limit event, or database queue was seen in the sampled intervals. The measurements cannot exclude a short CPU burst or transient database wait during the slow initial requests.",
+    "cpuLimitIncreaseFeasibility": "At the observed node load, a Jianshen-only limit change from 1 to 2 cores with unchanged request, memory, image and authorization is technically feasible. The deployment has four replicas on four nodes, no namespace CPU quota or LimitRange, maxSurge 0 and maxUnavailable 1. A limit change still causes a rollout and can affect JVM ergonomics. The sample provides insufficient evidence that it would remove the application timeout.",
+    "actionTaken": "Read-only diagnostic and evidence collection. No resource or publication authorization change."
+  }
+}

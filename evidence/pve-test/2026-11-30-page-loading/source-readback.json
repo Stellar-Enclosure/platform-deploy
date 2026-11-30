@@ -1,0 +1,77 @@
+{
+  "observedAt": "2026-11-30T11:25:02.369284+00:00",
+  "repositories": [
+    {
+      "repo": "web-sdk",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/web-sdk",
+      "head": "7edc0d922832fc76ebd2e00b27674a4f579bbdd3",
+      "branch": "codex/iam-users-v5",
+      "remoteDev": "7edc0d922832fc76ebd2e00b27674a4f579bbdd3",
+      "status": ""
+    },
+    {
+      "repo": "tianshu-service",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/tianshu-service",
+      "head": "29208178c31ff4778231de9c736bd858dea7b45a",
+      "branch": "dev",
+      "remoteDev": "29208178c31ff4778231de9c736bd858dea7b45a",
+      "status": ""
+    },
+    {
+      "repo": "portal",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/portal",
+      "head": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+      "branch": "dev",
+      "remoteDev": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+      "status": "M .gitignore\n?? .superdesign/\n?? docs/"
+    },
+    {
+      "repo": "tianshu-web",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/tianshu-web",
+      "head": "7b672657f9cbf60758b903478595a41d37e4a4c1",
+      "branch": "dev",
+      "remoteDev": "7b672657f9cbf60758b903478595a41d37e4a4c1",
+      "status": ""
+    },
+    {
+      "repo": "tianquan-jianshen-web",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/tianquan-jianshen-web",
+      "head": "757b86a666d16b3649cec68ae6c787e6292d787f",
+      "branch": "dev",
+      "remoteDev": "757b86a666d16b3649cec68ae6c787e6292d787f",
+      "status": ""
+    },
+    {
+      "repo": "tianquan-shoubing-web",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/tianquan-shoubing-web",
+      "head": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+      "branch": "dev",
+      "remoteDev": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+      "status": ""
+    },
+    {
+      "repo": "yuheng-web",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/yuheng-web",
+      "head": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+      "branch": "dev",
+      "remoteDev": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+      "status": ""
+    },
+    {
+      "repo": "yaoguang-web",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/yaoguang-web",
+      "head": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+      "branch": "dev",
+      "remoteDev": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+      "status": ""
+    },
+    {
+      "repo": "tianji-web",
+      "path": "/Users/mario/SelfProject/Stellar-Enclosure/tianji-web",
+      "head": "e7947ae37e1ba388ababdc88a24506a036f3d6e4",
+      "branch": "dev",
+      "remoteDev": "e7947ae37e1ba388ababdc88a24506a036f3d6e4",
+      "status": ""
+    }
+  ]
+}
