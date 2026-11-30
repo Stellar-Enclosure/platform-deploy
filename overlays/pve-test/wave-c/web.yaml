@@ -69,7 +69,7 @@ spec:
           name: yaoguang-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:cd08330cf25e59c07acb647e7b6c437b48bc9b1358a8f9428cb571dd36c2a465
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:2e9f4c1c0348128aecc69eb14eaaa38e70dc03d2aa62ba624a7ea09b1b13a977
         ports:
         - name: http
           containerPort: 8080
