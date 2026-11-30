@@ -1,0 +1,70 @@
+{
+  "registration": {
+    "state": "READY",
+    "scope": {
+      "applicationCode": "tianshu",
+      "businessCode": "xingyuan",
+      "catalogScopeId": "81000001",
+      "environment": "test",
+      "namespaceCode": "default",
+      "tenantId": "119667689788309504"
+    },
+    "operationId": "a2def388-01ef-555b-ae13-20ac6c746d0f",
+    "version": "3",
+    "planId": "120789584166211584",
+    "diff": {
+      "absenceCompared": true,
+      "authorizationExpansion": false,
+      "conflicts": false,
+      "entries": []
+    }
+  },
+  "qualification": {
+    "id": "120790686429302784",
+    "verifiedAt": "2026-11-30T07:39:03.769493Z",
+    "expiresAt": "2026-11-30T07:44:03Z",
+    "stem": "pveprod/stellar-platform-test/03c0f47c-a78a-4e9d-8dcc-3523ecec783b/38/4df10ded88d7b5aa3f53f477ac94be9501a3af14",
+    "buildId": "gitlab-247"
+  },
+  "live": {
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:aafe1cf6febff1ce0e017a8617d6fee88970fde34243e704a89cf78d534e94c8",
+    "jar": "f4140b9e198cac81a340be503fa70d46f87654acee8664105f872dc0a68df97e",
+    "rev": "4df10ded88d7b5aa3f53f477ac94be9501a3af14",
+    "replicas": {
+      "tianshu-admin-canary": 0,
+      "tianshu-admin-stable": 3,
+      "tianshu-config": 2,
+      "tianshu-config-publisher": 1,
+      "tianshu-observer": 1
+    }
+  },
+  "activation": {
+    "activationVersion": "3",
+    "createdAt": "2026-11-30T07:39:09.344997Z",
+    "operationId": "d5947b17-9f60-54fd-a426-31b8c75753ba",
+    "policyVersion": "35",
+    "producers": [
+      {
+        "artifactDigest": "f4140b9e198cac81a340be503fa70d46f87654acee8664105f872dc0a68df97e",
+        "digests": {
+          "manifestDigest": "10546809f7ae69eea1b00905ffa0d8d126804cededfac1515f116b1e73d3fd35",
+          "metadataDigest": "4cd9cb84360d8b6d28cb2f550107039c61d033fa06dc7e3f78e201c23cdf4dc3",
+          "policyDigest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193"
+        },
+        "producerId": "tianshu-java",
+        "producerVersion": "3",
+        "qualificationId": "120790686429302784",
+        "sourceVersion": "10546809f7ae69eea1b00905ffa0d8d126804cededfac1515f116b1e73d3fd35"
+      }
+    ],
+    "scope": {
+      "applicationCode": "tianshu",
+      "businessCode": "xingyuan",
+      "catalogScopeId": "81000001",
+      "environment": "test",
+      "namespaceCode": "default",
+      "tenantId": "119667689788309504"
+    }
+  },
+  "immutableReadbackMatches": true
+}

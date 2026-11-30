@@ -35,5 +35,10 @@
     "tenantLineShardingPostgres": "passed"
   },
   "harborImageJarReadback": "exact bytes match CI Jar",
-  "qualificationStatus": "pending actual candidate deployment and bounded release"
+  "qualificationStatus": "activated; exact native descriptor and database readbacks agree",
+  "qualificationId": "120790686429302784",
+  "activationVersion": "3",
+  "producerVersion": "3",
+  "policyVersion": "35",
+  "activationOperationId": "d5947b17-9f60-54fd-a426-31b8c75753ba"
 }
