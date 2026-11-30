@@ -4,21 +4,11 @@
       "name": "portal-web",
       "repo": "portal",
       "wave": "A",
-      "commit": "b74f72edd4843675748414e9aa7b69b683d4bea7",
-      "pipelineId": 228,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:1489e6267774c5cf6ce9d938facfb7c5ee09a30a7d66e609c449a265b060f617",
+      "commit": "a2f17f431c8f937115630438306dd0c3fc79bef0",
+      "pipelineId": 238,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:8c7152ab125bd96c6e6fa13cab8c024991ad537145c0be36375b5ac298657112",
       "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "High",
-        "total": 16,
-        "fixable": 16,
-        "critical": 0,
-        "high": 6,
-        "medium": 7,
-        "low": 3,
-        "negligible": 0,
-        "unknown": 0
+        "status": "NotObserved"
       }
     },
     {
@@ -46,21 +36,11 @@
       "name": "tianquan-jianshen-web",
       "repo": "tianquan-jianshen-web",
       "wave": "A",
-      "commit": "69805a607584d5074b88abea91026da567f05aaa",
-      "pipelineId": 233,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:dc61b2524e08da592aec874cded6bebf54856b92343acbccad0428fbfb2ef07a",
+      "commit": "3b915d2d73d08c8fa8958a19054922b02a511f79",
+      "pipelineId": 240,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:c89975234519ff4fe01d6c1a0893aaad738c63aa8ade3bab5b1e368c2c9073fb",
       "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "High",
-        "total": 16,
-        "fixable": 16,
-        "critical": 0,
-        "high": 6,
-        "medium": 7,
-        "low": 3,
-        "negligible": 0,
-        "unknown": 0
+        "status": "NotObserved"
       }
     },
     {
@@ -79,21 +59,11 @@
       "name": "tianquan-shoubing-web",
       "repo": "tianquan-shoubing-web",
       "wave": "A",
-      "commit": "86e270780464891f964c5bf355e03361936d979c",
-      "pipelineId": 229,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:2d58914e80188b6e4c476b8ddd55f45c3228ec8837ff3c985f789ec6e3bfbab4",
+      "commit": "a976f6172d1c4a2d9b7516d28e98ebd03dfc41a9",
+      "pipelineId": 239,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:ee5f3ee34c5d6013649050f416e468def518f0ce694c57027916c7a36ed9f88a",
       "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "High",
-        "total": 16,
-        "fixable": 16,
-        "critical": 0,
-        "high": 6,
-        "medium": 7,
-        "low": 3,
-        "negligible": 0,
-        "unknown": 0
+        "status": "NotObserved"
       }
     },
     {
@@ -121,21 +91,11 @@
       "name": "tianshu-web",
       "repo": "tianshu-web",
       "wave": "A",
-      "commit": "4631e6e2033780b05e83d8690aab76377494edb4",
-      "pipelineId": 230,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:45e8d11951b01fd4004d3fa6e2766d89820e80310efac3fff561915fec4187e5",
+      "commit": "c4d28df084b9d4c3a7768faad16179ba29235303",
+      "pipelineId": 241,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:fe0a763aa46cdb373eedc0164c7e00dc801e27d892a7aed5f644ba5773726c23",
       "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "High",
-        "total": 16,
-        "fixable": 16,
-        "critical": 0,
-        "high": 6,
-        "medium": 7,
-        "low": 3,
-        "negligible": 0,
-        "unknown": 0
+        "status": "NotObserved"
       }
     },
     {
@@ -204,21 +164,11 @@
       "name": "yuheng-web",
       "repo": "yuheng-web",
       "wave": "B",
-      "commit": "f453323f581d1167d375b18d702d9eab047d4c69",
-      "pipelineId": 231,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:d68fedf187eca21ced57c005f4f6fae61a4a0f40084006b813bce78fc597a5f0",
+      "commit": "3dba2ee15db806e0c6a305bdc80cf57d6cdfa0fc",
+      "pipelineId": 242,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:ecd77839869b8a5c531e6e96978dd6275a7707a439d0d8db87b1576a1876bbfc",
       "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "High",
-        "total": 16,
-        "fixable": 16,
-        "critical": 0,
-        "high": 6,
-        "medium": 7,
-        "low": 3,
-        "negligible": 0,
-        "unknown": 0
+        "status": "NotObserved"
       }
     },
     {
@@ -267,21 +217,11 @@
       "name": "tianji-web",
       "repo": "tianji-web",
       "wave": "C",
-      "commit": "c202e53d632755df2ed1f5a292e00b427c38e2f9",
-      "pipelineId": 234,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:421da708f8572d849b213c37fc2026863fb81fe209bfa327c19cee85c4f6b9f4",
+      "commit": "a5f686ba20d95c40ecbb3006ab04b9cc815b1b33",
+      "pipelineId": 244,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:e2df5b86d292f5ae068a3cb0f519d833d0c3b24f6e914435737ad2bd1ea3559b",
       "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "High",
-        "total": 16,
-        "fixable": 16,
-        "critical": 0,
-        "high": 6,
-        "medium": 7,
-        "low": 3,
-        "negligible": 0,
-        "unknown": 0
+        "status": "NotObserved"
       }
     },
     {
@@ -309,21 +249,11 @@
       "name": "yaoguang-web",
       "repo": "yaoguang-web",
       "wave": "C",
-      "commit": "02f33b401ef432a12bfdfc020b57d6fba8898800",
-      "pipelineId": 232,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:ed10d3a736857f9f4441a74b1e4dfcafdbc361f80e7292c91b3a31b79ead1cae",
+      "commit": "b605083ef47f33b2f4041f7cbb81179f1bd2ceed",
+      "pipelineId": 243,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:cd08330cf25e59c07acb647e7b6c437b48bc9b1358a8f9428cb571dd36c2a465",
       "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "High",
-        "total": 16,
-        "fixable": 16,
-        "critical": 0,
-        "high": 6,
-        "medium": 7,
-        "low": 3,
-        "negligible": 0,
-        "unknown": 0
+        "status": "NotObserved"
       }
     }
   ]
