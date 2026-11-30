@@ -70,7 +70,7 @@ HTTPS URI、SNI 与 CA 校验；本次已核对 Gateway Service UID `35af9b6e-92
 先落剑身的有限 grant，再配置手秉两层 allowlist，最后发布测试环境运行配置与镜像。Argo CD 应用 `stellar-test-wave-a` 追踪内网 GitLab 的 `dev`。确认预期提交已同步、PreSync Job 完成、剑身与天枢相关副本 Ready。
 
 - 未认证访问剑身的新描述符路由应返回 401 JSON。若仍返回 200 HTML，检查新路由是否生效。
-- 以现有登录会话请求版本 2 的 `common` 包，中英文各次均应返回 HTTP 200 和相应 locale 的非空 messages。刷新后在 `tianshu_test` 查询 `public.ddc_catalog_activation_projection_t0`，同一 tenant/scope/version 应只有一条记录。未登录的 admin bundle 仍应返回 401。
+- 以现有登录会话和当前权限快照绑定的目录版本请求 `common` 包，中英文各次均应返回 HTTP 200 和相应 locale 的非空 messages。刷新后在 `tianshu_test` 查询 `public.ddc_catalog_activation_projection_t0`，同一 tenant/scope/version 应只有一条记录。未登录的 admin bundle 仍应返回 401。此次后续 SQL 修复经[单独批准的制品发布](pve-test-tianshu-tenant-cte-fix-release.md)激活了版本 `3`，当前页面由权限快照自动选择版本 `3`；原问题 URL 中的版本 `2` 是历史版本参数。
 
 撤销时先用相同 grant ID 将该条剑身授权停用，再用最新 CAS 版本从手秉既有 Resource grant 和客户端各移除新增的 OAuth scope，并回读剩余集合。
 

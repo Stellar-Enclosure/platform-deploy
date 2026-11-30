@@ -1,0 +1,118 @@
+{
+  "webSdk": {
+    "commit": "26f332de06b175a662d3aa0a3c68bfaee815af5d",
+    "branch": "dev",
+    "pipelineId": 248,
+    "pipelineIid": 13,
+    "status": "success",
+    "jobs": [
+      {
+        "name": "stellar-ci-files",
+        "id": 567,
+        "status": "success",
+        "failure": null
+      },
+      {
+        "name": "publish-npm",
+        "id": 568,
+        "status": "success",
+        "failure": null
+      }
+    ],
+    "npm": {
+      "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+      "version": "0.1.7",
+      "gitHead": "26f332de06b175a662d3aa0a3c68bfaee815af5d",
+      "integrity": "sha512-UjbLCIQlxN6zi0R3whLVvTvhmzkM9targi9FG4P4rONFRWYkxkqmhw8t7QYPwkUFE4Y+89gbEHchR5uzBgyYkg==",
+      "sha1": "37efdefc1960bef25c401af2ce33a1dea64a0c59",
+      "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.7.tgz",
+      "registryReadback": [
+        "npm-hosted",
+        "npm-public"
+      ]
+    },
+    "localTests": {
+      "runtime": "Node 24.14.1",
+      "webShared": 140,
+      "jianshenReactSdk": 62,
+      "permissionTooling": 153
+    }
+  },
+  "tianshuWeb": {
+    "commit": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+    "branch": "dev",
+    "pipelineId": 249,
+    "pipelineIid": 10,
+    "status": "success",
+    "jobs": [
+      {
+        "name": "stellar-ci-files",
+        "id": 569,
+        "status": "success",
+        "failure": null
+      },
+      {
+        "name": "verify-build",
+        "id": 570,
+        "status": "success",
+        "failure": null
+      },
+      {
+        "name": "build-image",
+        "id": 571,
+        "status": "success",
+        "failure": null
+      }
+    ],
+    "image": {
+      "tag": "78eedce1-10",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8fd891688e4bd2c2f60534dc0f03b47aa24bb27ab6d15166bd189aa41e2d50da",
+      "digest": "sha256:8fd891688e4bd2c2f60534dc0f03b47aa24bb27ab6d15166bd189aa41e2d50da",
+      "platform": "linux/amd64",
+      "tagAndDigestAgree": true
+    },
+    "permissionBuild": {
+      "mode": "PINNED_COMMIT",
+      "artifact": {
+        "buildId": "gitlab-249-570",
+        "commit": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+        "repository": "tianshu-web",
+        "version": "0.0.1"
+      },
+      "manifestDigest": "33e582e0e5b15b4ff3c4f2c9a175d27f82d79fa941c31c559a227705de853d87",
+      "policyDigest": "a14a30735e04bcec3d1aef22182a76cc8fecb9d4b5729cb3723d52a913441a28",
+      "metadataDigest": "00753e1653b0a820c0d24c5b5ccee717cbd02453b11ebf1e3b583b60928d6812",
+      "buildEvidenceDigest": "fb9a31e193c37e308b56f64567caf8a41602ffaa12623fbeb92f259f9be4c77d",
+      "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+    },
+    "localChecks": {
+      "fullUnitTests": {
+        "files": 50,
+        "passed": 274,
+        "outcome": "PASS",
+        "package": "verified matching candidate"
+      },
+      "distComparedAgainstTestedTarball": {
+        "files": 83,
+        "exactBytesMatch": true,
+        "fileHashesDigest": "5647229c71955fca0ec3cf5bb5ef51208768cc6daaa2c54903ab9cedc41a54fd"
+      },
+      "testedApplicationSourceMatchesRelease": true,
+      "officialTarballLockedInstall": {
+        "runtime": "Node 24.14.1",
+        "mode": "npm ci --offline",
+        "packages": 312,
+        "outcome": "PASS"
+      },
+      "typecheck": {
+        "runtime": "Node 24.14.1",
+        "outcome": "PASS"
+      },
+      "i18n": {
+        "catalogs": 18,
+        "sourceFiles": 76,
+        "outcome": "PASS"
+      }
+    }
+  }
+}

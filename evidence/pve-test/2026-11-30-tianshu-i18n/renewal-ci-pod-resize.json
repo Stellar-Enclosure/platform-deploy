@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "globalRunnerUnchanged": true,
+  "pods": [
+    {
+      "at": "2026-11-30T08:11:41.242172+00:00",
+      "namespace": "ci-build",
+      "pod": "runner-ozc64ygl0-project-11-concurrent-0-ep1fmw16",
+      "uid": "86db5ee7-a162-4bcb-9497-a1202a5a332b",
+      "sourceCommit": "26f332de06b175a662d3aa0a3c68bfaee815af5d",
+      "project": "web-sdk",
+      "jobId": 567,
+      "requestBefore": "2Gi",
+      "requestAfter": "1Gi",
+      "limitUnchanged": "6Gi",
+      "precondition": "Pending, unscheduled, exact UID and resourceVersion",
+      "helperUnchanged": true
+    },
+    {
+      "at": "2026-11-30T08:12:59.499672+00:00",
+      "namespace": "ci-build",
+      "pod": "runner-ozc64ygl0-project-11-concurrent-0-d05hguen",
+      "uid": "33604c19-53ba-4ea2-9a41-c401c2826245",
+      "sourceCommit": "26f332de06b175a662d3aa0a3c68bfaee815af5d",
+      "project": "web-sdk",
+      "jobId": 568,
+      "requestBefore": "2Gi",
+      "requestAfter": "1Gi",
+      "limitUnchanged": "6Gi",
+      "precondition": "Pending, unscheduled, exact UID and resourceVersion",
+      "helperUnchanged": true
+    },
+    {
+      "at": "2026-11-30T08:20:25.798182+00:00",
+      "namespace": "ci-build",
+      "pod": "runner-ozc64ygl0-project-19-concurrent-0-er06c85t",
+      "uid": "07394bfd-17c4-49eb-8418-1a6b5d95a261",
+      "sourceCommit": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+      "project": "tianshu-web",
+      "jobId": 569,
+      "requestBefore": "2Gi",
+      "requestAfter": "1Gi",
+      "limitUnchanged": "6Gi",
+      "precondition": "Pending, unscheduled, exact UID and resourceVersion",
+      "helperUnchanged": true
+    },
+    {
+      "at": "2026-11-30T08:21:35.878497+00:00",
+      "namespace": "ci-build",
+      "pod": "runner-ozc64ygl0-project-19-concurrent-0-re2jr6j1",
+      "uid": "79269562-1436-406d-8606-cf32c26e2adf",
+      "sourceCommit": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+      "project": "tianshu-web",
+      "jobId": 570,
+      "requestBefore": "2Gi",
+      "requestAfter": "1Gi",
+      "limitUnchanged": "6Gi",
+      "precondition": "Pending, unscheduled, exact UID and resourceVersion",
+      "helperUnchanged": true
+    },
+    {
+      "at": "2026-11-30T08:22:53.581291+00:00",
+      "namespace": "ci-build",
+      "pod": "runner-ozc64ygl0-project-19-concurrent-0-s8qpb53x",
+      "uid": "076e4827-04d8-40be-a984-717bcbdaf49c",
+      "sourceCommit": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+      "project": "tianshu-web",
+      "jobId": 571,
+      "requestBefore": "2Gi",
+      "requestAfter": "1Gi",
+      "limitUnchanged": "6Gi",
+      "precondition": "Pending, unscheduled, exact UID and resourceVersion",
+      "helperUnchanged": true
+    }
+  ]
+}

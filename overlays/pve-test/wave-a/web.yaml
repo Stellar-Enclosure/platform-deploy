@@ -290,7 +290,7 @@ spec:
           name: tianshu-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:20df181bf75dbc1ba52f5d0ead53a97e70a0804bdc0484536fb0f7e50caf6c51
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8fd891688e4bd2c2f60534dc0f03b47aa24bb27ab6d15166bd189aa41e2d50da
         ports:
         - name: http
           containerPort: 8080
