@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T11:16:03.905247+00:00",
+  "userAnswer": "执行本次三个目录受限发布并完成全局修复",
+  "operationDocument": "docs/operations/pve-test-page-loading-restricted-release.md",
+  "scopeIds": [
+    "81000001",
+    "81000002",
+    "81000005"
+  ],
+  "candidateSources": {
+    "tianshu-java": "29208178c31ff4778231de9c736bd858dea7b45a",
+    "tianquan-shoubing-web": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+    "yaoguang-web": "4f03b4955e0459e7c30e4fe02a06583583cb8caf"
+  },
+  "permissionExpansionAllowed": false,
+  "publisherChanges": "Existing dedicated identities/resources/grants only; exact-source constraints, necessary listed credential rotations, original state restoration and temporary plaintext cleanup"
+}

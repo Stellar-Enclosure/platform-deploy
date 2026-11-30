@@ -328,7 +328,7 @@ spec:
           name: tianji-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:e2df5b86d292f5ae068a3cb0f519d833d0c3b24f6e914435737ad2bd1ea3559b
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16
         ports:
         - name: http
           containerPort: 8080

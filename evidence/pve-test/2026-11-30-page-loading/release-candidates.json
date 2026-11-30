@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-30T11:00:32Z",
+  "webSdk": {
+    "pipelineId": 250,
+    "pipelineIid": 14,
+    "status": "success",
+    "commit": "7edc0d922832fc76ebd2e00b27674a4f579bbdd3",
+    "jobs": [
+      {
+        "name": "stellar-ci-files",
+        "id": 572,
+        "status": "success",
+        "failure": null
+      },
+      {
+        "name": "publish-npm",
+        "id": 573,
+        "status": "success",
+        "failure": null
+      }
+    ],
+    "ref": "dev",
+    "packages": [
+      {
+        "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+        "version": "0.1.8",
+        "gitHead": "7edc0d922832fc76ebd2e00b27674a4f579bbdd3",
+        "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.8.tgz",
+        "integrity": "sha512-FeJ4q+4aJqdiEkmLJrq561MJcVxuEuSeUWkQOnEzQWrYEYgLKPbCVBmlSYmHg/J2xr7FNnFVC2hDiMKnt4NQeA==",
+        "sha1": "e6b07e00a3b971e964fdf5c561345ec8e7b921a5",
+        "nexusHostedAndGroupMetadataMatch": true,
+        "downloadedTarballMatchesAdvertisedIntegrityAndSha1": true,
+        "independentExactCommitCleanBuildAndPack": {
+          "runtime": "Node 24.14.1",
+          "allUncompressedTarMembersIdentical": true,
+          "uncompressedFileCount": 90,
+          "distFileCount": 85,
+          "distPathAndSha256SetDigest": "9ccadf01dc283f6b41ff6f79977044500fe38353c3f618e9bb387a83141fad0d"
+        }
+      },
+      {
+        "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+        "version": "0.1.2",
+        "gitHead": "7edc0d922832fc76ebd2e00b27674a4f579bbdd3",
+        "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk/-/stellar-enclosure-tianquan-jianshen-react-sdk-0.1.2.tgz",
+        "integrity": "sha512-CtmRd5ExBVqvR+5YCAsjPJGUKTWKZlwTtC6CNAHwct6hrr3DOSkri8ezBh83sHN/BbdnqLNyC8y9bLyVP2N7Og==",
+        "sha1": "912bc629369a540e4c6d6e8589355d043983de61",
+        "dependencies": {
+          "@stellar-enclosure/stellar-enclosure-web-shared": "0.1.8"
+        },
+        "nexusHostedAndGroupMetadataMatch": true,
+        "downloadedTarballMatchesAdvertisedIntegrityAndSha1": true,
+        "independentExactCommitCleanBuildAndPack": {
+          "runtime": "Node 24.14.1",
+          "allUncompressedTarMembersIdentical": true,
+          "uncompressedFileCount": 55,
+          "distFileCount": 51,
+          "distPathAndSha256SetDigest": "bcc011e93daf931dd65503d1e2b62cabc9979ab6a2745be6dfadb3630c81f8c5"
+        }
+      }
+    ],
+    "localValidation": {
+      "runtime": "Node 24.14.1",
+      "sharedVitestPassed": 162,
+      "reactVitestPassed": 66,
+      "permissionToolTestsPassed": 153,
+      "typecheckAndBuild": "PASS"
+    }
+  },
+  "tianshuService": {
+    "pipelineId": 251,
+    "pipelineIid": 17,
+    "status": "success",
+    "commit": "29208178c31ff4778231de9c736bd858dea7b45a",
+    "jobs": [
+      {
+        "name": "stellar-ci-files",
+        "id": 574,
+        "status": "success",
+        "failure": null
+      },
+      {
+        "name": "verify-build",
+        "id": 575,
+        "status": "success",
+        "failure": null
+      },
+      {
+        "name": "build-image",
+        "id": 576,
+        "status": "failed",
+        "failure": "runner_system_failure"
+      },
+      {
+        "name": "build-image",
+        "id": 577,
+        "status": "success",
+        "failure": null
+      }
+    ],
+    "ref": "dev",
+    "retry": {
+      "originalJobId": 576,
+      "replacementJobId": 577,
+      "diagnosis": "pending runner pod unschedulable for memory",
+      "sourceCommitUnchanged": true,
+      "verifiedJarReused": true
+    },
+    "image": {
+      "platform": "linux/amd64",
+      "tag": "29208178-17",
+      "tagRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin:29208178-17",
+      "tagAndDigestAgree": true,
+      "imageDockerManifestDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+      "jarFromImageSha256": "57be5faee89528599efa958524c14acf73421dd42ddf064737d2115efb912a4c",
+      "javaJarLayer": "sha256:785df11e4abdf7f31a8ddcc3d8afc3e34f1762db0cad8911b910e6affd22724e",
+      "identity": "/app/app.jar",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+      "imageJobId": 577
+    },
+    "verifyJobArtifact": {
+      "jobId": 575,
+      "entry": ".stellar-build/app.jar",
+      "jarSha256": "57be5faee89528599efa958524c14acf73421dd42ddf064737d2115efb912a4c",
+      "jarSizeBytes": 174764610,
+      "provenance": {
+        "buildId": "gitlab-251",
+        "commit": "29208178c31ff4778231de9c736bd858dea7b45a",
+        "repository": "tianshu-service",
+        "version": "0.0.1"
+      }
+    },
+    "permissionManifest": {
+      "producer": "tianshu-java",
+      "snapshotMode": "FULL",
+      "jarEntry": "META-INF/permissions/manifest-v1.json",
+      "jarEntrySha256": "2c0a3220ff4e00aad60254be4f47473349817c36bfbc05bce7d2477626e820bc",
+      "embeddedEvidence": {
+        "manifestDigest": "2c0a3220ff4e00aad60254be4f47473349817c36bfbc05bce7d2477626e820bc",
+        "metadataDigest": "4cd9cb84360d8b6d28cb2f550107039c61d033fa06dc7e3f78e201c23cdf4dc3",
+        "policyDigest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193"
+      },
+      "officialValidation": {
+        "status": "VALID",
+        "mode": "PINNED_COMMIT",
+        "policyDigest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193",
+        "metadataDigest": "4cd9cb84360d8b6d28cb2f550107039c61d033fa06dc7e3f78e201c23cdf4dc3",
+        "manifestDigest": "2c0a3220ff4e00aad60254be4f47473349817c36bfbc05bce7d2477626e820bc"
+      },
+      "officialOfflineDiff": {
+        "messages": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "metadataChanged": false,
+        "mode": "PINNED_COMMIT",
+        "permissions": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "policyChanged": false,
+        "resources": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "status": "COMPARED_OFFLINE"
+      },
+      "onlyArtifactProvenanceDiffers": true,
+      "itemCounts": {
+        "resources": 803,
+        "permissionDefinitions": 22,
+        "messages": 1456
+      },
+      "activeBaseline": {
+        "catalogScopeId": "81000001",
+        "activationVersion": 3,
+        "producerVersion": 3,
+        "commit": "d62b180045b60e3fe691a1b57d584cb18149fb5c",
+        "buildId": "gitlab-247",
+        "jarSha256": "f4140b9e198cac81a340be503fa70d46f87654acee8664105f872dc0a68df97e",
+        "manifestDigest": "10546809f7ae69eea1b00905ffa0d8d126804cededfac1515f116b1e73d3fd35",
+        "policyDigest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193",
+        "metadataDigest": "4cd9cb84360d8b6d28cb2f550107039c61d033fa06dc7e3f78e201c23cdf4dc3"
+      }
+    },
+    "nativePipelineMavenTestsSkipped": true,
+    "localValidation": {
+      "jdkMajor": 25,
+      "javaTests": {
+        "run": 83,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "classes": [
+          "DdcI18nPageRepositoryContractTest",
+          "DdcAdminContextSmokeTest",
+          "DdcManagementFacadeTest",
+          "DdcNamespaceExportServiceTest",
+          "DdcI18nScopeValidatorTest",
+          "DdcAdminUiI18nServiceTest",
+          "DdcI18nPageServiceTest",
+          "DdcScopeGateTest",
+          "DdcManagedUserRuntimeTest"
+        ]
+      },
+      "testedRuntimeDiffMatchesRelease": true,
+      "mapperSmokeCheck": {
+        "status": "PASS",
+        "engine": "PostgreSQL 18",
+        "route": "MyBatis XML + TenantLine + ShardingSphere-JDBC 5.5.3",
+        "fixture": "Local synthetic data, separate from Maven tests."
+      },
+      "build": {
+        "phase": "clean verify",
+        "profile": "permission-producer",
+        "offline": true,
+        "reactor": [
+          "tianshu parent",
+          "tianshu-starter",
+          "tianshu-admin"
+        ],
+        "testSelection": "Focused administration regressions"
+      }
+    }
+  },
+  "runtimeVerification": "Candidate artifact checks only. Deployment and browser acceptance are tracked separately.",
+  "catalogOperation": "Read-only active baseline comparison. No producer registration, qualification or activation occurred in these checks."
+}

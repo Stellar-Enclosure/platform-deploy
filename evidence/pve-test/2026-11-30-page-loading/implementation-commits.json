@@ -1,0 +1,82 @@
+{
+  "portal": {
+    "baseline": "0b6f92748795a137b36701b45646bf40ab3920b3",
+    "commit": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+    "paths": [
+      "src/app/PortalLayout.tsx",
+      "src/app/PortalLayout.test.tsx",
+      "src/app/router.tsx",
+      "src/auth/portalApplications.ts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "tianshu-web": {
+    "baseline": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+    "commit": "7b672657f9cbf60758b903478595a41d37e4a4c1",
+    "paths": [
+      "src/App.tsx",
+      "src/i18n/AdminI18nProvider.tsx",
+      "src/i18n/AdminI18nProvider.test.tsx",
+      "src/pages/ConfigsPage.test.tsx",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "tianquan-jianshen-web": {
+    "baseline": "3b915d2d73d08c8fa8958a19054922b02a511f79",
+    "commit": "757b86a666d16b3649cec68ae6c787e6292d787f",
+    "paths": [
+      "src/app/App.workbench.test.tsx",
+      "src/app/queryClient.ts",
+      "src/app/router.tsx",
+      "src/features/auth/AuthenticationShell.test.tsx",
+      "src/features/auth/CurrentAuthorizationProvider.tsx",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "tianquan-shoubing-web": {
+    "baseline": "a976f6172d1c4a2d9b7516d28e98ebd03dfc41a9",
+    "commit": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+    "paths": [
+      "src/app/AdminLayout.tsx",
+      "src/app/App.test.tsx",
+      "src/app/App.tsx",
+      "src/app/router.tsx",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "yuheng-web": {
+    "baseline": "3dba2ee15db806e0c6a305bdc80cf57d6cdfa0fc",
+    "commit": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+    "paths": [
+      "src/app/App.tsx",
+      "src/auth/RouteGuards.tsx",
+      "src/layouts/AdminLayout.tsx",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "yaoguang-web": {
+    "baseline": "b605083ef47f33b2f4041f7cbb81179f1bd2ceed",
+    "commit": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+    "paths": [
+      "src/app/App.tsx",
+      "src/auth/RouteGuards.tsx",
+      "src/layouts/AdminLayout.tsx",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "tianji-web": {
+    "baseline": "a5f686ba20d95c40ecbb3006ab04b9cc815b1b33",
+    "commit": "e7947ae37e1ba388ababdc88a24506a036f3d6e4",
+    "paths": [
+      "src/App.tsx",
+      "package.json",
+      "package-lock.json"
+    ]
+  }
+}

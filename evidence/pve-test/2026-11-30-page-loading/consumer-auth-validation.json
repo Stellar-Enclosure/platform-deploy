@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T10:59:38.464913+00:00",
+  "scope": "Offline consumer authentication, session lifecycle, authorization isolation, and Resource query recovery",
+  "result": "PASSED",
+  "runtime": {
+    "node": "v24.14.1",
+    "environment": "local Vitest and repository test fixtures",
+    "maxWorkersPerRun": 1
+  },
+  "sdkRelease": {
+    "registry": "internal Nexus",
+    "nativeCiPipelineId": 250,
+    "packages": [
+      {
+        "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+        "version": "0.1.8",
+        "lockIntegrity": "sha512-FeJ4q+4aJqdiEkmLJrq561MJcVxuEuSeUWkQOnEzQWrYEYgLKPbCVBmlSYmHg/J2xr7FNnFVC2hDiMKnt4NQeA==",
+        "entrySha256": "7260888fc6ba6ffa6f642cd72edf67689b1fa005d1ab89297f4e3e0c6911e58a"
+      },
+      {
+        "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+        "version": "0.1.2",
+        "lockIntegrity": "sha512-CtmRd5ExBVqvR+5YCAsjPJGUKTWKZlwTtC6CNAHwct6hrr3DOSkri8ezBh83sHN/BbdnqLNyC8y9bLyVP2N7Og==",
+        "entrySha256": "6f1c7787b71f70de792d9d06a8525650f7f17534e740e00dba1602c791ca3d4c"
+      }
+    ]
+  },
+  "method": {
+    "runner": "node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=json --outputFile <report> <testFiles>",
+    "execution": "One repository at a time using the installed packages. Installed versions were matched to package-lock.json. Lock integrities and installed entry point hashes matched across all consumers of each package.",
+    "jianshen": "Used previously prepared backend permission references and ran targeted Vitest suites directly.",
+    "worktreeFingerprint": "SHA-256 of git diff --binary HEAD -- package.json package-lock.json src, captured and checked on both sides of each run."
+  },
+  "totals": {
+    "files": 20,
+    "tests": 211,
+    "passed": 211,
+    "failed": 0,
+    "skipped": 0
+  },
+  "repositories": [
+    {
+      "repository": "portal",
+      "node": "v24.14.1",
+      "worktreeBaseCommit": "0b6f92748795a137b36701b45646bf40ab3920b3",
+      "packageAndTrackedSrcDiffSha256": "9f1af59e7f4365ae65bf4ac485c7edb221b98bf95f5fc2d5d46f9e1ff3de8eca",
+      "packageLockSha256": "911b7617680abcb1c0bc47c4bc12ec8917db58b10c47f1f9105be1109ac81e17",
+      "installedPackages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.8",
+          "lockIntegrity": "sha512-FeJ4q+4aJqdiEkmLJrq561MJcVxuEuSeUWkQOnEzQWrYEYgLKPbCVBmlSYmHg/J2xr7FNnFVC2hDiMKnt4NQeA==",
+          "entrySha256": "7260888fc6ba6ffa6f642cd72edf67689b1fa005d1ab89297f4e3e0c6911e58a"
+        }
+      ],
+      "testFiles": [
+        "src/app/PortalLayout.test.tsx",
+        "src/auth/portalApplications.test.ts",
+        "src/bridge/context.test.ts",
+        "src/bridge/tianshuLocale.test.ts",
+        "src/lifecycle/WorkbenchBridge.test.tsx",
+        "src/lifecycle/WujieChild.test.tsx"
+      ],
+      "startedAt": "2026-11-30T10:58:59.792949+00:00",
+      "finishedAt": "2026-11-30T10:59:12.164578+00:00",
+      "exitCode": 0,
+      "files": 6,
+      "tests": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "repository": "tianquan-shoubing-web",
+      "node": "v24.14.1",
+      "worktreeBaseCommit": "a976f6172d1c4a2d9b7516d28e98ebd03dfc41a9",
+      "packageAndTrackedSrcDiffSha256": "6ffd5bbf1888247e98532f38121cf42f3fed1fdcd2219fccf9c6769558e3c186",
+      "packageLockSha256": "4a86ee61b72f9dcbfb8dc7a12892abedbd18c4552d875e718821c36179b3fd52",
+      "installedPackages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.8",
+          "lockIntegrity": "sha512-FeJ4q+4aJqdiEkmLJrq561MJcVxuEuSeUWkQOnEzQWrYEYgLKPbCVBmlSYmHg/J2xr7FNnFVC2hDiMKnt4NQeA==",
+          "entrySha256": "7260888fc6ba6ffa6f642cd72edf67689b1fa005d1ab89297f4e3e0c6911e58a"
+        }
+      ],
+      "testFiles": [
+        "src/auth/AuthContext.test.tsx",
+        "src/app/App.test.tsx"
+      ],
+      "startedAt": "2026-11-30T10:58:13.932610+00:00",
+      "finishedAt": "2026-11-30T10:58:25.458842+00:00",
+      "exitCode": 0,
+      "files": 2,
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "repository": "yuheng-web",
+      "node": "v24.14.1",
+      "worktreeBaseCommit": "3dba2ee15db806e0c6a305bdc80cf57d6cdfa0fc",
+      "packageAndTrackedSrcDiffSha256": "d7113c6c6a95a1e57185d313316f1328d4f24a114c9386bef80268a3429348b6",
+      "packageLockSha256": "8554318bb788c5baf02445e3104561e246931b4c272c7203decfedcc7b3e13cf",
+      "installedPackages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.8",
+          "lockIntegrity": "sha512-FeJ4q+4aJqdiEkmLJrq561MJcVxuEuSeUWkQOnEzQWrYEYgLKPbCVBmlSYmHg/J2xr7FNnFVC2hDiMKnt4NQeA==",
+          "entrySha256": "7260888fc6ba6ffa6f642cd72edf67689b1fa005d1ab89297f4e3e0c6911e58a"
+        }
+      ],
+      "testFiles": [
+        "src/auth/WorkspaceAuth.test.tsx",
+        "src/auth/workspaceResource.test.ts",
+        "src/api/client.test.ts"
+      ],
+      "startedAt": "2026-11-30T10:58:25.521759+00:00",
+      "finishedAt": "2026-11-30T10:58:31.741142+00:00",
+      "exitCode": 0,
+      "files": 3,
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "repository": "yaoguang-web",
+      "node": "v24.14.1",
+      "worktreeBaseCommit": "b605083ef47f33b2f4041f7cbb81179f1bd2ceed",
+      "packageAndTrackedSrcDiffSha256": "e0da4d747cb28e58aec7132ac0ef9f3c6fbd092786df2e4a13e7095efcbe8389",
+      "packageLockSha256": "65b2b91fcf217bf4fb47cb645221f6d2fc6197684c910c4a306981758ba98498",
+      "installedPackages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.8",
+          "lockIntegrity": "sha512-FeJ4q+4aJqdiEkmLJrq561MJcVxuEuSeUWkQOnEzQWrYEYgLKPbCVBmlSYmHg/J2xr7FNnFVC2hDiMKnt4NQeA==",
+          "entrySha256": "7260888fc6ba6ffa6f642cd72edf67689b1fa005d1ab89297f4e3e0c6911e58a"
+        }
+      ],
+      "testFiles": [
+        "src/auth/WorkspaceAuth.test.tsx",
+        "src/auth/workspaceResource.test.ts",
+        "src/api/client.test.ts"
+      ],
+      "startedAt": "2026-11-30T10:58:31.805071+00:00",
+      "finishedAt": "2026-11-30T10:58:38.164615+00:00",
+      "exitCode": 0,
+      "files": 3,
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "repository": "tianji-web",
+      "node": "v24.14.1",
+      "worktreeBaseCommit": "a5f686ba20d95c40ecbb3006ab04b9cc815b1b33",
+      "packageAndTrackedSrcDiffSha256": "362dd715949494e05405b2e2afe2e5a8634028130ba05a932f83722b5ce86280",
+      "packageLockSha256": "01df215534b41f44d022a3f2ea61f0448c23d4e4009a14ed93af3f6a40a59347",
+      "installedPackages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.8",
+          "lockIntegrity": "sha512-FeJ4q+4aJqdiEkmLJrq561MJcVxuEuSeUWkQOnEzQWrYEYgLKPbCVBmlSYmHg/J2xr7FNnFVC2hDiMKnt4NQeA==",
+          "entrySha256": "7260888fc6ba6ffa6f642cd72edf67689b1fa005d1ab89297f4e3e0c6911e58a"
+        },
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+          "version": "0.1.2",
+          "lockIntegrity": "sha512-CtmRd5ExBVqvR+5YCAsjPJGUKTWKZlwTtC6CNAHwct6hrr3DOSkri8ezBh83sHN/BbdnqLNyC8y9bLyVP2N7Og==",
+          "entrySha256": "6f1c7787b71f70de792d9d06a8525650f7f17534e740e00dba1602c791ca3d4c"
+        }
+      ],
+      "testFiles": [
+        "src/auth/AuthContext.test.tsx",
+        "src/App.test.tsx",
+        "src/api/client.test.ts"
+      ],
+      "startedAt": "2026-11-30T10:58:38.230885+00:00",
+      "finishedAt": "2026-11-30T10:58:48.183275+00:00",
+      "exitCode": 0,
+      "files": 3,
+      "tests": 85,
+      "passed": 85,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "repository": "tianquan-jianshen-web",
+      "node": "v24.14.1",
+      "worktreeBaseCommit": "3b915d2d73d08c8fa8958a19054922b02a511f79",
+      "packageAndTrackedSrcDiffSha256": "bcdbce318e2edfdbe61dc7ad55d1754e16287db94075383887a667230ebe3297",
+      "packageLockSha256": "788ac553ce1096faa62e6fdca6b51ca1c01e0538e664c9bd6a0daa5eacbc0d9c",
+      "installedPackages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.8",
+          "lockIntegrity": "sha512-FeJ4q+4aJqdiEkmLJrq561MJcVxuEuSeUWkQOnEzQWrYEYgLKPbCVBmlSYmHg/J2xr7FNnFVC2hDiMKnt4NQeA==",
+          "entrySha256": "7260888fc6ba6ffa6f642cd72edf67689b1fa005d1ab89297f4e3e0c6911e58a"
+        },
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+          "version": "0.1.2",
+          "lockIntegrity": "sha512-CtmRd5ExBVqvR+5YCAsjPJGUKTWKZlwTtC6CNAHwct6hrr3DOSkri8ezBh83sHN/BbdnqLNyC8y9bLyVP2N7Og==",
+          "entrySha256": "6f1c7787b71f70de792d9d06a8525650f7f17534e740e00dba1602c791ca3d4c"
+        }
+      ],
+      "testFiles": [
+        "src/features/auth/AuthenticationShell.test.tsx",
+        "src/app/App.workbench.test.tsx",
+        "src/api/adminApiClient.test.ts"
+      ],
+      "startedAt": "2026-11-30T10:58:48.253660+00:00",
+      "finishedAt": "2026-11-30T10:58:56.429575+00:00",
+      "exitCode": 0,
+      "files": 3,
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
+}

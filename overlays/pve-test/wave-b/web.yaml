@@ -67,7 +67,7 @@ spec:
           name: yuheng-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:ecd77839869b8a5c531e6e96978dd6275a7707a439d0d8db87b1576a1876bbfc
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99
         ports:
         - name: http
           containerPort: 8080

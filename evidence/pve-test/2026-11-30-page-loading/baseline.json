@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "environment": "pve-test",
+  "observedAt": "2026-11-30T10:00:04Z",
+  "deliveryBaseline": {
+    "platformDevHead": "97bcafedfd9ec87f0a8ff6a9577135158b79ed7e",
+    "argoApplications": [
+      {
+        "app": "stellar-test-wave-a",
+        "revision": "97bcafedfd9ec87f0a8ff6a9577135158b79ed7e",
+        "sync": "Synced",
+        "health": "Healthy",
+        "operation": "Succeeded"
+      },
+      {
+        "app": "stellar-test-wave-b",
+        "revision": "97bcafedfd9ec87f0a8ff6a9577135158b79ed7e",
+        "sync": "Synced",
+        "health": "Healthy",
+        "operation": "Succeeded"
+      },
+      {
+        "app": "stellar-test-wave-c",
+        "revision": "97bcafedfd9ec87f0a8ff6a9577135158b79ed7e",
+        "sync": "Synced",
+        "health": "Healthy",
+        "operation": "Succeeded"
+      }
+    ],
+    "frontendImages": [
+      {
+        "repository": "portal",
+        "devHead": "0b6f92748795a137b36701b45646bf40ab3920b3",
+        "imageSourceCommit": "0b6f92748795a137b36701b45646bf40ab3920b3",
+        "pipelineId": 245,
+        "wave": "A",
+        "applicationVersion": "0.0.2",
+        "packageLockEntries": [
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.6",
+            "origin": "nexus.svc.internal.egon.top"
+          }
+        ],
+        "runtime": {
+          "name": "portal-web",
+          "namespace": "stellar-web-test",
+          "generation": 10,
+          "observedGeneration": 10,
+          "desired": 2,
+          "ready": 2,
+          "updated": 2,
+          "available": 2,
+          "image": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7c27df6459f7768c848ea4d0f86fbde5ed2167fa379479aa771f4bee62b8aec7",
+          "runningImageIds": [
+            "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7c27df6459f7768c848ea4d0f86fbde5ed2167fa379479aa771f4bee62b8aec7"
+          ]
+        },
+        "javaArtifactQualificationRequiredForFrontendOnlyChange": false
+      },
+      {
+        "repository": "tianquan-jianshen-web",
+        "devHead": "3b915d2d73d08c8fa8958a19054922b02a511f79",
+        "imageSourceCommit": "3b915d2d73d08c8fa8958a19054922b02a511f79",
+        "pipelineId": 240,
+        "wave": "A",
+        "applicationVersion": "0.0.1",
+        "packageLockEntries": [
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.6",
+            "origin": "nexus.svc.internal.egon.top"
+          },
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+            "version": "0.1.1",
+            "origin": "nexus.svc.internal.egon.top",
+            "declaredDependencies": {
+              "@stellar-enclosure/stellar-enclosure-web-shared": "0.1.1"
+            }
+          }
+        ],
+        "runtime": {
+          "name": "tianquan-jianshen-web",
+          "namespace": "stellar-web-test",
+          "generation": 9,
+          "observedGeneration": 9,
+          "desired": 2,
+          "ready": 2,
+          "updated": 2,
+          "available": 2,
+          "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:c89975234519ff4fe01d6c1a0893aaad738c63aa8ade3bab5b1e368c2c9073fb",
+          "runningImageIds": [
+            "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:c89975234519ff4fe01d6c1a0893aaad738c63aa8ade3bab5b1e368c2c9073fb"
+          ]
+        },
+        "javaArtifactQualificationRequiredForFrontendOnlyChange": false
+      },
+      {
+        "repository": "tianquan-shoubing-web",
+        "devHead": "a976f6172d1c4a2d9b7516d28e98ebd03dfc41a9",
+        "imageSourceCommit": "a976f6172d1c4a2d9b7516d28e98ebd03dfc41a9",
+        "pipelineId": 239,
+        "wave": "A",
+        "applicationVersion": "0.0.1",
+        "packageLockEntries": [
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.6",
+            "origin": "nexus.svc.internal.egon.top"
+          }
+        ],
+        "runtime": {
+          "name": "tianquan-shoubing-web",
+          "namespace": "stellar-web-test",
+          "generation": 13,
+          "observedGeneration": 13,
+          "desired": 2,
+          "ready": 2,
+          "updated": 2,
+          "available": 2,
+          "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:ee5f3ee34c5d6013649050f416e468def518f0ce694c57027916c7a36ed9f88a",
+          "runningImageIds": [
+            "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:ee5f3ee34c5d6013649050f416e468def518f0ce694c57027916c7a36ed9f88a"
+          ]
+        },
+        "javaArtifactQualificationRequiredForFrontendOnlyChange": false
+      },
+      {
+        "repository": "tianshu-web",
+        "devHead": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+        "imageSourceCommit": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
+        "pipelineId": 249,
+        "wave": "A",
+        "applicationVersion": "0.0.1",
+        "packageLockEntries": [
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.7",
+            "origin": "nexus.svc.internal.egon.top"
+          }
+        ],
+        "runtime": {
+          "name": "tianshu-web",
+          "namespace": "stellar-web-test",
+          "generation": 9,
+          "observedGeneration": 9,
+          "desired": 2,
+          "ready": 2,
+          "updated": 2,
+          "available": 2,
+          "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8fd891688e4bd2c2f60534dc0f03b47aa24bb27ab6d15166bd189aa41e2d50da",
+          "runningImageIds": [
+            "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8fd891688e4bd2c2f60534dc0f03b47aa24bb27ab6d15166bd189aa41e2d50da"
+          ]
+        },
+        "javaArtifactQualificationRequiredForFrontendOnlyChange": false
+      },
+      {
+        "repository": "yuheng-web",
+        "devHead": "3dba2ee15db806e0c6a305bdc80cf57d6cdfa0fc",
+        "imageSourceCommit": "3dba2ee15db806e0c6a305bdc80cf57d6cdfa0fc",
+        "pipelineId": 242,
+        "wave": "B",
+        "applicationVersion": "0.0.1",
+        "packageLockEntries": [
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.6",
+            "origin": "nexus.svc.internal.egon.top"
+          }
+        ],
+        "runtime": {
+          "name": "yuheng-web",
+          "namespace": "stellar-web-test",
+          "generation": 6,
+          "observedGeneration": 6,
+          "desired": 2,
+          "ready": 2,
+          "updated": 2,
+          "available": 2,
+          "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:ecd77839869b8a5c531e6e96978dd6275a7707a439d0d8db87b1576a1876bbfc",
+          "runningImageIds": [
+            "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:ecd77839869b8a5c531e6e96978dd6275a7707a439d0d8db87b1576a1876bbfc"
+          ]
+        },
+        "javaArtifactQualificationRequiredForFrontendOnlyChange": false
+      },
+      {
+        "repository": "tianji-web",
+        "devHead": "a5f686ba20d95c40ecbb3006ab04b9cc815b1b33",
+        "imageSourceCommit": "a5f686ba20d95c40ecbb3006ab04b9cc815b1b33",
+        "pipelineId": 244,
+        "wave": "C",
+        "applicationVersion": "0.0.1",
+        "packageLockEntries": [
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+            "version": "0.1.1",
+            "origin": "registry.npmjs.org",
+            "declaredDependencies": {
+              "@stellar-enclosure/stellar-enclosure-web-shared": "0.1.1"
+            }
+          },
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.6",
+            "origin": "nexus.svc.internal.egon.top"
+          }
+        ],
+        "runtime": {
+          "name": "tianji-web",
+          "namespace": "stellar-web-test",
+          "generation": 6,
+          "observedGeneration": 6,
+          "desired": 2,
+          "ready": 2,
+          "updated": 2,
+          "available": 2,
+          "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:e2df5b86d292f5ae068a3cb0f519d833d0c3b24f6e914435737ad2bd1ea3559b",
+          "runningImageIds": [
+            "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:e2df5b86d292f5ae068a3cb0f519d833d0c3b24f6e914435737ad2bd1ea3559b"
+          ]
+        },
+        "javaArtifactQualificationRequiredForFrontendOnlyChange": false
+      },
+      {
+        "repository": "yaoguang-web",
+        "devHead": "b605083ef47f33b2f4041f7cbb81179f1bd2ceed",
+        "imageSourceCommit": "b605083ef47f33b2f4041f7cbb81179f1bd2ceed",
+        "pipelineId": 243,
+        "wave": "C",
+        "applicationVersion": "0.0.1",
+        "packageLockEntries": [
+          {
+            "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.6",
+            "origin": "nexus.svc.internal.egon.top"
+          }
+        ],
+        "runtime": {
+          "name": "yaoguang-web",
+          "namespace": "stellar-web-test",
+          "generation": 5,
+          "observedGeneration": 5,
+          "desired": 2,
+          "ready": 2,
+          "updated": 2,
+          "available": 2,
+          "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:cd08330cf25e59c07acb647e7b6c437b48bc9b1358a8f9428cb571dd36c2a465",
+          "runningImageIds": [
+            "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:cd08330cf25e59c07acb647e7b6c437b48bc9b1358a8f9428cb571dd36c2a465"
+          ]
+        },
+        "javaArtifactQualificationRequiredForFrontendOnlyChange": false
+      }
+    ],
+    "pipelineEvidence": "Frontend pipeline IDs and source-image identity come from overlays/pve-test/images.lock.json. Current pve-gitlab dev tips and running image IDs were checked directly. SDK 248 and frontend 249 were independently evidenced in the previous native CI release.",
+    "qualifications": {
+      "condition": "For a frontend-only behavior change with unchanged selected catalog producers, permission policy, and metadata, build the pinned SPA permission artifact and update only the frontend digest. Preserve backend images, producer versions, and runtime artifact bindings.",
+      "changedInputs": "Analyze the manifest or policy diff if a permission definition changes. A Java binary or exact-artifact runtime binding change requires its own release and qualification analysis.",
+      "previouslyQualifiedWebProducers": [
+        "tianquan-shoubing-web",
+        "yaoguang-web"
+      ],
+      "webProducerCheck": "Compare the new web permission policy and metadata to the active producer before applying the frontend-only release path. A selection change for a web producer requires separate catalog analysis.",
+      "currentTianshuActivationVersion": 3,
+      "currentTianshuJavaProducerVersion": 3,
+      "currentTianshuJavaSourceCommit": "d62b180045b60e3fe691a1b57d584cb18149fb5c",
+      "currentTianshuJavaPipelineId": 247,
+      "priorFrontendOnlyEvidence": "evidence/2026-11-29-portal-profile-sso/deployment-result.json#finalFrontendOnlyUpdate"
+    }
+  },
+  "sdkReleaseBaseline": {
+    "repository": "web-sdk",
+    "devHead": "26f332de06b175a662d3aa0a3c68bfaee815af5d",
+    "packages": [
+      {
+        "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+        "version": "0.1.7",
+        "pipelineId": 248,
+        "pipelineIid": 13,
+        "publishJobId": 568,
+        "publishJobStatus": "success",
+        "registryReadback": [
+          "npm-hosted",
+          "npm-public"
+        ]
+      },
+      {
+        "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+        "version": "0.1.1",
+        "currentConsumers": [
+          "tianquan-jianshen-web",
+          "tianji-web"
+        ],
+        "declaredSharedDependency": "0.1.1",
+        "consumerResolution": "Both consumers override the React SDK shared dependency to their locked top-level shared version. Their lockfiles contain one shared package entry."
+      }
+    ],
+    "pipeline": {
+      "branch": "dev",
+      "protectedRefRequired": true,
+      "templateCommit": "33d62d38dcee2481cce8ae2c9047d7fcb65a7d98",
+      "publishJob": "publish-npm",
+      "resourceGroup": "nexus-npm",
+      "script": "web-sdk/scripts/release-shared-internal.sh",
+      "currentPublishAllowlist": "The protected job hard-codes the shared workspace and expected 0.1.7. It does not publish the React workspace.",
+      "sharedNextSteps": [
+        "An authorized release updates the workspace version to 0.1.8, the root package lock, and the protected script's expected version together.",
+        "Protected dev runs stellar-ci-files then publish-npm. The script pins the verified Maven contract, validates registry origins, installs with npm ci against npm-public, builds and tests both workspaces, and verifies the pinned permission toolchain for distribution.",
+        "The native job publishes the selected workspace to private npm-hosted. Read back the package version, gitHead and integrity through npm-hosted and npm-public before updating consumer locks."
+      ],
+      "reactNextSteps": [
+        "Republish the React workspace only if its own code or public contract needs a change. A shared-only change can use the current override and one locked shared version.",
+        "If needed, update the React workspace's version and shared dependency, extend the explicit protected CI publication allowlist to the exact React workspace and version, and retain the same build, test and distribution checks.",
+        "Verify the private registry package before updating React consumers. Confirm the resolved dependency graph has one compatible shared entry in each consumer."
+      ],
+      "frontendJobs": [
+        "stellar-ci-files",
+        "verify-build",
+        "build-image"
+      ],
+      "frontendPublishSequence": "After the package integrity is verified, lock each consumer to the intended package, build the pinned permission artifact, publish the native image, compare the CI image digest with registry readback, and pin the verified digest in GitOps."
+    }
+  },
+  "performanceBaseline": {
+    "windowStartedAt": "2026-11-30T08:31:00Z",
+    "windowEndedAtExclusive": "2026-11-30T08:36:00Z",
+    "source": "TianShu TraceServletFilter cost_ms uses System.nanoTime per request. MyLogInterceptor records the narrower Spring MVC phase. Requests were matched to the earlier browser acceptance trace IDs.",
+    "requests": [
+      {
+        "endpoint": "/api/v1/authorization/effective-permissions",
+        "status": 200,
+        "durationMs": 6368,
+        "time": "2026-11-30T08:32:05.2033089Z",
+        "mvcDurationMs": 2143
+      },
+      {
+        "endpoint": "/api/v1/tianshu/i18n/admin/bootstrap",
+        "status": 200,
+        "durationMs": 9557,
+        "time": "2026-11-30T08:32:14.872506624Z",
+        "mvcDurationMs": 7098
+      },
+      {
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 12111,
+        "time": "2026-11-30T08:32:27.083128193Z",
+        "mvcDurationMs": 9630
+      },
+      {
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 11642,
+        "time": "2026-11-30T08:32:38.897032618Z",
+        "mvcDurationMs": 9244
+      },
+      {
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 13947,
+        "time": "2026-11-30T08:33:45.20816677Z",
+        "mvcDurationMs": 11060
+      },
+      {
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 14102,
+        "time": "2026-11-30T08:33:45.364326042Z",
+        "mvcDurationMs": 11286
+      },
+      {
+        "endpoint": "/api/v1/authorization/effective-permissions",
+        "status": 200,
+        "durationMs": 5607,
+        "time": "2026-11-30T08:33:47.411324746Z",
+        "mvcDurationMs": 2285
+      },
+      {
+        "endpoint": "/api/v1/authorization/effective-permissions",
+        "status": 200,
+        "durationMs": 6143,
+        "time": "2026-11-30T08:35:09.977527074Z",
+        "mvcDurationMs": 2411
+      },
+      {
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 15338,
+        "time": "2026-11-30T08:35:49.720583874Z",
+        "mvcDurationMs": 11541
+      },
+      {
+        "endpoint": "/api/v1/tianshu/i18n/admin/bundle",
+        "status": 200,
+        "durationMs": 16020,
+        "time": "2026-11-30T08:35:50.401818423Z",
+        "mvcDurationMs": 12544
+      }
+    ],
+    "firstFourSerialDurationMs": 39678,
+    "firstRequestStartToFourthResponseMsApprox": 40062,
+    "caveats": [
+      "The logs omit query parameters and response bodies. Pair the bundle path with sanitized browser request metadata in the next run to distinguish common and page bundles.",
+      "Jianshen had application logs in the window but no timing entries for the permission snapshot or Portal applications endpoints. Their latency has not been attributed.",
+      "Only the TianShu registry browser flow has this quantitative pre-change baseline. Measure all affected apps with the same test protocol where practicable."
+    ]
+  },
+  "comparisonPlan": {
+    "environment": "Use pve-test, a comparable browser session and network, the same tenant, user roles, initial locale, and read-only page routes. Keep the baseline and post-release image IDs and activate only the already-authorized changes. Use existing test users for isolation checks and omit personal data.",
+    "measurements": [
+      "Measure navigation intent to the first usable page action and translated heading rather than the end of a spinner alone. Record browser request start, end and sanitized status, server cost_ms, blocking order, and request counts separately.",
+      "Correlate individual requests by existing trace ID in private analysis and record only endpoint, safe scope or language dimensions, duration, status, and a browser readiness marker. Capture no credentials, headers, person identifiers, payloads or raw HAR.",
+      "Record a cold browser cache separately from same-session warm navigation. Repeat comparable cases and report the run count, medians and observed range. Record loaded image digests, replica state and error paths beside timings."
+    ],
+    "scenarios": [
+      {
+        "name": "First authenticated visit",
+        "exercise": "Start from a fresh browser session, complete SSO, open the Portal application and a read-only page.",
+        "observe": "Time Portal shell and child page separately. Count app-list, permission, bootstrap, common bundle and page bundle requests where applicable."
+      },
+      {
+        "name": "New page in the same application",
+        "exercise": "Navigate without a reload to a second read-only page within the same app and auth context.",
+        "observe": "Check shared authorization, bootstrap and common data reuse. Measure the one new page's requests and the time to a usable page."
+      },
+      {
+        "name": "Return to a visited page",
+        "exercise": "Navigate back within the same session and freshness window, then repeat after a permission renewal.",
+        "observe": "Check page-specific cache reuse and correct permission revalidation. Confirm stale data cannot survive a changed identity or binding."
+      },
+      {
+        "name": "Language switch",
+        "exercise": "Where the app uses TianShu bundles, switch English to Simplified Chinese and back, including after the first permission snapshot deadline. Preserve an unsaved field draft without submitting it.",
+        "observe": "Check translated text, ready time, absence of retries or raw keys, correct common and page bundle requests, and draft preservation."
+      },
+      {
+        "name": "Logout and re-login",
+        "exercise": "Log out with a page active, then sign in with the same user. Repeat with an existing differently authorized user or tenant if available.",
+        "observe": "Check old requests cannot repopulate the new session, authorization and translation caches are rebuilt in the correct scope, and old protected data is invisible. Identify a missing second authorized identity as an unverified cross-user scenario."
+      }
+    ]
+  }
+}

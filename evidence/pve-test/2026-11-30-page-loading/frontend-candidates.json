@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-30T11:12:13Z",
+  "sourceCommits": {
+    "portal": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+    "tianshu-web": "7b672657f9cbf60758b903478595a41d37e4a4c1",
+    "tianquan-jianshen-web": "757b86a666d16b3649cec68ae6c787e6292d787f",
+    "tianquan-shoubing-web": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+    "yuheng-web": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+    "yaoguang-web": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+    "tianji-web": "e7947ae37e1ba388ababdc88a24506a036f3d6e4"
+  },
+  "candidates": [
+    {
+      "repository": "portal",
+      "ref": "dev",
+      "commit": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+      "nativeCI": {
+        "pipelineId": 256,
+        "pipelineIid": 19,
+        "status": "success",
+        "jobs": [
+          {
+            "name": "stellar-ci-files",
+            "id": 590,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "verify-build",
+            "id": 591,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "build-image",
+            "id": 592,
+            "status": "success",
+            "failure": null
+          }
+        ]
+      },
+      "permissionBuild": {
+        "mode": "PINNED_COMMIT",
+        "artifact": {
+          "buildId": "gitlab-256-591",
+          "commit": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+          "repository": "portal",
+          "version": "0.0.2"
+        },
+        "manifestDigest": "428a3acc3af4eefe5a359db134f391dca73ebbff329f37802d0357660454cb1e",
+        "policyDigest": "c9f88ef7298f576f81b554ca449844c2d977c5a6c22344d7ecb0b7d1776b9010",
+        "metadataDigest": "30450780399335d69d05e9660ae36bab1ccffeca452bc354db9f40af8e07e5d8",
+        "buildEvidenceDigest": "0e2732ab355608fcde4c63cf845832223f62f300c544fc0e84936c6959eced8d",
+        "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+      },
+      "image": {
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9",
+        "digest": "sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9",
+        "tag": "3a90796d-19",
+        "platform": "linux/amd64",
+        "tagAndDigestAgree": true,
+        "manifestSha256Verified": true
+      }
+    },
+    {
+      "repository": "tianshu-web",
+      "ref": "dev",
+      "commit": "7b672657f9cbf60758b903478595a41d37e4a4c1",
+      "nativeCI": {
+        "pipelineId": 255,
+        "pipelineIid": 11,
+        "status": "success",
+        "jobs": [
+          {
+            "name": "stellar-ci-files",
+            "id": 587,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "verify-build",
+            "id": 588,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "build-image",
+            "id": 589,
+            "status": "success",
+            "failure": null
+          }
+        ]
+      },
+      "permissionBuild": {
+        "mode": "PINNED_COMMIT",
+        "artifact": {
+          "buildId": "gitlab-255-588",
+          "commit": "7b672657f9cbf60758b903478595a41d37e4a4c1",
+          "repository": "tianshu-web",
+          "version": "0.0.1"
+        },
+        "manifestDigest": "d2d36eb11f04da92de20d6267eec9f1744869833ce916a83a29c9bf44c714897",
+        "policyDigest": "a14a30735e04bcec3d1aef22182a76cc8fecb9d4b5729cb3723d52a913441a28",
+        "metadataDigest": "00753e1653b0a820c0d24c5b5ccee717cbd02453b11ebf1e3b583b60928d6812",
+        "buildEvidenceDigest": "b9d1282307d1776ad01c579893245310f5258365daab2a6173892a2d9fd8f158",
+        "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+      },
+      "image": {
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6",
+        "digest": "sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6",
+        "tag": "7b672657-11",
+        "platform": "linux/amd64",
+        "tagAndDigestAgree": true,
+        "manifestSha256Verified": true
+      }
+    },
+    {
+      "repository": "tianquan-jianshen-web",
+      "ref": "dev",
+      "commit": "757b86a666d16b3649cec68ae6c787e6292d787f",
+      "nativeCI": {
+        "pipelineId": 258,
+        "pipelineIid": 13,
+        "status": "success",
+        "jobs": [
+          {
+            "name": "stellar-ci-files",
+            "id": 596,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "verify-build",
+            "id": 597,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "build-image",
+            "id": 598,
+            "status": "success",
+            "failure": null
+          }
+        ]
+      },
+      "permissionBuild": {
+        "mode": "PINNED_COMMIT",
+        "artifact": {
+          "buildId": "gitlab-258-597",
+          "commit": "757b86a666d16b3649cec68ae6c787e6292d787f",
+          "repository": "tianquan-jianshen-web",
+          "version": "0.0.1"
+        },
+        "manifestDigest": "1ddb4f6cba6f58578246d95f90fa588954a8e53f657d7cae61c635ba48f81856",
+        "policyDigest": "3ee84b2cb5ae2f29e179e17fde84ecf839c4d3f914e2c1a800fd5582c35948e4",
+        "metadataDigest": "97274259db514630269915aca5bf7ca17be62ae8505c78efb6bf37006f8a7a04",
+        "buildEvidenceDigest": "b23a7e395a076b910dd4f5da3ce3da6b25d8a1c55ce6b9dae1892275e0af884f",
+        "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+      },
+      "image": {
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88",
+        "digest": "sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88",
+        "tag": "757b86a6-13",
+        "platform": "linux/amd64",
+        "tagAndDigestAgree": true,
+        "manifestSha256Verified": true
+      }
+    },
+    {
+      "repository": "tianquan-shoubing-web",
+      "ref": "dev",
+      "commit": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+      "nativeCI": {
+        "pipelineId": 254,
+        "pipelineIid": 14,
+        "status": "success",
+        "jobs": [
+          {
+            "name": "stellar-ci-files",
+            "id": 584,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "verify-build",
+            "id": 585,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "build-image",
+            "id": 586,
+            "status": "success",
+            "failure": null
+          }
+        ]
+      },
+      "permissionBuild": {
+        "mode": "PINNED_COMMIT",
+        "artifact": {
+          "buildId": "gitlab-254-585",
+          "commit": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+          "repository": "tianquan-shoubing-web",
+          "version": "0.0.1"
+        },
+        "manifestDigest": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a",
+        "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+        "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+        "buildEvidenceDigest": "667415ffadf78cfb47f504f0e8d6689f9b35ae4a33ec4d775ee1daa478e78e7a",
+        "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+      },
+      "image": {
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d",
+        "digest": "sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d",
+        "tag": "e2c889cb-14",
+        "platform": "linux/amd64",
+        "tagAndDigestAgree": true,
+        "manifestSha256Verified": true
+      },
+      "producerCandidate": {
+        "catalogScopeId": "81000002",
+        "producerId": "tianquan-shoubing-web",
+        "snapshotMode": "FULL",
+        "distArtifactDigest": "1fb1ec4d40b65f1a22fa6835a123ee67e93bdf8ffb8caecd02a9268bc2d8fe34",
+        "distFiles": 39,
+        "distDigestMatchesCiVerifyTraceCiArchiveAndHarborAppLayer": true,
+        "harborBrowserArtifactLayerDigest": "sha256:c7b62a5bd8ab20dc7fe73b3789458a0611e4f63ad5a85762d0a7592078e340aa",
+        "fullManifestReconstruction": {
+          "method": "Immutable exact source, pinned Node 24 consumer tool and contract, native build ID",
+          "verification": {
+            "status": "VALID",
+            "mode": "PINNED_COMMIT",
+            "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+            "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+            "manifestDigest": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a"
+          },
+          "sameSourceToolDependencyAndManifestDigestsAsNativeBuild": true,
+          "itemCounts": {
+            "resources": 55,
+            "permissionDefinitions": 0,
+            "messages": 55
+          }
+        },
+        "previousActivationReceipt": {
+          "producerVersion": "5",
+          "artifactDigest": "fbde25c23d515dd771be2844027d1bcf8ec65010677ee6a489760aa7ed51ac20",
+          "manifestDigest": "35b1e628f2bdedc6a4057fc587db0f66ccc189ba07dd147d5255b49fdba050d5",
+          "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+          "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+          "sourceCommit": "a976f6172d1c4a2d9b7516d28e98ebd03dfc41a9",
+          "buildId": "gitlab-239-540",
+          "activationVersion": "9",
+          "policyVersion": "33"
+        },
+        "previousFullManifestMatchesReceipt": true,
+        "officialOfflineDiff": {
+          "messages": {
+            "added": [],
+            "changed": [],
+            "removed": []
+          },
+          "metadataChanged": false,
+          "mode": "PINNED_COMMIT",
+          "permissions": {
+            "added": [],
+            "changed": [],
+            "removed": []
+          },
+          "policyChanged": false,
+          "resources": {
+            "added": [],
+            "changed": [],
+            "removed": []
+          },
+          "status": "COMPARED_OFFLINE"
+        },
+        "onlyArtifactProvenanceDiffers": true,
+        "policyDigestMatchesPreviousActivation": true,
+        "metadataDigestMatchesPreviousActivation": true
+      }
+    },
+    {
+      "repository": "yuheng-web",
+      "ref": "dev",
+      "commit": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+      "nativeCI": {
+        "pipelineId": 257,
+        "pipelineIid": 10,
+        "status": "success",
+        "jobs": [
+          {
+            "name": "stellar-ci-files",
+            "id": 593,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "verify-build",
+            "id": 594,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "build-image",
+            "id": 595,
+            "status": "success",
+            "failure": null
+          }
+        ]
+      },
+      "permissionBuild": {
+        "mode": "PINNED_COMMIT",
+        "artifact": {
+          "buildId": "gitlab-257-594",
+          "commit": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+          "repository": "yuheng-web",
+          "version": "0.0.1"
+        },
+        "manifestDigest": "97f66a8fd54720b33779bc30a812825aebda8b4eae5960f76a11379d1c403c14",
+        "policyDigest": "8a7e9a8119dc223920c6112a6247b48bfcef8445016bb814d7ed2b95716e55ed",
+        "metadataDigest": "96b8dc78c299b8351448e9bc946fafa06001f33a5f95edd17b02525cc7d4e682",
+        "buildEvidenceDigest": "85239ea918afa088dc49636038d9af61689502b447b28edc55b93687ad46506f",
+        "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+      },
+      "image": {
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99",
+        "digest": "sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99",
+        "tag": "96f93c88-10",
+        "platform": "linux/amd64",
+        "tagAndDigestAgree": true,
+        "manifestSha256Verified": true
+      }
+    },
+    {
+      "repository": "yaoguang-web",
+      "ref": "dev",
+      "commit": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+      "nativeCI": {
+        "pipelineId": 252,
+        "pipelineIid": 9,
+        "status": "success",
+        "jobs": [
+          {
+            "name": "stellar-ci-files",
+            "id": 581,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "verify-build",
+            "id": 582,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "build-image",
+            "id": 583,
+            "status": "success",
+            "failure": null
+          }
+        ]
+      },
+      "permissionBuild": {
+        "mode": "PINNED_COMMIT",
+        "artifact": {
+          "buildId": "gitlab-252-582",
+          "commit": "4f03b4955e0459e7c30e4fe02a06583583cb8caf",
+          "repository": "yaoguang-web",
+          "version": "0.0.1"
+        },
+        "manifestDigest": "6c1e09debcce4339ce9171bcdeefc9050ba81973ba508608671ed2026cd6f743",
+        "policyDigest": "d4a8cc12139df2c5af84d09086cfe0d7a8adb4a733f76f955c0db9b65a1a3587",
+        "metadataDigest": "b3dae323a32267349d94938cb2697d88c5c5ef8d9a42326191e9e747a418bbc3",
+        "buildEvidenceDigest": "34041569880566cd3c49bfe40c1524f19d2783886208de83abcd070969c46fc2",
+        "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+      },
+      "image": {
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:2e9f4c1c0348128aecc69eb14eaaa38e70dc03d2aa62ba624a7ea09b1b13a977",
+        "digest": "sha256:2e9f4c1c0348128aecc69eb14eaaa38e70dc03d2aa62ba624a7ea09b1b13a977",
+        "tag": "4f03b495-9",
+        "platform": "linux/amd64",
+        "tagAndDigestAgree": true,
+        "manifestSha256Verified": true
+      },
+      "producerCandidate": {
+        "catalogScopeId": "81000005",
+        "producerId": "yaoguang-web",
+        "snapshotMode": "FULL",
+        "distArtifactDigest": "4cd36e15dd6d812d480f849ebb5b1371ee3fe723b997924254fac7398baa6332",
+        "distFiles": 19,
+        "distDigestMatchesCiVerifyTraceCiArchiveAndHarborAppLayer": true,
+        "harborBrowserArtifactLayerDigest": "sha256:2aa9c8568a676ee99b1c010055f78afd51f4df332ad14995a95bc672bde7130e",
+        "fullManifestReconstruction": {
+          "method": "Immutable exact source, pinned Node 24 consumer tool and contract, native build ID",
+          "verification": {
+            "status": "VALID",
+            "mode": "PINNED_COMMIT",
+            "policyDigest": "d4a8cc12139df2c5af84d09086cfe0d7a8adb4a733f76f955c0db9b65a1a3587",
+            "metadataDigest": "b3dae323a32267349d94938cb2697d88c5c5ef8d9a42326191e9e747a418bbc3",
+            "manifestDigest": "6c1e09debcce4339ce9171bcdeefc9050ba81973ba508608671ed2026cd6f743"
+          },
+          "sameSourceToolDependencyAndManifestDigestsAsNativeBuild": true,
+          "itemCounts": {
+            "resources": 12,
+            "permissionDefinitions": 0,
+            "messages": 12
+          }
+        },
+        "previousActivationReceipt": {
+          "producerVersion": "4",
+          "artifactDigest": "ac121fb133a9348e68ff9e71129b48f0bea3baae7155772ace189fe4aa90cdd9",
+          "manifestDigest": "85d715469452c108811334dcf7601e8e7b26fe4cd5970bdcf9d4abe5ea38658d",
+          "policyDigest": "d4a8cc12139df2c5af84d09086cfe0d7a8adb4a733f76f955c0db9b65a1a3587",
+          "metadataDigest": "b3dae323a32267349d94938cb2697d88c5c5ef8d9a42326191e9e747a418bbc3",
+          "sourceCommit": "b605083ef47f33b2f4041f7cbb81179f1bd2ceed",
+          "buildId": "gitlab-243-552",
+          "activationVersion": "5",
+          "policyVersion": "34"
+        },
+        "previousFullManifestMatchesReceipt": true,
+        "officialOfflineDiff": {
+          "messages": {
+            "added": [],
+            "changed": [],
+            "removed": []
+          },
+          "metadataChanged": false,
+          "mode": "PINNED_COMMIT",
+          "permissions": {
+            "added": [],
+            "changed": [],
+            "removed": []
+          },
+          "policyChanged": false,
+          "resources": {
+            "added": [],
+            "changed": [],
+            "removed": []
+          },
+          "status": "COMPARED_OFFLINE"
+        },
+        "onlyArtifactProvenanceDiffers": true,
+        "policyDigestMatchesPreviousActivation": true,
+        "metadataDigestMatchesPreviousActivation": true
+      }
+    },
+    {
+      "repository": "tianji-web",
+      "ref": "dev",
+      "commit": "e7947ae37e1ba388ababdc88a24506a036f3d6e4",
+      "nativeCI": {
+        "pipelineId": 253,
+        "pipelineIid": 12,
+        "status": "success",
+        "jobs": [
+          {
+            "name": "stellar-ci-files",
+            "id": 578,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "verify-build",
+            "id": 579,
+            "status": "success",
+            "failure": null
+          },
+          {
+            "name": "build-image",
+            "id": 580,
+            "status": "success",
+            "failure": null
+          }
+        ]
+      },
+      "permissionBuild": {
+        "mode": "PINNED_COMMIT",
+        "artifact": {
+          "buildId": "gitlab-253-579",
+          "commit": "e7947ae37e1ba388ababdc88a24506a036f3d6e4",
+          "repository": "tianji-web",
+          "version": "0.0.1"
+        },
+        "manifestDigest": "b68f155264a878cdaff0391c872032951da0220b53495d21a0e57e787b584014",
+        "policyDigest": "62639793968346d86ee4052243ecf93e0cf0182e6c63268d1109905efd0f97dd",
+        "metadataDigest": "6e06cefe2cad2452f027088ca278a96a333fe09aab6ca72504de5f3fcf0b5e0e",
+        "buildEvidenceDigest": "20979aa8455f8f8b62799f093dec4dda9d8a3195d189f6078705d73c82e54184",
+        "contractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"
+      },
+      "image": {
+        "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16",
+        "digest": "sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16",
+        "tag": "e7947ae3-12",
+        "platform": "linux/amd64",
+        "tagAndDigestAgree": true,
+        "manifestSha256Verified": true
+      }
+    }
+  ],
+  "evidenceBoundary": "Native CI and Harbor immutable release candidate verification. Deployment, catalog state and live user checks are tracked separately."
+}

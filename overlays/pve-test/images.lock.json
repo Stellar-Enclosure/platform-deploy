@@ -4,9 +4,9 @@
       "name": "portal-web",
       "repo": "portal",
       "wave": "A",
-      "commit": "0b6f92748795a137b36701b45646bf40ab3920b3",
-      "pipelineId": 245,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7c27df6459f7768c848ea4d0f86fbde5ed2167fa379479aa771f4bee62b8aec7",
+      "commit": "3a90796d418ee6274f1ebb69ad9ce1ee65733271",
+      "pipelineId": 256,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -36,9 +36,9 @@
       "name": "tianquan-jianshen-web",
       "repo": "tianquan-jianshen-web",
       "wave": "A",
-      "commit": "3b915d2d73d08c8fa8958a19054922b02a511f79",
-      "pipelineId": 240,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:c89975234519ff4fe01d6c1a0893aaad738c63aa8ade3bab5b1e368c2c9073fb",
+      "commit": "757b86a666d16b3649cec68ae6c787e6292d787f",
+      "pipelineId": 258,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -81,9 +81,9 @@
       "name": "tianshu-web",
       "repo": "tianshu-web",
       "wave": "A",
-      "commit": "78eedce1bfb6b3f29b73f8e6df9f47c2f825abc8",
-      "pipelineId": 249,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:8fd891688e4bd2c2f60534dc0f03b47aa24bb27ab6d15166bd189aa41e2d50da",
+      "commit": "7b672657f9cbf60758b903478595a41d37e4a4c1",
+      "pipelineId": 255,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -154,9 +154,9 @@
       "name": "yuheng-web",
       "repo": "yuheng-web",
       "wave": "B",
-      "commit": "3dba2ee15db806e0c6a305bdc80cf57d6cdfa0fc",
-      "pipelineId": 242,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:ecd77839869b8a5c531e6e96978dd6275a7707a439d0d8db87b1576a1876bbfc",
+      "commit": "96f93c8856c01f1b84f435b907ce0d5a37619bae",
+      "pipelineId": 257,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -207,9 +207,9 @@
       "name": "tianji-web",
       "repo": "tianji-web",
       "wave": "C",
-      "commit": "a5f686ba20d95c40ecbb3006ab04b9cc815b1b33",
-      "pipelineId": 244,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:e2df5b86d292f5ae068a3cb0f519d833d0c3b24f6e914435737ad2bd1ea3559b",
+      "commit": "e7947ae37e1ba388ababdc88a24506a036f3d6e4",
+      "pipelineId": 253,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16",
       "trivySummary": {
         "status": "NotObserved"
       }
