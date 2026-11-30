@@ -9,8 +9,9 @@ spec:
       k8s:app.kubernetes.io/name: yaoguang
       k8s:release: stable
   egress:
-  - toCIDR:
-    - 172.22.92.107/32
+  - toNodes:
+    - matchLabels:
+        kubernetes.io/hostname: storage02
     toPorts:
     - ports:
       - port: '443'
