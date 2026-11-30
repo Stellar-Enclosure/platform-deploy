@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "environment": "pve-test",
+  "actor": "ops",
+  "candidate": {
+    "gitCommit": "d62b180045b60e3fe691a1b57d584cb18149fb5c",
+    "pipelineId": 247,
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:aafe1cf6febff1ce0e017a8617d6fee88970fde34243e704a89cf78d534e94c8",
+    "tenantId": "119667689788309504",
+    "catalogScopeId": "81000001",
+    "producerId": "tianshu-java"
+  },
+  "nativeOwner": {
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+    "companionSha256": "a5fe22650a68aaed1dce6ca9114a8be88273da2818ed7c207c151a018992e1f4",
+    "recoveryOperationId": "127271f2-1614-4b9b-95e6-f423f3c6b18f",
+    "revocationOperationId": "dcec3d74-6551-44bd-a35f-c4ced2591817",
+    "openedAt": "2026-11-30T07:34:09.335942Z",
+    "closedAt": "2026-11-30T07:40:05.665567Z",
+    "leaseExpiresAt": "2026-11-30T08:23:41.574057Z",
+    "closedAfterPrimaryActivationReadback": true,
+    "disabledClients": 4,
+    "disabledSourceResources": 2,
+    "disabledTargetGrants": 2,
+    "credentials": {
+      "publisherGenerationBefore": 3,
+      "publisherGenerationAfter": 4,
+      "temporaryFilesAtOpen": 2,
+      "temporaryFileMode": "0600",
+      "plaintextCopiesAtClose": 0
+    }
+  },
+  "sourceGrants": {
+    "onlyAllowedDuringWindow": "d62b180045b60e3fe691a1b57d584cb18149fb5c",
+    "allowPermissionExpansion": false,
+    "register": {
+      "id": "119963808883879936",
+      "versionBefore": 0,
+      "versionDuring": 1,
+      "versionAfter": 2,
+      "restoredSourceRefs": ["252cc3fd6a69b3377a3600de1e9607d3b21fcd59"]
+    },
+    "deploy": {
+      "id": "119963808988737536",
+      "versionBefore": 3,
+      "versionDuring": 4,
+      "versionAfter": 5,
+      "restoredSourceRefs": [
+        "252cc3fd6a69b3377a3600de1e9607d3b21fcd59",
+        "2e432e561f1f5c9aa7bde0d09b01276a6360c675"
+      ]
+    }
+  },
+  "finalIdentityReadback": {
+    "clients": [
+      {"clientId": "stellar-test-tianshu-catalog-deploy-service-platform", "status": "DISABLED", "version": 10, "credentialVersion": 4},
+      {"clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a", "status": "DISABLED", "version": 25, "credentialVersion": 4},
+      {"clientId": "stellar-test-tianshu-catalog-register-service-platform", "status": "DISABLED", "version": 10, "credentialVersion": 4},
+      {"clientId": "stellar-test-tianshu-catalog-register-service-tenant-a", "status": "DISABLED", "version": 39, "credentialVersion": 4}
+    ],
+    "publisherResources": [
+      {"id": "119963080769478656", "resourceServerId": "stellar-test-tianshu-catalog-deploy", "status": "DISABLED", "version": 8},
+      {"id": "119963080161304576", "resourceServerId": "stellar-test-tianshu-catalog-register", "status": "DISABLED", "version": 8}
+    ],
+    "publisherTargetGrants": [
+      {"id": "119963656328650752", "status": "DISABLED", "version": 7, "resourceVersion": 1},
+      {"id": "119963659365326848", "status": "DISABLED", "version": 7, "resourceVersion": 1}
+    ],
+    "tokenNegatives": [
+      {"clientId": "stellar-test-tianshu-catalog-register-service-tenant-a", "httpStatus": 401, "oauthError": "invalid_client"},
+      {"clientId": "stellar-test-tianshu-catalog-deploy-service-tenant-a", "httpStatus": 401, "oauthError": "invalid_client"}
+    ],
+    "sharedJianshenResource": {"resourceServerId": "stellar-test-jianshen", "status": "ACTIVE", "version": 1},
+    "tianshuRuntime": {
+      "clientId": "stellar-test-tianshu-service-tenant-a",
+      "status": "ACTIVE",
+      "credentialVersion": 1,
+      "targetGrantId": "119671386274562048",
+      "targetGrantVersion": 1,
+      "targetGrantStatus": "ACTIVE",
+      "catalogGrantId": "120778396118351872",
+      "catalogGrantVersion": 0,
+      "capabilities": ["READ_DESCRIPTOR"],
+      "sourceRefs": []
+    }
+  },
+  "activeCatalogAfterClose": {
+    "scopeId": "81000001",
+    "activationVersion": 3,
+    "revision": 3,
+    "producerVersion": 3,
+    "policyVersion": 35,
+    "activationOperationId": "d5947b17-9f60-54fd-a426-31b8c75753ba",
+    "qualificationId": "120790686429302784"
+  },
+  "cleanup": {
+    "namespace": "stellar-permission-test",
+    "uidPreconditionsVerified": true,
+    "remainingTemporaryJobsOrSecrets": 0,
+    "deleted": [
+      {"kind": "Job", "name": "stellar-ti-ci247-owner-recover-127271f2", "uid": "e13cff99-3877-4709-aa69-d557bba1c167"},
+      {"kind": "Secret", "name": "stellar-ti-ci247-owner-recover-127271f2-input", "uid": "a2802bd5-1554-48e4-9c3b-5604cbcc13c9"},
+      {"kind": "Job", "name": "stellar-ti-ci247-owner-revoke-dcec3d74", "uid": "7d7c4a24-3564-4072-8dcf-41419b0ce4b9"},
+      {"kind": "Secret", "name": "stellar-ti-ci247-owner-revoke-dcec3d74-input", "uid": "a9bbade0-b2e8-4086-9a45-3cb0ddc992ff"}
+    ]
+  }
+}
