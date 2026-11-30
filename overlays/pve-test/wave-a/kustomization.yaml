@@ -68,3 +68,17 @@ configMapGenerator:
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
+- name: wave-a-spa-nginx
+  namespace: stellar-web-test
+  files:
+  - default.conf=wave-a-spa-nginx.conf
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
+- name: shoubing-spa-nginx
+  namespace: stellar-web-test
+  files:
+  - default.conf=shoubing-spa-nginx.conf
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous

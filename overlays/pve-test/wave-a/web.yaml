@@ -65,6 +65,9 @@ spec:
       - name: runtime-config
         configMap:
           name: portal-web-runtime
+      - name: nginx-config
+        configMap:
+          name: wave-a-spa-nginx
       containers:
       - name: nginx
         image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9
@@ -109,6 +112,10 @@ spec:
         - name: runtime-config
           mountPath: "/srv/app/config.js"
           subPath: config.js
+          readOnly: true
+        - name: nginx-config
+          mountPath: "/etc/nginx/conf.d/default.conf"
+          subPath: default.conf
           readOnly: true
 
 ---
@@ -288,6 +295,9 @@ spec:
       - name: runtime-config
         configMap:
           name: tianshu-web-runtime
+      - name: nginx-config
+        configMap:
+          name: wave-a-spa-nginx
       containers:
       - name: nginx
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6
@@ -332,6 +342,10 @@ spec:
         - name: runtime-config
           mountPath: "/srv/app/config.js"
           subPath: config.js
+          readOnly: true
+        - name: nginx-config
+          mountPath: "/etc/nginx/conf.d/default.conf"
+          subPath: default.conf
           readOnly: true
 
 ---
@@ -590,6 +604,9 @@ spec:
       - name: runtime-config
         configMap:
           name: tianquan-shoubing-web-runtime
+      - name: nginx-config
+        configMap:
+          name: shoubing-spa-nginx
       containers:
       - name: nginx
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d
@@ -634,6 +651,10 @@ spec:
         - name: runtime-config
           mountPath: "/srv/app/config.js"
           subPath: config.js
+          readOnly: true
+        - name: nginx-config
+          mountPath: "/etc/nginx/conf.d/default.conf"
+          subPath: default.conf
           readOnly: true
 
 ---
@@ -864,6 +885,9 @@ spec:
       - name: runtime-config
         configMap:
           name: tianquan-jianshen-web-runtime
+      - name: nginx-config
+        configMap:
+          name: wave-a-spa-nginx
       containers:
       - name: nginx
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88
@@ -908,6 +932,10 @@ spec:
         - name: runtime-config
           mountPath: "/srv/app/config.js"
           subPath: config.js
+          readOnly: true
+        - name: nginx-config
+          mountPath: "/etc/nginx/conf.d/default.conf"
+          subPath: default.conf
           readOnly: true
 
 ---

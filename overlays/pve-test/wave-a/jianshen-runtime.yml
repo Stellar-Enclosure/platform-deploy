@@ -747,9 +747,9 @@ egon:
         source-environment: test
         receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
         producer-id: tianshu-java
-        producer-version: '3'
-        artifact-digest: f4140b9e198cac81a340be503fa70d46f87654acee8664105f872dc0a68df97e
-        manifest-digest: 10546809f7ae69eea1b00905ffa0d8d126804cededfac1515f116b1e73d3fd35
+        producer-version: '4'
+        artifact-digest: 57be5faee89528599efa958524c14acf73421dd42ddf064737d2115efb912a4c
+        manifest-digest: 2c0a3220ff4e00aad60254be4f47473349817c36bfbc05bce7d2477626e820bc
         policy-digest: e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193
         local: false
       - scope:

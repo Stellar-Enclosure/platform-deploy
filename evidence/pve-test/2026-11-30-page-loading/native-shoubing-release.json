@@ -1,0 +1,300 @@
+{
+  "observedAt": "2026-11-30T11:26:45Z",
+  "scope": {
+    "catalogScopeId": "81000002",
+    "tenantId": "119667689788309504",
+    "businessCode": "xingyuan",
+    "applicationCode": "tianquan-shoubing",
+    "namespaceCode": "default",
+    "environment": "test"
+  },
+  "gitopsRevision": "707883ffd4487f9484691c753f68db5700692e27",
+  "candidateEvidence": "frontend-candidates.json",
+  "registration": {
+    "state": "READY",
+    "expectedActiveRevision": "9",
+    "expectedProducerRevision": "5",
+    "diff": {
+      "absenceCompared": true,
+      "authorizationExpansion": false,
+      "conflicts": false,
+      "entries": []
+    },
+    "producerId": "tianquan-shoubing-web",
+    "producerVersion": "6",
+    "planId": "120846878379839488",
+    "operationId": "bc9f1dc0-e99d-59ea-8904-6c29ac52601c",
+    "registeredAt": "2026-11-30T11:22:22.490933Z",
+    "resourceCount": 55,
+    "permissionCount": 0,
+    "messageCount": 55,
+    "digests": {
+      "manifestDigest": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a",
+      "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+      "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1"
+    }
+  },
+  "sourceReadback": {
+    "readySources": [
+      {
+        "producerId": "tianquan-shoubing-java",
+        "version": "7",
+        "state": "READY",
+        "commit": "9ae7e6a0fd53a108cdfde26bc785bc58890feea7",
+        "buildId": "gitlab-236",
+        "receiptId": "120738435199340544",
+        "manifestDigest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+        "sourceVersion": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+        "policyDigest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e",
+        "metadataDigest": "a53fb6d53a73e68433bf01012bf09712141c146f7a6f434cfc7a5ff4ba18073a"
+      },
+      {
+        "producerId": "tianquan-shoubing-web",
+        "version": "6",
+        "state": "READY",
+        "commit": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+        "buildId": "gitlab-254-585",
+        "receiptId": "120846902476161024",
+        "manifestDigest": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a",
+        "sourceVersion": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a",
+        "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+        "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd"
+      }
+    ],
+    "stableResourceIdsCount": 55,
+    "stableResourceIdsDigest": "6d54d418c1228fbcbe4718653bdeaeb0de0c48f7692a651af1a7801710097c78"
+  },
+  "liveDeployments": {
+    "tianquan-shoubing-java": {
+      "actualFilesVerified": true,
+      "configMapOverride": [],
+      "deploymentId": "pveprod/stellar-permission-test/990aac93-61fb-482d-86d1-4f7d263b0eec/72/707883ffd4487f9484691c753f68db5700692e27",
+      "gitopsRevision": "707883ffd4487f9484691c753f68db5700692e27",
+      "gitopsSyncStatus": "Synced",
+      "readinessVerified": true,
+      "replicas": [
+        {
+          "filesVerified": 1,
+          "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+          "node": "infra01",
+          "pod": "tianquan-shoubing-stable-5bd965df7d-f7kbn",
+          "uid": "23883a5a-50f5-4f76-8c2a-8cded0a78f09"
+        },
+        {
+          "filesVerified": 1,
+          "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+          "node": "worker02",
+          "pod": "tianquan-shoubing-stable-5bd965df7d-ltvsp",
+          "uid": "92651dd2-31a1-4b26-a456-dc269701ef59"
+        }
+      ]
+    },
+    "tianquan-shoubing-web": {
+      "actualFilesVerified": true,
+      "configMapOverride": [
+        "config.js"
+      ],
+      "deploymentId": "pveprod/stellar-web-test/7a73ac92-25c2-42b4-ba1e-2639b885156a/14/707883ffd4487f9484691c753f68db5700692e27",
+      "gitopsRevision": "707883ffd4487f9484691c753f68db5700692e27",
+      "gitopsSyncStatus": "Synced",
+      "readinessVerified": true,
+      "replicas": [
+        {
+          "filesVerified": 39,
+          "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d",
+          "node": "infra02",
+          "pod": "tianquan-shoubing-web-5d9f6f7cbc-m4r9g",
+          "uid": "18bb3a9a-159d-4051-974b-d0b9bf3af02d"
+        },
+        {
+          "filesVerified": 39,
+          "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d",
+          "node": "infra01",
+          "pod": "tianquan-shoubing-web-5d9f6f7cbc-vknnt",
+          "uid": "3bbd5d48-c3ef-457d-ae3d-af2e612eca0e"
+        }
+      ]
+    }
+  },
+  "qualifications": [
+    {
+      "qualificationId": "120847956840255488",
+      "verifiedAt": "2026-11-30T11:26:38.116539Z",
+      "expiresAt": "2026-11-30T11:31:37Z",
+      "attestation": {
+        "artifactDigest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+        "buildId": "gitlab-236",
+        "commit": "9ae7e6a0fd53a108cdfde26bc785bc58890feea7",
+        "deploymentId": "pveprod/stellar-permission-test/990aac93-61fb-482d-86d1-4f7d263b0eec/72/707883ffd4487f9484691c753f68db5700692e27",
+        "manifestDigest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+        "pipelineId": "236",
+        "policyDigest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e",
+        "producerId": "tianquan-shoubing-java",
+        "producerVersion": "7",
+        "readiness": {
+          "artifactDigest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+          "checkedAt": "2026-11-30T11:26:36Z",
+          "componentsReady": true,
+          "dependenciesReady": true,
+          "manifestDigest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+          "policyDigest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e",
+          "policyLoaded": true
+        },
+        "sourceRef": "9ae7e6a0fd53a108cdfde26bc785bc58890feea7",
+        "target": {
+          "applicationCode": "tianquan-shoubing",
+          "businessCode": "xingyuan",
+          "catalogScopeId": "81000002",
+          "environment": "test",
+          "namespaceCode": "default",
+          "tenantId": "119667689788309504"
+        }
+      }
+    },
+    {
+      "qualificationId": "120847958983544832",
+      "verifiedAt": "2026-11-30T11:26:38.656075Z",
+      "expiresAt": "2026-11-30T11:31:37Z",
+      "attestation": {
+        "artifactDigest": "1fb1ec4d40b65f1a22fa6835a123ee67e93bdf8ffb8caecd02a9268bc2d8fe34",
+        "buildId": "gitlab-254-585",
+        "commit": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+        "deploymentId": "pveprod/stellar-web-test/7a73ac92-25c2-42b4-ba1e-2639b885156a/14/707883ffd4487f9484691c753f68db5700692e27",
+        "manifestDigest": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a",
+        "pipelineId": "254",
+        "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+        "producerId": "tianquan-shoubing-web",
+        "producerVersion": "6",
+        "readiness": {
+          "artifactDigest": "1fb1ec4d40b65f1a22fa6835a123ee67e93bdf8ffb8caecd02a9268bc2d8fe34",
+          "checkedAt": "2026-11-30T11:26:38Z",
+          "componentsReady": true,
+          "dependenciesReady": true,
+          "manifestDigest": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a",
+          "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+          "policyLoaded": true
+        },
+        "sourceRef": "e2c889cbb75ae9ba2b8f620de8088c2658f774e9",
+        "target": {
+          "applicationCode": "tianquan-shoubing",
+          "businessCode": "xingyuan",
+          "catalogScopeId": "81000002",
+          "environment": "test",
+          "namespaceCode": "default",
+          "tenantId": "119667689788309504"
+        }
+      }
+    }
+  ],
+  "previousActivation": {
+    "activationVersion": "9",
+    "createdAt": "2026-11-30T04:48:47.424620Z",
+    "operationId": "963d5679-e4ca-4f90-b237-203eb438c037",
+    "policyVersion": "33",
+    "producers": [
+      {
+        "artifactDigest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+        "digests": {
+          "manifestDigest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+          "metadataDigest": "a53fb6d53a73e68433bf01012bf09712141c146f7a6f434cfc7a5ff4ba18073a",
+          "policyDigest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e"
+        },
+        "producerId": "tianquan-shoubing-java",
+        "producerVersion": "7",
+        "qualificationId": "120747821527420928",
+        "sourceVersion": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf"
+      },
+      {
+        "artifactDigest": "fbde25c23d515dd771be2844027d1bcf8ec65010677ee6a489760aa7ed51ac20",
+        "digests": {
+          "manifestDigest": "35b1e628f2bdedc6a4057fc587db0f66ccc189ba07dd147d5255b49fdba050d5",
+          "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+          "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1"
+        },
+        "producerId": "tianquan-shoubing-web",
+        "producerVersion": "5",
+        "qualificationId": "120747831644082176",
+        "sourceVersion": "35b1e628f2bdedc6a4057fc587db0f66ccc189ba07dd147d5255b49fdba050d5"
+      }
+    ],
+    "scope": {
+      "applicationCode": "tianquan-shoubing",
+      "businessCode": "xingyuan",
+      "catalogScopeId": "81000002",
+      "environment": "test",
+      "namespaceCode": "default",
+      "tenantId": "119667689788309504"
+    }
+  },
+  "activation": {
+    "scope": {
+      "catalogScopeId": "81000002",
+      "tenantId": "119667689788309504",
+      "businessCode": "xingyuan",
+      "applicationCode": "tianquan-shoubing",
+      "namespaceCode": "default",
+      "environment": "test"
+    },
+    "activationVersion": "10",
+    "operationId": "dd52c0eb-0b96-5ec1-9a31-6628cbb91a67",
+    "policyVersion": "36",
+    "createdAt": "2026-11-30T11:26:43.866823Z",
+    "producers": [
+      {
+        "producerId": "tianquan-shoubing-java",
+        "producerVersion": "7",
+        "sourceVersion": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+        "digests": {
+          "policyDigest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e",
+          "metadataDigest": "a53fb6d53a73e68433bf01012bf09712141c146f7a6f434cfc7a5ff4ba18073a",
+          "manifestDigest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf"
+        },
+        "qualificationId": "120847956840255488",
+        "artifactDigest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4"
+      },
+      {
+        "producerId": "tianquan-shoubing-web",
+        "producerVersion": "6",
+        "sourceVersion": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a",
+        "digests": {
+          "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+          "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+          "manifestDigest": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a"
+        },
+        "qualificationId": "120847958983544832",
+        "artifactDigest": "1fb1ec4d40b65f1a22fa6835a123ee67e93bdf8ffb8caecd02a9268bc2d8fe34"
+      }
+    ]
+  },
+  "activeDatabaseReadback": {
+    "activeRevision": "10",
+    "activationVersion": "10",
+    "producers": [
+      {
+        "producerId": "tianquan-shoubing-java",
+        "head": "7"
+      },
+      {
+        "producerId": "tianquan-shoubing-web",
+        "head": "6"
+      }
+    ],
+    "members": [
+      {
+        "producerId": "tianquan-shoubing-java",
+        "producerVersion": "7",
+        "manifestDigest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+        "artifactDigest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+        "qualificationId": "120847956840255488"
+      },
+      {
+        "producerId": "tianquan-shoubing-web",
+        "producerVersion": "6",
+        "manifestDigest": "c612ae2fec1aa437f532eeffdf40a2dfad37918095b3b7cfa860ee14180d351a",
+        "artifactDigest": "1fb1ec4d40b65f1a22fa6835a123ee67e93bdf8ffb8caecd02a9268bc2d8fe34",
+        "qualificationId": "120847958983544832"
+      }
+    ]
+  },
+  "immutableDescriptorMatchedActivationReceipt": true
+}

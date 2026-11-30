@@ -65,6 +65,9 @@ spec:
       - name: runtime-config
         configMap:
           name: yuheng-web-runtime
+      - name: nginx-config
+        configMap:
+          name: wave-b-spa-nginx
       containers:
       - name: nginx
         image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99
@@ -109,6 +112,10 @@ spec:
         - name: runtime-config
           mountPath: "/srv/app/config.js"
           subPath: config.js
+          readOnly: true
+        - name: nginx-config
+          mountPath: "/etc/nginx/conf.d/default.conf"
+          subPath: default.conf
           readOnly: true
 
 ---

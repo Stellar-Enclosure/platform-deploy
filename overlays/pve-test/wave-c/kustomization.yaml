@@ -61,6 +61,10 @@ configMapGenerator:
       argocd.argoproj.io/hook: PreSync
       argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
       argocd.argoproj.io/sync-wave: "-1"
+- name: wave-c-spa-nginx
+  namespace: stellar-web-test
+  files:
+  - default.conf=wave-c-spa-nginx.conf
 generatorOptions:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous

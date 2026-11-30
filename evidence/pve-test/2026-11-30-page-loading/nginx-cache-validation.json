@@ -1,0 +1,631 @@
+{
+  "render": [
+    {
+      "wave": "wave-a",
+      "app": "portal-web",
+      "exactOriginalImage": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9",
+      "configMap": "wave-a-spa-nginx-7745fc47h7",
+      "configSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db"
+    },
+    {
+      "wave": "wave-a",
+      "app": "tianshu-web",
+      "exactOriginalImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:c7021864ba4a43e8817a69bf1d59da8f85cb3704eeb07965b4ff7604053f4da6",
+      "configMap": "wave-a-spa-nginx-7745fc47h7",
+      "configSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db"
+    },
+    {
+      "wave": "wave-a",
+      "app": "tianquan-shoubing-web",
+      "exactOriginalImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d",
+      "configMap": "shoubing-spa-nginx-66bg82fbmc",
+      "configSha256": "ba3958c979f26273dfe7a76a5ac3c9e62296b72f485a9d6da5e07cfa74d1d502"
+    },
+    {
+      "wave": "wave-a",
+      "app": "tianquan-jianshen-web",
+      "exactOriginalImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88",
+      "configMap": "wave-a-spa-nginx-7745fc47h7",
+      "configSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db"
+    },
+    {
+      "wave": "wave-b",
+      "app": "yuheng-web",
+      "exactOriginalImage": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99",
+      "configMap": "wave-b-spa-nginx-7745fc47h7",
+      "configSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db"
+    },
+    {
+      "wave": "wave-c",
+      "app": "yaoguang-web",
+      "exactOriginalImage": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:2e9f4c1c0348128aecc69eb14eaaa38e70dc03d2aa62ba624a7ea09b1b13a977",
+      "configMap": "wave-c-spa-nginx-7745fc47h7",
+      "configSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db"
+    },
+    {
+      "wave": "wave-c",
+      "app": "tianji-web",
+      "exactOriginalImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16",
+      "configMap": "wave-c-spa-nginx-7745fc47h7",
+      "configSha256": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db"
+    }
+  ],
+  "http": {
+    "old-portal": [
+      {
+        "path": "/healthz",
+        "status": 200,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 200,
+        "cacheControl": null
+      }
+    ],
+    "wave-a": [
+      {
+        "path": "/healthz",
+        "status": 200,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/main-TestA0B1.css",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/main-TestA0B1.css",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/nested/module-altD0_5P.js",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/nested/module-altD0_5P.js",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 206,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/missing-cC0xAb-s.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/absent",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/.asset-private.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/.private/secret.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/%2eprivate/secret.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/.hidden.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/.git/config",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/does-not-exist.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/api/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/apps/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/oauth2/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/index.html",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/index.html",
+        "status": 304,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/config.js",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/config.js",
+        "status": 304,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/test/page",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      }
+    ],
+    "shoubing": [
+      {
+        "path": "/healthz",
+        "status": 200,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/main-TestA0B1.css",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/main-TestA0B1.css",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/nested/module-altD0_5P.js",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/nested/module-altD0_5P.js",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 206,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/missing-cC0xAb-s.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/absent",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/.asset-private.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/.private/secret.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/%2eprivate/secret.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/.hidden.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/.git/config",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/does-not-exist.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/api/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/apps/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/oauth2/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/index.html",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/index.html",
+        "status": 304,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/config.js",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/config.js",
+        "status": 304,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/test/page",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/auth-assets/stellar-login.css",
+        "status": 200,
+        "cacheControl": "public, no-cache, must-revalidate"
+      },
+      {
+        "path": "/auth-assets/stellar-login.css",
+        "status": 304,
+        "cacheControl": "public, no-cache, must-revalidate"
+      },
+      {
+        "path": "/auth-assets/stellar-login.js",
+        "status": 200,
+        "cacheControl": "public, no-cache, must-revalidate"
+      },
+      {
+        "path": "/auth-assets/stellar-login.js",
+        "status": 304,
+        "cacheControl": "public, no-cache, must-revalidate"
+      },
+      {
+        "path": "/auth-assets",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/auth-assets/missing.css",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/auth-assets/other",
+        "status": 404,
+        "cacheControl": null
+      }
+    ],
+    "wave-b": [
+      {
+        "path": "/healthz",
+        "status": 200,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/main-TestA0B1.css",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/main-TestA0B1.css",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/nested/module-altD0_5P.js",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/nested/module-altD0_5P.js",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 206,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/missing-cC0xAb-s.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/absent",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/.asset-private.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/.private/secret.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/%2eprivate/secret.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/.hidden.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/.git/config",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/does-not-exist.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/api/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/apps/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/oauth2/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/index.html",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/index.html",
+        "status": 304,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/config.js",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/config.js",
+        "status": 304,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/test/page",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      }
+    ],
+    "wave-c": [
+      {
+        "path": "/healthz",
+        "status": 200,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/main-TestA0B1.css",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/main-TestA0B1.css",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/nested/module-altD0_5P.js",
+        "status": 200,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/nested/module-altD0_5P.js",
+        "status": 304,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets/index-n9FA-5vX.js",
+        "status": 206,
+        "cacheControl": "public, max-age=31536000, immutable"
+      },
+      {
+        "path": "/assets",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/missing-cC0xAb-s.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/absent",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/.asset-private.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/.private/secret.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/assets/%2eprivate/secret.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/.hidden.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/.git/config",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/does-not-exist.js",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/api/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/apps/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/oauth2/test",
+        "status": 404,
+        "cacheControl": null
+      },
+      {
+        "path": "/index.html",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/index.html",
+        "status": 304,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/config.js",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/config.js",
+        "status": 304,
+        "cacheControl": "no-cache, must-revalidate"
+      },
+      {
+        "path": "/test/page",
+        "status": 200,
+        "cacheControl": "no-cache, must-revalidate"
+      }
+    ]
+  },
+  "validationScope": "Local Nginx 1.31 fixture regression, 113 HTTP checks; static fixture filenames are not production assets. Deployment render preserves seven exact approved images; production response verification is recorded separately."
+}

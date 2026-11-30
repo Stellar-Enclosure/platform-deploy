@@ -100,3 +100,10 @@ configMapGenerator:
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
+- name: wave-b-spa-nginx
+  namespace: stellar-web-test
+  files:
+  - default.conf=wave-b-spa-nginx.conf
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous

@@ -67,6 +67,9 @@ spec:
       - name: runtime-config
         configMap:
           name: yaoguang-web-runtime
+      - name: nginx-config
+        configMap:
+          name: wave-c-spa-nginx
       containers:
       - name: nginx
         image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:2e9f4c1c0348128aecc69eb14eaaa38e70dc03d2aa62ba624a7ea09b1b13a977
@@ -111,6 +114,10 @@ spec:
         - name: runtime-config
           mountPath: "/srv/app/config.js"
           subPath: config.js
+          readOnly: true
+        - name: nginx-config
+          mountPath: "/etc/nginx/conf.d/default.conf"
+          subPath: default.conf
           readOnly: true
 
 ---
@@ -326,6 +333,9 @@ spec:
       - name: runtime-config
         configMap:
           name: tianji-web-runtime
+      - name: nginx-config
+        configMap:
+          name: wave-c-spa-nginx
       containers:
       - name: nginx
         image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:a79e11a0a81e334db88c36a4e786edf699a638ccd0909a6f7b3f8ce161905c16
@@ -370,6 +380,10 @@ spec:
         - name: runtime-config
           mountPath: "/srv/app/config.js"
           subPath: config.js
+          readOnly: true
+        - name: nginx-config
+          mountPath: "/etc/nginx/conf.d/default.conf"
+          subPath: default.conf
           readOnly: true
 
 ---
