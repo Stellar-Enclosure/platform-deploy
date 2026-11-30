@@ -253,6 +253,14 @@ egon:
   tianquan-shoubing:
     foreign-user-authority:
       bindings:
+      - id: pve-test-yaoguang-portal-avatar
+        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        tenant-id: 119667689788309504
+        caller-client-id: stellar-test-yaoguang-service-tenant-a
+        caller-app-id: yaoguang
+        caller-source-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+        target-resource: https://portal.test.stellar.k8s.internal.egon.top/api
+        public-client-id: stellar-test-portal
       - id: pve-test-jianshen-portal
         issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         tenant-id: 119667689788309504
@@ -319,6 +327,33 @@ egon:
     identity-directory:
       platform-storage-partition-id: "${EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID}"
     oauth:
+      portal-sessions:
+      - tenant-id: 119667689788309504
+        client-id: stellar-test-portal
+        resource: https://portal.test.stellar.k8s.internal.egon.top/api
+        redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a
+        embedded-clients:
+        - client-id: stellar-test-tianshu
+          resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianshu/tenant-a
+        - client-id: stellar-test-shoubing
+          resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-shoubing/tenant-a
+        - client-id: stellar-test-jianshen
+          resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-jianshen/tenant-a
+        - client-id: stellar-test-yuheng
+          resource: https://yuheng.test.stellar.k8s.internal.egon.top/api
+          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/yuheng/tenant-a
+        - client-id: stellar-test-yaoguang
+          resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/yaoguang/tenant-a
+        - client-id: stellar-test-tianji
+          resource: https://tianji.test.stellar.k8s.internal.egon.top/api
+          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianji/tenant-a
+        - client-id: stellar-test-tianji
+          resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity
+          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianji/tenant-a-process
       public-origin: "${EGON_TIANQUAN_SHOUBING_OAUTH_PUBLIC_ORIGIN}"
       authentication-ttl: "${EGON_TIANQUAN_SHOUBING_OAUTH_AUTHENTICATION_TTL:PT8H}"
       platform-management-tenant-id: "${EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID}"

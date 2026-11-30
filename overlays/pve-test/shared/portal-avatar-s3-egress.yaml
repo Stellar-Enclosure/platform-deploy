@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: yaoguang-portal-avatar-s3
+  namespace: stellar-apps-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yaoguang
+      k8s:release: stable
+  egress:
+  - toCIDR:
+    - 172.22.92.107/32
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP

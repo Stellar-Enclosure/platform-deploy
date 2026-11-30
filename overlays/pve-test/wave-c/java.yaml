@@ -50,6 +50,18 @@ spec:
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: YAOGUANG_ADMIN_PORT
           value: '8080'
+        - name: YAOGUANG_PORTAL_AVATAR_ENABLED
+          value: 'true'
+        - name: YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: access-key-id
+        - name: YAOGUANG_PORTAL_AVATAR_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: secret-access-key
         - name: YAOGUANG_KNOWLEDGE_ENABLED
           value: 'true'
         - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
@@ -101,7 +113,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: c8480225cd700b43821761a1bf1b0e5d1f4d68495c40f368ba08aa9c7a88a76f
+          value: baa2f7f8c0d4b2e79d5a559e2c858daf4c69c5711f4490f8aeb33aaa378230f4
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -139,7 +151,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
         startupProbe:
           httpGet:
             port: 9090
@@ -269,7 +281,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
         command:
         - "/bin/sh"
         - "-ec"
@@ -402,7 +414,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: c8480225cd700b43821761a1bf1b0e5d1f4d68495c40f368ba08aa9c7a88a76f
+          value: baa2f7f8c0d4b2e79d5a559e2c858daf4c69c5711f4490f8aeb33aaa378230f4
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -440,7 +452,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
         startupProbe:
           httpGet:
             port: 9090
@@ -570,7 +582,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
         command:
         - "/bin/sh"
         - "-ec"
@@ -709,7 +721,7 @@ spec:
               name: yaoguang-pg-runtime-auth
               key: password
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: c8480225cd700b43821761a1bf1b0e5d1f4d68495c40f368ba08aa9c7a88a76f
+          value: baa2f7f8c0d4b2e79d5a559e2c858daf4c69c5711f4490f8aeb33aaa378230f4
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -747,7 +759,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
         startupProbe:
           httpGet:
             port: 9090
@@ -877,7 +889,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:2329cfaa381a943205bef58f3a241f3e1da13279473095745478e6e30802e435
         command:
         - "/bin/sh"
         - "-ec"

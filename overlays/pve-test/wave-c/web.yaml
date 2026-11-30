@@ -69,7 +69,7 @@ spec:
           name: yaoguang-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:dabc029a1efc5186d134a59ef52bc88a899f0971e3cabb0dde81ef26552a5208
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:b9ff65b92f1419e11ce910bbf07e601645011f2c5d06c73fd4ac45f632ef2167
         ports:
         - name: http
           containerPort: 8080
@@ -328,7 +328,7 @@ spec:
           name: tianji-web-runtime
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:b100c9bc542897e51460a13457238fedd5956b936f96187a13a70d96fb018c0b
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:d27bb8991808443dfd03bcb4c86abbf77939552d7ff497de0c8fc0f798c57fa5
         ports:
         - name: http
           containerPort: 8080

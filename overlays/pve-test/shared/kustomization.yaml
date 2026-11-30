@@ -10,3 +10,4 @@ resources:
 - wave-a-identity-egress.yaml
 - wave-b-network.yaml
 - wave-c-network.yaml
+- portal-avatar-s3-egress.yaml

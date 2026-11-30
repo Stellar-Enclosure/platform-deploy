@@ -219,3 +219,5 @@ Tempo 因实际内存接近旧上限导致重启/就绪抖动，受控升级到 
 | MC-BLOCKER-001 | Applicable | FAIL | 保留并公开原生指标覆盖缺口及真实 P99 告警；整体不能签全量 PASS。后续需受控源代码修复、重建及真实制品资格更新，不能复用已撤销的天枢发布上下文或恢复已取消 USER/额度流程。 |
 
 完整可机读审计：[audit.json](evidence/pve-test/2026-11-28-step6/audit.json)。源码检查通过不覆盖未完成的运行可观测要求，MC-TEST-001 / MC-BLOCKER-001 保留 FAIL，终态整体判定 **PARTIAL**。
+
+2026-11-29 Portal 头像部署前只读核查：`business-files` 私有桶 HEAD 200，应用身份允许对象读写；既有探测 Pod `10.244.3.63` 到 RGW `172.22.92.107:443` 的连接在 storage02 实际显示节点源 `172.22.92.104`，且该主机已有 `443/tcp` 放行，瑶光两个 stable Pod 的连接超时对应现有 Cilium 无 RGW 出口许可，本次只增补瑶光 stable 的精确 RGW 出口策略，不改主机防火墙。

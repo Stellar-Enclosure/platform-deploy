@@ -89,7 +89,7 @@ spec:
           sizeLimit: 1Mi
       containers:
       - name: migrate
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:e0ea602eb64e8967b1d367fb28f2b0099fca8429b3a2ebc2f45d0506b836c1f5
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:bc7a1421a06cdfa423803e51b7cfa7f8c693312dcc2caf368f8b3fbb6f3c2b70
         securityContext:
           allowPrivilegeEscalation: false
           capabilities: &1
@@ -121,7 +121,7 @@ spec:
         - "/private/connection.json"
       initContainers:
       - name: prepare-private-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:e0ea602eb64e8967b1d367fb28f2b0099fca8429b3a2ebc2f45d0506b836c1f5
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:bc7a1421a06cdfa423803e51b7cfa7f8c693312dcc2caf368f8b3fbb6f3c2b70
         securityContext:
           allowPrivilegeEscalation: false
           capabilities: *1

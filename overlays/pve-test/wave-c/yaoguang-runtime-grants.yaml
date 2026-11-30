@@ -1,0 +1,141 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: yaoguang-portal-avatar-runtime-grants
+  namespace: stellar-apps-test
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/sync-wave: '1'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: yaoguang-portal-avatar-runtime-grants
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+      containers:
+      - name: grant-runtime-access
+        image: harbor.k8s.internal.egon.top/bootstrap/pveprod-10/postgresql@sha256:864f6c9626b93c04f4cd2b684f95b0625b1ae54129ed4330f9f1b60f2ff8a629
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: PGHOST
+          value: pg-test-rw.data-test.svc.cluster.local
+        - name: PGPORT
+          value: '5432'
+        - name: PGDATABASE
+          value: yaoguang_test
+        - name: PGSSLMODE
+          value: verify-full
+        - name: PGSSLROOTCERT
+          value: /etc/stellar/trust/ca.crt
+        - name: PGGSSENCMODE
+          value: disable
+        - name: PGCONNECT_TIMEOUT
+          value: '10'
+        - name: PGTARGETSESSIONATTRS
+          value: read-write
+        - name: PGAPPNAME
+          value: yaoguang-portal-avatar-runtime-grants
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-migrate-auth
+              key: username
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-migrate-auth
+              key: password
+        - name: YAOGUANG_RUNTIME_ROLE
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-runtime-auth
+              key: username
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 256Mi
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        command: [/bin/sh, -ec]
+        args:
+        - |-
+          if [ "${PGUSER:-}" != 'yaoguang_migrate' ] || [ "${YAOGUANG_RUNTIME_ROLE:-}" != 'yaoguang_runtime' ]; then
+            printf '%s\n' 'Unexpected Yaoguang PostgreSQL role configuration' >&2
+            exit 1
+          fi
+          exec /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password \
+            --set=ON_ERROR_STOP=1 --single-transaction --file=- <<'SQL'
+          \getenv runtime_role YAOGUANG_RUNTIME_ROLE
+          SET LOCAL ROLE yaoguang_owner;
+          SET LOCAL search_path = pg_catalog;
+          DO $verify_avatar_owner$
+          BEGIN
+              IF current_database() <> 'yaoguang_test' OR session_user <> 'yaoguang_migrate'
+                  OR current_user <> 'yaoguang_owner'
+                  OR (SELECT relowner FROM pg_class WHERE oid = 'public.yaoguang_portal_avatar_t0'::regclass)
+                      IS DISTINCT FROM 'yaoguang_owner'::regrole::oid THEN
+                  RAISE EXCEPTION 'Unexpected Portal avatar database or table owner';
+              END IF;
+          END
+          $verify_avatar_owner$;
+          GRANT USAGE ON SCHEMA public TO :"runtime_role";
+          GRANT SELECT, INSERT ON TABLE public.yaoguang_portal_avatar_t0 TO :"runtime_role";
+          DO $verify_avatar_grants$
+          BEGIN
+              IF NOT has_table_privilege('yaoguang_runtime', 'public.yaoguang_portal_avatar_t0', 'SELECT')
+                  OR NOT has_table_privilege('yaoguang_runtime', 'public.yaoguang_portal_avatar_t0', 'INSERT')
+                  OR has_table_privilege('yaoguang_runtime', 'public.yaoguang_portal_avatar_t0', 'UPDATE,DELETE,TRUNCATE') THEN
+                  RAISE EXCEPTION 'Unexpected Portal avatar runtime privileges';
+              END IF;
+          END
+          $verify_avatar_grants$;
+          SQL
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca

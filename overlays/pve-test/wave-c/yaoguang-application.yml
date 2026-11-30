@@ -68,14 +68,24 @@ management:
         enabled: true
       show-details: when-authorized
 yaoguang:
+  portal-avatar:
+    enabled: "${YAOGUANG_PORTAL_AVATAR_ENABLED:false}"
+    resource: https://portal.test.stellar.k8s.internal.egon.top/api
+    issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+    tenant-id: 119667689788309504
+    s3-endpoint: https://s3.svc.internal.egon.top
+    s3-region: us-east-1
+    s3-bucket: business-files
+    s3-access-key-id: "${YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID:}"
+    s3-secret-access-key: "${YAOGUANG_PORTAL_AVATAR_S3_SECRET_ACCESS_KEY:}"
   public-http:
     allowed-origins: https://yaoguang.test.stellar.k8s.internal.egon.top,https://portal.test.stellar.k8s.internal.egon.top
   persistence:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
     service-user-id: stellar-test-yaoguang
-    expected-schema-version: '20261020_001'
-    expected-schema-sha256: '05940539c93447f6ff795cc59cf8a8b30440c80fac63d97850408a3176eb8b25'
+    expected-schema-version: '20261129_001'
+    expected-schema-sha256: '98577ea91fe752565db4ea5bb49a2d6a1c77d0f52cc97a266480dc875e087940'
     managed-ddl-enabled: false
   knowledge:
     enabled: "${YAOGUANG_KNOWLEDGE_ENABLED:true}"
@@ -115,6 +125,23 @@ egon:
                 - tianquan-shoubing:security-state:resolve
                 - tianquan-shoubing:audit:append
                 source-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api
+                transport-bindings:
+                  AUTHORITY_RESOLVE:
+                    binding-id: tenant-a-authority-resolve
+                    version: 1
+                  AUTHORITY_AUDIT:
+                    binding-id: tenant-a-authority-audit
+                    version: 1
+              tenant-a-portal:
+                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                registration-id: yaoguang-tenant-a
+                audience: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                context: TENANT
+                tenant-id: '119667689788309504'
+                scopes:
+                - tianquan-shoubing:security-state:resolve
+                - tianquan-shoubing:audit:append
+                source-resource: https://portal.test.stellar.k8s.internal.egon.top/api
                 transport-bindings:
                   AUTHORITY_RESOLVE:
                     binding-id: tenant-a-authority-resolve
@@ -221,6 +248,8 @@ egon:
             username: "${SPRING_DATASOURCE_USERNAME}"
             password: "${SPRING_DATASOURCE_PASSWORD}"
           tables:
+            yaoguang_portal_avatar:
+              type: STANDARD_TENANT_ID
             yaoguang_knowledge_base:
               type: STANDARD_TENANT_ID
             yaoguang_knowledge_document:
