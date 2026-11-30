@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "environment": "pve-test",
+  "observedAt": "2026-11-30T07:16:17Z",
+  "runtimeImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:cb7b1f18fc162c31cb6061a6c735dbd255b55c560270709be6ccd7828cbbc879",
+  "persistenceConfigMap": "tianshu-runtime-persistence-t6tm8mtc46",
+  "database": {
+    "name": "tianshu_test",
+    "oid": "16814",
+    "role": "tianshu_runtime",
+    "inRecovery": true,
+    "transactionReadOnly": true
+  },
+  "workspaceRevision": "be0503a187a288013f6070f6ed7b16abdee750fe",
+  "mapperXmlSha256MatchesWorkspace": true,
+  "failures": [
+    {
+      "mapper": "DdcCatalogActivationProducerMapper.countSelectionConflicts",
+      "mapperXmlSha256": "8239852a45cec542674e948c0de46d21addcb904c98fc70b4dcd29b4f129b18f",
+      "columnName": "s.tenant_id",
+      "message": "Unknown column 's.tenant_id' in 'on clause'.",
+      "cte": "selected"
+    },
+    {
+      "mapper": "DdcI18nPublishedOverrideMapper.findApplicableEntries",
+      "mapperXmlSha256": "b33e77636945f9bdab328bd7e9dc60fe1a1332b92ec86a989b05de645244be7b",
+      "columnName": "m.tenant_id",
+      "message": "Unknown column 'm.tenant_id' in 'where clause'.",
+      "cte": "selected"
+    }
+  ],
+  "causeChain": [
+    "org.mybatis.spring.MyBatisSystemException",
+    "org.apache.ibatis.executor.ExecutorException",
+    "org.apache.shardingsphere.infra.exception.kernel.metadata.ColumnNotFoundException"
+  ],
+  "stackTop": [
+    "org.apache.shardingsphere.infra.binder.engine.segment.dml.expression.type.ColumnSegmentBinder.lambda$getColumnSegmentInfo$2:169",
+    "org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions.checkState:44",
+    "org.apache.shardingsphere.infra.binder.engine.segment.dml.expression.type.ColumnSegmentBinder.getColumnSegmentInfo:168",
+    "org.apache.shardingsphere.infra.binder.engine.segment.dml.expression.type.ColumnSegmentBinder.bind:88",
+    "org.apache.shardingsphere.infra.binder.engine.segment.dml.expression.ExpressionSegmentBinder.bind:103"
+  ],
+  "physicalColumnsVisibleToRuntimeRole": {
+    "ddc_catalog_activation_producer_t0": ["tenant_id", "catalog_scope_id", "activation_projection_id", "source_id", "deleted_at"],
+    "ddc_i18n_page_t0": ["id", "tenant_id", "catalog_scope_id", "page_code", "published_version", "deleted_at"],
+    "ddc_i18n_published_override_t0": ["tenant_id", "catalog_scope_id", "page_id", "page_code", "publication_revision", "translations_json", "reviewed_source_hashes_json", "deleted_at"],
+    "ddc_i18n_source_message_t0": ["tenant_id", "catalog_scope_id", "source_id", "page_code", "message_key", "source_hash", "default_locale", "deleted_at"],
+    "ddc_resource_metadata_projection_t0": ["tenant_id", "catalog_scope_id", "source_id", "metadata_kind", "definition_key", "deleted_at"]
+  },
+  "passingReadMappings": [
+    "DdcMetadataScopeMapper.selectByCatalogScopeId",
+    "DdcMetadataScopeMapper.selectEnabledFence",
+    "DdcCatalogActivationProjectionMapper.findByVersion",
+    "DdcI18nSourceVersionMapper.findByVersion",
+    "DdcI18nSourceMessageMapper.findByActivationPage"
+  ],
+  "conclusion": "MyBatis tenant predicates reference tenant_id on CTE aliases that do not project it. The physical columns are visible and the deployed XML matches the workspace.",
+  "cleanup": {
+    "namespace": "stellar-platform-test",
+    "uidPreconditionsVerified": true,
+    "remainingTemporaryJobsOrConfigMaps": 0,
+    "deleted": [
+      {"kind": "Job", "name": "stellar-tianshu-i18n-mapper-readonly", "uid": "0ec93dd4-1c92-4481-86e0-9df9fa733935"},
+      {"kind": "ConfigMap", "name": "stellar-tianshu-i18n-mapper-readonly", "uid": "ef0f6a53-d604-4b3c-8375-4d83be89bd5b"},
+      {"kind": "Job", "name": "stellar-tianshu-i18n-mapper-readonly-columns", "uid": "b271370e-fc90-49b1-b3f2-7d56bae47b01"},
+      {"kind": "ConfigMap", "name": "stellar-tianshu-i18n-mapper-readonly-columns", "uid": "cefd2780-eaee-41ee-b561-bdb401ec9b7a"}
+    ]
+  }
+}

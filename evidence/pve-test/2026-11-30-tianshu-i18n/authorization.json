@@ -104,6 +104,48 @@
     "activationVersion": "2",
     "producerCount": 1
   },
+  "deploymentStatus": {
+    "application": "stellar-test-wave-a",
+    "gitOpsRevision": "33eee13ee5b28de41ac1c90d2fbd2c5648b420cc",
+    "syncStatus": "Synced",
+    "healthStatus": "Healthy",
+    "operationStatus": "Succeeded",
+    "lastHealthTransitionAt": "2026-11-30T07:00:32Z",
+    "temporaryHealthTransition": {
+      "degradedAt": "2026-11-30T07:00:17Z",
+      "resource": "stellar-web-test/HorizontalPodAutoscaler/tianshu-web",
+      "eventReason": "FailedComputeMetricsReplicas",
+      "detail": "CPU and memory samples were temporarily unavailable for new rollout pods",
+      "recoveredWithoutIntervention": true,
+      "hpaScalingActiveAtReadback": "ValidMetricFound"
+    },
+    "deployments": [
+      {
+        "namespace": "stellar-web-test",
+        "name": "portal-web",
+        "readyReplicas": 2,
+        "desiredReplicas": 2,
+        "updatedReplicas": 2,
+        "image": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7c27df6459f7768c848ea4d0f86fbde5ed2167fa379479aa771f4bee62b8aec7"
+      },
+      {
+        "namespace": "stellar-web-test",
+        "name": "tianshu-web",
+        "readyReplicas": 2,
+        "desiredReplicas": 2,
+        "updatedReplicas": 2,
+        "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:20df181bf75dbc1ba52f5d0ead53a97e70a0804bdc0484536fb0f7e50caf6c51"
+      },
+      {
+        "namespace": "stellar-platform-test",
+        "name": "tianshu-admin-stable",
+        "readyReplicas": 3,
+        "desiredReplicas": 3,
+        "updatedReplicas": 3,
+        "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:cb7b1f18fc162c31cb6061a6c735dbd255b55c560270709be6ccd7828cbbc879"
+      }
+    ]
+  },
   "cleanup": {
     "namespace": "stellar-permission-test",
     "uidPreconditionsVerified": true,
