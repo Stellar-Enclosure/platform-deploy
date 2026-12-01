@@ -1,0 +1,24 @@
+{
+  "closedAt": "2026-12-01T16:56:16.997592+00:00",
+  "disabledClients": 4,
+  "disabledSourceResources": 2,
+  "disabledTargetGrants": 2,
+  "negativeTokenReadback": [
+    {
+      "httpStatus": 401,
+      "oauthError": "invalid_client"
+    },
+    {
+      "httpStatus": 401,
+      "oauthError": "invalid_client"
+    }
+  ],
+  "plaintextCopies": 0,
+  "recoverOperationId": "be319e43-42c1-4ee2-93bb-cb0c4807378c",
+  "release": "4d8aa6cd8e6743d80640ffa629a2fcfc4a95676e7c48399aaa19b04d280de5aa",
+  "revokeOperationId": "6adbafa3-7afc-4b19-b080-fd256f82a447",
+  "supervisorLockFree": true,
+  "temporaryJobs": 0,
+  "temporarySecrets": 0,
+  "observedAt": "2026-12-01T16:56:32.233371+00:00"
+}

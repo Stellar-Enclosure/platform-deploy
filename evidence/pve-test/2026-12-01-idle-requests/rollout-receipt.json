@@ -1,0 +1,439 @@
+{
+  "observedAt": "2026-12-01T16:53:39.083349+00:00",
+  "ready": true,
+  "retainedJava": {
+    "tianji-agent-java": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b",
+      "exactReady": true,
+      "generation": 4,
+      "observedGeneration": 4,
+      "pods": [
+        {
+          "controller": "tianji-agent-api-797949f894",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b",
+          "matches": true,
+          "name": "tianji-agent-api-797949f894-lch8m",
+          "ready": true,
+          "uid": "9ed2e02c-7904-4b5c-b38e-ca004dfff899"
+        },
+        {
+          "controller": "tianji-agent-api-797949f894",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b",
+          "matches": true,
+          "name": "tianji-agent-api-797949f894-vf948",
+          "ready": true,
+          "uid": "113dd3b8-a684-4323-977a-1b8a91e12770"
+        }
+      ],
+      "ready": 2
+    },
+    "tianji-process-java": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
+      "exactReady": true,
+      "generation": 3,
+      "observedGeneration": 3,
+      "pods": [
+        {
+          "controller": "tianji-process-api-5d4bd7696f",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
+          "matches": true,
+          "name": "tianji-process-api-5d4bd7696f-2d5sv",
+          "ready": true,
+          "uid": "a73939e5-2bc5-4110-bcd7-8caabfad15c7"
+        },
+        {
+          "controller": "tianji-process-api-5d4bd7696f",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
+          "matches": true,
+          "name": "tianji-process-api-5d4bd7696f-gs6n5",
+          "ready": true,
+          "uid": "74dc5810-d3bb-4068-8c39-2671ac0fe157"
+        }
+      ],
+      "ready": 2
+    },
+    "tianquan-jianshen-java": {
+      "available": 3,
+      "desired": 3,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "exactReady": true,
+      "generation": 71,
+      "observedGeneration": 71,
+      "pods": [
+        {
+          "controller": "tianquan-jianshen-57788d978",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+          "matches": true,
+          "name": "tianquan-jianshen-57788d978-98jhq",
+          "ready": true,
+          "uid": "3a02257d-0892-4af9-984e-2bb21eeac10b"
+        },
+        {
+          "controller": "tianquan-jianshen-57788d978",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+          "matches": true,
+          "name": "tianquan-jianshen-57788d978-rtsq6",
+          "ready": true,
+          "uid": "e92251eb-0ed7-4762-8d1b-c46bfd81061c"
+        },
+        {
+          "controller": "tianquan-jianshen-57788d978",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+          "matches": true,
+          "name": "tianquan-jianshen-57788d978-x646t",
+          "ready": true,
+          "uid": "93a9677b-a210-41c5-b451-06f8272934a6"
+        }
+      ],
+      "ready": 3
+    },
+    "tianquan-shoubing-java": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+      "exactReady": true,
+      "generation": 72,
+      "observedGeneration": 72,
+      "pods": [
+        {
+          "controller": "tianquan-shoubing-stable-5bd965df7d",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+          "matches": true,
+          "name": "tianquan-shoubing-stable-5bd965df7d-9qbm8",
+          "ready": true,
+          "uid": "4821d635-d016-4bf0-b632-396b08e840dc"
+        },
+        {
+          "controller": "tianquan-shoubing-stable-5bd965df7d",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+          "matches": true,
+          "name": "tianquan-shoubing-stable-5bd965df7d-ltvsp",
+          "ready": true,
+          "uid": "92651dd2-31a1-4b26-a456-dc269701ef59"
+        }
+      ],
+      "ready": 2
+    },
+    "yaoguang-java": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+      "exactReady": true,
+      "generation": 17,
+      "observedGeneration": 17,
+      "pods": [
+        {
+          "controller": "yaoguang-stable-7f87d69cf8",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+          "matches": true,
+          "name": "yaoguang-stable-7f87d69cf8-ndbcb",
+          "ready": true,
+          "uid": "73b0dbda-7c96-4bc5-9fbf-62db518752bb"
+        },
+        {
+          "controller": "yaoguang-stable-7f87d69cf8",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+          "matches": true,
+          "name": "yaoguang-stable-7f87d69cf8-rwf7c",
+          "ready": true,
+          "uid": "b637e3f3-ed82-4f4c-b217-716ea2e9576f"
+        }
+      ],
+      "ready": 2
+    },
+    "yuheng-admin-java": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+      "exactReady": true,
+      "generation": 17,
+      "observedGeneration": 17,
+      "pods": [
+        {
+          "controller": "yuheng-admin-bfc4774d7",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+          "matches": true,
+          "name": "yuheng-admin-bfc4774d7-5mv85",
+          "ready": true,
+          "uid": "105b0103-37e8-4674-9c1f-424469e3a268"
+        },
+        {
+          "controller": "yuheng-admin-bfc4774d7",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+          "matches": true,
+          "name": "yuheng-admin-bfc4774d7-fdbd6",
+          "ready": true,
+          "uid": "58ed8826-a601-40d2-a9d4-cc8b150290d1"
+        }
+      ],
+      "ready": 2
+    },
+    "yuheng-llm-java": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
+      "exactReady": true,
+      "generation": 9,
+      "observedGeneration": 9,
+      "pods": [
+        {
+          "controller": "model-access-service-74f6f9958f",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
+          "matches": true,
+          "name": "model-access-service-74f6f9958f-frw2n",
+          "ready": true,
+          "uid": "f10cc256-7a78-4cbb-9c14-9efdfa3382af"
+        },
+        {
+          "controller": "model-access-service-74f6f9958f",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
+          "matches": true,
+          "name": "model-access-service-74f6f9958f-gz9gz",
+          "ready": true,
+          "uid": "cb5dda66-0da5-4613-88f5-5458a55c50b2"
+        }
+      ],
+      "ready": 2
+    },
+    "yuheng-mcp-java": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc",
+      "exactReady": true,
+      "generation": 14,
+      "observedGeneration": 14,
+      "pods": [
+        {
+          "controller": "mcp-access-service-65db8c6445",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc",
+          "matches": true,
+          "name": "mcp-access-service-65db8c6445-g489g",
+          "ready": true,
+          "uid": "42976a40-9f4d-48b4-9cd2-e5f8614ccf85"
+        },
+        {
+          "controller": "mcp-access-service-65db8c6445",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc",
+          "matches": true,
+          "name": "mcp-access-service-65db8c6445-h7pgr",
+          "ready": true,
+          "uid": "076e1d84-c1d0-4bb3-90a5-d0e37b8225c6"
+        }
+      ],
+      "ready": 2
+    }
+  },
+  "revision": "a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+  "waves": {
+    "stellar-test-wave-a": {
+      "health": "Healthy",
+      "revision": "a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+      "sync": "Synced"
+    },
+    "stellar-test-wave-b": {
+      "health": "Healthy",
+      "revision": "a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+      "sync": "Synced"
+    },
+    "stellar-test-wave-c": {
+      "health": "Healthy",
+      "revision": "a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+      "sync": "Synced"
+    }
+  },
+  "web": {
+    "portal-web": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea",
+      "exactReady": true,
+      "generation": 13,
+      "observedGeneration": 13,
+      "pods": [
+        {
+          "controller": "portal-web-7dbff644c8",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea",
+          "matches": true,
+          "name": "portal-web-7dbff644c8-8nqb2",
+          "ready": true,
+          "uid": "7708a232-1332-4d82-9f67-8321a85820f7"
+        },
+        {
+          "controller": "portal-web-7dbff644c8",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea",
+          "matches": true,
+          "name": "portal-web-7dbff644c8-q2gjc",
+          "ready": true,
+          "uid": "eb86f83e-ef51-45aa-9584-e8ba0b9d5333"
+        }
+      ],
+      "ready": 2
+    },
+    "tianji-web": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01",
+      "exactReady": true,
+      "generation": 9,
+      "observedGeneration": 9,
+      "pods": [
+        {
+          "controller": "tianji-web-c9b464994",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01",
+          "matches": true,
+          "name": "tianji-web-c9b464994-48gh5",
+          "ready": true,
+          "uid": "d5519fc0-d230-463a-8864-f19ec6b6d7cd"
+        },
+        {
+          "controller": "tianji-web-c9b464994",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01",
+          "matches": true,
+          "name": "tianji-web-c9b464994-7m5z6",
+          "ready": true,
+          "uid": "7f9c5ba2-6db6-4048-aade-297c9263734b"
+        }
+      ],
+      "ready": 2
+    },
+    "tianquan-jianshen-web": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f",
+      "exactReady": true,
+      "generation": 12,
+      "observedGeneration": 12,
+      "pods": [
+        {
+          "controller": "tianquan-jianshen-web-6f698b5b56",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f",
+          "matches": true,
+          "name": "tianquan-jianshen-web-6f698b5b56-vtpkl",
+          "ready": true,
+          "uid": "b9d139d4-540a-4902-a6cb-6bf25940aa18"
+        },
+        {
+          "controller": "tianquan-jianshen-web-6f698b5b56",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f",
+          "matches": true,
+          "name": "tianquan-jianshen-web-6f698b5b56-x7s9d",
+          "ready": true,
+          "uid": "48057872-08b4-4cd4-a8da-e33293808027"
+        }
+      ],
+      "ready": 2
+    },
+    "tianquan-shoubing-web": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+      "exactReady": true,
+      "generation": 16,
+      "observedGeneration": 16,
+      "pods": [
+        {
+          "controller": "tianquan-shoubing-web-98bc48ffc",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+          "matches": true,
+          "name": "tianquan-shoubing-web-98bc48ffc-4nfd5",
+          "ready": true,
+          "uid": "31aa5ee9-f28d-405a-9803-b0c0f0d83f94"
+        },
+        {
+          "controller": "tianquan-shoubing-web-98bc48ffc",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+          "matches": true,
+          "name": "tianquan-shoubing-web-98bc48ffc-md85v",
+          "ready": true,
+          "uid": "453b3455-804d-4e18-be5d-1e61694d6f63"
+        }
+      ],
+      "ready": 2
+    },
+    "tianshu-web": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89",
+      "exactReady": true,
+      "generation": 13,
+      "observedGeneration": 13,
+      "pods": [
+        {
+          "controller": "tianshu-web-97669b888",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89",
+          "matches": true,
+          "name": "tianshu-web-97669b888-d6smh",
+          "ready": true,
+          "uid": "8c865bda-c24b-49a3-8c80-58e446c48b44"
+        },
+        {
+          "controller": "tianshu-web-97669b888",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89",
+          "matches": true,
+          "name": "tianshu-web-97669b888-xqv4m",
+          "ready": true,
+          "uid": "bdc07b63-c536-4945-b887-cbe75e9107da"
+        }
+      ],
+      "ready": 2
+    },
+    "yaoguang-web": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5",
+      "exactReady": true,
+      "generation": 10,
+      "observedGeneration": 10,
+      "pods": [
+        {
+          "controller": "yaoguang-web-78cb8c4b89",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5",
+          "matches": true,
+          "name": "yaoguang-web-78cb8c4b89-czqws",
+          "ready": true,
+          "uid": "887d54f4-8e5f-4da3-85f4-4cba85c77579"
+        },
+        {
+          "controller": "yaoguang-web-78cb8c4b89",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5",
+          "matches": true,
+          "name": "yaoguang-web-78cb8c4b89-lhd4d",
+          "ready": true,
+          "uid": "2556ece3-21be-4578-bbaa-3f870d73a204"
+        }
+      ],
+      "ready": 2
+    },
+    "yuheng-web": {
+      "available": 2,
+      "desired": 2,
+      "desiredImage": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f",
+      "exactReady": true,
+      "generation": 9,
+      "observedGeneration": 9,
+      "pods": [
+        {
+          "controller": "yuheng-web-74dd96664",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f",
+          "matches": true,
+          "name": "yuheng-web-74dd96664-86hdr",
+          "ready": true,
+          "uid": "58fd05d1-69ea-43a0-b5fc-508590625954"
+        },
+        {
+          "controller": "yuheng-web-74dd96664",
+          "imageId": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f",
+          "matches": true,
+          "name": "yuheng-web-74dd96664-dmvcf",
+          "ready": true,
+          "uid": "0f1ed4ff-9bdf-4651-9c84-cffd46446cd6"
+        }
+      ],
+      "ready": 2
+    }
+  }
+}

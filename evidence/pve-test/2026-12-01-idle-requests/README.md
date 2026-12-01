@@ -27,11 +27,14 @@ activation must preserve all eight existing Java members.
 
 ## Deployment state
 
-SDK and SPA images are published. All five native Web candidates have reached
-`READY` without permission expansion (`native-registrations-ready.json`). The
-GitOps change pins all seven SPA image digests. The running deployment and final
-catalog activations still require their post-rollout observations. Do not treat
-the published images alone as evidence of a running deployment.
+The SDK and all seven SPAs are published and deployed to the internal `pve-test`
+environment. The deployment commit is
+`a6d379a2ef44cba85425e633ceca71ddae83fbf7`. At `2026-12-01T16:53:39Z`, Argo Waves
+A/B/C were all `Synced` / `Healthy` at that exact revision. Each SPA had 2/2 Ready
+replicas; all 14 runtime image IDs matched the pinned artifacts. The eight Java
+member workloads retained their existing images and were Ready. See
+`rollout-receipt.json`. Eight SDK/SPA source repositories were also independently
+read back from protected internal `dev` (`source-remotes-verified.json`).
 
 The first native publisher window closed without any registration, qualification
 or activation request. All temporary Jobs, Secrets and plaintext handoffs were
@@ -51,17 +54,40 @@ See `audit-dependency-recovery.json`. No backend image, configuration, audit che
 or authentication check was changed. The initial trigger of the lease loss was
 not established.
 
+The existing Tianshu configuration publisher and Yuheng publisher also had
+terminal Snowflake renewal failures at `13:56:34Z` and `13:56:49Z`, before the
+deployment change. Each unavailable process was replaced exactly once with
+UID/resourceVersion preconditions. Their ReplicaSets, Pod templates and image
+digests were preserved, and both became Ready before catalog activation. See
+`publisher-recovery-receipt.json`.
+
 The temporary CI scheduling adjustment was reverted to the exact original Helm
 values after all SDK and SPA jobs succeeded. `runner-restored.json` records the
 restored `2Gi` memory request, `6Gi` limit and `64Mi` helper request.
 
-## Remaining sequence
+## Completed native catalog activation
 
-1. Push the seven SPA image changes in the test GitOps overlay to protected `dev`,
-   and observe the exact Argo revision and actual Pod digests/readiness.
-2. Qualify and atomically activate each complete member set, then read back the
-   immutable descriptor and active database pointer.
-3. Close and verify the native publisher window, and record final deployment
-   receipts here.
+All five Web candidates reached `READY` with empty, non-expanding server diffs.
+After observing the running artifacts, the complete member sets received fresh
+qualifications and were atomically activated through the native API. Immutable
+descriptors and SQL active pointers agreed member by member. The versions,
+source/build and artifact digests of all eight Java members were preserved.
+All 13 members retained their policy and metadata digests. See
+`catalog-activation-receipt.json` and `final-validation.json`.
+
+| Web producer | Scope | Web version | Active revision |
+| --- | --- | --- | --- |
+| tianquan-shoubing-web | 81000002 | 7 | 11 |
+| tianquan-jianshen-web | 81000003 | 5 | 9 |
+| yuheng-web | 81000004 | 3 | 3 |
+| yaoguang-web | 81000005 | 6 | 7 |
+| tianji-web | 81000006 | 3 | 3 |
+
+The second native window closed at `2026-12-01T16:56:16Z`. Native closure disabled
+four temporary clients, two source resources and two target grants. Both
+available temporary tenant credentials returned `401 invalid_client`. Temporary
+Jobs, Secrets and plaintext copies were all zero, and the supervisor lock was
+released (`window-closure-receipt.json`). Earlier registration/window snapshots
+are historical observations, not the final authorization state.
 
 No browser network acceptance has been claimed by this evidence package.

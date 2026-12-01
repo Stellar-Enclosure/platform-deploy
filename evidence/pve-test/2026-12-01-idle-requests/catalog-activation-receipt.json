@@ -1,0 +1,224 @@
+{
+  "activatedScopeCount": 5,
+  "gitopsRevision": "a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+  "preservedJavaMemberCount": 8,
+  "scopes": [
+    {
+      "activationOperationId": "17206b7e-92a9-567f-afb1-6f84dd700d46",
+      "activeRevision": "11",
+      "app": "tianquan-shoubing-web",
+      "immutableDescriptorAndSqlAgree": true,
+      "members": [
+        {
+          "artifactDigest": "68eb8a52b793e8aa58b2d51e52d0e078060931a9e3b3a3cfce594cb809b693c4",
+          "buildId": "gitlab-236",
+          "commit": "9ae7e6a0fd53a108cdfde26bc785bc58890feea7",
+          "deploymentId": "pveprod/stellar-permission-test/990aac93-61fb-482d-86d1-4f7d263b0eec/72/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "d2150b0cb9f94357baa9ac04dea0826c2ed6da93e02ce1fc0349b054667e1acf",
+          "metadataDigest": "a53fb6d53a73e68433bf01012bf09712141c146f7a6f434cfc7a5ff4ba18073a",
+          "policyDigest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e",
+          "producer": "tianquan-shoubing-java",
+          "producerVersion": "7",
+          "qualificationId": "121292804735115264"
+        },
+        {
+          "artifactDigest": "a40b12a3ddf0fcdeb6c725a7df1889fa4caeaaa870fbc8859314ffc1d1da44e3",
+          "buildId": "gitlab-268-625",
+          "commit": "a472546897541e1e0c0e539dffb63340c11bb25e",
+          "deploymentId": "pveprod/stellar-web-test/7a73ac92-25c2-42b4-ba1e-2639b885156a/16/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "49aa880a122c51cd8836fdbc426da7fe9cbe4a99eaf78bf7bcc300a99ad00c93",
+          "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+          "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+          "producer": "tianquan-shoubing-web",
+          "producerVersion": "7",
+          "qualificationId": "121292808354799616"
+        }
+      ],
+      "previousActiveRevision": "10",
+      "registrationOperationId": "d54bf3cf-596d-504c-ab66-12b05fd28f03",
+      "scope": "81000002",
+      "webProducerVersion": "7"
+    },
+    {
+      "activationOperationId": "ea0a94e4-760b-54e6-8a6c-5b241c7d47e7",
+      "activeRevision": "9",
+      "app": "tianquan-jianshen-web",
+      "immutableDescriptorAndSqlAgree": true,
+      "members": [
+        {
+          "artifactDigest": "8658f9007c434c8b1d7690debb6864b02caeb49eb106342266ec0d7db0420de2",
+          "buildId": "gitlab-207",
+          "commit": "5824a7b70e76fca359175319aa6ffad7c6b3e971",
+          "deploymentId": "pveprod/stellar-permission-test/b9481d8b-e8c5-4c68-b39d-7e43d31b9bd0/71/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "b71823e4deb13bf5efa64accca22e302fe15898645aa775bd4f7d84c72abccfb",
+          "metadataDigest": "c6fe08058d282f84e76ac4925f9286d979c0ca1c8bf42ac9f2f9f75b22a83ab7",
+          "policyDigest": "6c3f5928b03cf9ce8b895a0a65a45a26c63fa6e126807321f23ccd346a5ea6c9",
+          "producer": "tianquan-jianshen-java",
+          "producerVersion": "8",
+          "qualificationId": "121292855419084800"
+        },
+        {
+          "artifactDigest": "9b2c5cfb3bb1d0478482ff5b081814732dbfa238e31515413b38904e81f76cbe",
+          "buildId": "gitlab-269-628",
+          "commit": "243591507721bf10990d4ca045f10c58d7626266",
+          "deploymentId": "pveprod/stellar-web-test/000fd759-8422-4274-8ba2-c7b4be1b117b/12/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "24504846e64acaafb186692f08dca6f5c8bc4be3b722295f982d15064b74b877",
+          "metadataDigest": "97274259db514630269915aca5bf7ca17be62ae8505c78efb6bf37006f8a7a04",
+          "policyDigest": "3ee84b2cb5ae2f29e179e17fde84ecf839c4d3f914e2c1a800fd5582c35948e4",
+          "producer": "tianquan-jianshen-web",
+          "producerVersion": "5",
+          "qualificationId": "121292858581590016"
+        }
+      ],
+      "previousActiveRevision": "8",
+      "registrationOperationId": "f55bedb3-e1e4-5330-84dd-e8caa5c54629",
+      "scope": "81000003",
+      "webProducerVersion": "5"
+    },
+    {
+      "activationOperationId": "f8f55e89-6c91-52d4-8fa5-30c493954b9a",
+      "activeRevision": "3",
+      "app": "yuheng-web",
+      "immutableDescriptorAndSqlAgree": true,
+      "members": [
+        {
+          "artifactDigest": "8d8b992d36afe6bebf95c05ef5953efc1d6163c2c565607b27d2a1e746e7646d",
+          "buildId": "gitlab-146",
+          "commit": "735fe0c3dc284983e0dadcffebc46227c9d679b0",
+          "deploymentId": "pveprod/stellar-platform-test/75bcdc8d-ae45-404e-8cc9-4c4cb5d54d04/17/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "f4d6ce49753dbf3d8d854475f04d01beeaef4f6fe999c01f3ba148132e70ae7c",
+          "metadataDigest": "2fd9b3194bdd10b2e3f365ece592e65bed985b757a8b2af1675938237ae72579",
+          "policyDigest": "cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4",
+          "producer": "yuheng-admin-java",
+          "producerVersion": "2",
+          "qualificationId": "121292949245665280"
+        },
+        {
+          "artifactDigest": "1849079c7f42c020aa6ca1449b960ad418b735ae3473b6bfca66c432bdb20d33",
+          "buildId": "gitlab-123",
+          "commit": "cf17f867693c8412295f8f58304c24bd20d785e7",
+          "deploymentId": "pveprod/stellar-apps-test/6ee76249-e6a0-461f-a6b0-07db3c23923b/9/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "8625b3794aa4948e863b3aabaf0600c1a0a5984a5c151e68417da215f40d2624",
+          "metadataDigest": "f9ea5dcfdd12e766d5c2e0d1bc1d395d62b679f6652bab8ec994d689aef6632d",
+          "policyDigest": "133c3727f94732e70bec89bace84301314bd2c4a2298adea424742b2875cd8fd",
+          "producer": "yuheng-llm-java",
+          "producerVersion": "1",
+          "qualificationId": "121292952252981248"
+        },
+        {
+          "artifactDigest": "747a1f4cc689766d0b47cb423fdca44517793a13c392198861f7416304048548",
+          "buildId": "gitlab-123",
+          "commit": "cf17f867693c8412295f8f58304c24bd20d785e7",
+          "deploymentId": "pveprod/stellar-apps-test/a318ad1b-e6e3-45ec-ab61-4036bca9c555/14/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "a333c3e567dbd6b414ba75f0f4248bee79ee99d76a801df19e0111f30b8d9478",
+          "metadataDigest": "97e989a6a5e59941cdc11f419bd34595582a293625c385a0a409f772cd5b043e",
+          "policyDigest": "9676ab8710861882ad29355a8185de7753544a991daa8581a231015c0abe2c21",
+          "producer": "yuheng-mcp-java",
+          "producerVersion": "1",
+          "qualificationId": "121292955172216832"
+        },
+        {
+          "artifactDigest": "5a623cd613072d91918988875ad9cf5d9f722fdf2341f9fefa5fe1ca0fd227fd",
+          "buildId": "gitlab-266-619",
+          "commit": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+          "deploymentId": "pveprod/stellar-web-test/9e9c5db1-28d6-4021-8b1a-b79a1c290038/9/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "1e25c7a9c74a097cd1ccc413233b1e98848cf36c17183f2fa828e4139ef6905b",
+          "metadataDigest": "96b8dc78c299b8351448e9bc946fafa06001f33a5f95edd17b02525cc7d4e682",
+          "policyDigest": "8a7e9a8119dc223920c6112a6247b48bfcef8445016bb814d7ed2b95716e55ed",
+          "producer": "yuheng-web",
+          "producerVersion": "3",
+          "qualificationId": "121292958070480896"
+        }
+      ],
+      "previousActiveRevision": "2",
+      "registrationOperationId": "e480d65f-6e9a-5052-9e49-9223fbfa738f",
+      "scope": "81000004",
+      "webProducerVersion": "3"
+    },
+    {
+      "activationOperationId": "8e7e0992-cc40-53c1-af32-c2fdd332450c",
+      "activeRevision": "7",
+      "app": "yaoguang-web",
+      "immutableDescriptorAndSqlAgree": true,
+      "members": [
+        {
+          "artifactDigest": "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530",
+          "buildId": "gitlab-235",
+          "commit": "1eb3803bfc4edac314a14c409efd00180fb8a011",
+          "deploymentId": "pveprod/stellar-apps-test/11d93370-02fa-4f8c-8fa1-23d55016c829/17/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "f9a3c19255dc1c24ade5ccafcd87fb250014b93c32fe36bccaae8ee4096cf434",
+          "metadataDigest": "2842411cb1d38c3115ed6e2bb75a1dd583ea8d052b60a91561072e5b09fab752",
+          "policyDigest": "92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b",
+          "producer": "yaoguang-java",
+          "producerVersion": "7",
+          "qualificationId": "121293027100336128"
+        },
+        {
+          "artifactDigest": "1cee4ed3b0c1e68395c9293e37af5317c268436b67bed20db91ba177f1f8085e",
+          "buildId": "gitlab-267-622",
+          "commit": "a7468dcfb3c43e2c5d3ef9dddd3312542556001a",
+          "deploymentId": "pveprod/stellar-web-test/f0743ec1-5d2d-40d1-bc66-5fe961241c6a/10/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "4c91b49e1131a3b5c79e7c5227520e71a4dbe35761e08d955c6c1315d97ee470",
+          "metadataDigest": "b3dae323a32267349d94938cb2697d88c5c5ef8d9a42326191e9e747a418bbc3",
+          "policyDigest": "d4a8cc12139df2c5af84d09086cfe0d7a8adb4a733f76f955c0db9b65a1a3587",
+          "producer": "yaoguang-web",
+          "producerVersion": "6",
+          "qualificationId": "121293030405447680"
+        }
+      ],
+      "previousActiveRevision": "6",
+      "registrationOperationId": "ad91b3e1-5f17-5d4c-b808-f1b434ad4ec5",
+      "scope": "81000005",
+      "webProducerVersion": "6"
+    },
+    {
+      "activationOperationId": "026fb3bf-2888-535c-8402-a5a4eaa38132",
+      "activeRevision": "3",
+      "app": "tianji-web",
+      "immutableDescriptorAndSqlAgree": true,
+      "members": [
+        {
+          "artifactDigest": "766f63a0bb78c04ec713bce04c49212ac5531ac0c24c6d0db5b6e976d45853fc",
+          "buildId": "gitlab-134",
+          "commit": "593b8e2c1d2056eb932513462344cc2eba867dbc",
+          "deploymentId": "pveprod/stellar-apps-test/8127773d-65ed-44fc-85b4-c16100333882/4/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "2154e9a75718546cc8727f5c07412b61113b4eb2cad68b65ccd9106d8f6a3d81",
+          "metadataDigest": "6ea3a35fd40cf4475243fb76e49027712bbabbf3e535867c101f34b0ed2a7212",
+          "policyDigest": "5cee428ae9188ff85656c4e4797a9ae3afe97798e2502654bbb4a774f0cf92a2",
+          "producer": "tianji-agent-java",
+          "producerVersion": "2",
+          "qualificationId": "121293100819423232"
+        },
+        {
+          "artifactDigest": "5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836",
+          "buildId": "gitlab-134",
+          "commit": "593b8e2c1d2056eb932513462344cc2eba867dbc",
+          "deploymentId": "pveprod/stellar-apps-test/963de8eb-4e2b-4755-a4e8-9aadc451f664/3/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "15adc2e27b15f4ba41b2fdc8908583c1c725da4d3e3e57d19a4f0838e82a2e0b",
+          "metadataDigest": "ed92cf49afa0529a1083bef3426c2dd054d17e447fa77d3a0b1725765c7bfa77",
+          "policyDigest": "fe35e5bd06e91a8ca91cda8fa452cc78c90c797bd60bfe698523c5985241bc5d",
+          "producer": "tianji-process-java",
+          "producerVersion": "2",
+          "qualificationId": "121293104464273408"
+        },
+        {
+          "artifactDigest": "4ff767f9dd74ad5ab654fec6876f2e012e86c88a41ba0d395deda7939c01fdac",
+          "buildId": "gitlab-264-613",
+          "commit": "139391fb2517dcbdb9bf5c31ecf4b1b235fb8024",
+          "deploymentId": "pveprod/stellar-web-test/bc428c83-8202-4a05-991e-98265a5c3a06/9/a6d379a2ef44cba85425e633ceca71ddae83fbf7",
+          "manifestDigest": "6607dec2793318f115df7ba88b140cd4f680d85db2e930a17628d006496cd173",
+          "metadataDigest": "6e06cefe2cad2452f027088ca278a96a333fe09aab6ca72504de5f3fcf0b5e0e",
+          "policyDigest": "62639793968346d86ee4052243ecf93e0cf0182e6c63268d1109905efd0f97dd",
+          "producer": "tianji-web",
+          "producerVersion": "3",
+          "qualificationId": "121293107467395072"
+        }
+      ],
+      "previousActiveRevision": "2",
+      "registrationOperationId": "9c3b5178-195f-5fc6-9e72-013f017dc7d8",
+      "scope": "81000006",
+      "webProducerVersion": "3"
+    }
+  ],
+  "observedAt": "2026-12-01T16:56:32.233371+00:00"
+}

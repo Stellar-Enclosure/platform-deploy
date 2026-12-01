@@ -1,0 +1,58 @@
+[
+  {
+    "repository": "web-sdk",
+    "ref": "refs/heads/dev",
+    "expected": "ea97edf94db388062989813af4a046b5283c77e3",
+    "actual": "ea97edf94db388062989813af4a046b5283c77e3",
+    "matches": true
+  },
+  {
+    "repository": "portal",
+    "ref": "refs/heads/dev",
+    "expected": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+    "actual": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+    "matches": true
+  },
+  {
+    "repository": "tianji-web",
+    "ref": "refs/heads/dev",
+    "expected": "139391fb2517dcbdb9bf5c31ecf4b1b235fb8024",
+    "actual": "139391fb2517dcbdb9bf5c31ecf4b1b235fb8024",
+    "matches": true
+  },
+  {
+    "repository": "tianshu-web",
+    "ref": "refs/heads/dev",
+    "expected": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+    "actual": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+    "matches": true
+  },
+  {
+    "repository": "yuheng-web",
+    "ref": "refs/heads/dev",
+    "expected": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+    "actual": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+    "matches": true
+  },
+  {
+    "repository": "yaoguang-web",
+    "ref": "refs/heads/dev",
+    "expected": "a7468dcfb3c43e2c5d3ef9dddd3312542556001a",
+    "actual": "a7468dcfb3c43e2c5d3ef9dddd3312542556001a",
+    "matches": true
+  },
+  {
+    "repository": "tianquan-shoubing-web",
+    "ref": "refs/heads/dev",
+    "expected": "a472546897541e1e0c0e539dffb63340c11bb25e",
+    "actual": "a472546897541e1e0c0e539dffb63340c11bb25e",
+    "matches": true
+  },
+  {
+    "repository": "tianquan-jianshen-web",
+    "ref": "refs/heads/dev",
+    "expected": "243591507721bf10990d4ca045f10c58d7626266",
+    "actual": "243591507721bf10990d4ca045f10c58d7626266",
+    "matches": true
+  }
+]
