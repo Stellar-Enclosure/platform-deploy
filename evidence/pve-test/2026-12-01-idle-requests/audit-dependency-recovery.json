@@ -1,0 +1,126 @@
+{
+  "cause": "One existing Shoubing replica had a terminal Redis Snowflake issuance lease; its audit inbox primary key generation failed before storage.",
+  "initialLeaseLossTrigger": "Not established by this investigation",
+  "correlatedFailures": [
+    {
+      "atUtc": "2026-12-01T16:12:33.981647+00:00",
+      "conditions": [
+        "Redis Snowflake issuance lease is unavailable",
+        "authority recovery requires a new provider"
+      ],
+      "frames": [
+        "OAuthAuditDeliveryService.java:67",
+        "OAuthAuditDeliveryService.java:73",
+        "OAuthAuditInboxRepositoryImpl.java:187",
+        "OAuthAuditInboxRepositoryImpl.java:74",
+        "OAuthAuditInboxRepositoryImpl.java:84",
+        "OAuthAuthorityController.java:38",
+        "OAuthAuthorityService.java:270",
+        "RedisMachineIdProvider.java:280",
+        "RedisMachineIdProvider.java:463",
+        "RedisMachineIdProvider.java:467",
+        "SnowflakeIdGenerator.java:100"
+      ]
+    },
+    {
+      "atUtc": "2026-12-01T16:24:40.326888+00:00",
+      "conditions": [
+        "Redis Snowflake issuance lease is unavailable",
+        "authority recovery requires a new provider"
+      ],
+      "frames": [
+        "OAuthAuditDeliveryService.java:67",
+        "OAuthAuditDeliveryService.java:73",
+        "OAuthAuditInboxRepositoryImpl.java:187",
+        "OAuthAuditInboxRepositoryImpl.java:74",
+        "OAuthAuditInboxRepositoryImpl.java:84",
+        "OAuthAuthorityController.java:38",
+        "OAuthAuthorityService.java:270",
+        "RedisMachineIdProvider.java:280",
+        "RedisMachineIdProvider.java:463",
+        "RedisMachineIdProvider.java:467",
+        "SnowflakeIdGenerator.java:100"
+      ]
+    },
+    {
+      "atUtc": "2026-12-01T16:28:14.777715+00:00",
+      "conditions": [
+        "Redis Snowflake issuance lease is unavailable",
+        "authority recovery requires a new provider"
+      ],
+      "frames": [
+        "OAuthAuditDeliveryService.java:67",
+        "OAuthAuditDeliveryService.java:73",
+        "OAuthAuditInboxRepositoryImpl.java:187",
+        "OAuthAuditInboxRepositoryImpl.java:74",
+        "OAuthAuditInboxRepositoryImpl.java:84",
+        "OAuthAuthorityController.java:38",
+        "OAuthAuthorityService.java:270",
+        "RedisMachineIdProvider.java:280",
+        "RedisMachineIdProvider.java:463",
+        "RedisMachineIdProvider.java:467",
+        "SnowflakeIdGenerator.java:100"
+      ]
+    }
+  ],
+  "boundedRecovery": [
+    {
+      "utc": "2026-12-01T16:34:56.155531+00:00",
+      "phase": "approvedPreconditionsReadback",
+      "target": "tianquan-shoubing-stable-5bd965df7d-f7kbn",
+      "uid": "23883a5a-50f5-4f76-8c2a-8cded0a78f09",
+      "resourceVersion": "5471435",
+      "replicaSet": "tianquan-shoubing-stable-5bd965df7d",
+      "replicaSetUid": "c89cbb91-249a-4093-988e-99b896b5a0e9",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+      "healthy": "tianquan-shoubing-stable-5bd965df7d-ltvsp",
+      "healthyReadySince": "2026-12-01T13:57:54Z",
+      "affectedAuditCounts": {
+        "200": 19348,
+        "500": 77
+      },
+      "healthyAuditCounts": {
+        "200": 19985,
+        "500": 2
+      }
+    },
+    {
+      "utc": "2026-12-01T16:34:56.219854+00:00",
+      "phase": "singleGracefulDeletionAccepted",
+      "pod": "tianquan-shoubing-stable-5bd965df7d-f7kbn",
+      "uid": "23883a5a-50f5-4f76-8c2a-8cded0a78f09"
+    },
+    {
+      "utc": "2026-12-01T16:34:56.631654+00:00",
+      "phase": "sameReplicaSetReplacementFound",
+      "pod": "tianquan-shoubing-stable-5bd965df7d-9qbm8",
+      "uid": "4821d635-d016-4bf0-b632-396b08e840dc",
+      "replicaSet": "tianquan-shoubing-stable-5bd965df7d"
+    },
+    {
+      "utc": "2026-12-01T16:35:40.259697+00:00",
+      "phase": "sameReplicaSetReplacementReady",
+      "pod": "tianquan-shoubing-stable-5bd965df7d-9qbm8",
+      "healthyOriginalContinuous": true,
+      "activeEndpoints": {
+        "tianquan-shoubing-stable-5bd965df7d-ltvsp": "92651dd2-31a1-4b26-a456-dc269701ef59",
+        "tianquan-shoubing-stable-5bd965df7d-9qbm8": "4821d635-d016-4bf0-b632-396b08e840dc"
+      }
+    },
+    {
+      "utc": "2026-12-01T16:35:44.363997+00:00",
+      "phase": "singleDescriptorReadback",
+      "pod": "tianquan-jianshen-57788d978-x646t",
+      "scope": "81000004",
+      "http": 200,
+      "exactBaseline": true,
+      "activation": "2",
+      "healthyUninterrupted": true,
+      "tokenEndpointReadyBoth": true
+    }
+  ],
+  "backendImageOrConfigurationChanged": false,
+  "remainingOriginalHealthyReplicaContinuous": true,
+  "syntheticAuditEventsSent": 0,
+  "nativePublisherWindowOpenedByDiagnosis": false
+}

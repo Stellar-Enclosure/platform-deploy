@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-01T13:49:34.967528+00:00",
+  "repositories": {
+    "web-sdk": {
+      "sha": "ea97edf94db388062989813af4a046b5283c77e3",
+      "projectId": 11,
+      "dev": "ea97edf94db388062989813af4a046b5283c77e3",
+      "devProtected": true,
+      "status": "success",
+      "pipelines": [
+        {
+          "id": 262,
+          "iid": 15,
+          "source": "push",
+          "status": "success",
+          "createdAt": "2026-12-01T21:35:31+08:00",
+          "updatedAt": "2026-12-01T21:48:21+08:00",
+          "jobs": [
+            {
+              "id": 606,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "failed",
+              "startedAt": "2026-12-01T21:35:34+08:00",
+              "finishedAt": "2026-12-01T21:43:39+08:00",
+              "failureReason": "runner_system_failure",
+              "failureSignals": {
+                "categories": [],
+                "typescriptCodes": [],
+                "counters": []
+              }
+            },
+            {
+              "id": 607,
+              "name": "publish-npm",
+              "stage": "publish",
+              "status": "success",
+              "startedAt": "2026-12-01T21:47:14+08:00",
+              "finishedAt": "2026-12-01T21:48:21+08:00"
+            },
+            {
+              "id": 608,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "success",
+              "startedAt": "2026-12-01T21:47:02+08:00",
+              "finishedAt": "2026-12-01T21:47:11+08:00"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "activePointersStillBaseline": true,
+  "expiry": "2026-12-01T17:27:22.954094+00:00",
+  "observedAt": "2026-12-01T16:40:12.850784+00:00",
+  "ownerOperationId": "be319e43-42c1-4ee2-93bb-cb0c4807378c",
+  "qualifiedOrActivated": false,
+  "registrations": [
+    {
+      "activeRevision": "10",
+      "app": "tianquan-shoubing-web",
+      "emptyNoExpansionDiff": true,
+      "operationId": "d54bf3cf-596d-504c-ab66-12b05fd28f03",
+      "planId": "121288785539112960",
+      "producerVersion": "7",
+      "receipt": "journal/tianquan-shoubing-web/registration-ready.json",
+      "scope": "81000002",
+      "state": "READY"
+    },
+    {
+      "activeRevision": "8",
+      "app": "tianquan-jianshen-web",
+      "emptyNoExpansionDiff": true,
+      "operationId": "f55bedb3-e1e4-5330-84dd-e8caa5c54629",
+      "planId": "121288853138710528",
+      "producerVersion": "5",
+      "receipt": "journal/tianquan-jianshen-web/registration-ready.json",
+      "scope": "81000003",
+      "state": "READY"
+    },
+    {
+      "activeRevision": "2",
+      "app": "yuheng-web",
+      "emptyNoExpansionDiff": true,
+      "operationId": "e480d65f-6e9a-5052-9e49-9223fbfa738f",
+      "planId": "121288913536688128",
+      "producerVersion": "3",
+      "receipt": "journal/yuheng-web/registration-ready.json",
+      "scope": "81000004",
+      "state": "READY"
+    },
+    {
+      "activeRevision": "6",
+      "app": "yaoguang-web",
+      "emptyNoExpansionDiff": true,
+      "operationId": "ad91b3e1-5f17-5d4c-b808-f1b434ad4ec5",
+      "planId": "121288951750991872",
+      "producerVersion": "6",
+      "receipt": "journal/yaoguang-web/registration-ready.json",
+      "scope": "81000005",
+      "state": "READY"
+    },
+    {
+      "activeRevision": "2",
+      "app": "tianji-web",
+      "emptyNoExpansionDiff": true,
+      "operationId": "9c3b5178-195f-5fc6-9e72-013f017dc7d8",
+      "planId": "121288989692665856",
+      "producerVersion": "3",
+      "receipt": "journal/tianji-web/registration-ready.json",
+      "scope": "81000006",
+      "state": "READY"
+    }
+  ],
+  "remainingSeconds": 2830,
+  "unchangedJavaMembers": 8,
+  "untilAutomaticCloseSeconds": 2710,
+  "windowOpen": true
+}

@@ -1,0 +1,139 @@
+{
+  "activationRequests": 0,
+  "catalogExactBaseline": true,
+  "closedAt": "2026-12-01T14:09:49.862019+00:00",
+  "nativeClosure": {
+    "disabledClients": 4,
+    "disabledSourceResources": 2,
+    "disabledTargetGrants": 2
+  },
+  "oauthClosed": {
+    "clients": [
+      {
+        "client_id": "stellar-test-browser-jianshen-publisher-platform",
+        "credential_version": 10,
+        "status": "DISABLED",
+        "version": 28
+      },
+      {
+        "client_id": "stellar-test-browser-jianshen-publisher-tenant-a",
+        "credential_version": 10,
+        "status": "DISABLED",
+        "version": 148
+      },
+      {
+        "client_id": "stellar-test-browser-shoubing-publisher-platform",
+        "credential_version": 12,
+        "status": "DISABLED",
+        "version": 34
+      },
+      {
+        "client_id": "stellar-test-browser-shoubing-publisher-tenant-a",
+        "credential_version": 12,
+        "status": "DISABLED",
+        "version": 142
+      },
+      {
+        "client_id": "stellar-test-yaoguang-catalog-deploy-service-platform",
+        "credential_version": 1,
+        "status": "ACTIVE",
+        "version": 0
+      },
+      {
+        "client_id": "stellar-test-yaoguang-catalog-deploy-service-tenant-a",
+        "credential_version": 3,
+        "status": "ACTIVE",
+        "version": 24
+      },
+      {
+        "client_id": "stellar-test-yaoguang-catalog-register-service-platform",
+        "credential_version": 1,
+        "status": "ACTIVE",
+        "version": 0
+      },
+      {
+        "client_id": "stellar-test-yaoguang-catalog-register-service-tenant-a",
+        "credential_version": 3,
+        "status": "ACTIVE",
+        "version": 96
+      }
+    ],
+    "resources": [
+      {
+        "id": "119671381786656768",
+        "resource_server_id": "stellar-test-jianshen",
+        "status": "ACTIVE",
+        "version": 1
+      },
+      {
+        "id": "119806485850791936",
+        "resource_server_id": "stellar-test-yaoguang-catalog-register",
+        "status": "ACTIVE",
+        "version": 1
+      },
+      {
+        "id": "119806486224084992",
+        "resource_server_id": "stellar-test-yaoguang-catalog-deploy",
+        "status": "ACTIVE",
+        "version": 1
+      },
+      {
+        "id": "120027978157416448",
+        "resource_server_id": "stellar-test-browser-shoubing-publisher",
+        "status": "DISABLED",
+        "version": 24
+      },
+      {
+        "id": "120027978618789888",
+        "resource_server_id": "stellar-test-browser-jianshen-publisher",
+        "status": "DISABLED",
+        "version": 20
+      }
+    ],
+    "targetGrants": [
+      {
+        "id": "119806808745091072",
+        "resource_version": 1,
+        "status": "ACTIVE",
+        "version": 0
+      },
+      {
+        "id": "119806809084829696",
+        "resource_version": 1,
+        "status": "ACTIVE",
+        "version": 0
+      },
+      {
+        "id": "120028573312376832",
+        "resource_version": 1,
+        "status": "DISABLED",
+        "version": 23
+      },
+      {
+        "id": "120028576831397888",
+        "resource_version": 1,
+        "status": "DISABLED",
+        "version": 19
+      }
+    ]
+  },
+  "oauthRejection": [
+    {
+      "clientId": "stellar-test-browser-shoubing-publisher-tenant-a",
+      "httpStatus": 401,
+      "oauthError": "invalid_client"
+    },
+    {
+      "clientId": "stellar-test-browser-jianshen-publisher-tenant-a",
+      "httpStatus": 401,
+      "oauthError": "invalid_client"
+    }
+  ],
+  "plaintextCopies": 0,
+  "qualificationRequests": 0,
+  "recoverOperation": "f43cd48c-a862-4cda-afb2-79f4fd9e157a",
+  "registrationRequests": 0,
+  "release": "4d8aa6cd8e6743d80640ffa629a2fcfc4a95676e7c48399aaa19b04d280de5aa",
+  "revokeOperation": "25fcc6a2-fe75-4b13-84fc-9c3536f345d4",
+  "temporaryJobsOrSecrets": []
+}

@@ -1,0 +1,306 @@
+{
+  "checkedAt": "2026-12-01T14:01:09.560939+00:00",
+  "repositories": {
+    "portal": {
+      "sha": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+      "projectId": 18,
+      "dev": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+      "devProtected": true,
+      "status": "success",
+      "pipelines": [
+        {
+          "id": 263,
+          "iid": 20,
+          "source": "push",
+          "status": "success",
+          "createdAt": "2026-12-01T21:50:47+08:00",
+          "updatedAt": "2026-12-01T21:52:37+08:00",
+          "jobs": [
+            {
+              "id": 609,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "success",
+              "startedAt": "2026-12-01T21:50:49+08:00",
+              "finishedAt": "2026-12-01T21:50:56+08:00"
+            },
+            {
+              "id": 610,
+              "name": "verify-build",
+              "stage": "verify-build",
+              "status": "success",
+              "startedAt": "2026-12-01T21:51:05+08:00",
+              "finishedAt": "2026-12-01T21:51:41+08:00"
+            },
+            {
+              "id": 611,
+              "name": "build-image",
+              "stage": "build-image",
+              "status": "success",
+              "startedAt": "2026-12-01T21:52:19+08:00",
+              "finishedAt": "2026-12-01T21:52:36+08:00"
+            }
+          ]
+        }
+      ]
+    },
+    "tianji-web": {
+      "sha": "139391fb2517dcbdb9bf5c31ecf4b1b235fb8024",
+      "projectId": 24,
+      "dev": "139391fb2517dcbdb9bf5c31ecf4b1b235fb8024",
+      "devProtected": true,
+      "status": "success",
+      "pipelines": [
+        {
+          "id": 264,
+          "iid": 13,
+          "source": "push",
+          "status": "success",
+          "createdAt": "2026-12-01T21:50:49+08:00",
+          "updatedAt": "2026-12-01T21:52:55+08:00",
+          "jobs": [
+            {
+              "id": 612,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "success",
+              "startedAt": "2026-12-01T21:50:56+08:00",
+              "finishedAt": "2026-12-01T21:51:04+08:00"
+            },
+            {
+              "id": 613,
+              "name": "verify-build",
+              "stage": "verify-build",
+              "status": "success",
+              "startedAt": "2026-12-01T21:51:41+08:00",
+              "finishedAt": "2026-12-01T21:52:19+08:00"
+            },
+            {
+              "id": 614,
+              "name": "build-image",
+              "stage": "build-image",
+              "status": "success",
+              "startedAt": "2026-12-01T21:52:37+08:00",
+              "finishedAt": "2026-12-01T21:52:55+08:00"
+            }
+          ]
+        }
+      ]
+    },
+    "tianshu-web": {
+      "sha": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+      "projectId": 19,
+      "dev": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+      "devProtected": true,
+      "status": "success",
+      "pipelines": [
+        {
+          "id": 265,
+          "iid": 13,
+          "source": "push",
+          "status": "success",
+          "createdAt": "2026-12-01T21:50:51+08:00",
+          "updatedAt": "2026-12-01T21:54:50+08:00",
+          "jobs": [
+            {
+              "id": 615,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "success",
+              "startedAt": "2026-12-01T21:52:55+08:00",
+              "finishedAt": "2026-12-01T21:53:03+08:00"
+            },
+            {
+              "id": 616,
+              "name": "verify-build",
+              "stage": "verify-build",
+              "status": "success",
+              "startedAt": "2026-12-01T21:53:11+08:00",
+              "finishedAt": "2026-12-01T21:53:51+08:00"
+            },
+            {
+              "id": 617,
+              "name": "build-image",
+              "stage": "build-image",
+              "status": "success",
+              "startedAt": "2026-12-01T21:54:32+08:00",
+              "finishedAt": "2026-12-01T21:54:49+08:00"
+            }
+          ]
+        }
+      ]
+    },
+    "yuheng-web": {
+      "sha": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+      "projectId": 21,
+      "dev": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+      "devProtected": true,
+      "status": "success",
+      "pipelines": [
+        {
+          "id": 266,
+          "iid": 11,
+          "source": "push",
+          "status": "success",
+          "createdAt": "2026-12-01T21:50:53+08:00",
+          "updatedAt": "2026-12-01T21:55:08+08:00",
+          "jobs": [
+            {
+              "id": 618,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "success",
+              "startedAt": "2026-12-01T21:53:03+08:00",
+              "finishedAt": "2026-12-01T21:53:11+08:00"
+            },
+            {
+              "id": 619,
+              "name": "verify-build",
+              "stage": "verify-build",
+              "status": "success",
+              "startedAt": "2026-12-01T21:53:51+08:00",
+              "finishedAt": "2026-12-01T21:54:32+08:00"
+            },
+            {
+              "id": 620,
+              "name": "build-image",
+              "stage": "build-image",
+              "status": "success",
+              "startedAt": "2026-12-01T21:54:50+08:00",
+              "finishedAt": "2026-12-01T21:55:08+08:00"
+            }
+          ]
+        }
+      ]
+    },
+    "yaoguang-web": {
+      "sha": "a7468dcfb3c43e2c5d3ef9dddd3312542556001a",
+      "projectId": 20,
+      "dev": "a7468dcfb3c43e2c5d3ef9dddd3312542556001a",
+      "devProtected": true,
+      "status": "success",
+      "pipelines": [
+        {
+          "id": 267,
+          "iid": 10,
+          "source": "push",
+          "status": "success",
+          "createdAt": "2026-12-01T21:50:55+08:00",
+          "updatedAt": "2026-12-01T21:59:39+08:00",
+          "jobs": [
+            {
+              "id": 621,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "success",
+              "startedAt": "2026-12-01T21:55:08+08:00",
+              "finishedAt": "2026-12-01T21:55:16+08:00"
+            },
+            {
+              "id": 622,
+              "name": "verify-build",
+              "stage": "verify-build",
+              "status": "success",
+              "startedAt": "2026-12-01T21:55:25+08:00",
+              "finishedAt": "2026-12-01T21:58:31+08:00"
+            },
+            {
+              "id": 623,
+              "name": "build-image",
+              "stage": "build-image",
+              "status": "success",
+              "startedAt": "2026-12-01T21:59:20+08:00",
+              "finishedAt": "2026-12-01T21:59:38+08:00"
+            }
+          ]
+        }
+      ]
+    },
+    "tianquan-shoubing-web": {
+      "sha": "a472546897541e1e0c0e539dffb63340c11bb25e",
+      "projectId": 22,
+      "dev": "a472546897541e1e0c0e539dffb63340c11bb25e",
+      "devProtected": true,
+      "status": "success",
+      "pipelines": [
+        {
+          "id": 268,
+          "iid": 15,
+          "source": "push",
+          "status": "success",
+          "createdAt": "2026-12-01T21:50:57+08:00",
+          "updatedAt": "2026-12-01T21:59:55+08:00",
+          "jobs": [
+            {
+              "id": 624,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "success",
+              "startedAt": "2026-12-01T21:55:16+08:00",
+              "finishedAt": "2026-12-01T21:55:24+08:00"
+            },
+            {
+              "id": 625,
+              "name": "verify-build",
+              "stage": "verify-build",
+              "status": "success",
+              "startedAt": "2026-12-01T21:58:31+08:00",
+              "finishedAt": "2026-12-01T21:59:20+08:00"
+            },
+            {
+              "id": 626,
+              "name": "build-image",
+              "stage": "build-image",
+              "status": "success",
+              "startedAt": "2026-12-01T21:59:39+08:00",
+              "finishedAt": "2026-12-01T21:59:55+08:00"
+            }
+          ]
+        }
+      ]
+    },
+    "tianquan-jianshen-web": {
+      "sha": "243591507721bf10990d4ca045f10c58d7626266",
+      "projectId": 23,
+      "dev": "243591507721bf10990d4ca045f10c58d7626266",
+      "devProtected": true,
+      "status": "success",
+      "pipelines": [
+        {
+          "id": 269,
+          "iid": 14,
+          "source": "push",
+          "status": "success",
+          "createdAt": "2026-12-01T21:50:59+08:00",
+          "updatedAt": "2026-12-01T22:01:04+08:00",
+          "jobs": [
+            {
+              "id": 627,
+              "name": "stellar-ci-files",
+              "stage": ".pre",
+              "status": "success",
+              "startedAt": "2026-12-01T21:59:55+08:00",
+              "finishedAt": "2026-12-01T22:00:03+08:00"
+            },
+            {
+              "id": 628,
+              "name": "verify-build",
+              "stage": "verify-build",
+              "status": "success",
+              "startedAt": "2026-12-01T22:00:06+08:00",
+              "finishedAt": "2026-12-01T22:00:43+08:00"
+            },
+            {
+              "id": 629,
+              "name": "build-image",
+              "stage": "build-image",
+              "status": "success",
+              "startedAt": "2026-12-01T22:00:46+08:00",
+              "finishedAt": "2026-12-01T22:01:04+08:00"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

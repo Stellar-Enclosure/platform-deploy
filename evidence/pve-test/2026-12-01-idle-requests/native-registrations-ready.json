@@ -1,0 +1,37 @@
+[
+  {
+    "app": "tianquan-shoubing-web",
+    "operationId": "d54bf3cf-596d-504c-ab66-12b05fd28f03",
+    "phase": "register",
+    "producerVersion": "7",
+    "state": "READY"
+  },
+  {
+    "app": "tianquan-jianshen-web",
+    "operationId": "f55bedb3-e1e4-5330-84dd-e8caa5c54629",
+    "phase": "register",
+    "producerVersion": "5",
+    "state": "READY"
+  },
+  {
+    "app": "yuheng-web",
+    "operationId": "e480d65f-6e9a-5052-9e49-9223fbfa738f",
+    "phase": "register",
+    "producerVersion": "3",
+    "state": "READY"
+  },
+  {
+    "app": "yaoguang-web",
+    "operationId": "ad91b3e1-5f17-5d4c-b808-f1b434ad4ec5",
+    "phase": "register",
+    "producerVersion": "6",
+    "state": "READY"
+  },
+  {
+    "app": "tianji-web",
+    "operationId": "9c3b5178-195f-5fc6-9e72-013f017dc7d8",
+    "phase": "register",
+    "producerVersion": "3",
+    "state": "READY"
+  }
+]

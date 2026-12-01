@@ -70,7 +70,7 @@ spec:
           name: wave-b-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:5c5d3c04064b32557861c966f66ffe352b794664937d8674f127f31394d6eb99
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f
         ports:
         - name: http
           containerPort: 8080

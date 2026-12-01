@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "path": ".",
+      "sha256": "937568679f95b1c307a597ddf53d0f8b86412e0a4f9065285bb35e538cf003ad",
+      "bytes": 76671
+    },
+    {
+      "path": "overlays/pve-test/wave-a",
+      "sha256": "1dec2845eda1649ff2dabd363df046591ca6cd897840d1ba6236c56fbba8565e",
+      "bytes": 376478
+    },
+    {
+      "path": "overlays/pve-test/wave-b",
+      "sha256": "f9b7d790f0483f7c0f49b3c19b6bab9cdd79921d0a803f1104eb51db41274717",
+      "bytes": 165228
+    },
+    {
+      "path": "overlays/pve-test/wave-c",
+      "sha256": "03d1843e39e9d6115f4e2634ca0c96edc990538c5cc682171233cdec549f7969",
+      "bytes": 176290
+    }
+  ],
+  "sevenExactImagesOnce": true
+}

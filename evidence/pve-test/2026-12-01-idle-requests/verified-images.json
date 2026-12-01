@@ -1,0 +1,44 @@
+{
+  "portal": {
+    "commit": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea",
+    "pipelineId": 263,
+    "verifyJobId": 610
+  },
+  "tianji-web": {
+    "commit": "139391fb2517dcbdb9bf5c31ecf4b1b235fb8024",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01",
+    "pipelineId": 264,
+    "verifyJobId": 613
+  },
+  "tianquan-jianshen-web": {
+    "commit": "243591507721bf10990d4ca045f10c58d7626266",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f",
+    "pipelineId": 269,
+    "verifyJobId": 628
+  },
+  "tianquan-shoubing-web": {
+    "commit": "a472546897541e1e0c0e539dffb63340c11bb25e",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+    "pipelineId": 268,
+    "verifyJobId": 625
+  },
+  "tianshu-web": {
+    "commit": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89",
+    "pipelineId": 265,
+    "verifyJobId": 616
+  },
+  "yaoguang-web": {
+    "commit": "a7468dcfb3c43e2c5d3ef9dddd3312542556001a",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5",
+    "pipelineId": 267,
+    "verifyJobId": 622
+  },
+  "yuheng-web": {
+    "commit": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f",
+    "pipelineId": 266,
+    "verifyJobId": 619
+  }
+}

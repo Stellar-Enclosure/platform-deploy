@@ -70,7 +70,7 @@ spec:
           name: wave-a-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:23c54a28e1d2d8caecb7fb2d62bf69ebea75cfab04622adf0e775864095b21d9
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea
         ports:
         - name: http
           containerPort: 8080
@@ -300,7 +300,7 @@ spec:
           name: wave-a-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:a3c26290cd0456e271888556849b8fd42eeb0e703f994cdae82bffc236a2b688
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89
         ports:
         - name: http
           containerPort: 8080
@@ -609,7 +609,7 @@ spec:
           name: shoubing-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:990aacd74fad7838e723501d06aac74fd30df0262fbe1a32b4ec6917dc730d2d
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac
         ports:
         - name: http
           containerPort: 8080
@@ -890,7 +890,7 @@ spec:
           name: wave-a-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:922e72a614445fdf34fabe29b71c3e9333fe2708fb710a3b18e488aa43a4bf88
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f
         ports:
         - name: http
           containerPort: 8080

@@ -1,0 +1,22 @@
+{
+  "restoredAt": "2026-12-01T14:01:54.784516+00:00",
+  "release": {
+    "name": "stage11-release",
+    "namespace": "ci-runner",
+    "revision": "7",
+    "updated": "2026-12-01 22:01:47.839515845 +0800 CST",
+    "status": "deployed",
+    "chart": "gitlab-runner-0.94.4",
+    "app_version": "19.5.4"
+  },
+  "baselineRevision": 5,
+  "temporaryRevision": 6,
+  "restoredRunnerConfigSha256": "fe0c4ebb2d361f78c344d4a856835b317d6eaf64ff1ee7061182be44dcada651",
+  "baselineHelmValuesSha256": "e02c3754eb2188581da32c3a398096a0123aef4e3813d75adc89b02ccbae66b0",
+  "runnerLimits": {
+    "memory_limit": "6Gi",
+    "memory_request": "2Gi",
+    "helper_memory_request": "64Mi"
+  },
+  "restoredExactHelmValues": true
+}

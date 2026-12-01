@@ -1,0 +1,57 @@
+[
+  {
+    "app": "tianquan-shoubing-web",
+    "mode": "PINNED_COMMIT",
+    "commit": "a472546897541e1e0c0e539dffb63340c11bb25e",
+    "buildId": "gitlab-268-625",
+    "policySame": true,
+    "metadataSame": true,
+    "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+    "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+    "manifestDigest": "49aa880a122c51cd8836fdbc426da7fe9cbe4a99eaf78bf7bcc300a99ad00c93"
+  },
+  {
+    "app": "tianquan-jianshen-web",
+    "mode": "PINNED_COMMIT",
+    "commit": "243591507721bf10990d4ca045f10c58d7626266",
+    "buildId": "gitlab-269-628",
+    "policySame": true,
+    "metadataSame": true,
+    "policyDigest": "3ee84b2cb5ae2f29e179e17fde84ecf839c4d3f914e2c1a800fd5582c35948e4",
+    "metadataDigest": "97274259db514630269915aca5bf7ca17be62ae8505c78efb6bf37006f8a7a04",
+    "manifestDigest": "24504846e64acaafb186692f08dca6f5c8bc4be3b722295f982d15064b74b877"
+  },
+  {
+    "app": "yuheng-web",
+    "mode": "PINNED_COMMIT",
+    "commit": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+    "buildId": "gitlab-266-619",
+    "policySame": true,
+    "metadataSame": true,
+    "policyDigest": "8a7e9a8119dc223920c6112a6247b48bfcef8445016bb814d7ed2b95716e55ed",
+    "metadataDigest": "96b8dc78c299b8351448e9bc946fafa06001f33a5f95edd17b02525cc7d4e682",
+    "manifestDigest": "1e25c7a9c74a097cd1ccc413233b1e98848cf36c17183f2fa828e4139ef6905b"
+  },
+  {
+    "app": "yaoguang-web",
+    "mode": "PINNED_COMMIT",
+    "commit": "a7468dcfb3c43e2c5d3ef9dddd3312542556001a",
+    "buildId": "gitlab-267-622",
+    "policySame": true,
+    "metadataSame": true,
+    "policyDigest": "d4a8cc12139df2c5af84d09086cfe0d7a8adb4a733f76f955c0db9b65a1a3587",
+    "metadataDigest": "b3dae323a32267349d94938cb2697d88c5c5ef8d9a42326191e9e747a418bbc3",
+    "manifestDigest": "4c91b49e1131a3b5c79e7c5227520e71a4dbe35761e08d955c6c1315d97ee470"
+  },
+  {
+    "app": "tianji-web",
+    "mode": "PINNED_COMMIT",
+    "commit": "139391fb2517dcbdb9bf5c31ecf4b1b235fb8024",
+    "buildId": "gitlab-264-613",
+    "policySame": true,
+    "metadataSame": true,
+    "policyDigest": "62639793968346d86ee4052243ecf93e0cf0182e6c63268d1109905efd0f97dd",
+    "metadataDigest": "6e06cefe2cad2452f027088ca278a96a333fe09aab6ca72504de5f3fcf0b5e0e",
+    "manifestDigest": "6607dec2793318f115df7ba88b140cd4f680d85db2e930a17628d006496cd173"
+  }
+]
