@@ -36,8 +36,7 @@ def fixture():
                              "runtimeSecret": f"fixture-{name.lower()}-input"}
                       for name in RECEIVERS},
         "publisher": {"runtimeSecret": "fixture-publisher-runtime", "credentialsSecret": "fixture-publisher-service",
-                      "trustSecret": "fixture-publisher-ca", "kubeTokenAudience": "https://kubernetes.default.svc.cluster.local",
-                      "serviceTokenCidrs": ["192.0.2.24/32"]},
+                      "trustSecret": "fixture-publisher-ca", "kubeTokenAudience": "https://kubernetes.default.svc.cluster.local"},
         "authority": {"tlsSecret": "fixture-authority-tls", "tianshuPersistenceConfigMap": "fixture-tianshu-persistence"},
         "tenants": {"test1": {"name": "Synthetic One", "initialAdminSubject": "fixture-actor-one"},
                     "test2": {"name": "Synthetic Two", "initialAdminSubject": "fixture-actor-two"}},
@@ -76,6 +75,33 @@ class TenantIngressPreparationTest(unittest.TestCase):
             command += ["--gateway-baseline", str(baseline)]
         result = subprocess.run(command + list(extra), check=False, capture_output=True, text=True, timeout=25)
         return result, output
+
+    def test_token_transport_is_scoped_on_both_sides(self):
+        with tempfile.TemporaryDirectory() as path:
+            result, output = self.run_render(path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            policies = [d for d in objects(output / "10-access-and-policy.yaml") if d["kind"] == "CiliumNetworkPolicy"]
+            publisher = next(d for d in policies if d["metadata"]["name"] == "yuheng-tenant-ingress-publisher"
+                             and d["metadata"]["namespace"] == "stellar-tenant-entry-test")
+            sender_labels = {"k8s:app.kubernetes.io/name": "yuheng-tenant-ingress-publisher",
+                             "k8s:io.cilium.k8s.policy.serviceaccount": "yuheng-tenant-ingress-publisher"}
+            receiver_labels = {"k8s:app.kubernetes.io/name": "tianquan-shoubing", "k8s:release": "stable"}
+            port_18120 = [{"ports": [{"port": "18120", "protocol": "TCP"}]}]
+            self.assertIn({"toEndpoints": [{"matchLabels": receiver_labels |
+                                            {"k8s:io.kubernetes.pod.namespace": "stellar-permission-test"}}],
+                           "toPorts": port_18120}, publisher["spec"]["egress"])
+            self.assertEqual([rule["toCIDR"] for rule in publisher["spec"]["egress"] if "toCIDR" in rule],
+                             [["192.0.2.20/32"]])
+            self.assertEqual(publisher["spec"]["endpointSelector"]["matchLabels"], sender_labels)
+            inbound = next(d for d in policies if d["metadata"]["name"] == "tenant-entry-publisher-token"
+                           and d["metadata"]["namespace"] == "stellar-permission-test")
+            self.assertEqual(inbound["spec"], {
+                "endpointSelector": {"matchLabels": receiver_labels},
+                "enableDefaultDeny": {"ingress": False},
+                "ingress": [{"fromEndpoints": [{"matchLabels": sender_labels |
+                                                {"k8s:io.kubernetes.pod.namespace": "stellar-tenant-entry-test"}}],
+                             "toPorts": port_18120}],
+            })
 
     def test_complete_candidate(self):
         with tempfile.TemporaryDirectory() as path:
@@ -155,6 +181,8 @@ class TenantIngressPreparationTest(unittest.TestCase):
             ("all IPv6", lambda x: x["receivers"]["TIANSHU"].update(trustedPeerCidrs=["::/0"])),
             ("mutable image", lambda x: x["images"].update(tianshu="harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin:dev")),
             ("undeclared plaintext credentials", lambda x: x["publisher"].update(password="not-real")),
+            ("undeclared token destination", lambda x: x["publisher"].update(serviceTokenCidrs=["192.0.2.24/32"])),
+            ("gateway address budget", lambda x: x["gateway"].update(addresses=[f"192.0.2.{i}" for i in range(30, 47)])),
             ("route namespace overlaps web", lambda x: x["gateway"].update(routeNamespace="stellar-web-test")),
             ("unapproved duplicate test tenant", lambda x: x["tenants"].update(test3=x["tenants"]["test2"])),
         )

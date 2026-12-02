@@ -134,6 +134,7 @@ def validate_parameters(parameters):
     reject(re.fullmatch(r"stellar-tenant-entry(?:-[a-z0-9]{1,24})?-test", route_ns) is None,
            "routeNamespace must identify a dedicated test namespace")
     dns_name(gateway["tlsSecret"], "gateway.tlsSecret")
+    reject(len(gateway["addresses"]) > 16, "gateway.addresses exceeds the publisher limit of 16 addresses")
     address_list(gateway["addresses"], "gateway.addresses")
     for key, repository in REPOSITORIES.items():
         prefix = "harbor.k8s.internal.egon.top/stellar-enclosure/" + repository + "@sha256:"
@@ -156,7 +157,6 @@ def validate_parameters(parameters):
            "Publisher runtime, credentials and trust must use distinct Secret references")
     reject(re.fullmatch(r"https://[a-zA-Z0-9._:/-]+", publisher["kubeTokenAudience"]) is None,
            "kubeTokenAudience must identify the approved Kubernetes audience")
-    address_list(publisher["serviceTokenCidrs"], "serviceTokenCidrs", network=True, hosts_only=True)
     for key, value in parameters["authority"].items():
         dns_name(value, key)
     address_list(parameters["maintenance"]["s3Endpoints"], "s3Endpoints", network=True, hosts_only=True)
@@ -280,12 +280,11 @@ def authority_objects(namespace, selector, pod, parameters, sidecar):
     ]
 
 
-def candidate_receivers(parameters, wave_objects, prerequisites):
+def candidate_receivers(parameters, wave_objects, prerequisites, shared_services):
     results = []
     _, namespace, app = RECEIVERS["YUHENG"]
     stable = stable_deployment(wave_objects, namespace, app)
     sidecar = by_name(stable["spec"]["template"]["spec"]["containers"], "https-edge")
-    shared_services = documents((OVERLAYS / "shared/backend-services.yaml").read_text())
     for receiver, (image_key, namespace, app) in RECEIVERS.items():
         stable = stable_deployment(wave_objects, namespace, app)
         deployment = copy.deepcopy(stable)
@@ -459,7 +458,20 @@ def non_publisher_selectors(namespace):
     ]
 
 
-def publisher_network(parameters):
+def stable_token_backend(shared_services):
+    service = unique([d for d in shared_services if d["kind"] == "Service"
+                      and d["metadata"]["namespace"] == PERMISSION
+                      and d["metadata"]["name"] == "tianquan-shoubing-token"], "stable Shoubing token Service")
+    spec = service["spec"]
+    selector = spec["selector"]
+    port = unique(spec["ports"], "stable Shoubing token Service port")
+    reject(spec.get("type") != "ClusterIP" or selector != {APP: "tianquan-shoubing", "release": "stable"} or
+           port.get("port") != 18120 or port.get("targetPort") != 18120 or port.get("protocol", "TCP") != "TCP" or
+           port.get("appProtocol") != "http", "Stable Shoubing token Service no longer has the approved transport")
+    return {f"k8s:{key}": value for key, value in selector.items()}, port["port"]
+
+
+def publisher_network(parameters, shared_services):
     route_namespace = parameters["gateway"]["routeNamespace"]
     ips = [f"{value}/{ipaddress.ip_address(value).max_prefixlen}" for value in parameters["gateway"]["addresses"]]
     receiver_endpoints = [label_selector(**{"k8s:io.kubernetes.pod.namespace": namespace,
@@ -467,23 +479,35 @@ def publisher_network(parameters):
                                            f"k8s:{VARIANT}": "tenant-ingress"})
                           for _, namespace, app in RECEIVERS.values()]
     dns = label_selector(**{"k8s:io.kubernetes.pod.namespace": "kube-system", "k8s:k8s-app": "kube-dns"})
+    token_labels, token_port = stable_token_backend(shared_services)
+    source = publisher_selector(route_namespace)
+    namespace_label = "k8s:io.kubernetes.pod.namespace"
+    token_destination = label_selector(**(token_labels | {namespace_label: PERMISSION}))
     egress = [
         {"toEndpoints": [dns], "toPorts": cilium_port(53, "UDP", "TCP")},
         {"toEntities": ["kube-apiserver"], "toPorts": cilium_port(443) + cilium_port(6443)},
         {"toEndpoints": receiver_endpoints, "toPorts": cilium_port(18129)},
         {"toEndpoints": [receiver_endpoints[0]], "toPorts": cilium_port(18443)},
-        {"toCIDR": ips + parameters["publisher"]["serviceTokenCidrs"], "toPorts": cilium_port(443)},
+        {"toEndpoints": [token_destination], "toPorts": cilium_port(token_port)},
+        {"toCIDR": ips, "toPorts": cilium_port(443)},
     ]
-    return manifest("cilium.io/v2", "CiliumNetworkPolicy", route_namespace, PUBLISHER,
-                    spec={"endpointSelector": label_selector(**{f"k8s:{APP}": PUBLISHER}),
-                          "ingress": [], "enableDefaultDeny": {"ingress": True, "egress": True}, "egress": egress})
+    publisher = manifest("cilium.io/v2", "CiliumNetworkPolicy", route_namespace, PUBLISHER,
+                         spec={"endpointSelector": label_selector(**{key: value for key, value in source.items()
+                                                                     if key != namespace_label}),
+                               "ingress": [], "enableDefaultDeny": {"ingress": True, "egress": True}, "egress": egress})
+    token_ingress = manifest("cilium.io/v2", "CiliumNetworkPolicy", PERMISSION, "tenant-entry-publisher-token",
+                             spec={"endpointSelector": label_selector(**token_labels),
+                                   "enableDefaultDeny": {"ingress": False},
+                                   "ingress": [{"fromEndpoints": [label_selector(**source)],
+                                                "toPorts": cilium_port(token_port)}]})
+    return [publisher, token_ingress]
 
 
-def scoped_access(parameters, prerequisites, routes):
+def scoped_access(parameters, prerequisites, routes, shared_services):
     route_namespace = parameters["gateway"]["routeNamespace"]
     result = [
         manifest("v1", "ServiceAccount", route_namespace, PUBLISHER, automountServiceAccountToken=False),
-        publisher_network(parameters),
+        *publisher_network(parameters, shared_services),
     ]
     grant_rules = {}
     for source in prerequisites:
@@ -659,14 +683,15 @@ def yaml_file(objects):
 
 def render_bundle(parameters, existing_gateway, directory):
     prerequisites = documents((SPEC / "gateway-prerequisites.template.yaml").read_text())
+    shared_services = documents((OVERLAYS / "shared/backend-services.yaml").read_text())
     route_namespace = parameters["gateway"]["routeNamespace"]
     ns = copy.deepcopy(unique([d for d in prerequisites if d["kind"] == "Namespace"], "route Namespace"))
     ns["metadata"]["name"] = route_namespace
     fragment = gateway_fragment(prerequisites, parameters)
     files = {
         "00-route-namespace.yaml": yaml_file([ns]),
-        "10-access-and-policy.yaml": yaml_file(scoped_access(parameters, prerequisites, frozen_routes())),
-        "20-backend-candidates.yaml": yaml_file(candidate_receivers(parameters, load_waves(), prerequisites)),
+        "10-access-and-policy.yaml": yaml_file(scoped_access(parameters, prerequisites, frozen_routes(), shared_services)),
+        "20-backend-candidates.yaml": yaml_file(candidate_receivers(parameters, load_waves(), prerequisites, shared_services)),
         "30-static-candidates.yaml": yaml_file(render_static(parameters, directory)),
         "40-gateway-listener-fragment.yaml": yaml_file([fragment]),
         "50-publisher-candidate.yaml": yaml_file(render_publisher(parameters)),

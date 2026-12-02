@@ -6,7 +6,7 @@
 | Template Version | 6 |
 | Status | Review |
 | Created | 2026-12-02 11:42 America/Puerto_Rico |
-| Updated | 2026-12-02 12:01 America/Puerto_Rico |
+| Updated | 2026-12-02 12:10 America/Puerto_Rico |
 | Owner | Phase 4B 候选准备 |
 | Repository | platform-deploy |
 | Scope | Phase 4A 内的 pve-test 候选和离线验收 |
@@ -303,3 +303,11 @@ PASS — Ready for user review
 - The generated HTTPS authority configuration passed local `nginx -t` and a loopback TLS exercise with a generated DNS SAN and synthetic header. Both exact POSTs reached the fixture, GET returned 405, query forms returned 400, and an unrelated path returned 404.
 - The 823 SHA-256 digests from the starting protection inventory matched after generation. The four protected frontend repositories kept their starting HEAD and worktree status. Relative runbook links and the strict v6 Plan validator passed. Candidate objects and runbook remain within the seven §7 paths.
 - The build reads the previously verified Phase 1 static renderer and template. A fresh checkout requires that existing handoff separately. The Step commit records the completed Phase 4A preparation work. The Plan stays in Review with the primary Spec approval wording, and Phase 4B awaits separate authorization. Targets still require independently approved Phase 4B validation, including actual API/CEL, Cilium, kubelet, certificate, capacity, DB, DNS, S3 and two real tenants.
+
+### Step 1 corrective verification for the existing SERVICE token path
+
+The narrow OAuth client uses the managed TOKEN binding for a projected credential. A local review found that the initial bundle restricted arbitrary 443 destinations but omitted the existing stable Shoubing token Service on TCP 18120. The candidate now derives the endpoint selector and port from `overlays/pve-test/shared/backend-services.yaml`, adds matched publisher-SA egress and stable-backend ingress, and retains the prior ingress default behavior for the stable workload. The original overlay stays read-only. The protected input no longer exposes a generic token destination list, and its Gateway list is capped at the publisher's 16-address limit.
+
+- RED reproduced before changing the renderer. The new test could not find the 18120 egress rule in the generated candidate.
+- GREEN verifies the exact stable selector and port on both sides, source namespace/workload/ServiceAccount labels, Gateway-only 443 CIDRs, and rejection of arbitrary token addresses and oversized Gateway lists.
+- The runbook identifies the required projected registration, fixed TOKEN POST binding per audience, actual stable Service, and running-cluster allow/deny checks. No policy or credential was applied to pve-test in this step.
