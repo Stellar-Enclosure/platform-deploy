@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "preservedSourceAndCandidateFiles": 54,
+  "legacyOverlayFiles": 69,
+  "phase1Builds": [
+    {
+      "repository": "portal",
+      "phase1DistFiles": 8,
+      "headUnchanged": true
+    },
+    {
+      "repository": "tianquan-jianshen-web",
+      "phase1DistFiles": 12,
+      "headUnchanged": true
+    },
+    {
+      "repository": "yuheng-web",
+      "phase1DistFiles": 43,
+      "headUnchanged": true
+    },
+    {
+      "repository": "tianshu-web",
+      "phase1DistFiles": 6,
+      "headUnchanged": true
+    }
+  ],
+  "frontendSourceUncommitted": true
+}

@@ -1,0 +1,42 @@
+{
+  "commit": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+  "versions": {
+    "shared": "0.1.11",
+    "reactSdk": "0.1.5"
+  },
+  "scope": "Controlled local artifact, protected internal GitLab dev release; no npmjs/application deployment",
+  "testResults": {
+    "shared": 190,
+    "reactSdk": 49,
+    "permissionTooling": 153,
+    "failed": 0,
+    "execution": "Node24; npm build; workspace tests with maxWorkers=2; permission tooling full suite"
+  },
+  "distributionValidation": "PINNED_COMMIT PASS",
+  "packages": [
+    {
+      "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+      "version": "0.1.5",
+      "filename": "stellar-enclosure-stellar-enclosure-tianquan-jianshen-react-sdk-0.1.5.tgz",
+      "integrity": "sha512-59v+prrTUlgtYbvPbuyfLSm0sbhw09Tyu7AeDkAI09AX8wfFMdL1n2TPFH5XpJ6y03hR3w0Vo3rHxFy/WZHSnw==",
+      "shasum": "8ff3c174fdf3183ccfc36950f20ff4fe4647f697",
+      "size": 31319,
+      "unpackedSize": 116658,
+      "sha256": "2a10266e4e4ee45a01b5f33e57d2c7d52adce437bc65e2d74a8322e3abe8f157"
+    },
+    {
+      "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+      "version": "0.1.11",
+      "filename": "stellar-enclosure-stellar-enclosure-web-shared-0.1.11.tgz",
+      "integrity": "sha512-PSoicsqHgv3waBYq4Hhqxajcg01/jCsBBGBupRIuGJwy3JniVFr1nzvaJe19zN5jeIv8rYCv1sMv3/aPx1KuDQ==",
+      "shasum": "9e9a0ed0995ca1e6b69ad8530581fb23166065c6",
+      "size": 926167,
+      "unpackedSize": 1108657,
+      "sha256": "dfa949503badb2c45b6d7f23c37d010bae914fbf7af6650f5a02d964ea592f00"
+    }
+  ],
+  "nexusPublished": true,
+  "frontendLocksUpdated": true,
+  "protectedPipelineId": 273,
+  "publicationStatus": "PUBLISHED_AND_VERIFIED"
+}

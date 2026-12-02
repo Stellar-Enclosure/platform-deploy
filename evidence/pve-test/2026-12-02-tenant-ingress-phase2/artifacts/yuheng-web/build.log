@@ -1,0 +1,59 @@
+
+> @stellar-enclosure/stellar-enclosure-yuheng-web@0.0.1 build
+> node scripts/build.mjs
+
+vite v8.1.5 building client environment for production...
+[2K
+transforming...✓ 3206 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.90 kB │ gzip:   0.49 kB
+dist/permission-build.json                        1.00 kB │ gzip:   0.63 kB
+dist/favicon.png                                865.34 kB
+dist/assets/index-B5BXDqMa.css                    2.98 kB │ gzip:   1.13 kB
+dist/assets/sanitize-CqqMm9Hq.js                  0.24 kB │ gzip:   0.20 kB
+dist/assets/StatusTag-BLnzNikN.js                 0.55 kB │ gzip:   0.43 kB
+dist/assets/rolldown-runtime-Bh1tDfsg.js          0.56 kB │ gzip:   0.36 kB
+dist/assets/releaseState-CDKWSDlP.js              0.71 kB │ gzip:   0.42 kB
+dist/assets/mcpValidation-fGuhz7D4.js             0.98 kB │ gzip:   0.58 kB
+dist/assets/DashboardPage-C5IkBjC1.js             1.24 kB │ gzip:   0.78 kB
+dist/assets/scopeSearchParams-BefWQyou.js         1.74 kB │ gzip:   1.09 kB
+dist/assets/useMutation-2YY5pQTC.js               2.29 kB │ gzip:   0.96 kB
+dist/assets/GatewayGroupDetailPage-BA7tndj8.js    2.35 kB │ gzip:   1.19 kB
+dist/assets/row-DiJzhDls.js                       2.49 kB │ gzip:   1.30 kB
+dist/assets/AuditPage-pfZCXhfj.js                 3.33 kB │ gzip:   1.61 kB
+dist/assets/popconfirm-Ddz7qga4.js                3.34 kB │ gzip:   1.50 kB
+dist/assets/TracesPage-Bv_KwPh_.js                3.70 kB │ gzip:   1.85 kB
+dist/assets/ReleasesPage-MdEhzB_h.js              3.76 kB │ gzip:   1.89 kB
+dist/assets/OpenApiSyncPage-DrPicTeu.js           4.08 kB │ gzip:   1.94 kB
+dist/assets/GatewayGroupsPage-ajMwn_EZ.js         4.10 kB │ gzip:   1.90 kB
+dist/assets/McpServersPage-9yw2MOZ5.js            4.14 kB │ gzip:   2.02 kB
+dist/assets/switch-DJRNNijY.js                    7.50 kB │ gzip:   2.62 kB
+dist/assets/descriptions-BoylqfQO.js              7.73 kB │ gzip:   2.71 kB
+dist/assets/CatalogPage-DaicLBwF.js               7.80 kB │ gzip:   2.97 kB
+dist/assets/gatewayApi-_unW6yce.js                8.14 kB │ gzip:   2.79 kB
+dist/assets/tag-B-3FPRH7.js                       8.46 kB │ gzip:   3.32 kB
+dist/assets/JsonPanel-C40f0i3j.js                 9.92 kB │ gzip:   3.68 kB
+dist/assets/ApplicationsPage-DBJbmNFa.js          9.98 kB │ gzip:   3.84 kB
+dist/assets/input-CZ16QHU1.js                    10.71 kB │ gzip:   4.98 kB
+dist/assets/ReleaseDetailPage-CRZ1x21G.js        13.96 kB │ gzip:   5.56 kB
+dist/assets/DraftPage-Coz5bNOL.js                17.49 kB │ gzip:   6.69 kB
+dist/assets/LlmConfigurationPage-CeFYMhiy.js     17.92 kB │ gzip:   5.69 kB
+dist/assets/input-number-NWUSOzfN.js             20.87 kB │ gzip:   7.56 kB
+dist/assets/form-OFGuqWN0.js                     21.58 kB │ gzip:   8.42 kB
+dist/assets/OperationPage-DrYXJR1N.js            21.94 kB │ gzip:   7.99 kB
+dist/assets/McpServerWorkbenchPage-DWLnxk51.js   22.31 kB │ gzip:   8.13 kB
+dist/assets/steps-DAj44YJi.js                    29.74 kB │ gzip:   8.46 kB
+dist/assets/modal-DNWuJIbn.js                    52.08 kB │ gzip:  17.33 kB
+dist/assets/tree-Ts6RItzB.js                     63.44 kB │ gzip:  19.95 kB
+dist/assets/table-BwX1b-Ab.js                   104.79 kB │ gzip:  34.56 kB
+dist/assets/index-CBERpUJ-.js                   142.08 kB │ gzip:  38.40 kB
+dist/assets/QueryState-wg8B7qtd.js              962.30 kB │ gzip: 308.97 kB
+
+✓ built in 3.18s
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+{"status":"BUILT","mode":"PINNED_COMMIT","buildId":"tenant-ingress-phase2-yuheng-web","manifestDigest":"402132533ad8e98777a4a7245f63e0e84f8614956dfc37a6dc4b3df553f13afc","artifactDigest":"8f6cac43ce06a47ecb2db1752802f01cc35e2bba407de92935ae91351b1aed9b"}

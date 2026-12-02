@@ -1,0 +1,23 @@
+
+> @stellar-enclosure/stellar-enclosure-tianquan-jianshen-web@0.0.1 build
+> node scripts/build.mjs
+
+vite v8.1.5 building client environment for production...
+[2K
+transforming...✓ 3213 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/permission-build.json                     1.04 kB │ gzip:   0.64 kB
+dist/index.html                                1.32 kB │ gzip:   0.57 kB
+dist/favicon.png                             865.34 kB
+dist/assets/index-B5BXDqMa.css                 2.98 kB │ gzip:   1.13 kB
+dist/assets/rolldown-runtime-Bh1tDfsg.js       0.56 kB │ gzip:   0.36 kB
+dist/assets/vendor-query-CQ0zbCIC.js          40.34 kB │ gzip:  11.82 kB
+dist/assets/vendor-antd-overlay-CUc5MdwP.js   42.67 kB │ gzip:  13.88 kB
+dist/assets/vendor-react-BUfE7u-0.js         101.55 kB │ gzip:  33.97 kB
+dist/assets/vendor-antd-data-B1NyEfj9.js     137.90 kB │ gzip:  46.24 kB
+dist/assets/index-BPaMvEon.js                403.81 kB │ gzip: 104.84 kB
+dist/assets/vendor-antd-core-DMkzXjjr.js     879.70 kB │ gzip: 279.34 kB
+
+✓ built in 2.40s
+{"status":"BUILT","mode":"PINNED_COMMIT","buildId":"tenant-ingress-phase2-tianquan-jianshen-web","manifestDigest":"50fe089b828db29d0e470bb105b0cb297e54795065dfa7bd62cd856fa28cf61f","artifactDigest":"79be3856c5ea245c4ddf815719572b01203982a132a3cb418a45a958e50140dd"}

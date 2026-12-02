@@ -1,0 +1,74 @@
+[
+  {
+    "suite": "portal-avatar",
+    "sourceLog": "/tmp/stellar-phase2-portal-final.log",
+    "sha256": "5027e4790082d1932f251ed101bd7f4cbd5dfd6cb567de406e88f5965e4ffd5a",
+    "tail": [
+      "",
+      "> @stellar-enclosure/stellar-enclosure-portal@0.0.2 test",
+      "> vitest run src/auth/portalAvatar.test.tsx",
+      "",
+      "",
+      " RUN  v4.1.11 /Users/mario/SelfProject/Stellar-Enclosure/portal",
+      "",
+      "",
+      " Test Files  1 passed (1)",
+      "      Tests  7 passed (7)",
+      "   Start at  01:02:26",
+      "   Duration  9.26s (transform 451ms, setup 1.41s, import 5.00s, tests 371ms, environment 2.28s)",
+      ""
+    ]
+  },
+  {
+    "suite": "portal-typecheck",
+    "sourceLog": "/tmp/stellar-phase2-portal-typecheck-final.log",
+    "sha256": "c070c163f0efead7f51bd8ef2d3b9704feafa7a4a637f11d1d176b6d52c8a8bb",
+    "tail": [
+      "",
+      "> @stellar-enclosure/stellar-enclosure-portal@0.0.2 typecheck",
+      "> tsc -p tsconfig.json --pretty false",
+      ""
+    ]
+  },
+  {
+    "suite": "login-a",
+    "sourceLog": "/tmp/stellar-phase2-login-final.log",
+    "sha256": "0d4df51e76615abe890dc0889eee111f6c4136ca8e86bad0030f367e8383f578",
+    "tail": [
+      "",
+      " RUN  v4.1.10 /private/tmp/stellar-phase2-shoubing-web.LqZ8sV",
+      "",
+      "",
+      " Test Files  2 passed (2)",
+      "      Tests  11 passed (11)",
+      "   Start at  01:04:42",
+      "   Duration  3.93s (transform 105ms, setup 155ms, import 2.03s, tests 563ms, environment 1.00s)",
+      ""
+    ]
+  },
+  {
+    "suite": "yuheng-connector",
+    "sourceLog": "/tmp/stellar-phase2-yuheng-043f57f2.log",
+    "sha256": "240636aed9b2b4d8a9753c36b63ff4652559edc0b37063444e3cfff049eae90b",
+    "tail": [
+      "[INFO] ",
+      "[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0",
+      "[INFO] ",
+      "[INFO] ------------------------------------------------------------------------",
+      "[INFO] Reactor Summary for stellar-enclosure-yuheng 0.0.1:",
+      "[INFO] ",
+      "[INFO] stellar-enclosure-yuheng ........................... SUCCESS [  0.220 s]",
+      "[INFO] stellar-enclosure-yuheng-contract .................. SUCCESS [  9.769 s]",
+      "[INFO] stellar-enclosure-yuheng-starter ................... SUCCESS [  1.883 s]",
+      "[INFO] stellar-enclosure-yuheng-starter-openapi ........... SUCCESS [  0.894 s]",
+      "[INFO] stellar-enclosure-yuheng-starter-openapi-webmvc .... SUCCESS [  1.288 s]",
+      "[INFO] stellar-enclosure-yuheng-admin ..................... SUCCESS [ 19.188 s]",
+      "[INFO] ------------------------------------------------------------------------",
+      "[INFO] BUILD SUCCESS",
+      "[INFO] ------------------------------------------------------------------------",
+      "[INFO] Total time:  34.169 s",
+      "[INFO] Finished at: 2026-12-02T01:02:59-08:00",
+      "[INFO] ------------------------------------------------------------------------"
+    ]
+  }
+]

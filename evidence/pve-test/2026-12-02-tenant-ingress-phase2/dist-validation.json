@@ -1,0 +1,159 @@
+{
+  "phase": 2,
+  "status": "PASS",
+  "scope": "Actual formal Nexus-locked local builds; browser OAuth/API fixtures are not production backend acceptance",
+  "apps": [
+    {
+      "app": "portal",
+      "repository": "portal",
+      "base": "/portal/",
+      "dist": "/Users/mario/SelfProject/Stellar-Enclosure/portal/.generated/tenant-ingress-phase2/dist",
+      "isolatedBuildDist": "/private/tmp/stellar-tenant-phase2.O9SPjK/src/portal/dist",
+      "formalCandidateCommit": "123b47edbc85a6758219a1f584635b89b34f4940",
+      "files": 8,
+      "artifactDigest": "dba953abf88199935096311e51e7434725344ba1859ce1f49363e2e75abbd3c9",
+      "indexReferences": [
+        "/portal/favicon.png",
+        "/portal/config.js",
+        "/portal/assets/index-aRNQPVoX.js",
+        "/portal/assets/index-D86P8s8e.css"
+      ],
+      "callback": "/portal/auth/oidc/callback/portal-path-v1",
+      "apiRequests": [
+        "/portal/api/v1/portal/profile",
+        "/portal/api/v1/portal/applications"
+      ],
+      "lockSha256": "0b2dc941b65f39404aeee03b03a3be3779272bea1e3469bde46dd2dee0f780c8",
+      "sameLockInPrimaryAndIsolatedBuild": true,
+      "primaryCleanNpmCi": "PASS",
+      "packages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.11",
+          "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.11.tgz",
+          "integrity": "sha512-QJJJhlaiIjye9Jv2aRGP0CUlRK8fX6IdmjJS40w4RvNfYaOd6XtjmFANqI7VOhsvRe0EliraGM0Qh4wQG9w5qw=="
+        }
+      ],
+      "policyAndMetadataUnchanged": true,
+      "oldTenantDefaultsAbsent": true
+    },
+    {
+      "app": "jianshen",
+      "repository": "tianquan-jianshen-web",
+      "base": "/jianshen/",
+      "dist": "/Users/mario/SelfProject/Stellar-Enclosure/tianquan-jianshen-web/.generated/tenant-ingress-phase2/dist",
+      "isolatedBuildDist": "/private/tmp/stellar-tenant-phase2.O9SPjK/src/tianquan-jianshen-web/dist",
+      "formalCandidateCommit": "b3b5c4c92e84848a83142402cdc30cd9a0187ac6",
+      "files": 12,
+      "artifactDigest": "79be3856c5ea245c4ddf815719572b01203982a132a3cb418a45a958e50140dd",
+      "indexReferences": [
+        "/jianshen/favicon.png",
+        "/jianshen/config.js",
+        "/jianshen/assets/index-BPaMvEon.js",
+        "/jianshen/assets/rolldown-runtime-Bh1tDfsg.js",
+        "/jianshen/assets/vendor-antd-core-DMkzXjjr.js",
+        "/jianshen/assets/vendor-antd-overlay-CUc5MdwP.js",
+        "/jianshen/assets/vendor-antd-data-B1NyEfj9.js",
+        "/jianshen/assets/vendor-query-CQ0zbCIC.js",
+        "/jianshen/assets/vendor-react-BUfE7u-0.js",
+        "/jianshen/assets/index-B5BXDqMa.css"
+      ],
+      "callback": "/jianshen/auth/oidc/callback/jianshen-path-v1",
+      "apiRequests": [
+        "/jianshen/api/v1/auth/about",
+        "/jianshen/api/v1/authorization/effective-permissions"
+      ],
+      "lockSha256": "b2722b297f7103a3eafca912339da3ade07dd26ae453efa87d8b4ff6c0bd29ae",
+      "sameLockInPrimaryAndIsolatedBuild": true,
+      "primaryCleanNpmCi": "PASS",
+      "packages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.11",
+          "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.11.tgz",
+          "integrity": "sha512-QJJJhlaiIjye9Jv2aRGP0CUlRK8fX6IdmjJS40w4RvNfYaOd6XtjmFANqI7VOhsvRe0EliraGM0Qh4wQG9w5qw=="
+        },
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+          "version": "0.1.5",
+          "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk/-/stellar-enclosure-tianquan-jianshen-react-sdk-0.1.5.tgz",
+          "integrity": "sha512-mWS2Ds09PFhDFOLHRtT3BmDhvFtNakvlHcrdAbMUeAyHoq7XYGyMfRvM3voSu1nB9auACyvm30LCC2xbQL/zSQ=="
+        }
+      ],
+      "policyAndMetadataUnchanged": true,
+      "oldTenantDefaultsAbsent": true
+    },
+    {
+      "app": "yuheng",
+      "repository": "yuheng-web",
+      "base": "/yuheng/",
+      "dist": "/Users/mario/SelfProject/Stellar-Enclosure/yuheng-web/.generated/tenant-ingress-phase2/dist",
+      "isolatedBuildDist": "/private/tmp/stellar-tenant-phase2.O9SPjK/src/yuheng-web/dist",
+      "formalCandidateCommit": "fda10d69840a3a66b3df82f079c52688644a19d4",
+      "files": 43,
+      "artifactDigest": "8f6cac43ce06a47ecb2db1752802f01cc35e2bba407de92935ae91351b1aed9b",
+      "indexReferences": [
+        "/yuheng/favicon.png",
+        "/yuheng/config.js",
+        "/yuheng/assets/index-CBERpUJ-.js",
+        "/yuheng/assets/rolldown-runtime-Bh1tDfsg.js",
+        "/yuheng/assets/QueryState-wg8B7qtd.js",
+        "/yuheng/assets/index-B5BXDqMa.css"
+      ],
+      "callback": "/yuheng/auth/oidc/callback/yuheng-path-v1",
+      "apiRequests": [
+        "/yuheng/api/v1/authorization/effective-permissions"
+      ],
+      "lockSha256": "04cecaa9ad67c9d27ac5baa56a34b8a826bf9e22ef64ec074a9abbbabf838a89",
+      "sameLockInPrimaryAndIsolatedBuild": true,
+      "primaryCleanNpmCi": "PASS",
+      "packages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.11",
+          "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.11.tgz",
+          "integrity": "sha512-QJJJhlaiIjye9Jv2aRGP0CUlRK8fX6IdmjJS40w4RvNfYaOd6XtjmFANqI7VOhsvRe0EliraGM0Qh4wQG9w5qw=="
+        }
+      ],
+      "policyAndMetadataUnchanged": true,
+      "oldTenantDefaultsAbsent": true
+    },
+    {
+      "app": "tianshu",
+      "repository": "tianshu-web",
+      "base": "/tianshu/",
+      "dist": "/Users/mario/SelfProject/Stellar-Enclosure/tianshu-web/.generated/tenant-ingress-phase2/dist",
+      "isolatedBuildDist": "/private/tmp/stellar-tenant-phase2.O9SPjK/src/tianshu-web/dist",
+      "formalCandidateCommit": "afb4fc0541d884968942aaafef10caf88391608d",
+      "files": 6,
+      "artifactDigest": "39a11b4ba0eaa25962a84c1165aaf46243b1be4f3feb0b173c2b2fd52ab0c85c",
+      "indexReferences": [
+        "/tianshu/favicon.png",
+        "/tianshu/config.js",
+        "/tianshu/assets/index-CmCVz7Yq.js",
+        "/tianshu/assets/index-B5h4HRUd.css"
+      ],
+      "callback": "/tianshu/auth/oidc/callback/tianshu-path-v1",
+      "apiRequests": [
+        "/tianshu/api/v1/authorization/effective-permissions"
+      ],
+      "lockSha256": "35e90e143cfaf107c33c56c709f578491147939407a13ce23e6f60154ea93f14",
+      "sameLockInPrimaryAndIsolatedBuild": true,
+      "primaryCleanNpmCi": "PASS",
+      "packages": [
+        {
+          "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+          "version": "0.1.11",
+          "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.11.tgz",
+          "integrity": "sha512-QJJJhlaiIjye9Jv2aRGP0CUlRK8fX6IdmjJS40w4RvNfYaOd6XtjmFANqI7VOhsvRe0EliraGM0Qh4wQG9w5qw=="
+        }
+      ],
+      "policyAndMetadataUnchanged": true,
+      "oldTenantDefaultsAbsent": true
+    }
+  ],
+  "newCandidateImagesBuilt": false,
+  "staticCandidatesApplied": false,
+  "oldRootBuildOutputOverwritten": false,
+  "issuer": "https://auth-test1.stellar.k8s.internal.egon.top"
+}

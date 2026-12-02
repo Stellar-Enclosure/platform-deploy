@@ -1,0 +1,93 @@
+{
+  "job": 638,
+  "pipeline": 273,
+  "commit": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+  "pod": "runner-ozc64ygl0-project-11-concurrent-0-ghcw4rt8",
+  "uid": "ba5069a4-4412-4680-885e-8425bdeb0aa3",
+  "checkedAt": "2026-12-02T08:36:43.013607+00:00",
+  "mode": "exact temporary SDK CI Pod resize",
+  "workers": [
+    {
+      "name": "worker01",
+      "allocatableMi": 12223.1,
+      "scheduledRequestsMi": 10706.0,
+      "schedulerHeadroomMi": 1517.1,
+      "workingSetMi": 8012.7,
+      "allocatableMinusWorkingSetMi": 4210.4,
+      "afterReserving1600MiFromWorkingSetMi": 2610.4,
+      "metricsTimestamp": "2026-12-02T08:36:30Z",
+      "metricsWindow": "20.086s",
+      "conditions": {
+        "MemoryPressure": "False",
+        "Ready": "True"
+      }
+    },
+    {
+      "name": "worker02",
+      "allocatableMi": 12223.1,
+      "scheduledRequestsMi": 10484.0,
+      "schedulerHeadroomMi": 1739.1,
+      "workingSetMi": 8482.7,
+      "allocatableMinusWorkingSetMi": 3740.5,
+      "afterReserving1600MiFromWorkingSetMi": 2140.5,
+      "metricsTimestamp": "2026-12-02T08:36:25Z",
+      "metricsWindow": "10.058s",
+      "conditions": {
+        "MemoryPressure": "False",
+        "Ready": "True"
+      }
+    }
+  ],
+  "result": "APPLIED",
+  "beforeResources": {
+    "build": {
+      "limits": {
+        "cpu": "4",
+        "ephemeral-storage": "8Gi",
+        "memory": "6Gi"
+      },
+      "requests": {
+        "cpu": "1",
+        "ephemeral-storage": "256Mi",
+        "memory": "2Gi"
+      }
+    },
+    "helper": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "50m",
+        "memory": "64Mi"
+      }
+    }
+  },
+  "afterResources": {
+    "build": {
+      "limits": {
+        "cpu": "4",
+        "ephemeral-storage": "8Gi",
+        "memory": "6Gi"
+      },
+      "requests": {
+        "cpu": "1",
+        "ephemeral-storage": "256Mi",
+        "memory": "1536Mi"
+      }
+    },
+    "helper": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "50m",
+        "memory": "64Mi"
+      }
+    }
+  },
+  "otherPodSpecUnchanged": true,
+  "runnerConfigChanged": false,
+  "businessWorkloadsChanged": false
+}

@@ -1,0 +1,41 @@
+{
+  "tenantIngress": {
+    "schemaVersion": 1,
+    "environment": "test",
+    "domainSuffix": "stellar.k8s.internal.egon.top",
+    "tenants": [
+      {
+        "code": "test1",
+        "name": "测试租户一",
+        "hostname": "test1.stellar.k8s.internal.egon.top",
+        "enabled": true,
+        "provisioning": {
+          "mode": "create",
+          "initialAdminSubject": "fixture-test1-admin"
+        },
+        "applications": [
+          "portal",
+          "tianquan-jianshen",
+          "yuheng",
+          "tianshu"
+        ]
+      },
+      {
+        "code": "test2",
+        "name": "测试租户二",
+        "hostname": "test2.stellar.k8s.internal.egon.top",
+        "enabled": true,
+        "provisioning": {
+          "mode": "create",
+          "initialAdminSubject": "fixture-test2-admin"
+        },
+        "applications": [
+          "portal",
+          "tianquan-jianshen",
+          "yuheng",
+          "tianshu"
+        ]
+      }
+    ]
+  }
+}

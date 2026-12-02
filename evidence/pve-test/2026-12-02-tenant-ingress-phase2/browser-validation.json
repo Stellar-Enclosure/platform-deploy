@@ -1,0 +1,73 @@
+{
+  "outcomes": [
+    {
+      "app": "portal",
+      "navbarBase": "/portal/",
+      "authorizationRedirect": "/portal/auth/oidc/callback/portal-path-v1",
+      "api": [
+        "/portal/api/v1/portal/profile",
+        "/portal/api/v1/portal/applications"
+      ],
+      "config": [
+        "/portal/config.js"
+      ],
+      "loadedAssets": 3
+    },
+    {
+      "app": "jianshen",
+      "navbarBase": "/jianshen/",
+      "authorizationRedirect": "/jianshen/auth/oidc/callback/jianshen-path-v1",
+      "api": [
+        "/jianshen/api/v1/auth/about",
+        "/jianshen/api/v1/authorization/effective-permissions"
+      ],
+      "config": [
+        "/jianshen/config.js"
+      ],
+      "loadedAssets": 9
+    },
+    {
+      "app": "yuheng",
+      "navbarBase": "/yuheng/",
+      "authorizationRedirect": "/yuheng/auth/oidc/callback/yuheng-path-v1",
+      "api": [
+        "/yuheng/api/v1/authorization/effective-permissions"
+      ],
+      "config": [
+        "/yuheng/config.js"
+      ],
+      "loadedAssets": 5
+    },
+    {
+      "app": "tianshu",
+      "navbarBase": "/tianshu/",
+      "authorizationRedirect": "/tianshu/auth/oidc/callback/tianshu-path-v1",
+      "api": [
+        "/tianshu/api/v1/authorization/effective-permissions"
+      ],
+      "config": [
+        "/tianshu/config.js"
+      ],
+      "loadedAssets": 3
+    }
+  ],
+  "sharedTransactionCheck": {
+    "before": [
+      "stellar.public-oauth.v1.jianshen-path-v1",
+      "stellar.public-oauth.v1.portal-path-v1",
+      "stellar.public-oauth.v1.tianshu-path-v1",
+      "stellar.public-oauth.v1.yuheng-path-v1"
+    ],
+    "after": [
+      "stellar.public-oauth.v1.jianshen-path-v1",
+      "stellar.public-oauth.v1.tianshu-path-v1",
+      "stellar.public-oauth.v1.yuheng-path-v1"
+    ],
+    "callback": "Portal rejected callback consumed only the Portal transaction"
+  },
+  "mode": "NEXUS_LOCKED",
+  "staticPathStatus": "PASS",
+  "issuer": "https://auth-test1.stellar.k8s.internal.egon.top",
+  "fixtureNavigation": "HTML location.replace; synthetic 302 independently stalled in host Chrome",
+  "scope": "Compiled static dist in Chromium; issuer responses and APIs intercepted locally; not live backend or proxy acceptance"
+}

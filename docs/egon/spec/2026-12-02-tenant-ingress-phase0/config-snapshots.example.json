@@ -1,0 +1,216 @@
+{
+  "portal": {
+    "publicPath": "/portal/config.js",
+    "upstreamPath": "/internal/public/tenant-ingress/config/portal.js",
+    "headers": {
+      "X-Stellar-Tenant-Id": "119667689788309504",
+      "X-Stellar-App-Code": "portal",
+      "X-Stellar-Entry-Revision": "1"
+    },
+    "windowConfig": {
+      "oauthConfig": {
+        "registrations": [
+          {
+            "id": "portal-path-v1",
+            "tenantId": "119667689788309504",
+            "issuer": "https://auth-test1.stellar.k8s.internal.egon.top",
+            "clientId": "stellar-test-test1-portal",
+            "resource": "https://test1.stellar.k8s.internal.egon.top/portal/api",
+            "apiBaseUrl": "https://test1.stellar.k8s.internal.egon.top/portal",
+            "scopes": [
+              "openid",
+              "profile",
+              "portal:entry"
+            ],
+            "authorizationEndpoint": "https://auth-test1.stellar.k8s.internal.egon.top/oauth2/authorize",
+            "tokenEndpoint": "https://auth-test1.stellar.k8s.internal.egon.top/oauth2/token",
+            "jwksUri": "https://auth-test1.stellar.k8s.internal.egon.top/.well-known/jwks.json",
+            "redirectUri": "https://test1.stellar.k8s.internal.egon.top/portal/auth/oidc/callback/portal-path-v1",
+            "browserBound": false
+          }
+        ],
+        "activeResource": "portal-path-v1"
+      },
+      "childBindings": {
+        "tianquan-jianshen": {
+          "resource": "https://test1.stellar.k8s.internal.egon.top/jianshen/api",
+          "url": "https://test1.stellar.k8s.internal.egon.top/jianshen/",
+          "standaloneUrl": "https://test1.stellar.k8s.internal.egon.top/jianshen/"
+        },
+        "yuheng": {
+          "resource": "https://test1.stellar.k8s.internal.egon.top/yuheng/api",
+          "url": "https://test1.stellar.k8s.internal.egon.top/yuheng/",
+          "standaloneUrl": "https://test1.stellar.k8s.internal.egon.top/yuheng/"
+        },
+        "tianshu": {
+          "resource": "https://test1.stellar.k8s.internal.egon.top/tianshu/api",
+          "url": "https://test1.stellar.k8s.internal.egon.top/tianshu/",
+          "standaloneUrl": "https://test1.stellar.k8s.internal.egon.top/tianshu/"
+        }
+      },
+      "portalManifest": {
+        "tianquan-jianshen": {
+          "key": "tianquan-jianshen",
+          "displayName": "tianquan-jianshen",
+          "resource": "https://test1.stellar.k8s.internal.egon.top/jianshen/api",
+          "url": "https://test1.stellar.k8s.internal.egon.top/jianshen/",
+          "standaloneUrl": "https://test1.stellar.k8s.internal.egon.top/jianshen/",
+          "version": "0.0.1",
+          "contractVersion": "workbench-1",
+          "compatibleHostRange": ">=0.0.1 <0.1.0",
+          "requiredCapabilities": []
+        },
+        "yuheng": {
+          "key": "yuheng",
+          "displayName": "yuheng",
+          "resource": "https://test1.stellar.k8s.internal.egon.top/yuheng/api",
+          "url": "https://test1.stellar.k8s.internal.egon.top/yuheng/",
+          "standaloneUrl": "https://test1.stellar.k8s.internal.egon.top/yuheng/",
+          "version": "0.0.1",
+          "contractVersion": "workbench-1",
+          "compatibleHostRange": ">=0.0.1 <0.1.0",
+          "requiredCapabilities": []
+        },
+        "tianshu": {
+          "key": "tianshu",
+          "displayName": "tianshu",
+          "resource": "https://test1.stellar.k8s.internal.egon.top/tianshu/api",
+          "url": "https://test1.stellar.k8s.internal.egon.top/tianshu/",
+          "standaloneUrl": "https://test1.stellar.k8s.internal.egon.top/tianshu/",
+          "version": "0.0.1",
+          "contractVersion": "workbench-1",
+          "compatibleHostRange": ">=0.0.1 <0.1.0",
+          "requiredCapabilities": []
+        }
+      },
+      "portalEnvironment": "pve-test"
+    }
+  },
+  "jianshen": {
+    "publicPath": "/jianshen/config.js",
+    "upstreamPath": "/internal/public/tenant-ingress/config/jianshen.js",
+    "headers": {
+      "X-Stellar-Tenant-Id": "119667689788309504",
+      "X-Stellar-App-Code": "tianquan-jianshen",
+      "X-Stellar-Entry-Revision": "1"
+    },
+    "windowConfig": {
+      "oauthConfig": {
+        "webOrigin": "https://test1.stellar.k8s.internal.egon.top",
+        "embeddedOrigin": "https://test1.stellar.k8s.internal.egon.top",
+        "resource": "https://test1.stellar.k8s.internal.egon.top/jianshen/api",
+        "apiBaseUrl": "https://test1.stellar.k8s.internal.egon.top/jianshen",
+        "activeResource": "jianshen-path-v1",
+        "registrations": [
+          {
+            "id": "jianshen-path-v1",
+            "tenantId": "119667689788309504",
+            "issuer": "https://auth-test1.stellar.k8s.internal.egon.top",
+            "clientId": "stellar-test-test1-jianshen",
+            "resource": "https://test1.stellar.k8s.internal.egon.top/jianshen/api",
+            "apiBaseUrl": "https://test1.stellar.k8s.internal.egon.top/jianshen",
+            "scopes": [
+              "openid",
+              "profile",
+              "tianquan-jianshen:entry"
+            ],
+            "authorizationEndpoint": "https://auth-test1.stellar.k8s.internal.egon.top/oauth2/authorize",
+            "tokenEndpoint": "https://auth-test1.stellar.k8s.internal.egon.top/oauth2/token",
+            "jwksUri": "https://auth-test1.stellar.k8s.internal.egon.top/.well-known/jwks.json",
+            "redirectUri": "https://test1.stellar.k8s.internal.egon.top/jianshen/auth/oidc/callback/jianshen-path-v1",
+            "browserBound": false,
+            "popupRedirectUri": "https://test1.stellar.k8s.internal.egon.top/jianshen/auth/oidc/popup/jianshen-path-v1",
+            "embeddedPopupRedirectUri": "https://test1.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-jianshen/jianshen-path-v1"
+          }
+        ]
+      },
+      "permissionNamespace": "default",
+      "permissionEnvironment": "test"
+    }
+  },
+  "yuheng": {
+    "publicPath": "/yuheng/config.js",
+    "upstreamPath": "/internal/public/tenant-ingress/config/yuheng.js",
+    "headers": {
+      "X-Stellar-Tenant-Id": "119667689788309504",
+      "X-Stellar-App-Code": "yuheng",
+      "X-Stellar-Entry-Revision": "1"
+    },
+    "windowConfig": {
+      "oauthConfig": {
+        "webOrigin": "https://test1.stellar.k8s.internal.egon.top",
+        "embeddedOrigin": "https://test1.stellar.k8s.internal.egon.top",
+        "activeResource": "yuheng-path-v1",
+        "tianshuConsoleUrl": "https://test1.stellar.k8s.internal.egon.top/tianshu/",
+        "workspaces": {
+          "yuheng": [
+            {
+              "id": "yuheng-path-v1",
+              "tenantId": "119667689788309504",
+              "issuer": "https://auth-test1.stellar.k8s.internal.egon.top",
+              "clientId": "stellar-test-test1-yuheng",
+              "resource": "https://test1.stellar.k8s.internal.egon.top/yuheng/api",
+              "apiBaseUrl": "https://test1.stellar.k8s.internal.egon.top/yuheng",
+              "scopes": [
+                "openid",
+                "profile",
+                "yuheng:entry"
+              ],
+              "authorizationEndpoint": "https://auth-test1.stellar.k8s.internal.egon.top/oauth2/authorize",
+              "tokenEndpoint": "https://auth-test1.stellar.k8s.internal.egon.top/oauth2/token",
+              "jwksUri": "https://auth-test1.stellar.k8s.internal.egon.top/.well-known/jwks.json",
+              "redirectUri": "https://test1.stellar.k8s.internal.egon.top/yuheng/auth/oidc/callback/yuheng-path-v1",
+              "browserBound": false,
+              "popupRedirectUri": "https://test1.stellar.k8s.internal.egon.top/yuheng/auth/oidc/popup/yuheng-path-v1",
+              "embeddedPopupRedirectUri": "https://test1.stellar.k8s.internal.egon.top/auth/oidc/child-popup/yuheng/yuheng-path-v1"
+            }
+          ]
+        }
+      },
+      "permissionNamespace": "default",
+      "permissionEnvironment": "test"
+    }
+  },
+  "tianshu": {
+    "publicPath": "/tianshu/config.js",
+    "upstreamPath": "/internal/public/tenant-ingress/config/tianshu.js",
+    "headers": {
+      "X-Stellar-Tenant-Id": "119667689788309504",
+      "X-Stellar-App-Code": "tianshu",
+      "X-Stellar-Entry-Revision": "1"
+    },
+    "windowConfig": {
+      "oauthConfig": {
+        "webOrigin": "https://test1.stellar.k8s.internal.egon.top",
+        "embeddedOrigin": "https://test1.stellar.k8s.internal.egon.top",
+        "resource": "https://test1.stellar.k8s.internal.egon.top/tianshu/api",
+        "apiBaseUrl": "https://test1.stellar.k8s.internal.egon.top/tianshu",
+        "activeResource": "tianshu-path-v1",
+        "registrations": [
+          {
+            "id": "tianshu-path-v1",
+            "tenantId": "119667689788309504",
+            "issuer": "https://auth-test1.stellar.k8s.internal.egon.top",
+            "clientId": "stellar-test-test1-tianshu",
+            "resource": "https://test1.stellar.k8s.internal.egon.top/tianshu/api",
+            "apiBaseUrl": "https://test1.stellar.k8s.internal.egon.top/tianshu",
+            "scopes": [
+              "openid",
+              "profile",
+              "tianshu:entry"
+            ],
+            "authorizationEndpoint": "https://auth-test1.stellar.k8s.internal.egon.top/oauth2/authorize",
+            "tokenEndpoint": "https://auth-test1.stellar.k8s.internal.egon.top/oauth2/token",
+            "jwksUri": "https://auth-test1.stellar.k8s.internal.egon.top/.well-known/jwks.json",
+            "redirectUri": "https://test1.stellar.k8s.internal.egon.top/tianshu/auth/oidc/callback/tianshu-path-v1",
+            "browserBound": false,
+            "popupRedirectUri": "https://test1.stellar.k8s.internal.egon.top/tianshu/auth/oidc/popup/tianshu-path-v1",
+            "embeddedPopupRedirectUri": "https://test1.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianshu/tianshu-path-v1"
+          }
+        ]
+      },
+      "permissionNamespace": "default",
+      "permissionEnvironment": "test"
+    }
+  }
+}

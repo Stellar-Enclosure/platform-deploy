@@ -1,0 +1,18 @@
+[
+  {
+    "package": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+    "version": "0.1.5",
+    "files": 55,
+    "payloadsEqual": true,
+    "localSha256": "2a10266e4e4ee45a01b5f33e57d2c7d52adce437bc65e2d74a8322e3abe8f157",
+    "nexusSha256": "73c50bbf45ac9a8aaba158a4ad91a838a202a456b2124c4c6a594f8982f25c93"
+  },
+  {
+    "package": "@stellar-enclosure/stellar-enclosure-web-shared",
+    "version": "0.1.11",
+    "files": 90,
+    "payloadsEqual": true,
+    "localSha256": "dfa949503badb2c45b6d7f23c37d010bae914fbf7af6650f5a02d964ea592f00",
+    "nexusSha256": "1cc7665403d0400af8aa0f62b542bcf725246eba0a05babf68502b15dc3d70bd"
+  }
+]

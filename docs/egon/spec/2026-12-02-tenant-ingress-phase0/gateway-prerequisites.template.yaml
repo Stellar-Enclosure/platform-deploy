@@ -1,0 +1,425 @@
+# Phase 0 design attachment. The Gateway document is a merge fragment for the existing owner.
+# Merge only spec.listeners[name=tenant-entry-https]; keep addresses, infrastructure and all old listeners.
+# This file deliberately contains no TLS Secret, private keys, GatewayClass or legacy resources.
+# Phase 1 owns the four web-path Services and matching candidate pods; Phase 2 owns backend connector readiness.
+# Keep 18128 denies when merging. The legacy namespace policies allow pod ingress on all ports.
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: stellar-tenant-entry-test
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: stellar-test-gw
+  namespace: stellar-web-test
+spec:
+  gatewayClassName: cnpl-internal
+  listeners:
+  - name: tenant-entry-https
+    hostname: '*.stellar.k8s.internal.egon.top'
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - group: ''
+        kind: Secret
+        name: stellar-test-tenant-entry-tls
+    allowedRoutes:
+      kinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+      namespaces:
+        from: Selector
+        selector:
+          matchLabels:
+            kubernetes.io/metadata.name: stellar-tenant-entry-test
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal-web-path
+  namespace: stellar-web-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: portal-web-path
+    stellar.io/entry-variant: tenant-path
+  ports:
+  - name: http
+    protocol: TCP
+    appProtocol: http
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-jianshen-web-path
+  namespace: stellar-web-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan-jianshen-web-path
+    stellar.io/entry-variant: tenant-path
+  ports:
+  - name: http
+    protocol: TCP
+    appProtocol: http
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yuheng-web-path
+  namespace: stellar-web-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: yuheng-web-path
+    stellar.io/entry-variant: tenant-path
+  ports:
+  - name: http
+    protocol: TCP
+    appProtocol: http
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-web-path
+  namespace: stellar-web-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianshu-web-path
+    stellar.io/entry-variant: tenant-path
+  ports:
+  - name: http
+    protocol: TCP
+    appProtocol: http
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-admin-tenant-entry
+  namespace: stellar-platform-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianshu-admin
+    release: stable
+  ports:
+  - name: http-entry
+    protocol: TCP
+    appProtocol: http
+    port: 18128
+    targetPort: 18128
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yuheng-admin-tenant-entry
+  namespace: stellar-platform-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: yuheng-admin
+    release: stable
+  ports:
+  - name: http-entry
+    protocol: TCP
+    appProtocol: http
+    port: 18128
+    targetPort: 18128
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-jianshen-tenant-entry
+  namespace: stellar-permission-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan-jianshen
+    release: stable
+  ports:
+  - name: http-entry
+    protocol: TCP
+    appProtocol: http
+    port: 18128
+    targetPort: 18128
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing-tenant-entry
+  namespace: stellar-permission-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan-shoubing
+    release: stable
+  ports:
+  - name: http-entry
+    protocol: TCP
+    appProtocol: http
+    port: 18128
+    targetPort: 18128
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yaoguang-tenant-entry
+  namespace: stellar-apps-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: yaoguang
+    release: stable
+  ports:
+  - name: http-entry
+    protocol: TCP
+    appProtocol: http
+    port: 18128
+    targetPort: 18128
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: stellar-tenant-entry-backends
+  namespace: stellar-web-test
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: stellar-tenant-entry-test
+  to:
+  - group: ''
+    kind: Service
+    name: portal-web-path
+  - group: ''
+    kind: Service
+    name: tianquan-jianshen-web-path
+  - group: ''
+    kind: Service
+    name: yuheng-web-path
+  - group: ''
+    kind: Service
+    name: tianshu-web-path
+  - group: ''
+    kind: Service
+    name: tianquan-shoubing-web
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: stellar-tenant-entry-backends
+  namespace: stellar-platform-test
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: stellar-tenant-entry-test
+  to:
+  - group: ''
+    kind: Service
+    name: tianshu-admin-tenant-entry
+  - group: ''
+    kind: Service
+    name: yuheng-admin-tenant-entry
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: stellar-tenant-entry-backends
+  namespace: stellar-permission-test
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: stellar-tenant-entry-test
+  to:
+  - group: ''
+    kind: Service
+    name: tianquan-jianshen-tenant-entry
+  - group: ''
+    kind: Service
+    name: tianquan-shoubing-tenant-entry
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: stellar-tenant-entry-backends
+  namespace: stellar-apps-test
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: stellar-tenant-entry-test
+  to:
+  - group: ''
+    kind: Service
+    name: yaoguang-tenant-entry
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-path-web-gateway
+  namespace: stellar-web-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:stellar.io/entry-variant: tenant-path
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - portal-web-path
+      - tianquan-jianshen-web-path
+      - yuheng-web-path
+      - tianshu-web-path
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-entry-ingress
+  namespace: stellar-platform-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:release: stable
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - tianshu-admin
+      - yuheng-admin
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP
+  ingressDeny:
+  - fromEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: Exists
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP
+  - fromEntities:
+    - world
+    - host
+    - remote-node
+    - kube-apiserver
+    - unmanaged
+    - init
+    - health
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-entry-ingress
+  namespace: stellar-permission-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:release: stable
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - tianquan-jianshen
+      - tianquan-shoubing
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP
+  ingressDeny:
+  - fromEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: Exists
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP
+  - fromEntities:
+    - world
+    - host
+    - remote-node
+    - kube-apiserver
+    - unmanaged
+    - init
+    - health
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-entry-ingress
+  namespace: stellar-apps-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:release: stable
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - yaoguang
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP
+  ingressDeny:
+  - fromEndpoints:
+    - matchExpressions:
+      - key: k8s:io.kubernetes.pod.namespace
+        operator: Exists
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP
+  - fromEntities:
+    - world
+    - host
+    - remote-node
+    - kube-apiserver
+    - unmanaged
+    - init
+    - health
+    toPorts:
+    - ports:
+      - port: '18128'
+        protocol: TCP

@@ -1,0 +1,261 @@
+{
+  "phase": 0,
+  "status": "Approved",
+  "scope": "Current Phase 0 contract and Phase 2 compatibility fixture checks; implementation evidence and runtime limits are separate",
+  "checkedAtUtc": "2026-12-02T09:10:19.745002+00:00",
+  "loginDecision": "A selected by user",
+  "schemaChecks": {
+    "checks": 29,
+    "results": [
+      {
+        "name": "valid-two-tenant-create",
+        "expectedAccepted": true,
+        "result": "PASS"
+      },
+      {
+        "name": "explicit-disabled-existing-entry",
+        "expectedAccepted": true,
+        "result": "PASS"
+      },
+      {
+        "name": "valid-adopt-string-ID",
+        "expectedAccepted": true,
+        "result": "PASS"
+      },
+      {
+        "name": "unknown-root-field",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "wrong-env",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "wrong-suffix",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "uppercase-code",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "trailing-hyphen",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "short-code",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "oversize-code",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "auth-prefix-reserved",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "numeric-ID-instead-of-string",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "BIGINT-overflow",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "create-selfsupplied-ID",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "create-missing-admin",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "adopt-admin-reset",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "unlisted-app",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "duplicate-app",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "portal-absent",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "arbitrary-backendRef",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "URL-instead-of-host",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "mismatched-host-code",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "duplicate-code",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "omitted-previous-entry",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "silent-identity-rebind",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "disabled-first-create",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "empty-tenants",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "wildcard-host",
+        "expectedAccepted": false,
+        "result": "PASS"
+      },
+      {
+        "name": "four-app-config-wire-shapes-and-registration-uniqueness",
+        "result": "PASS"
+      }
+    ]
+  },
+  "routeTemplateChecks": {
+    "result": "PASS",
+    "fixtureTenants": [
+      "test1",
+      "test2"
+    ],
+    "HTTPRoute": 12,
+    "Namespace": 2,
+    "GatewayMergeFragment": 2,
+    "Service": 18,
+    "ReferenceGrant": 8,
+    "CiliumNetworkPolicy": 8,
+    "mockedHttpMatchingCases": 204,
+    "gatewayApiVersion": "v1.6.3",
+    "gatewayApiReleaseSha256": "356c2b8e286a964dc20995435659ad1095386329974793af10bbfe3eff977fe5",
+    "ciliumVersion": "v1.20.5",
+    "ciliumPolicyCrdSha256": "5d9d055b16209e8b20eb7ec4a2fda24697ee333d45ac165ed5eadc111ae7371c",
+    "limitations": [
+      "Offline OpenAPI shape validation and selected CEL conditions, not API-server admission or all CEL.",
+      "HTTP matching modeled locally, not observed Envoy behavior.",
+      "Gateway document is a merge fragment; not a standalone apply replacing old listeners.",
+      "Network policy requires live Hubble, host-local and bypass validation in Phase 4."
+    ],
+    "notes": [
+      "Counts include both fixture renders; shared prerequisite objects are checked once per fixture.",
+      "Logout reuses existing GET/POST issuer + /logout; unimplemented /oauth2/portal-session/logout rejects."
+    ],
+    "phase2Result": {
+      "checkedAt": "2026-12-02T09:03:19.220726+00:00",
+      "scope": "Offline CRD and route matching only; no cluster calls",
+      "checks": {
+        "HTTPRoute": 12,
+        "Namespace": 2,
+        "Gateway": 2,
+        "Service": 18,
+        "ReferenceGrant": 8,
+        "CiliumNetworkPolicy": 8,
+        "HTTP matching cases": 204
+      },
+      "result": "PASS"
+    }
+  },
+  "markdownLinks": {
+    "checked": 21,
+    "missing": []
+  },
+  "storageAudit": {
+    "status": "FINDINGS_REQUIRE_PHASE1_REMEDIATION",
+    "PKCE": "Unique per-application registration IDs required",
+    "i18n": "Shared scope lease/clear/quota isolation fix requires Phase 1 scope confirmation",
+    "noRuntimePassClaim": true,
+    "phase1Remediation": "User approved Phase1; isolated PKCE and scope-cache checks passed, actual browser isolation receipt retained separately"
+  },
+  "dependenciesAddedToRepository": false,
+  "artifacts": [
+    {
+      "path": "config-snapshots.example.json",
+      "sha256": "ff3027a67f7ec28b9a484a1a6d07f5d50d62658a6e1119b06c54b90f2f12d36a"
+    },
+    {
+      "path": "contract.md",
+      "sha256": "b183b3bfe84822896bb4bbd708c6e35f6def6b69ccf8713a9e0aff4cd3897648"
+    },
+    {
+      "path": "gateway-prerequisites.template.yaml",
+      "sha256": "d5dda90e3c010c28e4671cb123840a2e182fe0d51708998db924d155709f7f59"
+    },
+    {
+      "path": "httproute.template.yaml",
+      "sha256": "aefa460f8ca806bbb1ef307cea9d2563ea1587e9b8d5c055773a604739790cfb"
+    },
+    {
+      "path": "routes.md",
+      "sha256": "82820994ee8720a2cb452134d7c692f57167913fcb183e8eb67c159363f66555"
+    },
+    {
+      "path": "storage-audit.md",
+      "sha256": "7587582b8c3aa32a99b209d4f306990ebe49e8a0548c94619bf63035f4ae53d1"
+    },
+    {
+      "path": "tenant-ingress.example.json",
+      "sha256": "c01a62e898b6eb33573cb11c80443750e4600721fe427aa078f866b7eba38e2d"
+    },
+    {
+      "path": "tenant-ingress.example.yaml",
+      "sha256": "448af09259328f9d22b2f6d25a4b7946dbf1ade59b25b2a493f427488313fe8a"
+    },
+    {
+      "path": "tenant-ingress.schema.json",
+      "sha256": "0c4e12a8c4a44d361c961001b8829649fffcbd38091b8661dc09300868582fbd"
+    }
+  ],
+  "approval": {
+    "contract": "tenant-ingress-phase0-v1",
+    "approvedBy": "user",
+    "phase1Authorized": true,
+    "s02MinimumFixAuthorized": true,
+    "recordedAt": "2026-12-02T02:19:44.783816-04:00",
+    "phase2Authorized": true,
+    "phase3Authorized": false,
+    "phase4Authorized": false,
+    "phase2SourceMessage": "msg_01a235ab-d64f-77d2-8650-4f5658c0857f"
+  },
+  "revision": "tenant-ingress-phase0-v1 + phase2-compat-v1",
+  "phase2Evidence": "../../../evidence/pve-test/2026-12-02-tenant-ingress-phase2/README.md"
+}
