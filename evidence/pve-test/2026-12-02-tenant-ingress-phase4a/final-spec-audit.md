@@ -16,7 +16,7 @@
 | 同 Plan Step 2 | Committed `4d0a1713875b77d356e231688d88eba67e01a75c` | 精确8路径；Root26、Config6及完整18类共152项，零失败/错误/跳过 |
 | [4B本地准备](../../../docs/egon/plans/2026-12-02-11-42-tenant-ingress-phase4b-preparation.md) 及 TOKEN 网络纠正 | Committed `12afbfc / f285516` | 原7路径与其中5路径纠正；4组候选测试、真实本机Nginx TLS和保护检查 |
 
-最终命令和原始日志摘要见 [test-results.json](test-results.json)。所有被选 Java 测试实际执行，152/66/85 均零跳过。代码实际创建的 Route 输出另有 36 条、8 子集及整停用0条的 CRD 验证。CRD 结果只证明离线形状和声明，不证明服务端 CEL、Cilium 或 Envoy 行为。
+最终命令和日志原始/归档摘要见 [test-results.json](test-results.json)。所有被选 Java 测试实际执行，152/66/85 均零跳过。代码实际创建的 Route 输出另有 36 条、8 子集及整停用0条的 CRD 验证。CRD 结果只证明离线形状和声明，不证明服务端 CEL、Cilium 或 Envoy 行为。
 
 ## 要求逐项映射
 
@@ -83,6 +83,8 @@
 | Rule 11 | Applicable | PASS | 原三层/现Starter、Egon MP/MP-SDJ、原Outbox投递；无新业务DB或hybrid层 | 原包架构与PG迁移/工作流，原SQL前缀 | 架构和数据责任保持 | None |
 
 ## 修订、临时验证与交付状态
+
+文档归档提交 `9b49ca1` 中，Maven 原样日志的行尾空白触发 diff check，其失败被后续统计命令的成功状态掩盖。后续独立文档纠正仅规范日志行尾空白，原始路径、原始SHA和规范后SHA一并保留；不重写历史、不改变任何测试输出含义或源码。该纠正以全范围 `git diff --check` 及摘要/152-66-85结果一致性验证关闭。
 
 实施细节修订都保持原意：受限 SERVICE 只读许可解决 PREPARED 不能普通服务又须先真实探测的顺序；私有18129与实际进程ACK建立逐副本证明；双时钟18秒与单向退役避免壁钟和1000上限问题；nullable controller generation只用于启动排空，成功仍要求当前代次。进一步的合法disabled应用、历史观测时效、物理REVOKED跨版本、末次读取后ACK期限和受管构造均有实际RED及独立纠正。没有修改冻结Schema/模板来迁就实现。
 

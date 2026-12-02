@@ -8,7 +8,7 @@
       "repository": "yuheng",
       "log": "yuheng-validation.log",
       "sourceLog": "/private/tmp/stellar-tenant-phase4a/root-final-acceptance.log",
-      "sha256": "46683fbb8e73de50e59eb7c3a6d0715747ac6680ba6c7ba4cb9f8eac336d9cd3",
+      "sha256": "dd64ec311a63122c78ac0714fdb14cef388f39bdae666b452f42f20723fa2b1d",
       "tests": 152,
       "failures": 0,
       "errors": 0,
@@ -140,13 +140,15 @@
           "errors": 0,
           "skipped": 0
         }
-      ]
+      ],
+      "originalSourceSha256": "46683fbb8e73de50e59eb7c3a6d0715747ac6680ba6c7ba4cb9f8eac336d9cd3",
+      "logNormalization": "Trailing line whitespace only; sourceLog preserves original bytes under originalSourceSha256"
     },
     {
       "repository": "shoubing",
       "log": "shoubing-validation.log",
       "sourceLog": "/private/tmp/stellar-tenant-phase4a/receiver-final2.log",
-      "sha256": "23b0e78b1ecfa3dfa44a914298993dc02231eff6644ef7372a8932456272a0fc",
+      "sha256": "6ee2992f88779120705d052ee606641a54a59d97dd41770e8d3bc1a921e49977",
       "tests": 66,
       "failures": 0,
       "errors": 0,
@@ -187,13 +189,15 @@
           "errors": 0,
           "skipped": 0
         }
-      ]
+      ],
+      "originalSourceSha256": "23b0e78b1ecfa3dfa44a914298993dc02231eff6644ef7372a8932456272a0fc",
+      "logNormalization": "Trailing line whitespace only; sourceLog preserves original bytes under originalSourceSha256"
     },
     {
       "repository": "tianshu",
       "log": "tianshu-validation.log",
       "sourceLog": "/private/tmp/tianshu-phase4a-authority-q4zeum1k/drain-observation-green.log",
-      "sha256": "93702f736cd919ac5d0a7da20ae88224a8a182cc5e174ceb014ca4e4328fe043",
+      "sha256": "db39cf491a2960ef32551f2b7b429a2bb9a9f6c0e2745d509b0196ae13fbb582",
       "tests": 85,
       "failures": 0,
       "errors": 0,
@@ -255,7 +259,9 @@
           "errors": 0,
           "skipped": 0
         }
-      ]
+      ],
+      "originalSourceSha256": "93702f736cd919ac5d0a7da20ae88224a8a182cc5e174ceb014ca4e4328fe043",
+      "logNormalization": "Trailing line whitespace only; sourceLog preserves original bytes under originalSourceSha256"
     }
   ],
   "red": [

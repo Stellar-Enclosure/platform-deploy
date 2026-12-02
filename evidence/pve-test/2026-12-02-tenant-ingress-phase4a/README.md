@@ -10,9 +10,9 @@
 
 | 仓库与完成范围 | 本地提交 | 验证 |
 | --- | --- | --- |
-| 守柄 Starter：私有 TLS 18129、实际进程 ACK、startup、仅 SERVICE 的 PREPARED 候选探测 | `cde90a7bb232de5aa2d4e29ac828aea099b49ee3` | 66 项，零失败/错误/跳过；[原始日志](shoubing-validation.log) |
-| 天枢：PRIMARY resolve/report、全部目标原子 SUCCESS、OBSERVE 退化、历史排空/退役、旧 known 恢复、受管 SQL 尾版本 | `7bc5889537e79f9c3d4bacd7a4aeb77667c44539`、`765a7a9493e179cac2d43e9572b20674edd5d21a` | PostgreSQL 18.3 与 HTTP/DDL 等 85 项，零失败/错误/跳过；[原始日志](tianshu-validation.log) |
-| 玉衡：固定模板和受限 K8s 能力、EndpointSlice、真实 TLS 取证、SERVICE 权威、持续对账/双重排空/完整回执、独立非 Web 入口 | 最终实现 `4d0a1713875b77d356e231688d88eba67e01a75c`；前序 10 个实现及纠正提交逐项列在索引 | 最终合并 18 类 152 项，零失败/错误/跳过；[原始日志](yuheng-validation.log) |
+| 守柄 Starter：私有 TLS 18129、实际进程 ACK、startup、仅 SERVICE 的 PREPARED 候选探测 | `cde90a7bb232de5aa2d4e29ac828aea099b49ee3` | 66 项，零失败/错误/跳过；[归档日志](shoubing-validation.log) |
+| 天枢：PRIMARY resolve/report、全部目标原子 SUCCESS、OBSERVE 退化、历史排空/退役、旧 known 恢复、受管 SQL 尾版本 | `7bc5889537e79f9c3d4bacd7a4aeb77667c44539`、`765a7a9493e179cac2d43e9572b20674edd5d21a` | PostgreSQL 18.3 与 HTTP/DDL 等 85 项，零失败/错误/跳过；[归档日志](tianshu-validation.log) |
+| 玉衡：固定模板和受限 K8s 能力、EndpointSlice、真实 TLS 取证、SERVICE 权威、持续对账/双重排空/完整回执、独立非 Web 入口 | 最终实现 `4d0a1713875b77d356e231688d88eba67e01a75c`；前序 10 个实现及纠正提交逐项列在索引 | 最终合并 18 类 152 项，零失败/错误/跳过；[归档日志](yuheng-validation.log) |
 | platform-deploy：独立候选、准入/RBAC、18120 受限双向 TOKEN 通道、Gateway 单 listener CAS、参数与执行表 | `12afbfc5ee99850100a72a93400dfc369b897a6a`、`f285516ce2b55beefb8a3a3aa6dc5d3976910270`；本目录与契约元数据随本次独立文档提交 | 4 组离线候选验证和本机 Nginx TLS；[执行记录](../../../docs/egon/plans/2026-12-02-11-42-tenant-ingress-phase4b-preparation.md) |
 
 玉衡的独立进程仅由首参数精确匹配 `tenant-entry-publisher` 启动，加载受保护的独立配置，创建有界调度/探测资源。普通 Admin、旧 URL 发布器、旧配置 profiles 及其业务能力保持原行为。发布器没有数据库、迁移、普通 Outbox dispatcher 或通用 URL 写入角色。
@@ -26,7 +26,7 @@
 - **证据时效**：每个 history 副作用重取六槽；所有报告都在最后权威读取后执行明确的本地新鲜度门禁。最终 ACK 不会被末次权威读取耗尽，旧 Route 观测也不会重盖当前时间，已解除的冲突不会被旧证据写成永久失败。
 - **保留证明**：[preservation.json](preservation.json) 记录起始 823 份文件零变化、四前端 HEAD/status 与原 dist 全部保持、冻结 Schema/模板保持、原 Maven Starter 保持原摘要。本阶段未改剑身、瑶光、web-sdk 或四前端源码。四前端和 Phase 1 候选仍按用户要求保持未提交。
 
-原始命令、各测试类数量、RED 失败及制品摘要见 [test-results.json](test-results.json)。[最终 Spec 审计](final-spec-audit.md) 单独列出每项要求、17 个 Manual Check 与 10 条 Java Rule。
+日志只规范了行尾空白，原始文件位置和原始/归档 SHA-256 均保存在测试回执。原始命令、各测试类数量、RED 失败及制品摘要见 [test-results.json](test-results.json)。[最终 Spec 审计](final-spec-audit.md) 单独列出每项要求、17 个 Manual Check 与 10 条 Java Rule。
 
 ## Phase 4B 确认与执行入口
 
