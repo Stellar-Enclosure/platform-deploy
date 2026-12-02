@@ -1,0 +1,122 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] stellar-enclosure-tianquan-shoubing                                [pom]
+[INFO] stellar-enclosure-tianquan-shoubing-core                           [jar]
+[INFO] stellar-enclosure-tianquan-shoubing-starter                        [jar]
+[INFO] 
+[INFO] ------------< top.egon:stellar-enclosure-tianquan-shoubing >------------
+[INFO] Building stellar-enclosure-tianquan-shoubing 0.0.1                 [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-tianquan-shoubing ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] ---------< top.egon:stellar-enclosure-tianquan-shoubing-core >----------
+[INFO] Building stellar-enclosure-tianquan-shoubing-core 0.0.1            [2/3]
+[INFO]   from stellar-enclosure-tianquan-shoubing-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-tianquan-shoubing-core ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ stellar-enclosure-tianquan-shoubing-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/receiver-src.5bi9yocl/stellar-enclosure-tianquan-shoubing-core/src/main/resources
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/receiver-src.5bi9yocl/stellar-enclosure-tianquan-shoubing-core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ stellar-enclosure-tianquan-shoubing-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ stellar-enclosure-tianquan-shoubing-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/receiver-src.5bi9yocl/stellar-enclosure-tianquan-shoubing-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ stellar-enclosure-tianquan-shoubing-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ stellar-enclosure-tianquan-shoubing-core ---
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ stellar-enclosure-tianquan-shoubing-core ---
+[INFO] 
+[INFO] --------< top.egon:stellar-enclosure-tianquan-shoubing-starter >--------
+[INFO] Building stellar-enclosure-tianquan-shoubing-starter 0.0.1         [3/3]
+[INFO]   from stellar-enclosure-tianquan-shoubing-starter/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-tianquan-shoubing-starter ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ stellar-enclosure-tianquan-shoubing-starter ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ stellar-enclosure-tianquan-shoubing-starter ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ stellar-enclosure-tianquan-shoubing-starter ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/receiver-src.5bi9yocl/stellar-enclosure-tianquan-shoubing-starter/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ stellar-enclosure-tianquan-shoubing-starter ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 31 source files with javac [debug parameters release 25] to target/test-classes
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] /private/tmp/stellar-tenant-phase4a/receiver-src.5bi9yocl/stellar-enclosure-tianquan-shoubing-starter/src/test/java/top/egon/cola/platform/tianquan/shoubing/starter/autoconfigure/IdpStarterAutoConfigurationTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /private/tmp/stellar-tenant-phase4a/receiver-src.5bi9yocl/stellar-enclosure-tianquan-shoubing-starter/src/test/java/top/egon/cola/platform/tianquan/shoubing/starter/autoconfigure/IdpStarterAutoConfigurationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ stellar-enclosure-tianquan-shoubing-starter ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running top.egon.cola.platform.tianquan.shoubing.starter.ingress.TenantIngressCoreTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.440 s -- in top.egon.cola.platform.tianquan.shoubing.starter.ingress.TenantIngressCoreTest
+[INFO] Running top.egon.cola.platform.tianquan.shoubing.starter.ingress.TenantIngressPhase4RuntimeTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/private/tmp/stellar-tenant-phase4a/maven-phase4a/net/bytebuddy/byte-buddy-agent/1.18.15/byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+07:43:14.834 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.1.5.Final
+07:43:15.764 [main] WARN org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder -- HV000271: Using `@Valid` on a container (java.util.Map) is deprecated. You should apply the annotation on the type argument(s). Affected element: bindings
+07:43:15.789 [main] WARN org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder -- HV000271: Using `@Valid` on a container (java.util.Map) is deprecated. You should apply the annotation on the type argument(s). Affected element: methods
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.030 s -- in top.egon.cola.platform.tianquan.shoubing.starter.ingress.TenantIngressPhase4RuntimeTest
+[INFO] Running top.egon.cola.platform.tianquan.shoubing.starter.security.MultiIssuerResourceServerTest
+07:43:16.486 [main] WARN top.egon.cola.platform.tianquan.shoubing.starter.security.TenantIssuerAuthenticationManagerComponent$BoundedJwkSetCache -- JWK cache observation unavailable; failureType=IllegalStateException
+07:43:16.487 [main] WARN top.egon.cola.platform.tianquan.shoubing.starter.security.TenantIssuerAuthenticationManagerComponent$ObservedJwsVerifier -- JWT crypto observation unavailable; failureType=IllegalStateException
+07:43:16.835 [main] WARN org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder -- HV000271: Using `@Valid` on a container (java.util.Map) is deprecated. You should apply the annotation on the type argument(s). Affected element: bindings
+07:43:16.846 [main] WARN org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder -- HV000271: Using `@Valid` on a container (java.util.Map) is deprecated. You should apply the annotation on the type argument(s). Affected element: methods
+07:43:16.883 [main] WARN org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder -- HV000271: Using `@Valid` on a container (java.util.Map) is deprecated. You should apply the annotation on the type argument(s). Affected element: bindings
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.886 s -- in top.egon.cola.platform.tianquan.shoubing.starter.security.MultiIssuerResourceServerTest
+[INFO] Running top.egon.cola.platform.tianquan.shoubing.starter.security.IdpJwtVerifierTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in top.egon.cola.platform.tianquan.shoubing.starter.security.IdpJwtVerifierTest
+[INFO] Running top.egon.cola.platform.tianquan.shoubing.starter.security.IdpSecurityObservationFilterTest
+07:43:18.351 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'idpObservedVerificationComponent' defined in top.egon.cola.platform.tianquan.shoubing.starter.autoconfigure.IdpStarterAutoConfiguration$UsageObservationConfiguration: Unsatisfied dependency expressed through method 'idpObservedVerificationComponent' parameter 0: No qualifying bean of type 'top.egon.cola.platform.tianquan.shoubing.starter.audit.TokenUsageAuditComponent' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Qualifier("tokenUsageAuditComponent")}
+07:43:18.893 [main] WARN top.egon.cola.platform.tianquan.shoubing.starter.security.IdpObservedVerificationComponent -- Strict usage handoff unavailable; failureType=IllegalStateException
+07:43:19.026 [main] WARN top.egon.cola.platform.tianquan.shoubing.starter.security.IdpObservedVerificationComponent -- Trusted usage proof unavailable; failureType=NullPointerException
+07:43:19.165 [main] WARN top.egon.cola.platform.tianquan.shoubing.starter.security.IdpObservedVerificationComponent -- Strict usage handoff unavailable; failureType=IllegalStateException
+07:43:19.521 [main] WARN top.egon.cola.platform.tianquan.shoubing.starter.security.IdpObservedVerificationComponent -- Strict usage handoff unavailable; failureType=IllegalStateException
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.874 s -- in top.egon.cola.platform.tianquan.shoubing.starter.security.IdpSecurityObservationFilterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ stellar-enclosure-tianquan-shoubing-starter ---
+[INFO] Building jar: /private/tmp/stellar-tenant-phase4a/receiver-src.5bi9yocl/stellar-enclosure-tianquan-shoubing-starter/target/stellar-enclosure-tianquan-shoubing-starter-0.0.1.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for stellar-enclosure-tianquan-shoubing 0.0.1:
+[INFO] 
+[INFO] stellar-enclosure-tianquan-shoubing ................ SUCCESS [  0.106 s]
+[INFO] stellar-enclosure-tianquan-shoubing-core ........... SUCCESS [  0.379 s]
+[INFO] stellar-enclosure-tianquan-shoubing-starter ........ SUCCESS [ 10.939 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.687 s
+[INFO] Finished at: 2026-12-02T07:43:19-08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "checkedAtUtc": "2026-12-02T16:53:34.449695+00:00",
+  "protectedFileCount": 823,
+  "changedProtectedFiles": [],
+  "frontendWorkRemainsUncommitted": true,
+  "frontends": [
+    {
+      "repository": "portal",
+      "head": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+      "headUnchanged": true,
+      "sourceStatusUnchanged": true,
+      "phase1DistFiles": 8
+    },
+    {
+      "repository": "tianquan-jianshen-web",
+      "head": "243591507721bf10990d4ca045f10c58d7626266",
+      "headUnchanged": true,
+      "sourceStatusUnchanged": true,
+      "phase1DistFiles": 12
+    },
+    {
+      "repository": "yuheng-web",
+      "head": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+      "headUnchanged": true,
+      "sourceStatusUnchanged": true,
+      "phase1DistFiles": 43
+    },
+    {
+      "repository": "tianshu-web",
+      "head": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+      "headUnchanged": true,
+      "sourceStatusUnchanged": true,
+      "phase1DistFiles": 6
+    }
+  ],
+  "frozenArtifacts": [
+    {
+      "path": "docs/egon/spec/2026-12-02-tenant-ingress-phase0/tenant-ingress.schema.json",
+      "sha256": "0c4e12a8c4a44d361c961001b8829649fffcbd38091b8661dc09300868582fbd"
+    },
+    {
+      "path": "docs/egon/spec/2026-12-02-tenant-ingress-phase0/httproute.template.yaml",
+      "sha256": "aefa460f8ca806bbb1ef307cea9d2563ea1587e9b8d5c055773a604739790cfb"
+    }
+  ],
+  "originalStarterSha256": "043f57f2a1a608230dedc327c692d4d2653a0075ff4a9969b13413adf6c391b4"
+}

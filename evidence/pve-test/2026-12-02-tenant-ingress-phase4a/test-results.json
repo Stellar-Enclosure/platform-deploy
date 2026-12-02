@@ -1,0 +1,342 @@
+{
+  "checkedAtUtc": "2026-12-02T16:44:52.803813+00:00",
+  "scope": "Phase4A source and isolated validation only; no pve-test or shared-environment acceptance",
+  "java": "JDK25, offline dedicated copy of existing Maven cache",
+  "mavenCommand": "mvn -B -o -Dmaven.repo.local=/private/tmp/stellar-tenant-phase4a/maven-phase4a -Daether.enhancedLocalRepository.trackingFilename=.codex-ingress-offline -pl stellar-enclosure-yuheng-admin -am -Dtest=TenantIngressReconcilerTest,TenantIngressPublisherConfigurationTest,TenantIngressAuthorityClientTest,TenantIngressPublisherServiceTokensTest,TenantIngressHttpsClientTest,TenantIngressReplicaAckServiceTest,TenantIngressProbeServiceTest,TenantIngressRouteRendererTest,TenantIngressKubernetesServiceTest,TenantIngressEndpointServiceTest,GatewayKubernetesClientTest,GatewayUrlExposureObservationServiceTest,GatewayUrlExposureReconcilerTest,GatewayUrlExposurePublisherConfigurationTest,GatewayProfileParityTest,GatewayAdminPackageArchitectureTest,GatewayTenantIngressConfigurationTest,GatewayAdminApplicationConfigurationTest -Dsurefire.failIfNoSpecifiedTests=false test",
+  "suites": [
+    {
+      "repository": "yuheng",
+      "log": "yuheng-validation.log",
+      "sourceLog": "/private/tmp/stellar-tenant-phase4a/root-final-acceptance.log",
+      "sha256": "46683fbb8e73de50e59eb7c3a6d0715747ac6680ba6c7ba4cb9f8eac336d9cd3",
+      "tests": 152,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "classes": [
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherConfigurationTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressEndpointServiceTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressProbeServiceTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressReplicaAckServiceTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressRouteRendererTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressPublisherServiceTokensTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressReconcilerTest",
+          "tests": 26,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressKubernetesServiceTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressAuthorityClientTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressHttpsClientTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfigurationTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.exposure.service.GatewayKubernetesClientTest",
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.exposure.service.GatewayUrlExposureReconcilerTest",
+          "tests": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.exposure.service.GatewayUrlExposureObservationServiceTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.GatewayAdminApplicationConfigurationTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.config.GatewayTenantIngressConfigurationTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.integration.GatewayProfileParityTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.yuheng.admin.architecture.GatewayAdminPackageArchitectureTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "repository": "shoubing",
+      "log": "shoubing-validation.log",
+      "sourceLog": "/private/tmp/stellar-tenant-phase4a/receiver-final2.log",
+      "sha256": "23b0e78b1ecfa3dfa44a914298993dc02231eff6644ef7372a8932456272a0fc",
+      "tests": 66,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "classes": [
+        {
+          "class": "top.egon.cola.platform.tianquan.shoubing.starter.ingress.TenantIngressCoreTest",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.platform.tianquan.shoubing.starter.ingress.TenantIngressPhase4RuntimeTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.platform.tianquan.shoubing.starter.security.MultiIssuerResourceServerTest",
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.platform.tianquan.shoubing.starter.security.IdpJwtVerifierTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.platform.tianquan.shoubing.starter.security.IdpSecurityObservationFilterTest",
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "repository": "tianshu",
+      "log": "tianshu-validation.log",
+      "sourceLog": "/private/tmp/tianshu-phase4a-authority-q4zeum1k/drain-observation-green.log",
+      "sha256": "93702f736cd919ac5d0a7da20ae88224a8a182cc5e174ceb014ca4e4328fe043",
+      "tests": 85,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "classes": [
+        {
+          "class": "top.egon.cola.component.tianshu.admin.repository.DdcTenantIngressManagementPersistenceTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.tianshu.admin.repository.DdcTenantIngressPersistenceTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.tianshu.admin.security.config.DdcTenantIngressHttpTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.tianshu.admin.persistence.DdcTenantIngressWorkflowPersistenceIT",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.tianshu.admin.service.ingress.DdcTenantIngressRoutePublicationTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.tianshu.admin.service.config.DdcTenantIngressLeaseServiceTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.tianshu.admin.migration.DdcI18nTopologyUpgradeTest",
+          "tests": 29,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "top.egon.cola.component.tianshu.admin.migration.DdcTianshuDdlContractTest",
+          "tests": 34,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  ],
+  "red": [
+    {
+      "sourceLog": "/private/tmp/stellar-tenant-phase4a/root-reconciler-red.log",
+      "sha256": "b2709807f41cdd49315a6a9f4aa184aff7e9ec8e967c3ac9dcb7e59805565cfa",
+      "proof": "compilable empty pipeline cannot finalize valid input",
+      "summary": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "sourceLog": "/private/tmp/stellar-tenant-phase4a/root-reconciler-review-red.log",
+      "sha256": "3ff7bdde9f51dd7a0f75716f02195d8602b0bfe7bf94b8d36e128fe8b8b4529b",
+      "proof": "six review scenarios produce semantic assertion failures",
+      "summary": [
+        22,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "sourceLog": "/private/tmp/stellar-tenant-phase4a/root-failure-freshness-red.log",
+      "sha256": "a9172e2b8c11673f740ac9dff07c4943bcf7fa33e3bbce587dd83e8f7a8a3a0c",
+      "proof": "old failure observations must not be restamped",
+      "summary": [
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "sourceLog": "/private/tmp/stellar-tenant-phase4a/consumer-disabled-red.log",
+      "sha256": "d695cb259626c0df5ef2edf194c2ff689fc177aacbf16a421b671ea758990a67",
+      "proof": "schema-valid disabled application list",
+      "summary": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "sourceLog": "/private/tmp/stellar-tenant-phase4a/consumer-injection-red.log",
+      "sha256": "8c19aace084bbff5de4285bd18f3bf524eb3e4095ee0ac49cb5190916371ee1f",
+      "proof": "constructor injection annotations",
+      "summary": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "actualJavaRouteFixtures": {
+    "renderedRoutes": 36,
+    "enabledSubsets": 8,
+    "disabledRoutes": 0,
+    "result": "PASS",
+    "limitation": "cached official CRD OpenAPI shape, not API server or CEL execution",
+    "file": "actual-java-route-fixtures.json",
+    "sha256": "8b8ec1a126ac49f9146c1c90cf1cbbd0045fab9a290aa81371d4f12053905e08"
+  },
+  "candidatePreparation": {
+    "command": "UV_CACHE_DIR=/tmp/stellar-phase0-uv-cache uv run --offline --with pyyaml==6.0.4 --with jsonschema==4.26.0 python candidates/pve-test/tenant-ingress-phase4b/test_render.py",
+    "tests": 4,
+    "result": "PASS",
+    "sourceCommit": "f285516ce2b55beefb8a3a3aa6dc5d3976910270",
+    "nginx": "real local TLS: both exact POST succeed, GET405/query400/other404; no environment endpoints",
+    "sourcePlan": "../../../docs/egon/plans/2026-12-02-11-42-tenant-ingress-phase4b-preparation.md"
+  },
+  "controlledArtifacts": {
+    "newStarterSha256": "bccccdec3e7ec0947e6f520296338bcd68ca036d2b182afd6de5e3beed884f5c",
+    "originalStarterSha256": "043f57f2a1a608230dedc327c692d4d2653a0075ff4a9969b13413adf6c391b4",
+    "tianshuSource": "765a7a9493e179cac2d43e9572b20674edd5d21a",
+    "tianshuExecSha256": "011eb4c8253c6a4c4f3467b6bfbf6a9b9a6373c31853b5937b2a1e22f2a67e0e",
+    "tianshuManifestSha256": "0c53aac80d42cef838ed733777cf324b7bfe7eef5b9f6880516f23db7a27511d"
+  }
+}

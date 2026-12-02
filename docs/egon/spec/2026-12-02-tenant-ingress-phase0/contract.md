@@ -4,11 +4,11 @@
 | --- | --- |
 | Document | tenant-ingress-phase0-v1 |
 | Created | 2026-12-01 21:52 America/Los_Angeles（附件目录日期采用 UTC） |
-| Updated | 2026-12-02 04:04 America/Los_Angeles |
-| Status | Approved — Phase 1/2 交付已批准；当前用户明确授权 Phase 3 源码与隔离 PostgreSQL 开发验证 |
+| Updated | 2026-12-02 11:25 America/Puerto_Rico |
+| Status | Approved — Phase 1–3 交付已批准；当前仅授权 Phase 4A 源码、本机依赖与隔离验证，Phase 4B 未授权 |
 | Amendment | phase2-compat-v1：2026-12-02，SDK origin-only issuer、两个精确 standalone 入口、天枢 SPA apps 与 Portal 头像新旧入口；实现澄清包含下述委派权限、内部 feed 传输和严格审计失败语义 |
 | 授权边界 | Phase 0 契约；不写业务实现、不构建发布应用、不改集群或数据库；每个 Phase 完成须用户确认后才能继续 |
-| 后继阶段 | Phase 1/2 已批准完成；当前授权 Phase 3；Phase 4 仍须另行确认，真实集群/Gateway/多 Pod/S3 验证统一在 Phase 4 闭环 |
+| 后继阶段 | Phase 1–3 已批准完成；当前仅授权 Phase 4A；真实集群/Gateway/多 Pod/S3、受控DDL与发布统一在未授权的 Phase 4B 闭环 |
 | 关联设计 | 工作区 `docs/egon/spec/2026-11-18-07-18-cilium-mesh-gateway-oauth-platform.md`；本聊天已接受的单层租户 Host + 应用路径方案 |
 | 格式边界 | 按用户指定的精简 Phase 0 契约交付；不将其表述为完整业务实现 Spec/Plan，也不提前编写全库 DDL 或跨阶段代码 |
 
@@ -183,7 +183,7 @@ create 的真实身份 ID 由守柄 owner 生成。接收事务同一物理 PRIM
 
 初始管理员准入名单约束原始 create；持久原工单的后续关联仍须同归属和 ACTIVE identity/membership。移除准入名单不隐式删除已有成员或角色；已有撤销使用现有 owner 权威和权限流程，成功幂等回执不会重新授予被撤销的角色。
 
-保留现有 configs/publish-tasks DTO。任务以明确 TENANT_INGRESS discriminator 区别普通 workload rollout；每租户逐项回执投影复用既有 targets 的不透明绑定标识与原因字段，不伪造 Pod/Deployment 证据。外部开通完成只使本地材料 PREPARED、任务 PUBLISHING；Phase 4 的真实探测与实例回执机制尚未实现。失败后仅当前 accepted desired 的任务可显式重试；成功的外部步骤不重复授予，未知提交使用同幂等键核对。
+保留现有 configs/publish-tasks DTO。任务以明确 TENANT_INGRESS discriminator 区别普通 workload rollout；每租户逐项回执投影复用既有 targets 的不透明绑定标识与原因字段，不伪造 Pod/Deployment 证据。外部开通完成只使本地材料 PREPARED、任务 PUBLISHING；Phase 4A 已实现独立实例 ACK、候选真实探测和天枢原子回执，源码与隔离证据见[交付记录](../../../../evidence/pve-test/2026-12-02-tenant-ingress-phase4a/README.md)，真实环境验收仍由未放行的 Phase 4B 完成。失败后仅当前 accepted desired 的任务可显式重试；成功的外部步骤不重复授予，未知提交使用同幂等键核对。
 
 ## 6. Phase 接口及停步门槛
 
@@ -193,7 +193,10 @@ create 的真实身份 ID 由守柄 owner 生成。接收事务同一物理 PRIM
 | 1 | 固定 base 构建/并行部署适配，Yuheng config占位；经确认的 SDK缓存隔离修复及正式包 | 四应用实际 dist 路径、Router、回调、API base；正式npm lock与包来源；同源存储回归；旧根制品保持 |
 | 2 | 守柄A登录/域名issuer、18128/入口校验、天枢动态配置与快照租约 | 精确R多副本；无hot DB/K8s；新旧issuer并行；缺/过期/伪造拒绝；公开JS无Secret |
 | 3 | 控制scope、Schema、域名事实、租户/client/管理员开通、Outbox/重试 | 省略409、不删租户；权限隔离；外部失败可恢复；旧SERVICE保留 |
-| 4 | 玉衡固定模板、准入/ReferenceGrant、通配并行监听、DNS/TLS、探测回执 | 两个真实租户全量正负验收；实际Envoy headers；任务和运行版本匹配；切流需用户确认 |
+| 4A | 玉衡固定模板发布器、逐实例ACK、候选探测/回执、受管排空退役源码与隔离验证；4B执行清单 | 模板/CRD、乱序/旧fence、缺ACK、真实TLS夹具探测、天枢最终事务/重试、退役及保留证明；完成停步 |
+| 4B | 获批后pve-test受控DDL、制品/候选部署、通配并行监听、DNS/TLS与双租户E2E | 两个真实租户全量正负验收；实际Envoy headers；任务和运行版本匹配；切流按批准步骤执行 |
+
+Phase 4A的内部协议、必要的仅SERVICE候选探测和受管退役细节见[实施附录](../2026-12-02-tenant-ingress-phase4a/contract.md)。这不放宽固定模板、正常PREPARED拒绝或旧入口边界。
 
 任何 Phase 结束都必须报告“改动清单、执行验证、遗留风险”，然后等待用户确认。不能把用户确认 Phase 0 解释为允许一次性跨阶段实现或切流。
 
@@ -225,6 +228,6 @@ Phase 0 仅静态验证，不连接业务数据库、无写K8s、无真实登录
 - 现玉衡发布约束：`yuheng-service/.../exposure/service/GatewayKubernetesClient.java:329`，须扩固定profile，不能直接放宽普通URL发布。
 - [Gateway API rewrite](https://gateway-api.sigs.k8s.io/guides/user-guides/http-redirect-rewrite/)、[Cilium header set](https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/header/)、[TLS wildcard](https://www.rfc-editor.org/rfc/rfc9525.html#section-6.3)、[Web Storage Origin](https://html.spec.whatwg.org/multipage/webstorage.html#cross-directory-attacks)。
 
-**审阅结论：Approved。用户已批准 Phase 1/2 交付及 Phase 3 源码与隔离 PostgreSQL 开发验证。Phase 3 完成后停步汇报，Phase 4 仍须另行确认。** 精确校验结果见 `validation.json`，同源待修项见 `storage-audit.md`。
+**审阅结论：Approved。用户已批准 Phase 1–3 交付，当前仅放行 Phase 4A 源码、本机依赖与隔离验证。Phase 4A 完成后停步汇报；Phase 4B 的环境数据库、发布、Gateway/Cilium和切流尚未授权。** 精确校验结果见 `validation.json`，同源待修项见 `storage-audit.md`。
 
 执行回执：[Phase 1 交付与验证](../../../../evidence/pve-test/2026-12-02-tenant-ingress-phase1/README.md)。本链接只补充执行证据；已批准的路由/issuer 目标契约及 Phase 2 变更仍按阶段门禁审阅。

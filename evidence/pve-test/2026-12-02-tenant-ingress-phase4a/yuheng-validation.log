@@ -1,0 +1,515 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Detecting the operating system and CPU architecture
+[INFO] ------------------------------------------------------------------------
+[INFO] os.detected.name: osx
+[INFO] os.detected.arch: aarch_64
+[INFO] os.detected.bitness: 64
+[INFO] os.detected.version: 26.4
+[INFO] os.detected.version.major: 26
+[INFO] os.detected.version.minor: 4
+[INFO] os.detected.classifier: osx-aarch_64
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] stellar-enclosure-yuheng                                           [pom]
+[INFO] stellar-enclosure-yuheng-contract                                  [jar]
+[INFO] stellar-enclosure-yuheng-starter                                   [jar]
+[INFO] stellar-enclosure-yuheng-starter-openapi                           [jar]
+[INFO] stellar-enclosure-yuheng-starter-openapi-webmvc                    [jar]
+[INFO] stellar-enclosure-yuheng-admin                                     [jar]
+[INFO] 
+[INFO] -----------------< top.egon:stellar-enclosure-yuheng >------------------
+[INFO] Building stellar-enclosure-yuheng 0.0.1                            [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-yuheng ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] -------------< top.egon:stellar-enclosure-yuheng-contract >-------------
+[INFO] Building stellar-enclosure-yuheng-contract 0.0.1                   [2/6]
+[INFO]   from stellar-enclosure-yuheng-contract/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-yuheng-contract ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile (default) @ stellar-enclosure-yuheng-contract ---
+[INFO] Compiling 1 proto file(s) to /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-contract/target/generated-sources/protobuf/java
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ stellar-enclosure-yuheng-contract ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-contract/src/main/resources
+[INFO] Copying 1 resource from src/main/proto to target/classes
+[INFO] Copying 1 resource from src/main/proto to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ stellar-enclosure-yuheng-contract ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 68 source files with javac [debug parameters release 25] to target/classes
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ stellar-enclosure-yuheng-contract ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-contract/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ stellar-enclosure-yuheng-contract ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ stellar-enclosure-yuheng-contract ---
+[INFO] 
+[INFO] -------------< top.egon:stellar-enclosure-yuheng-starter >--------------
+[INFO] Building stellar-enclosure-yuheng-starter 0.0.1                    [3/6]
+[INFO]   from stellar-enclosure-yuheng-starter/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-yuheng-starter ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ stellar-enclosure-yuheng-starter ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ stellar-enclosure-yuheng-starter ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 20 source files with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ stellar-enclosure-yuheng-starter ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-starter/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ stellar-enclosure-yuheng-starter ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ stellar-enclosure-yuheng-starter ---
+[INFO] 
+[INFO] ---------< top.egon:stellar-enclosure-yuheng-starter-openapi >----------
+[INFO] Building stellar-enclosure-yuheng-starter-openapi 0.0.1            [4/6]
+[INFO]   from stellar-enclosure-yuheng-starter-openapi/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-yuheng-starter-openapi ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ stellar-enclosure-yuheng-starter-openapi ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ stellar-enclosure-yuheng-starter-openapi ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ stellar-enclosure-yuheng-starter-openapi ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-starter-openapi/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ stellar-enclosure-yuheng-starter-openapi ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-starter-openapi/src/test/java/top/egon/cola/component/yuheng/openapi/customizer/EgonOpenApiCustomizerTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-starter-openapi/src/test/java/top/egon/cola/component/yuheng/openapi/customizer/EgonOpenApiCustomizerTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ stellar-enclosure-yuheng-starter-openapi ---
+[INFO] 
+[INFO] ------< top.egon:stellar-enclosure-yuheng-starter-openapi-webmvc >------
+[INFO] Building stellar-enclosure-yuheng-starter-openapi-webmvc 0.0.1     [5/6]
+[INFO]   from stellar-enclosure-yuheng-starter-openapi-webmvc/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-yuheng-starter-openapi-webmvc ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ stellar-enclosure-yuheng-starter-openapi-webmvc ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ stellar-enclosure-yuheng-starter-openapi-webmvc ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ stellar-enclosure-yuheng-starter-openapi-webmvc ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-starter-openapi-webmvc/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ stellar-enclosure-yuheng-starter-openapi-webmvc ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ stellar-enclosure-yuheng-starter-openapi-webmvc ---
+[INFO] 
+[INFO] --------------< top.egon:stellar-enclosure-yuheng-admin >---------------
+[INFO] Building stellar-enclosure-yuheng-admin 0.0.1                      [6/6]
+[INFO]   from stellar-enclosure-yuheng-admin/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default) @ stellar-enclosure-yuheng-admin ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ stellar-enclosure-yuheng-admin ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 61 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ stellar-enclosure-yuheng-admin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 601 source files with javac [debug parameters release 25] to target/classes
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[50,17] extendMessageConverters(java.util.List<org.springframework.http.converter.HttpMessageConverter<?>>) in org.springframework.web.servlet.config.annotation.WebMvcConfigurer has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[54,38] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[68,13] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[68,13] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[68,13] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[68,13] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[68,13] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[68,13] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayAiJsonConfiguration.java:[68,13] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayPermissionWebConfiguration.java:[22,27] extendMessageConverters(java.util.List<org.springframework.http.converter.HttpMessageConverter<?>>) in org.springframework.web.servlet.config.annotation.WebMvcConfigurer has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayPermissionWebConfiguration.java:[23,52] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayPermissionWebConfiguration.java:[24,22] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayPermissionWebConfiguration.java:[25,38] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayPermissionWebConfiguration.java:[31,63] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/config/GatewayPersistenceMigrationCli.java:[61,26] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[60,27] org.springframework.boot.jackson2.autoconfigure.Jackson2AutoConfiguration in org.springframework.boot.jackson2.autoconfigure has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[60,27] org.springframework.boot.jackson2.autoconfigure.Jackson2AutoConfiguration in org.springframework.boot.jackson2.autoconfigure has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[60,27] org.springframework.boot.jackson2.autoconfigure.Jackson2AutoConfiguration in org.springframework.boot.jackson2.autoconfigure has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[60,27] org.springframework.boot.jackson2.autoconfigure.Jackson2AutoConfiguration in org.springframework.boot.jackson2.autoconfigure has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[60,27] org.springframework.boot.jackson2.autoconfigure.Jackson2AutoConfiguration in org.springframework.boot.jackson2.autoconfigure has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[60,27] org.springframework.boot.jackson2.autoconfigure.Jackson2AutoConfiguration in org.springframework.boot.jackson2.autoconfigure has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[60,27] org.springframework.boot.jackson2.autoconfigure.Jackson2AutoConfiguration in org.springframework.boot.jackson2.autoconfigure has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[68,76] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[68,76] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[68,76] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[68,76] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[68,76] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[68,76] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java:[68,76] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/bootstrap/GatewayAdminConfiguration.java: Some input files use or override a deprecated API.
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/bootstrap/GatewayAdminConfiguration.java: Recompile with -Xlint:deprecation for details.
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/reporting/service/GatewayDefinitionReportService.java: /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/reporting/service/GatewayDefinitionReportService.java uses unchecked or unsafe operations.
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/reporting/service/GatewayDefinitionReportService.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ stellar-enclosure-yuheng-admin ---
+[INFO] skip non existing resourceDirectory /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ stellar-enclosure-yuheng-admin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 125 source files with javac [debug parameters release 25] to target/test-classes
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/architecture/AiCarrierContractTest.java:[267,9] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/architecture/AiCarrierContractTest.java:[268,21] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/config/GatewayPersistenceTestSupport.java:[49,31] org.springframework.http.converter.json.Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/exposure/controller/GatewayUrlExposureControllerTest.java:[384,31] configureMessageConverters(java.util.List<org.springframework.http.converter.HttpMessageConverter<?>>) in org.springframework.web.servlet.config.annotation.WebMvcConfigurer has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/exposure/controller/GatewayUrlExposureControllerTest.java:[387,32] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/mcp/controller/McpMappingSeedControllerTest.java:[85,35] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/permission/GatewayManagedEntryPointTest.java:[117,68] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/permission/GatewayManagedEntryPointTest.java:[158,68] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/permission/GatewayManagedEntryPointTest.java:[189,91] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/permission/GatewayManagedEntryPointTest.java:[190,60] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[WARNING] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/permission/GatewayManagedEntryPointTest.java:[214,89] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/application/reporting/GatewayReportCanonicalizerTest.java: Some input files use or override a deprecated API.
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/application/reporting/GatewayReportCanonicalizerTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/application/release/GatewayReleaseServiceTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /private/tmp/stellar-tenant-phase4a/reconciliation-final.tafrf900/stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/application/release/GatewayReleaseServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ stellar-enclosure-yuheng-admin ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherConfigurationTest
+08:41:02.092 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.1.5.Final
+08:41:02.272 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'tenantIngressPublisherOAuth' defined in top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherConfiguration: Failed to instantiate [top.egon.cola.platform.tianquan.shoubing.starter.client.IdpServiceOAuth2Client]: Factory method 'publisherOAuth' threw exception with message: TENANT_INGRESS_PUBLISHER_SERVICE_PROJECTION_REQUIRED
+08:41:02.720 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'tenantIngressHttpsClient' defined in top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressHttpsClient]: Factory method 'publisherHttps' threw exception with message: TENANT_INGRESS_PUBLISHER_TLS_BUNDLE_REQUIRED
+08:41:02.791 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'tenantIngressPublisherServiceTokens' defined in top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressPublisherServiceTokens]: Factory method 'publisherTokens' threw exception with message: TENANT_INGRESS_SERVICE_BINDING_INVALID
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/private/tmp/stellar-tenant-phase4a/maven-phase4a/net/bytebuddy/byte-buddy-agent/1.18.15/byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+08:41:03.530 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'tenantIngressPublisherProperties' defined in top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherProperties]: Factory method 'publisherProperties' threw exception with message: authority.authorityUrlValid: must be true, authority.url: must not be null
+08:41:03.556 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'tenantIngressPublisherProperties' defined in top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherProperties]: Factory method 'publisherProperties' threw exception with message: TENANT_INGRESS_PUBLISHER_CONFIGURATION_INVALID
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.612 s -- in top.egon.cola.component.yuheng.admin.tenantingress.config.TenantIngressPublisherConfigurationTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressEndpointServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.203 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressEndpointServiceTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressProbeServiceTest
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (file:/private/tmp/stellar-tenant-phase4a/maven-phase4a/io/netty/netty-common/4.2.19.Final/netty-common-4.2.19.Final.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+08:41:05.432 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'tenantIngressProbeService': Invocation of init method failed
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.009 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressProbeServiceTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressReplicaAckServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.491 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressReplicaAckServiceTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressRouteRendererTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressRouteRendererTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressPublisherServiceTokensTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressPublisherServiceTokensTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressReconcilerTest
+08:41:06.821 [main] INFO top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressReconciler -- Tenant ingress publisher reconciliation started for environment test
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.532 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressReconcilerTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressKubernetesServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressKubernetesServiceTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressAuthorityClientTest
+08:41:07.551 [main] ERROR io.netty.resolver.dns.DnsServerAddressStreamProviders -- Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.722 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressAuthorityClientTest
+[INFO] Running top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressHttpsClientTest
+08:41:08.128 [reactor-http-nio-8] WARN reactor.netty.http.client.HttpClientConnect -- [0d22201f, L:/127.0.0.1:51979 - R:wrong.fixture.invalid/127.0.0.1:51978] The connection observed an error
+javax.net.ssl.SSLHandshakeException: (certificate_unknown) No subject alternative DNS name matching wrong.fixture.invalid found.
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:376)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:319)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:314)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1295)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1172)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1115)
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:421)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1207)
+	at io.netty.handler.ssl.SslHandler.runDelegatedTasks(SslHandler.java:1692)
+	at io.netty.handler.ssl.SslHandler.unwrap(SslHandler.java:1548)
+	at io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1384)
+	at io.netty.handler.ssl.SslHandler.decode(SslHandler.java:1435)
+	at io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:545)
+	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:484)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:296)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:274)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:210)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.security.cert.CertificateException: No subject alternative DNS name matching wrong.fixture.invalid found.
+	at java.base/sun.security.util.HostnameChecker.matchDNS(HostnameChecker.java:211)
+	at java.base/sun.security.util.HostnameChecker.match(HostnameChecker.java:103)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkIdentity(X509TrustManagerImpl.java:466)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkIdentity(X509TrustManagerImpl.java:417)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:291)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:144)
+	at top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressHttpsClient$DnsSanTrustManager.checkServerTrusted(TenantIngressHttpsClient.java:250)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1273)
+	... 28 common frames omitted
+08:41:08.129 [reactor-http-nio-8] WARN reactor.netty.http.client.HttpClientConnect -- [0d22201f, L:/127.0.0.1:51979 ! R:wrong.fixture.invalid/127.0.0.1:51978] The connection observed an error
+io.netty.handler.codec.DecoderException: javax.net.ssl.SSLHandshakeException: (certificate_unknown) No subject alternative DNS name matching wrong.fixture.invalid found.
+	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:515)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:296)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:274)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:210)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) No subject alternative DNS name matching wrong.fixture.invalid found.
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:376)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:319)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:314)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1295)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1172)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1115)
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:421)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1207)
+	at io.netty.handler.ssl.SslHandler.runDelegatedTasks(SslHandler.java:1692)
+	at io.netty.handler.ssl.SslHandler.unwrap(SslHandler.java:1548)
+	at io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1384)
+	at io.netty.handler.ssl.SslHandler.decode(SslHandler.java:1435)
+	at io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:545)
+	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:484)
+	... 17 common frames omitted
+Caused by: java.security.cert.CertificateException: No subject alternative DNS name matching wrong.fixture.invalid found.
+	at java.base/sun.security.util.HostnameChecker.matchDNS(HostnameChecker.java:211)
+	at java.base/sun.security.util.HostnameChecker.match(HostnameChecker.java:103)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkIdentity(X509TrustManagerImpl.java:466)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkIdentity(X509TrustManagerImpl.java:417)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:291)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:144)
+	at top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressHttpsClient$DnsSanTrustManager.checkServerTrusted(TenantIngressHttpsClient.java:250)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1273)
+	... 28 common frames omitted
+08:41:08.135 [reactor-http-nio-1] WARN reactor.netty.http.client.HttpClientConnect -- [1d8a86db, L:/127.0.0.1:51980 - R:tenant-control.fixture.invalid/127.0.0.1:51978] The connection observed an error
+javax.net.ssl.SSLException: (internal_error) Unhandled exception
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:132)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:376)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:319)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1209)
+	at io.netty.handler.ssl.SslHandler.runDelegatedTasks(SslHandler.java:1692)
+	at io.netty.handler.ssl.SslHandler.unwrap(SslHandler.java:1548)
+	at io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1384)
+	at io.netty.handler.ssl.SslHandler.decode(SslHandler.java:1435)
+	at io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:545)
+	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:484)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:296)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:274)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:210)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
+	at java.base/sun.security.validator.PKIXValidator.<init>(PKIXValidator.java:96)
+	at java.base/sun.security.validator.Validator.getInstance(Validator.java:173)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.getValidator(X509TrustManagerImpl.java:308)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrustedInit(X509TrustManagerImpl.java:183)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:254)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:144)
+	at top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressHttpsClient$DnsSanTrustManager.checkServerTrusted(TenantIngressHttpsClient.java:250)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1273)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1172)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1115)
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:421)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1207)
+	... 23 common frames omitted
+Caused by: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
+	at java.base/java.security.cert.PKIXParameters.setTrustAnchors(PKIXParameters.java:202)
+	at java.base/java.security.cert.PKIXParameters.<init>(PKIXParameters.java:121)
+	at java.base/java.security.cert.PKIXBuilderParameters.<init>(PKIXBuilderParameters.java:105)
+	at java.base/sun.security.validator.PKIXValidator.<init>(PKIXValidator.java:93)
+	... 35 common frames omitted
+08:41:08.135 [reactor-http-nio-1] WARN reactor.netty.http.client.HttpClientConnect -- [1d8a86db, L:/127.0.0.1:51980 ! R:tenant-control.fixture.invalid/127.0.0.1:51978] The connection observed an error
+io.netty.handler.codec.DecoderException: javax.net.ssl.SSLException: (internal_error) Unhandled exception
+	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:515)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:296)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:274)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:210)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: javax.net.ssl.SSLException: (internal_error) Unhandled exception
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:132)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:376)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:319)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1209)
+	at io.netty.handler.ssl.SslHandler.runDelegatedTasks(SslHandler.java:1692)
+	at io.netty.handler.ssl.SslHandler.unwrap(SslHandler.java:1548)
+	at io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1384)
+	at io.netty.handler.ssl.SslHandler.decode(SslHandler.java:1435)
+	at io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:545)
+	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:484)
+	... 17 common frames omitted
+Caused by: java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
+	at java.base/sun.security.validator.PKIXValidator.<init>(PKIXValidator.java:96)
+	at java.base/sun.security.validator.Validator.getInstance(Validator.java:173)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.getValidator(X509TrustManagerImpl.java:308)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrustedInit(X509TrustManagerImpl.java:183)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:254)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:144)
+	at top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressHttpsClient$DnsSanTrustManager.checkServerTrusted(TenantIngressHttpsClient.java:250)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1273)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1172)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1115)
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:421)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(SSLEngineImpl.java:1207)
+	... 23 common frames omitted
+Caused by: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
+	at java.base/java.security.cert.PKIXParameters.setTrustAnchors(PKIXParameters.java:202)
+	at java.base/java.security.cert.PKIXParameters.<init>(PKIXParameters.java:121)
+	at java.base/java.security.cert.PKIXBuilderParameters.<init>(PKIXBuilderParameters.java:105)
+	at java.base/sun.security.validator.PKIXValidator.<init>(PKIXValidator.java:93)
+	... 35 common frames omitted
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.140 s -- in top.egon.cola.component.yuheng.admin.tenantingress.service.TenantIngressHttpsClientTest
+[INFO] Running top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfigurationTest
+08:41:09.059 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'outboxCommittedEventListener' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$AdminRoleConfiguration: Unsatisfied dependency expressed through method 'outboxCommittedEventListener' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+08:41:09.076 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'outboxCommittedEventListener' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$AdminRoleConfiguration: Unsatisfied dependency expressed through method 'outboxCommittedEventListener' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+08:41:09.090 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: YUHENG_EXPOSURE_PUBLISHER_WRITER_AMBIGUOUS
+08:41:09.279 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayKubernetesClient' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$PublisherRoleConfiguration: Unsatisfied dependency expressed through method 'gatewayKubernetesClient' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+08:41:09.291 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayKubernetesClient' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$PublisherRoleConfiguration: Unsatisfied dependency expressed through method 'gatewayKubernetesClient' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+08:41:09.300 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayKubernetesClient' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$PublisherRoleConfiguration: Unsatisfied dependency expressed through method 'gatewayKubernetesClient' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+08:41:09.310 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Unsatisfied dependency expressed through method 'gatewayUrlExposureRole' parameter 0: Error creating bean with name 'yuheng.admin.exposure-top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$PublisherProperties': Could not bind properties to 'GatewayUrlExposurePublisherConfiguration.PublisherProperties' : prefix=yuheng.admin.exposure, ignoreInvalidFields=false, ignoreUnknownFields=false
+08:41:09.458 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: YUHENG_EXPOSURE_PUBLISHER_WRITER_AMBIGUOUS
+08:41:09.479 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayKubernetesClient' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$PublisherRoleConfiguration: Unsatisfied dependency expressed through method 'gatewayKubernetesClient' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+08:41:09.498 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayKubernetesClient' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$PublisherRoleConfiguration: Unsatisfied dependency expressed through method 'gatewayKubernetesClient' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+08:41:09.519 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayKubernetesClient' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$PublisherRoleConfiguration: Unsatisfied dependency expressed through method 'gatewayKubernetesClient' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+08:41:09.537 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayKubernetesClient' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$PublisherRoleConfiguration: Unsatisfied dependency expressed through method 'gatewayKubernetesClient' parameter 0: Error creating bean with name 'gatewayUrlExposureRole' defined in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration: Failed to instantiate [top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfiguration$RoleEnum]: Factory method 'gatewayUrlExposureRole' threw exception with message: YUHENG_EXPOSURE_PUBLISHER_ROLE_INVALID
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.577 s -- in top.egon.cola.component.yuheng.admin.exposure.config.GatewayUrlExposurePublisherConfigurationTest
+[INFO] Running top.egon.cola.component.yuheng.admin.exposure.service.GatewayKubernetesClientTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.789 s -- in top.egon.cola.component.yuheng.admin.exposure.service.GatewayKubernetesClientTest
+[INFO] Running top.egon.cola.component.yuheng.admin.exposure.service.GatewayUrlExposureReconcilerTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.309 s -- in top.egon.cola.component.yuheng.admin.exposure.service.GatewayUrlExposureReconcilerTest
+[INFO] Running top.egon.cola.component.yuheng.admin.exposure.service.GatewayUrlExposureObservationServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in top.egon.cola.component.yuheng.admin.exposure.service.GatewayUrlExposureObservationServiceTest
+[INFO] Running top.egon.cola.component.yuheng.admin.GatewayAdminApplicationConfigurationTest
+08:41:11.691 [main] WARN org.springframework.context.annotation.AnnotationConfigApplicationContext -- Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ddcSiNativeBootstrapGuard' defined in top.egon.cola.component.rpc.tianshu.autoconfigure.DdcRpcAutoConfiguration: DDC_LEGACY_RPC_CONFIGURATION_RETIRED
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in top.egon.cola.component.yuheng.admin.GatewayAdminApplicationConfigurationTest
+[INFO] Running top.egon.cola.component.yuheng.admin.config.GatewayTenantIngressConfigurationTest
+08:41:11.818 [main] INFO org.springframework.boot.tomcat.TomcatWebServer -- Tomcat initialized with ports 0 (http), 0 (http)
+Dec 02, 2026 8:41:11 AM org.apache.coyote.AbstractProtocol init
+INFO: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-1"]
+Dec 02, 2026 8:41:11 AM org.apache.coyote.AbstractProtocol init
+INFO: Initializing ProtocolHandler ["http-nio-127.0.0.1-auto-2"]
+Dec 02, 2026 8:41:11 AM org.apache.catalina.core.StandardService startInternal
+INFO: Starting service [Tomcat]
+Dec 02, 2026 8:41:11 AM org.apache.catalina.core.StandardEngine startInternal
+INFO: Starting Servlet engine: [Apache Tomcat/11.0.27]
+Dec 02, 2026 8:41:11 AM org.apache.coyote.AbstractProtocol start
+INFO: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-1"]
+Dec 02, 2026 8:41:11 AM org.apache.coyote.AbstractProtocol start
+INFO: Starting ProtocolHandler ["http-nio-127.0.0.1-auto-2"]
+08:41:11.886 [main] INFO org.springframework.boot.tomcat.TomcatWebServer -- Tomcat started on ports 52010 (http), 52011 (http) with context path '/'
+Dec 02, 2026 8:41:11 AM org.apache.coyote.AbstractProtocol stop
+INFO: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-1-52010"]
+Dec 02, 2026 8:41:11 AM org.apache.coyote.AbstractProtocol stop
+INFO: Stopping ProtocolHandler ["http-nio-127.0.0.1-auto-2-52011"]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.196 s -- in top.egon.cola.component.yuheng.admin.config.GatewayTenantIngressConfigurationTest
+[INFO] Running top.egon.cola.component.yuheng.admin.integration.GatewayProfileParityTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.443 s -- in top.egon.cola.component.yuheng.admin.integration.GatewayProfileParityTest
+[INFO] Running top.egon.cola.component.yuheng.admin.architecture.GatewayAdminPackageArchitectureTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.222 s -- in top.egon.cola.component.yuheng.admin.architecture.GatewayAdminPackageArchitectureTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 152, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for stellar-enclosure-yuheng 0.0.1:
+[INFO] 
+[INFO] stellar-enclosure-yuheng ........................... SUCCESS [  0.114 s]
+[INFO] stellar-enclosure-yuheng-contract .................. SUCCESS [  2.354 s]
+[INFO] stellar-enclosure-yuheng-starter ................... SUCCESS [  1.054 s]
+[INFO] stellar-enclosure-yuheng-starter-openapi ........... SUCCESS [  0.614 s]
+[INFO] stellar-enclosure-yuheng-starter-openapi-webmvc .... SUCCESS [  0.864 s]
+[INFO] stellar-enclosure-yuheng-admin ..................... SUCCESS [ 23.783 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.164 s
+[INFO] Finished at: 2026-12-02T08:41:12-08:00
+[INFO] ------------------------------------------------------------------------

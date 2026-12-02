@@ -1,0 +1,259 @@
+{
+  "scope": "Local commits only; no push or deployment",
+  "repositories": [
+    {
+      "repository": "tianquan-shoubing-service",
+      "branch": "dev",
+      "baseline": "9f5c928bc03f8d5ab1399546eb8d4d46a14dac00",
+      "head": "cde90a7bb232de5aa2d4e29ac828aea099b49ee3",
+      "commits": [
+        {
+          "sha": "cde90a7bb232de5aa2d4e29ac828aea099b49ee3",
+          "subject": "feat(ingress): attest receiver preload and authorize candidate probes",
+          "paths": [
+            "docs/egon/plans/2026-12-02-11-27-tenant-ingress-phase4a-receiver.md",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/TenantIngressAutoConfiguration.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/TenantIngressContextFilter.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/TenantIngressControlAuthentication.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/TenantIngressPreloadControlEndpoint.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/TenantIngressProbeGrantVO.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/TenantIngressProperties.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/TenantIngressSnapshotLeaseStore.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/dto/TenantIngressPreloadAckQueryDTO.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/dto/TenantIngressPreloadAckResult.java",
+            "stellar-enclosure-tianquan-shoubing-starter/src/main/resources/META-INF/additional-spring-configuration-metadata.json",
+            "stellar-enclosure-tianquan-shoubing-starter/src/test/java/top/egon/cola/platform/tianquan/shoubing/starter/ingress/TenantIngressPhase4RuntimeTest.java"
+          ]
+        }
+      ],
+      "worktreeClean": true,
+      "status": "",
+      "note": "source delivery committed locally"
+    },
+    {
+      "repository": "tianshu-service",
+      "branch": "dev",
+      "baseline": "81a26ab7283c7bbc067b9d1c12f540b75b9a3614",
+      "head": "765a7a9493e179cac2d43e9572b20674edd5d21a",
+      "commits": [
+        {
+          "sha": "7bc5889537e79f9c3d4bacd7a4aeb77667c44539",
+          "subject": "feat(tianshu): verify tenant ingress publication and retire drained snapshots",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-25-tenant-ingress-phase4a-authority.md",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcDatabaseReadyValidator.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcTenantIngressProperties.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcTenantIngressRoutePublicationConfiguration.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/controller/config/DdcTenantIngressConfigController.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/controller/config/DdcTenantIngressRoutePublicationController.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/dao/DdcTenantIngressManagementMapper.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/migration/DdcPersistenceMigrationCli.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/bo/DdcTenantIngressLeaseRowBO.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/dto/DdcTenantIngressRoutePublicationDTO.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/po/DdcTenantIngressDesiredPO.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/po/DdcTenantIngressSnapshotPO.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/repository/DdcTenantIngressManagementRepository.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/repository/DdcTenantIngressSnapshotRepository.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/repository/impl/DdcTenantIngressManagementRepositoryImpl.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/repository/impl/DdcTenantIngressSnapshotRepositoryImpl.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/security/config/DdcTenantIngressSecurityConfiguration.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/config/DdcTenantIngressLeaseService.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressGateEvidenceValidator.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningService.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationService.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressRoutePublicationService.java",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressTaskProjection.java",
+            "stellar-enclosure-tianshu-admin/src/main/resources/db/egon-mp/V20261202_003__tianshu_tenant_ingress_route_publication.sql",
+            "stellar-enclosure-tianshu-admin/src/main/resources/db/egon-mp/repository-manifest.json",
+            "stellar-enclosure-tianshu-admin/src/main/resources/mybatis/mapper/tianshu/DdcTenantIngressManagementMapper.xml",
+            "stellar-enclosure-tianshu-admin/src/main/resources/mybatis/mapper/tianshu/DdcTenantIngressSnapshotMapper.xml",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/migration/DdcI18nTopologyUpgradeTest.java",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/migration/DdcTianshuDdlContractTest.java",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/persistence/DdcTenantIngressWorkflowPersistenceIT.java",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/repository/DdcTenantIngressManagementPersistenceTest.java",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/repository/DdcTenantIngressPersistenceTest.java",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/security/config/DdcTenantIngressHttpTest.java",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/config/DdcTenantIngressLeaseServiceTest.java",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressRoutePublicationTest.java"
+          ]
+        },
+        {
+          "sha": "765a7a9493e179cac2d43e9572b20674edd5d21a",
+          "subject": "fix(tianshu): allow unobserved routes in drain history",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-25-tenant-ingress-phase4a-authority.md",
+            "stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/dto/DdcTenantIngressRoutePublicationDTO.java",
+            "stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/persistence/DdcTenantIngressWorkflowPersistenceIT.java"
+          ]
+        }
+      ],
+      "worktreeClean": true,
+      "status": "",
+      "note": "source delivery committed locally"
+    },
+    {
+      "repository": "yuheng-service",
+      "branch": "dev",
+      "baseline": "d1df6150e51ba35241eb5cce69cb7cdbc55472c3",
+      "head": "4d0a1713875b77d356e231688d88eba67e01a75c",
+      "commits": [
+        {
+          "sha": "1d2bc6a532e6003857ed6e94e7d90091d134e563",
+          "subject": "feat(tenant-ingress): compile the frozen tenant route profile",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-25-tenant-ingress-kubernetes.md",
+            "scripts/verify-tenant-ingress-route-fixtures.py",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressRouteRenderer.java",
+            "stellar-enclosure-yuheng-admin/src/main/resources/tenant-ingress/httproute.template.yaml",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressRouteRendererTest.java"
+          ]
+        },
+        {
+          "sha": "94869c5b42e69bb248a0d9c37c6238381bdc280a",
+          "subject": "docs(tenant-ingress): sync Phase 4A plan authority metadata",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-25-tenant-ingress-kubernetes.md"
+          ]
+        },
+        {
+          "sha": "86a45c6338d0a12ec11e044de24e8f65788172de",
+          "subject": "fix(tenant-ingress): seal the route artifact with a pinned resource checksum",
+          "paths": [
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressRouteRenderer.java",
+            "stellar-enclosure-yuheng-admin/src/main/resources/tenant-ingress/httproute.template.sha256"
+          ]
+        },
+        {
+          "sha": "109464d3fe0afeb0cb4c83dbaa67204f507ec83b",
+          "subject": "feat(tenant-ingress): fence route writes and observe current endpoints",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-25-tenant-ingress-kubernetes.md",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/exposure/service/GatewayKubernetesClient.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressEndpointService.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressKubernetesService.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/exposure/service/GatewayKubernetesClientTest.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressEndpointServiceTest.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressKubernetesServiceTest.java"
+          ]
+        },
+        {
+          "sha": "dba5047ee2f23f173fad4a53992d40119c01acf0",
+          "subject": "feat(ingress): add fixed publisher HTTPS transport",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-49-tenant-ingress-publisher-evidence.md",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherProperties.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/domain/dto/TenantIngressPublicationDTO.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressHttpsClient.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressPublisherTokenProvider.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressHttpsClientTest.java"
+          ]
+        },
+        {
+          "sha": "0eaabe2ba14322a91ad497c4d612c553a3281da7",
+          "subject": "feat(ingress): verify receiver and gateway publication evidence",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-49-tenant-ingress-publisher-evidence.md",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressProbeService.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressReplicaAckService.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressProbeServiceTest.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressReplicaAckServiceTest.java"
+          ]
+        },
+        {
+          "sha": "f50e528988e9c07089bc05402198519f5f133f25",
+          "subject": "fix(ingress): validate publisher configuration and authority wire",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-49-tenant-ingress-publisher-evidence.md",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherProperties.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/domain/dto/TenantIngressPublicationDTO.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressHttpsClient.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressHttpsClientTest.java"
+          ]
+        },
+        {
+          "sha": "55f407f6237b748fe76fc19c0be0da0999efb66f",
+          "subject": "feat(ingress): bind publisher authority to projected service identity",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-55-tenant-ingress-phase4a-reconciliation.md",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressAuthorityClient.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressPublisherServiceTokens.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressAuthorityClientTest.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressPublisherServiceTokensTest.java"
+          ]
+        },
+        {
+          "sha": "04233d6c5856130e41d0116ad49ef64c04e70dad",
+          "subject": "fix(ingress): probe disabled bindings with retained applications",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-49-tenant-ingress-publisher-evidence.md",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressProbeService.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressProbeServiceTest.java"
+          ]
+        },
+        {
+          "sha": "a1a4443b96edee8466135676013cfacb3dce00e4",
+          "subject": "fix(ingress): generate qualified evidence service injection",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-49-tenant-ingress-publisher-evidence.md",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressProbeService.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressReplicaAckService.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressProbeServiceTest.java"
+          ]
+        },
+        {
+          "sha": "4d0a1713875b77d356e231688d88eba67e01a75c",
+          "subject": "feat(ingress): reconcile tenant routes through verified publication gates",
+          "paths": [
+            "docs/egon/plan/2026-12-02-11-55-tenant-ingress-phase4a-reconciliation.md",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/bootstrap/GatewayAdminApplication.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/bootstrap/TenantIngressPublisherApplication.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfiguration.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/converter/TenantIngressRouteEvidenceConverter.java",
+            "stellar-enclosure-yuheng-admin/src/main/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressReconciler.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/config/TenantIngressPublisherConfigurationTest.java",
+            "stellar-enclosure-yuheng-admin/src/test/java/top/egon/cola/component/yuheng/admin/tenantingress/service/TenantIngressReconcilerTest.java"
+          ]
+        }
+      ],
+      "worktreeClean": true,
+      "status": "",
+      "note": "source delivery committed locally"
+    },
+    {
+      "repository": "platform-deploy",
+      "branch": "dev",
+      "baseline": "56f3b51ecd4f148350d73e05c2c1180e42285ba8",
+      "head": "f285516ce2b55beefb8a3a3aa6dc5d3976910270",
+      "commits": [
+        {
+          "sha": "12afbfc5ee99850100a72a93400dfc369b897a6a",
+          "subject": "docs(tenant-ingress): prepare controlled phase 4b rollout",
+          "paths": [
+            "candidates/pve-test/tenant-ingress-phase4b/README.md",
+            "candidates/pve-test/tenant-ingress-phase4b/admission.template.yaml",
+            "candidates/pve-test/tenant-ingress-phase4b/parameters.template.json",
+            "candidates/pve-test/tenant-ingress-phase4b/publisher.template.yaml",
+            "candidates/pve-test/tenant-ingress-phase4b/render.py",
+            "candidates/pve-test/tenant-ingress-phase4b/test_render.py",
+            "docs/egon/plans/2026-12-02-11-42-tenant-ingress-phase4b-preparation.md"
+          ]
+        },
+        {
+          "sha": "f285516ce2b55beefb8a3a3aa6dc5d3976910270",
+          "subject": "fix(tenant-ingress): scope publisher token transport candidate",
+          "paths": [
+            "candidates/pve-test/tenant-ingress-phase4b/README.md",
+            "candidates/pve-test/tenant-ingress-phase4b/parameters.template.json",
+            "candidates/pve-test/tenant-ingress-phase4b/render.py",
+            "candidates/pve-test/tenant-ingress-phase4b/test_render.py",
+            "docs/egon/plans/2026-12-02-11-42-tenant-ingress-phase4b-preparation.md"
+          ]
+        }
+      ],
+      "worktreeClean": false,
+      "note": "HEAD and commit list stop at the two candidate commits; evidence-only commit contains this receipt; original untracked inputs remain",
+      "capturedStatusBeforeEvidenceCommit": "M docs/egon/spec/2026-12-02-tenant-ingress-phase0/contract.md\n?? candidates/pve-test/tenant-entry-web/\n?? docs/egon/spec/2026-12-02-tenant-ingress-phase4a/\n?? evidence/pve-test/2026-12-01-database-recovery/\n?? evidence/pve-test/2026-12-02-shoubing-retention-release/\n?? evidence/pve-test/2026-12-02-tenant-ingress-phase1/\n?? evidence/pve-test/2026-12-02-tenant-ingress-phase4a/",
+      "expectedRemainingStatusAfterEvidenceCommit": "?? candidates/pve-test/tenant-entry-web/\n?? evidence/pve-test/2026-12-01-database-recovery/\n?? evidence/pve-test/2026-12-02-shoubing-retention-release/\n?? evidence/pve-test/2026-12-02-tenant-ingress-phase1/"
+    }
+  ]
+}

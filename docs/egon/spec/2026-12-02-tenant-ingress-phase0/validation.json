@@ -1,8 +1,8 @@
 {
   "phase": 0,
   "status": "Approved",
-  "scope": "Current approved Phase0 contract plus approved Phase3 implementation clarifications; offline fixture checks only, runtime evidence separately bounded",
-  "checkedAtUtc": "2026-12-02T12:06:17.589799+00:00",
+  "scope": "Current approved Phase0 contract and authorized Phase4A implementation appendix; source/offline/isolated validation only, Phase4B runtime evidence remains pending",
+  "checkedAtUtc": "2026-12-02T16:52:41.335699+00:00",
   "loginDecision": "A selected by user",
   "schemaChecks": {
     "checks": 29,
@@ -207,6 +207,20 @@
         "HTTP matching cases": 204
       },
       "result": "PASS"
+    },
+    "phase4AResult": {
+      "checkedAt": "2026-12-02T16:33:33.149324+00:00",
+      "scope": "Offline CRD and route matching only; no cluster calls",
+      "checks": {
+        "HTTPRoute": 12,
+        "Namespace": 2,
+        "Gateway": 2,
+        "Service": 18,
+        "ReferenceGrant": 8,
+        "CiliumNetworkPolicy": 8,
+        "HTTP matching cases": 204
+      },
+      "result": "PASS"
     }
   },
   "markdownLinks": {
@@ -229,7 +243,7 @@
     },
     {
       "path": "contract.md",
-      "sha256": "994dda65898ae94886d2869859f47a76471d6bf2c26522d9e7ac3dc8432a317c"
+      "sha256": "149eff8deaa31b88fe20946ca5c3ef532601834a45e2f9346e5fd33f4f1bf235"
     },
     {
       "path": "gateway-prerequisites.template.yaml",
@@ -274,5 +288,23 @@
   },
   "revision": "tenant-ingress-phase0-v1 + phase2-compat-v1 + phase3-implementation-clarifications-v1",
   "phase2Evidence": "../../../../evidence/pve-test/2026-12-02-tenant-ingress-phase2/README.md",
-  "phase3Evidence": "../../../../evidence/pve-test/2026-12-02-tenant-ingress-phase3/README.md"
+  "phase3Evidence": "../../../../evidence/pve-test/2026-12-02-tenant-ingress-phase3/README.md",
+  "phase4A": {
+    "status": "Implementation and agreed isolated checks complete; user review pending",
+    "evidence": "../../../../evidence/pve-test/2026-12-02-tenant-ingress-phase4a/README.md",
+    "javaTests": {
+      "yuheng": 152,
+      "shoubing": 66,
+      "tianshu": 85
+    },
+    "zeroFailuresErrorsSkips": true,
+    "actualJavaRouteFixtures": {
+      "routes": 36,
+      "enabledSubsets": 8,
+      "disabledRoutes": 0
+    },
+    "protectedFiles": 823,
+    "phase4BAuthorized": false,
+    "noLiveAcceptanceClaim": true
+  }
 }
