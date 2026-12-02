@@ -47,11 +47,12 @@
       "name": "tianquan-shoubing-admin",
       "repo": "tianquan-shoubing-service",
       "wave": "A",
-      "commit": "f409315bceb6a153e981739ce811d73494a52927",
-      "pipelineId": 271,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
+      "commit": "9ae7e6a0fd53a108cdfde26bc785bc58890feea7",
+      "pipelineId": 236,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
       "trivySummary": {
-        "status": "NotObserved"
+        "status": "NotObserved",
+        "httpStatus": 403
       }
     },
     {
