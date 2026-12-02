@@ -1,0 +1,89 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: stellar-pve-test-tenant-entry-routes
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Exact
+    resourceRules:
+    - apiGroups: [gateway.networking.k8s.io]
+      apiVersions: [v1]
+      operations: [CREATE, UPDATE, DELETE]
+      resources: [httproutes]
+      scope: Namespaced
+  matchConditions:
+  - name: dedicated-test-namespace
+    expression: "request.namespace == '@@ROUTE_NAMESPACE@@'"
+  variables:
+  - name: route
+    expression: "request.operation == 'DELETE' ? oldObject : object"
+  - name: labels
+    expression: variables.route.metadata.labels
+  - name: annotations
+    expression: variables.route.metadata.annotations
+  - name: code
+    expression: variables.route.metadata.name.split('-')[0]
+  - name: profile
+    expression: variables.route.metadata.name.split('-')[1]
+  - name: revision
+    expression: "variables.annotations['stellar.io/tenant-entry-revision']"
+  - name: fence
+    expression: "variables.annotations['stellar.io/tenant-entry-fence']"
+  - name: identity
+    expression: "variables.labels['stellar.io/tenant-entry-identity']"
+  validations:
+  - expression: "request.userInfo.username == 'system:serviceaccount:@@ROUTE_NAMESPACE@@:yuheng-tenant-ingress-publisher'"
+    message: Only the dedicated tenant entry publisher can write routes.
+  - expression: >-
+      variables.route.metadata.name.matches('^(test1|test2)-(entry|portal|jianshen|yuheng|tianshu|auth)$') &&
+      size(variables.route.spec.hostnames) == 1 &&
+      variables.route.spec.hostnames[0] == (variables.profile == 'auth' ? 'auth-' : '') + variables.code + '.stellar.k8s.internal.egon.top' &&
+      variables.labels['app.kubernetes.io/managed-by'] == 'yuheng-tenant-ingress' &&
+      variables.labels['stellar.io/tenant-entry-environment'] == 'test' &&
+      variables.labels['stellar.io/tenant-entry-binding'] == variables.code &&
+      variables.identity.matches('^[1-9][0-9]{0,18}$') &&
+      variables.revision.matches('^[1-9][0-9]{0,18}$') && variables.fence.matches('^[1-9][0-9]{0,18}$') &&
+      variables.annotations['stellar.io/tenant-entry-digest'].matches('^[a-f0-9]{64}$')
+    message: Route name, host, owner and revision metadata must belong to this test rollout.
+  - expression: >-
+      request.operation != 'UPDATE' ||
+      (oldObject.metadata.labels['app.kubernetes.io/managed-by'] == variables.labels['app.kubernetes.io/managed-by'] &&
+       oldObject.metadata.labels['stellar.io/tenant-entry-environment'] == variables.labels['stellar.io/tenant-entry-environment'] &&
+       oldObject.metadata.labels['stellar.io/tenant-entry-binding'] == variables.labels['stellar.io/tenant-entry-binding'] &&
+       oldObject.metadata.labels['stellar.io/tenant-entry-identity'] == variables.identity &&
+       int(variables.revision) >= int(oldObject.metadata.annotations['stellar.io/tenant-entry-revision']) &&
+       int(variables.fence) >= int(oldObject.metadata.annotations['stellar.io/tenant-entry-fence']))
+    message: A route update cannot change ownership or lower its revision or fence.
+  - expression: >-
+      request.operation == 'DELETE' ||
+      (!has(object.spec.parentRefs) || size(object.spec.parentRefs) == 0 ||
+       (request.operation == 'UPDATE' && size(object.spec.parentRefs) == 1 && object.spec.parentRefs.all(p,
+         p.name == 'stellar-test-gw' && p.namespace == 'stellar-web-test' && p.sectionName == 'tenant-entry-https' &&
+         (!has(p.group) || p.group == 'gateway.networking.k8s.io') && (!has(p.kind) || p.kind == 'Gateway') && !has(p.port))))
+    message: Create detached routes and attach only to the approved Gateway listener.
+  - expression: >-
+      request.operation == 'DELETE' || (has(object.spec.rules) && size(object.spec.rules) > 0 && object.spec.rules.all(r,
+        !has(r.name) && has(r.matches) && size(r.matches) > 0 && r.matches.all(m,
+          has(m.path) && !has(m.headers) && !has(m.queryParams)) &&
+        (!has(r.backendRefs) || size(r.backendRefs) == 0 ||
+          (size(r.backendRefs) == 1 && r.backendRefs.all(b, (!has(b.group) || b.group == '') &&
+            (!has(b.kind) || b.kind == 'Service') && (!has(b.weight) || b.weight == 1) && !has(b.filters)) &&
+           size(r.filters.filter(f, f.type == 'RequestHeaderModifier')) == 1 &&
+           r.filters.filter(f, f.type == 'RequestHeaderModifier').all(f,
+             !has(f.requestHeaderModifier.add) && !has(f.requestHeaderModifier.remove) &&
+             size(f.requestHeaderModifier.set) == 3 &&
+             f.requestHeaderModifier.set.exists(h, h.name == 'X-Stellar-Tenant-Id' && h.value == variables.identity) &&
+             f.requestHeaderModifier.set.exists(h, h.name == 'X-Stellar-Entry-Revision' && h.value == variables.revision) &&
+             f.requestHeaderModifier.set.exists(h, h.name == 'X-Stellar-App-Code' &&
+               h.value == (variables.profile == 'auth' ? 'tianquan-shoubing' : variables.profile == 'entry' ? 'portal' :
+                   variables.profile == 'jianshen' ? 'tianquan-jianshen' : variables.profile)))))))
+    message: Every forward rule must overwrite the three fixed application headers.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: stellar-pve-test-tenant-entry-routes
+spec:
+  policyName: stellar-pve-test-tenant-entry-routes
+  validationActions: [Deny]

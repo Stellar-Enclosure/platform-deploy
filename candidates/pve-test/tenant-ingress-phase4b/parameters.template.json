@@ -1,0 +1,31 @@
+{
+  "expectedContext": null,
+  "gateway": {
+    "routeNamespace": "stellar-tenant-entry-test", "tlsSecret": null,
+    "addresses": [], "dnsZoneRef": null
+  },
+  "images": {
+    "portal": null, "jianshenWeb": null, "yuhengWeb": null, "tianshuWeb": null,
+    "tianshu": null, "shoubing": null, "jianshen": null, "yuheng": null, "yaoguang": null
+  },
+  "receivers": {
+    "TIANSHU": {"trustedPeerCidrs": [], "startupPeerCidrs": [], "controlHost": null, "controlTlsSecret": null, "runtimeSecret": null},
+    "SHOUBING": {"trustedPeerCidrs": [], "startupPeerCidrs": [], "controlHost": null, "controlTlsSecret": null, "runtimeSecret": null},
+    "JIANSHEN": {"trustedPeerCidrs": [], "startupPeerCidrs": [], "controlHost": null, "controlTlsSecret": null, "runtimeSecret": null},
+    "YUHENG": {"trustedPeerCidrs": [], "startupPeerCidrs": [], "controlHost": null, "controlTlsSecret": null, "runtimeSecret": null},
+    "YAOGUANG": {"trustedPeerCidrs": [], "startupPeerCidrs": [], "controlHost": null, "controlTlsSecret": null, "runtimeSecret": null}
+  },
+  "publisher": {
+    "runtimeSecret": null, "credentialsSecret": null, "trustSecret": null,
+    "kubeTokenAudience": null, "serviceTokenCidrs": []
+  },
+  "authority": {"tlsSecret": null, "tianshuPersistenceConfigMap": null},
+  "tenants": {
+    "test1": {"name": null, "initialAdminSubject": null},
+    "test2": {"name": null, "initialAdminSubject": null}
+  },
+  "maintenance": {
+    "databaseWindowRef": null, "backupReadbackRef": null, "s3WindowRef": null,
+    "s3Endpoints": [], "identityGrantRef": null, "artifactsRef": null
+  }
+}
