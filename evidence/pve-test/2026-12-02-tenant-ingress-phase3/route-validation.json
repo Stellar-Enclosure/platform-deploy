@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-02T12:05:06.809376+00:00",
+  "scope": "Offline CRD and route matching only; no cluster calls",
+  "checks": {
+    "HTTPRoute": 12,
+    "Namespace": 2,
+    "Gateway": 2,
+    "Service": 18,
+    "ReferenceGrant": 8,
+    "CiliumNetworkPolicy": 8,
+    "HTTP matching cases": 204
+  },
+  "result": "PASS"
+}

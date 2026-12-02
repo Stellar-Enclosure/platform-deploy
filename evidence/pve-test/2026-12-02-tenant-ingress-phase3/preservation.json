@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "checkedAtUtc": "2026-12-02T12:05:05.460137+00:00",
+  "protectedFileCount": 620,
+  "changedProtectedFiles": [],
+  "frontendWorkRemainsUncommitted": true,
+  "frontends": [
+    {
+      "repository": "portal",
+      "head": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+      "headUnchanged": true,
+      "sourceStatusUnchanged": true,
+      "phase1DistFiles": 8
+    },
+    {
+      "repository": "tianquan-jianshen-web",
+      "head": "243591507721bf10990d4ca045f10c58d7626266",
+      "headUnchanged": true,
+      "sourceStatusUnchanged": true,
+      "phase1DistFiles": 12
+    },
+    {
+      "repository": "yuheng-web",
+      "head": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+      "headUnchanged": true,
+      "sourceStatusUnchanged": true,
+      "phase1DistFiles": 43
+    },
+    {
+      "repository": "tianshu-web",
+      "head": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+      "headUnchanged": true,
+      "sourceStatusUnchanged": true,
+      "phase1DistFiles": 6
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "scope": "Selected Phase3 source and isolated local tests only",
+  "overlappingCountsMustNotBeSummed": true,
+  "tests": [
+    {
+      "id": "controlled-scope-producer",
+      "repository": "tianshu-service",
+      "sourceRevision": "6bd91ea",
+      "executedTests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-01-52-tenant-ingress-phase3-scope.md",
+      "boundary": "Local producer/HTTP/permission/query regression; 12 previously conditional cases executed under producer profile",
+      "sourceLogSha256": "83d246761c336a15c3c551a22e598bbab106db5b30514700661b33df0c2c159d",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "strict-intake",
+      "repository": "tianshu-service",
+      "sourceRevision": "0b06f61",
+      "executedTests": 72,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-02-20-tenant-ingress-phase3-intake.md",
+      "boundary": "Real pinned Draft07 engine and frozenSchema, existing parser/lease/scope regressions",
+      "sourceLogSha256": "f5d49b6454b0c8e0181690e2767792e69652f7b0ed29894af7701644ae815b49",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "management-persistence",
+      "repository": "tianshu-service",
+      "sourceRevision": "7f71259",
+      "executedTests": 117,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-04-00-tenant-ingress-phase3-persistence.md",
+      "boundary": "Six actual PostgreSQL18.3 fixtures, MP LOCAL and resumable managed CLI; intake included",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "owner-client-material",
+      "repository": "tianshu-service",
+      "sourceRevision": "365bbe9",
+      "executedTests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-02-25-tenant-ingress-phase3-owner-material.md",
+      "boundary": "Real loopback RSA HTTPS with synthetic OAuth token and canonical runtime codec",
+      "sourceLogSha256": "1853a11c7f7deb99177f01f180aac328fb1d76f1f443a52bc58b56443f30197f",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "publication",
+      "repository": "tianshu-service",
+      "sourceRevision": "ac67cc3",
+      "executedTests": 96,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-02-29-tenant-ingress-phase3-publication.md",
+      "boundary": "Atomic publisher unit/contract and both native exclusions; physical atomicity tested separately",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "orchestration-query",
+      "repository": "tianshu-service",
+      "sourceRevision": "38b4103",
+      "executedTests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-02-41-tenant-ingress-phase3-orchestration.md",
+      "boundary": "Durable step protocol, no remote under SQL, stale attempt/head and original owner; real transaction flags with mocked persistence",
+      "sourceLogSha256": "d95001f944ed7cee74eb11ee3051c1927bbe342a8c2d88e8e112b9c828285aee",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "worker-admin",
+      "repository": "tianshu-service",
+      "sourceRevision": "4a13e4a",
+      "executedTests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-04-00-tenant-ingress-phase3-worker.md",
+      "boundary": "Real publisher startup, projected credential validation and actual PostgreSQL Outbox dispatch; 14 orchestration/handler cases included",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "workflow-t08-committed",
+      "repository": "tianshu-service",
+      "sourceRevision": "6a6eaa4",
+      "executedTests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-02-58-tenant-ingress-phase3-t08-persistence.md",
+      "boundary": "Actual publisher/MP/managed schema/same-primary transactionalOutbox; identity and authorization remote port fixtures",
+      "sourceLogSha256": "e074c58cb65d2dfa10bcf17fe89ace5e872306da81eb1adfa998841cf379fc2f",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "feed-authority-retained-capacity",
+      "repository": "tianshu-service",
+      "sourceRevision": "76fb39a",
+      "executedTests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-03-41-tenant-ingress-phase3-feed-corrections.md",
+      "boundary": "Actual alternate owner security/PRIMARY and retained capacity1000; eight actual T08 cases; separate JVMs for global Snowflake IDs",
+      "sourceLogSha256": "e7c0221b58cb85b5596ddae619d5390116099fff903864007af88050575fbb31",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "publication-fixed-codes",
+      "repository": "tianshu-service",
+      "sourceRevision": "bd9901b",
+      "executedTests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-03-41-tenant-ingress-phase3-feed-corrections.md",
+      "boundary": "Explicit existing byte values; publication and two real PostgreSQL workflow cases",
+      "sourceLogSha256": "ecf644e238d58388b3907f0d33154cc5db91ee0513f4b6ddcc4e949025a89494",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "identity-owner",
+      "repository": "tianquan-shoubing-service",
+      "sourceRevision": "9f5e7f8",
+      "executedTests": 180,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-01-55-tenant-ingress-phase3-identity.md",
+      "boundary": "Actual MP/PostgreSQL/RSA owner and authorization regressions; event/revocation ports mocked in fixture",
+      "sourceLogSha256": "b7901f91bab1c3265c0c60a4b108bcea82093d439637d2ba055200ed89f7da5d",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "identity-topology-upgrade",
+      "repository": "tianquan-shoubing-service",
+      "sourceRevision": "c0df4e2",
+      "executedTests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-03-27-tenant-ingress-owner-topology-upgrade.md",
+      "boundary": "10 actual PostgreSQL scenarios and packaged CLI on authentic P2/partial/current databases, twice each",
+      "sourceLogSha256": "a52a02ba021f68bf761972c291b93863e902b26649b874c91162bd18ac68b2e6",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "identity-application-proof",
+      "repository": "tianquan-shoubing-service",
+      "sourceRevision": "4d59a5f",
+      "executedTests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-03-37-tenant-ingress-application-proof-owner.md",
+      "boundary": "Actual matched CLIENTS proof, missing clients/subset/different application denial",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "identity-fixed-codes",
+      "repository": "tianquan-shoubing-service",
+      "sourceRevision": "8b35408",
+      "executedTests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-03-49-tenant-ingress-rule6-owner.md",
+      "boundary": "Actual PostgreSQL readback and independent legacy caller-fingerprint byte recomputation",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "authorization-owner",
+      "repository": "tianquan-jianshen-service",
+      "sourceRevision": "82a4708",
+      "executedTests": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianquan-jianshen-service/docs/egon/plan/2026-12-02-01-52-tenant-ingress-authorization-provision.md",
+      "boundary": "53 focused plus one actual PostgreSQL fixture with existing JPA and JDBC Outbox; target catalog and nonprivileged grants",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "authorization-application-proof",
+      "repository": "tianquan-jianshen-service",
+      "sourceRevision": "9bef827",
+      "executedTests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianquan-jianshen-service/docs/egon/plan/2026-12-02-03-37-tenant-ingress-application-proof-client.md",
+      "boundary": "Actual wire application request and fail-closed 409; service behavior regression",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "authorization-fixed-codes",
+      "repository": "tianquan-jianshen-service",
+      "sourceRevision": "cbde18d",
+      "executedTests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianquan-jianshen-service/docs/egon/plan/2026-12-02-03-49-tenant-ingress-rule6-sword.md",
+      "boundary": "13 service/HTTP plus actual PostgreSQL fixed PUBLIC/LOW grant",
+      "commandEvidence": "Executed selector and setup are retained in the linked committed Plan; results overlap across selections."
+    },
+    {
+      "id": "unicode-command",
+      "repository": "tianshu-service",
+      "sourceRevision": "f1beea1e734bd695fbc99e5c443ea25c8311bd23",
+      "executedTests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianshu-service/docs/egon/plan/2026-12-02-03-55-tenant-ingress-unicode-command.md",
+      "boundary": "Real frozen Draft07 parser, immutable command/material canonicalization and replay;128 and200 code points accepted;201 command rejected; Schema129 rejected",
+      "sourceLogSha256": "3c74e1f5961c374fedd7f1da3a6951c503b54b356ffc2f6f00afa4448ad386f2",
+      "commandEvidence": "Actual RED/GREEN selectors and setup are recorded in linked committed Plan."
+    },
+    {
+      "id": "unicode-identity",
+      "repository": "tianquan-shoubing-service",
+      "sourceRevision": "9f5c928bc03f8d5ab1399546eb8d4d46a14dac00",
+      "executedTests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "plan": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-03-55-tenant-ingress-unicode-owner.md",
+      "boundary": "Actual UTF8 PostgreSQL/MP and protected HTTP;128/200 names stored exactly;201 rejected without owner writes; legacy ordinary HTTP DTO limit retained",
+      "sourceLogSha256": "3c74e1f5961c374fedd7f1da3a6951c503b54b356ffc2f6f00afa4448ad386f2",
+      "commandEvidence": "Actual RED/GREEN selectors and setup are recorded in linked committed Plan."
+    }
+  ],
+  "baselineFindings": [
+    {
+      "repository": "tianshu-service",
+      "scope": "broader permission-producer coverage",
+      "finding": "Existing SI FIELD metadata governance and old permission-total assertion fail on independently reproduced pre-Phase3 baseline; focused ingress producer and actual jar verifier pass."
+    },
+    {
+      "repository": "tianquan-shoubing-service",
+      "scope": "previous Phase2 full suite",
+      "finding": "One baseline schema-list assertion remained as reported in Phase2; selected Phase3 suites are separately recorded."
+    }
+  ],
+  "finalGates": {
+    "strictPlans": {
+      "result": "PASS",
+      "canonicalCount": 21,
+      "plans": [
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-01-52-tenant-ingress-phase3-scope.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-02-20-tenant-ingress-phase3-intake.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-02-25-tenant-ingress-phase3-owner-material.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-02-29-tenant-ingress-phase3-publication.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-02-41-tenant-ingress-phase3-orchestration.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-02-58-tenant-ingress-phase3-t08-persistence.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-03-08-tenant-ingress-phase3-version-manifest.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-03-12-tenant-ingress-phase3-retry-attempt.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-03-41-tenant-ingress-phase3-feed-corrections.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-03-55-tenant-ingress-unicode-command.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-04-00-tenant-ingress-phase3-persistence.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianshu-service/docs/egon/plan/2026-12-02-04-00-tenant-ingress-phase3-worker.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-01-55-tenant-ingress-phase3-identity.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-03-27-tenant-ingress-owner-topology-upgrade.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-03-37-tenant-ingress-application-proof-owner.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-03-49-tenant-ingress-rule6-owner.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianquan-shoubing-service/docs/egon/plans/2026-12-02-03-55-tenant-ingress-unicode-owner.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianquan-jianshen-service/docs/egon/plan/2026-12-02-01-52-tenant-ingress-authorization-provision.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianquan-jianshen-service/docs/egon/plan/2026-12-02-03-37-tenant-ingress-application-proof-client.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "tianquan-jianshen-service/docs/egon/plan/2026-12-02-03-49-tenant-ingress-rule6-sword.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        },
+        {
+          "path": "platform-deploy/docs/egon/plans/2026-12-02-03-35-tenant-ingress-phase3-delivery.md",
+          "exitCode": 0,
+          "output": "PASS: EGON coding Plan metadata, Spec links, file Steps, and requirement coverage are valid"
+        }
+      ],
+      "supersededPointers": [
+        "tianshu-service/docs/egon/plan/2026-12-02-tenant-ingress-phase3-persistence.md",
+        "tianshu-service/docs/egon/plan/2026-12-02-tenant-ingress-phase3-worker.md"
+      ],
+      "normalizationCommit": "81a26ab7283c7bbc067b9d1c12f540b75b9a3614",
+      "historicalFormatFinding": "The two original compact records each failed40 structural checks; new canonical v6 documents pass now, without asserting a retroactive historical format pass."
+    },
+    "sourceCommitChecks": {
+      "result": "PASS",
+      "tianshuCommits": 15,
+      "shoubingCommits": 5,
+      "jianshenCommits": 3,
+      "historicalSqlUnchanged": {
+        "tianshu-service": 31,
+        "tianquan-shoubing-service": 17,
+        "tianquan-jianshen-service": 20
+      },
+      "changedPoms": [
+        "tianshu-service/stellar-enclosure-tianshu-admin/pom.xml"
+      ],
+      "frozenSchemaSha256": "0c4e12a8c4a44d361c961001b8829649fffcbd38091b8661dc09300868582fbd"
+    },
+    "markdownLinks": {
+      "result": "PASS",
+      "checked": 98,
+      "missing": []
+    },
+    "offlineContractAndPreservation": {
+      "result": "PASS",
+      "checkedAtUtc": "2026-12-02T12:05:05.460137+00:00",
+      "protectedFiles": 620,
+      "schemaChecks": 29,
+      "HTTPRoute": 12,
+      "matchingCases": 204,
+      "scope": "No API server,Envoy,cluster or DB calls; fourfrontends and phase1dist preserved"
+    }
+  }
+}

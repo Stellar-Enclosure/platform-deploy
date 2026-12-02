@@ -1,0 +1,149 @@
+{
+  "checks": 29,
+  "results": [
+    {
+      "name": "valid-two-tenant-create",
+      "expectedAccepted": true,
+      "result": "PASS"
+    },
+    {
+      "name": "explicit-disabled-existing-entry",
+      "expectedAccepted": true,
+      "result": "PASS"
+    },
+    {
+      "name": "valid-adopt-string-ID",
+      "expectedAccepted": true,
+      "result": "PASS"
+    },
+    {
+      "name": "unknown-root-field",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "wrong-env",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "wrong-suffix",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "uppercase-code",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "trailing-hyphen",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "short-code",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "oversize-code",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "auth-prefix-reserved",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "numeric-ID-instead-of-string",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "BIGINT-overflow",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "create-selfsupplied-ID",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "create-missing-admin",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "adopt-admin-reset",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "unlisted-app",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate-app",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "portal-absent",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "arbitrary-backendRef",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "URL-instead-of-host",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "mismatched-host-code",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate-code",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "omitted-previous-entry",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "silent-identity-rebind",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "disabled-first-create",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "empty-tenants",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "wildcard-host",
+      "expectedAccepted": false,
+      "result": "PASS"
+    },
+    {
+      "name": "four-app-config-wire-shapes-and-registration-uniqueness",
+      "result": "PASS"
+    }
+  ]
+}

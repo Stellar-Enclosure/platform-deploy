@@ -1,0 +1,154 @@
+[controlled-scope-producer] 6bd91ea; 81 tests; Local producer/HTTP/permission/query regression; 12 previously conditional cases executed under producer profile
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in top.egon.cola.component.tianshu.admin.repository.DdcMetadataPagingRepositoryTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.107 s -- in top.egon.cola.component.tianshu.admin.security.ingress.DdcTenantIngressScopeIsolationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.573 s -- in top.egon.cola.component.tianshu.admin.security.config.DdcTenantIngressHttpTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.155 s -- in top.egon.cola.component.tianshu.admin.controller.DdcConfigControllerTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.305 s -- in top.egon.cola.component.tianshu.admin.service.config.DdcConfigServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.202 s -- in top.egon.cola.component.tianshu.admin.service.publish.DdcPublishPreparationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.298 s -- in top.egon.cola.component.tianshu.admin.service.publish.DdcPublishTaskQueryServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in top.egon.cola.component.tianshu.admin.permission.PermissionProducerCoverageTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.769 s -- in top.egon.cola.component.tianshu.admin.permission.DdcManagedUserRuntimeTest
+[INFO] Tests run: 81, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+[strict-intake] 0b06f61; 72 tests; Real pinned Draft07 engine and frozenSchema, existing parser/lease/scope regressions
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.701 s -- in top.egon.cola.component.tianshu.admin.config.DdcGlobalExceptionHandlerTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.733 s -- in top.egon.cola.component.tianshu.admin.security.ingress.DdcTenantIngressScopeIsolationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.466 s -- in top.egon.cola.component.tianshu.admin.security.config.DdcTenantIngressHttpTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in top.egon.cola.component.tianshu.admin.service.ingress.DdcTenantIngressDocumentValidatorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in top.egon.cola.component.tianshu.admin.service.config.DdcTenantIngressLeaseServiceTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in top.egon.cola.component.tianshu.admin.service.config.DdcConfigServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in top.egon.cola.component.tianshu.admin.service.config.DdcYamlConfigValidatorTest
+[INFO] Tests run: 72, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+[management-persistence] 7f71259; 117 tests; executed results retained in committed Plan; Six actual PostgreSQL18.3 fixtures, MP LOCAL and resumable managed CLI; intake included
+
+[owner-client-material] 365bbe9; 19 tests; Real loopback RSA HTTPS with synthetic OAuth token and canonical runtime codec
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.191 s -- in top.egon.cola.component.tianshu.admin.config.DdcTenantIngressConnectorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.724 s -- in top.egon.cola.component.tianshu.admin.security.config.DdcTenantIngressHttpTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.238 s -- in top.egon.cola.component.tianshu.admin.service.ingress.DdcTenantIngressMaterialFactoryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in top.egon.cola.component.tianshu.admin.service.ingress.DdcTenantIngressProvisionCommandFactoryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.434 s -- in top.egon.cola.component.tianshu.admin.service.ingress.HttpDdcTenantIngressProvisioningClientTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.179 s -- in top.egon.cola.component.tianshu.admin.service.config.DdcTenantIngressLeaseServiceTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+[publication] ac67cc3; 96 tests; executed results retained in committed Plan; Atomic publisher unit/contract and both native exclusions; physical atomicity tested separately
+
+[orchestration-query] 38b4103; 31 tests; Durable step protocol, no remote under SQL, stale attempt/head and original owner; real transaction flags with mocked persistence
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.053 s -- in top.egon.cola.component.tianshu.admin.service.ingress.DdcTenantIngressProvisioningServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.235 s -- in top.egon.cola.component.tianshu.admin.service.notification.DdcTenantIngressDeliveryHandlerTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.407 s -- in top.egon.cola.component.tianshu.admin.service.publish.DdcPublishTaskQueryServiceTest
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+[worker-admin] 4a13e4a; 39 tests; executed results retained in committed Plan; Real publisher startup, projected credential validation and actual PostgreSQL Outbox dispatch; 14 orchestration/handler cases included
+
+[workflow-t08-committed] 6a6eaa4; 7 tests; Actual publisher/MP/managed schema/same-primary transactionalOutbox; identity and authorization remote port fixtures
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.00 s -- in top.egon.cola.component.tianshu.admin.persistence.DdcTenantIngressWorkflowPersistenceIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+[feed-authority-retained-capacity] 76fb39a; 33 tests; Actual alternate owner security/PRIMARY and retained capacity1000; eight actual T08 cases; separate JVMs for global Snowflake IDs
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.376 s -- in top.egon.cola.component.tianshu.admin.repository.DdcTenantIngressManagementPersistenceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.957 s -- in top.egon.cola.component.tianshu.admin.repository.DdcTenantIngressPersistenceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in top.egon.cola.component.tianshu.admin.config.DdcTenantIngressConnectorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.044 s -- in top.egon.cola.component.tianshu.admin.security.config.DdcTenantIngressHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.658 s -- in top.egon.cola.component.tianshu.admin.integration.DdcTenantIngressWorkerApplicationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.19 s -- in top.egon.cola.component.tianshu.admin.persistence.DdcTenantIngressWorkflowPersistenceIT
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.315 s -- in top.egon.cola.component.tianshu.admin.service.ingress.DdcTenantIngressPublicationServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.869 s -- in top.egon.cola.component.tianshu.admin.service.config.DdcTenantIngressLeaseServiceTest
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+[publication-fixed-codes] bd9901b; 15 tests; Explicit existing byte values; publication and two real PostgreSQL workflow cases
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.397 s -- in top.egon.cola.component.tianshu.admin.persistence.DdcTenantIngressWorkflowPersistenceIT
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.245 s -- in top.egon.cola.component.tianshu.admin.service.ingress.DdcTenantIngressPublicationServiceTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+[identity-owner] 9f5e7f8; 180 tests; Actual MP/PostgreSQL/RSA owner and authorization regressions; event/revocation ports mocked in fixture
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.705 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.repository.OAuthServiceIssuanceRealmFenceSqlTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.800 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.OAuthAuthorityServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.OAuthHumanIssuerBindingTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.976 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.config.OAuthOidcProtocolContractTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.464 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.config.OAuthNativeCorsContractTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.453 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.config.OAuthManagedSchemaContractTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.536 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.config.TenantIngressIdentityProvisionPostgresTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.132 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.config.OAuthFreshBaselinePostgresTest
+[INFO] Tests run: 38, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.93 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.OAuthConsentRoundTripTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.IdpStatelessSchemaContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.915 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.controller.OAuthTokenClientCredentialsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.365 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.controller.TenantIngressIdentityProvisionHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.controller.OAuthPasswordChangeControllerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.204 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.OAuthAuthorityTokenVerifierTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.119 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.TenantIssuerIsolationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.419 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthExecutionPrimaryGuardPostgresTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.608 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.OAuthClientServiceImplTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.310 s -- in top.egon.cola.platform.tianquan.shoubing.admin.oauth.service.impl.TenantIngressIdentityProvisionServiceTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.951 s -- in top.egon.cola.platform.tianquan.shoubing.admin.support.bootstrap.PermissionIdentityBootstrapTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.243 s -- in top.egon.cola.platform.tianquan.shoubing.admin.support.security.ShoubingTenantIngressConnectorConfigurationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in top.egon.cola.platform.tianquan.shoubing.admin.permission.NativeProtocolPermissionMetadataTest
+[INFO] Tests run: 180, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+[identity-topology-upgrade] c0df4e2; 40 tests; 10 actual PostgreSQL scenarios and packaged CLI on authentic P2/partial/current databases, twice each
+
+[identity-application-proof] 4d59a5f; 10 tests; executed results retained in committed Plan; Actual matched CLIENTS proof, missing clients/subset/different application denial
+
+[identity-fixed-codes] 8b35408; 10 tests; executed results retained in committed Plan; Actual PostgreSQL readback and independent legacy caller-fingerprint byte recomputation
+
+[authorization-owner] 82a4708; 54 tests; executed results retained in committed Plan; 53 focused plus one actual PostgreSQL fixture with existing JPA and JDBC Outbox; target catalog and nonprivileged grants
+
+[authorization-application-proof] 9bef827; 13 tests; executed results retained in committed Plan; Actual wire application request and fail-closed 409; service behavior regression
+
+[authorization-fixed-codes] cbde18d; 14 tests; executed results retained in committed Plan; 13 service/HTTP plus actual PostgreSQL fixed PUBLIC/LOW grant
+
+
+[Managed upgrade executable proof at captured revision]
+evidence=Phase 3 Shoubing managed OAuth and Outbox topology upgrade on disposable loopback PostgreSQL 18.3
+phase2_source=ae4506413f065f313ac526a18c30e5014550f4cb
+phase3_owner_baseline=9f5e7f8bb81c665ff7a2910272d756def1f59ddd
+managed_upgrade_source=c0df4e257e44033aae218936aff95e69e4474a0d
+final_owner_source=4d59a5f8acc6bcdff6e1006398fa2f8c72932a33
+managed_upgrade_isolated_candidate_sha256=aa4c0680c137ceeab0fb4d82686b98794401800a5cbdd243009ae6aef62b316d
+owner_managed_sql_sha256=882478eb5c012362b9502cf321239413cfce5f75a623ed2eb641cb954197cc87
+previous_route_fingerprint=cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb
+current_route_fingerprint=08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6
+baseline_behavior_red=5 tests, 3 expected failures, zero errors, zero skipped
+packaged_candidate_green=40 tests, 10 PostgreSQL upgrade tests, zero failures, zero errors, zero skipped
+untouched_historical_db_cli=exit 1, ROUTE_FINGERPRINT_MISMATCH, both installed histories unchanged
+exact_compatibility_path=OAuth tail applied, Outbox ROUTE_FINGERPRINT_MIGRATION_REQUIRED
+compatibility_partial_read_only=Outbox DDL_HISTORY_ENTRY_MISMATCH at 20261122_001
+corrected_jar_on_phase2_then_retry=success, 3 OAuth and 3 Outbox rows on current fingerprint
+corrected_jar_on_oauth_only_partial_then_retry=success, both histories current
+corrected_jar_on_fresh_phase3_current_then_retry=success, both histories current
+historical_metadata=original version, path, checksum, tenant_id, installed_on, execution_ms retained
+correction_regressions=rollback of both history writes, staged resumption, concurrent upgrade, lost commit confirmation, target and private-file guards
+listener=owned PostgreSQL stopped, no listener on reserved TCP port
+
+[Unicode final committed-source proof]
+evidence=tenant ingress tenant-name length correction on isolated Java 25 and PostgreSQL 18.3
+tianshu_source=f1beea1e734bd695fbc99e5c443ea25c8311bd23
+shoubing_source=9f5c928bc03f8d5ab1399546eb8d4d46a14dac00
+frozen_schema_sha256=0c4e12a8c4a44d361c961001b8829649fffcbd38091b8661dc09300868582fbd
+tianshu_red=31 selected, 2 expected factory business errors, no skips; schema accepted 128 astral code points
+shoubing_red=7 selected, 1 expected guarded HTTP 400 and 1 real owner tenantName invalid error, no skips
+tianshu_green=36 passed; exact name canonicalization and immutable replay, 200 accepts, 201 rejects
+shoubing_green=15 passed including actual UTF8 PostgreSQL, owner HTTP and legacy TenantServiceImpl
+postgresql_observation=UTF8, exact supplementary names persisted with char_length 128 and 200
+overflow=201 rejected by ingress HTTP and real owner transaction; tenant, binding, and receipt counts unchanged
+compatibility=CreateTenantDTO and UpdateTenantDTO preserve original UTF16 limit; SQL, Schema, XML and POM unchanged
+cleanup=owned listener stopped and scratch archive/data removed
+
+[Final canonical Plan format gate]
+21 canonical Plans strictly PASS; 2 superseded compatibility pointers excluded as non-active Plans.
+Normalization commit81a26ab preserves original execution evidence; each old compact record had40 format errors.
+[Final source gate]
+23 backend local commits pass git show --check; all3backend worktrees clean.
+68 pre-existing SQL files byte-identical; frozenSchema SHA-256 unchanged; only approved TianAdmin POM changed.
+
+[Final offline proof2026-12-02T12:05:06Z]
+PASS620protected files,fourfrontend HEAD/status and originaldist;29Schema/semantic,12HTTPRoute,204local matching fixtures.
+PASS98local Markdown links;21requirements/17MC/10rules closed.

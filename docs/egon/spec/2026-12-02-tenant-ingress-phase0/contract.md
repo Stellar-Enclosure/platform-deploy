@@ -4,11 +4,11 @@
 | --- | --- |
 | Document | tenant-ingress-phase0-v1 |
 | Created | 2026-12-01 21:52 America/Los_Angeles（附件目录日期采用 UTC） |
-| Updated | 2026-12-02 03:52 America/Puerto_Rico |
-| Status | Approved — 原契约及本轮 Phase 2 修订均获用户明确批准；Phase 1 已批准，当前实施 Phase 2 |
+| Updated | 2026-12-02 04:04 America/Los_Angeles |
+| Status | Approved — Phase 1/2 交付已批准；当前用户明确授权 Phase 3 源码与隔离 PostgreSQL 开发验证 |
 | Amendment | phase2-compat-v1：2026-12-02，SDK origin-only issuer、两个精确 standalone 入口、天枢 SPA apps 与 Portal 头像新旧入口；实现澄清包含下述委派权限、内部 feed 传输和严格审计失败语义 |
 | 授权边界 | Phase 0 契约；不写业务实现、不构建发布应用、不改集群或数据库；每个 Phase 完成须用户确认后才能继续 |
-| 后继阶段 | Phase 1 已批准完成；当前授权 Phase 2；Phase 3/4 继续受逐阶段确认门禁约束 |
+| 后继阶段 | Phase 1/2 已批准完成；当前授权 Phase 3；Phase 4 仍须另行确认，真实集群/Gateway/多 Pod/S3 验证统一在 Phase 4 闭环 |
 | 关联设计 | 工作区 `docs/egon/spec/2026-11-18-07-18-cilium-mesh-gateway-oauth-platform.md`；本聊天已接受的单层租户 Host + 应用路径方案 |
 | 格式边界 | 按用户指定的精简 Phase 0 契约交付；不将其表述为完整业务实现 Spec/Plan，也不提前编写全库 DDL 或跨阶段代码 |
 
@@ -167,6 +167,24 @@ Outbox事件冻结为 `tianshu.tenant-ingress.v1`：`{eventId,schemaVersion:1,en
 
 操作及回执保留天枢现有 `/configs` 与 `/publish-tasks` UI DTO。专用后端分支贯穿 preview/save/publish/rollback/retry，不走原普通配置的“只更新 Deployment 就成功”路径。回滚只生成草稿，需再次发布；多个租户的部分失败保留逐项回执，整任务只在全部目标达到期望时 SUCCESS，不隐式回滚已成功创建的身份。
 
+### 5.1 Phase 3 已授权的实现澄清
+
+用户已批准 Phase 2 的隔离验证达标，并明确 Phase 3 只写源码、本机依赖和隔离 PostgreSQL；不操作 pve-test 数据库、不发布后端 Maven/镜像、不部署或切流。初始管理员 subject、真实 Realm/client/audience、控制调用者与网络元组由受保护配置注入，只有本节冻结的控制 scope 和 Schema 属于固定协议。
+
+create 的真实身份 ID 由守柄 owner 生成。接收事务同一物理 PRIMARY 原子写 desired revision、规范化且带 SHA-256 的不可变输入材料、发布任务及 frozen Outbox 提示事件。输入材料记录已接受意图和永久原始工单归属，不进入租约 feed。事务外 owner 步骤完成后，同一 desired/R 的短事务再封存 §4.2 完整 runtime manifest、其独立 digest、进展及相应提示事件；只写 PREPARED，绝不使用占位 ID、把原始 YAML 当完整快照或提前写 SERVING/SUCCESS。两种材料均不可覆盖；公开 config 和租约 digest 始终指完整 runtime manifest。
+
+每个 code 第一次接受时持久保留 originChangeId 与原始定义。后续更高 R 通过原工单证明引用同一身份，可以追加应用，但不能按同码自动 adopt、改 identityTenantId、重命名 adopted 身份或修复已撤销的角色。新的 changeId+code+step 仍各自有不可变成功回执。初始工单尚未执行就被新 R 替代时，当前工单可按原始冻结输入完成原 owner 操作，再建立本次关联；旧任务自身不得推进当前 head。明确停用且尚未分配身份的入口只保存撤销/fence 事实，不为停用创建无用身份。
+
+守柄 HUMAN audience 通过 owner 精确 USER alias 关联现有 ACTIVE 应用资源；现有资源唯一键、SERVICE 管理客户端、resource/source/grant 和 canonical Realm/storageIssuer/AAD 不变。绑定数据是身份 owner 的长期持久事实，入口短租约不创建身份信任。剑身只使用目标身份租户已合格且 ACTIVE 的权限目录与服务端限定模板，缺目录返回可恢复错误；不从控制租户继承资格、不授予平台管理员。此部署/权限目录先决条件在 Phase 4 发布顺序中列明。
+
+授权 owner 的内部 `identity-provisions:verify` 请求同时携带准确 applications 集合；只有同一 change/code/R/requestDigest/identity、同一 caller/origin/commandDigest 的 IDENTITY 与 CLIENTS 均有不可变成功回执，且集合完全相等，才返回原有 VERIFIED 身份回执。缺 CLIENTS、缺集合、少项、多项或替换应用都拒绝；剑身在任何新角色写入前完成该证明。该请求扩展仅涉及尚未部署的 Phase 3 owner pair，两侧必须一起进入批准候选，旧已部署 SERVICE 令牌协议不变。
+
+控制 owner 的固定默认值继续为本节表值；若受保护配置使用同一 `control-owner-identity-tenant-id` 覆盖，发布权限、worker、feed 凭据及 PRIMARY 租约读取必须解析同一个值。1000 条上限覆盖响应可能同时需要的有效与已知撤销修订，Phase 3 以全部未删除保留快照保守计数；新 R 接受及封存前检查，不能因 fence 递增把保留旧行从容量中扣掉。已有相同 R 的确定性重放和只有停用的文档不额外占快照；Phase 4 完成 ACK/排空与受管历史退役前不得越过上限，不在 Phase 3 新增 GC。
+
+初始管理员准入名单约束原始 create；持久原工单的后续关联仍须同归属和 ACTIVE identity/membership。移除准入名单不隐式删除已有成员或角色；已有撤销使用现有 owner 权威和权限流程，成功幂等回执不会重新授予被撤销的角色。
+
+保留现有 configs/publish-tasks DTO。任务以明确 TENANT_INGRESS discriminator 区别普通 workload rollout；每租户逐项回执投影复用既有 targets 的不透明绑定标识与原因字段，不伪造 Pod/Deployment 证据。外部开通完成只使本地材料 PREPARED、任务 PUBLISHING；Phase 4 的真实探测与实例回执机制尚未实现。失败后仅当前 accepted desired 的任务可显式重试；成功的外部步骤不重复授予，未知提交使用同幂等键核对。
+
 ## 6. Phase 接口及停步门槛
 
 | Phase | 允许交付 | 必须证明后才能报完成 |
@@ -207,6 +225,6 @@ Phase 0 仅静态验证，不连接业务数据库、无写K8s、无真实登录
 - 现玉衡发布约束：`yuheng-service/.../exposure/service/GatewayKubernetesClient.java:329`，须扩固定profile，不能直接放宽普通URL发布。
 - [Gateway API rewrite](https://gateway-api.sigs.k8s.io/guides/user-guides/http-redirect-rewrite/)、[Cilium header set](https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/header/)、[TLS wildcard](https://www.rfc-editor.org/rfc/rfc9525.html#section-6.3)、[Web Storage Origin](https://html.spec.whatwg.org/multipage/webstorage.html#cross-directory-attacks)。
 
-**审阅结论：Approved。用户已批准 Phase 1 和本节 Phase 2 修订，当前仅授权实施 Phase 2，完成后停步等待确认。** 精确校验结果见 `validation.json`，同源待修项见 `storage-audit.md`。
+**审阅结论：Approved。用户已批准 Phase 1/2 交付及 Phase 3 源码与隔离 PostgreSQL 开发验证。Phase 3 完成后停步汇报，Phase 4 仍须另行确认。** 精确校验结果见 `validation.json`，同源待修项见 `storage-audit.md`。
 
 执行回执：[Phase 1 交付与验证](../../../../evidence/pve-test/2026-12-02-tenant-ingress-phase1/README.md)。本链接只补充执行证据；已批准的路由/issuer 目标契约及 Phase 2 变更仍按阶段门禁审阅。
