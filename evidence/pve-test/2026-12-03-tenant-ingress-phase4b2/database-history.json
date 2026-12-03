@@ -1,0 +1,56 @@
+{
+  "state": "RESTORATION_EXIT_READ_ONLY_DATABASE_HISTORY_MATCHED",
+  "recorded_at_utc": "2026-12-03T04:06:56.428476+00:00",
+  "tenant_ingress_phase4b2_schema_applied": false,
+  "databases": {
+    "shoubing": {
+      "identity_checks": "PRIMARY, database/OID/owner/backend/server-version matched B1.5 and B2; verify-full TLSv1.3; read-only 15s/2s",
+      "captured_at_utc": "2026-12-03T04:06:54.83399+00:00",
+      "history_counts": {
+        "tianquan_oauth": 2,
+        "egon_outbox": 3
+      },
+      "flyway_success_rows": 6,
+      "history_row_by_row_equal_to_b15": true,
+      "route_fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb",
+      "b2_candidate_tables_indexes_absent": 7,
+      "raw_receipt_sha256": "5ac25f8cc4e5ce68dc4ecc5583373f80767a59f08ab146ca55c857914d0e4355",
+      "b15_history_baseline_sha256": "bc93204832da41985a406ebfe415e931faef316a30ab45e6775ee05e2ec8b4fc",
+      "flyway_verification": "matched_b15"
+    },
+    "jianshen": {
+      "identity_checks": "PRIMARY, database/OID/owner/backend/server-version matched B1.5 and B2; verify-full TLSv1.3; read-only 15s/2s",
+      "captured_at_utc": "2026-12-03T04:06:55.695548+00:00",
+      "history_counts": {
+        "jianshen_iam": 1,
+        "egon_outbox": 3
+      },
+      "flyway_success_rows": 6,
+      "history_row_by_row_equal_to_b15": true,
+      "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+      "b2_candidate_tables_indexes_absent": 2,
+      "raw_receipt_sha256": "57c6a93058b94a667269b02ebeda003114ce4668634e0fb0deac628d7e097c00",
+      "b15_history_baseline_sha256": "26f74d13662505c4fbc503ff4d595f6c19836163e6482ae97d35de7d36f2a755",
+      "flyway_verification": "matched_b15"
+    },
+    "tianshu": {
+      "identity_checks": "PRIMARY, database/OID/owner/backend/server-version matched B1.5 and B2; verify-full TLSv1.3; read-only 15s/2s",
+      "captured_at_utc": "2026-12-03T04:06:56.52607+00:00",
+      "history_counts": {
+        "public": 9,
+        "egon_outbox": 3
+      },
+      "flyway_success_rows": null,
+      "history_row_by_row_equal_to_b15": true,
+      "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+      "b2_candidate_tables_indexes_absent": 6,
+      "raw_receipt_sha256": "b93d62763e58a012e1836915fd9c25a80e1541ae0c15f63d5adb2f25f6e3db19",
+      "b15_history_baseline_sha256": "695270a1ca6f1dd8cc336fe96bc8a268d823d43de7e91f58b6355b6d7f39e2bb",
+      "flyway_verification": "not_applicable_managed_ddl_history"
+    }
+  },
+  "tianshu_prefix": 12,
+  "business_activity_and_connections_excluded_from_schema_assertions": true,
+  "isolated_backup_restore_validation_complete": false,
+  "kubernetes_workload_readiness_checked_by_this_audit": false
+}

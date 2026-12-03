@@ -1,0 +1,139 @@
+{
+  "clusterApiWriter": "root-only",
+  "originalReplicasRestoredAtUtc": "2026-12-03T04:15:42+00:00",
+  "freezeDeploymentWrites": 8,
+  "restoreDeploymentWrites": 8,
+  "fieldModified": "spec.replicas only; exact UID/RV/spec CAS plus server dry-run",
+  "writes": [
+    {
+      "namespace": "stellar-apps-test",
+      "deployment": "yaoguang-worker",
+      "atUtc": "2026-12-03T03:10:10+00:00",
+      "operation": "freeze-to-zero",
+      "patchSha256": "4d7c969d80ca93c11b60d9113070027aaa5af69ca713551bc1675d56f069ffb1"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "deployment": "tianshu-config-publisher",
+      "atUtc": "2026-12-03T03:11:08+00:00",
+      "operation": "freeze-to-zero",
+      "patchSha256": "1d8c69554da736e678598060f88a087d70676010fdb9f13d0143f5fbf06216b5"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "deployment": "yuheng-publisher",
+      "atUtc": "2026-12-03T03:12:02+00:00",
+      "operation": "freeze-to-zero",
+      "patchSha256": "20c00fa1461fb39fe8d7dcf0b7cd8877f11a093c270eee86796bd90536641abc"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "deployment": "tianshu-observer",
+      "atUtc": "2026-12-03T03:13:35+00:00",
+      "operation": "freeze-to-zero",
+      "patchSha256": "082e85849c1bcefa084889f64ef1a25fcf9342f35bedd6b76e3f42c960491d5b"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "deployment": "tianshu-config",
+      "atUtc": "2026-12-03T03:14:18+00:00",
+      "operation": "freeze-to-zero",
+      "patchSha256": "775920dfc470f231d3824aedaab7d764222fdd7eadbe18964ea9efabaa47fa38"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "deployment": "tianshu-admin-stable",
+      "atUtc": "2026-12-03T03:34:26+00:00",
+      "operation": "freeze-to-zero",
+      "patchSha256": "0eae60a2eea6174acb31e6e7c8350f0b54eb182a677e71a88b737db8af255538"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "deployment": "tianquan-jianshen",
+      "atUtc": "2026-12-03T03:34:57+00:00",
+      "operation": "freeze-to-zero",
+      "patchSha256": "964370bc709bcba4fbb95f31760d9811046cc2987660bf898e3ac4bbd9e8564b"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "deployment": "tianquan-shoubing-stable",
+      "atUtc": "2026-12-03T03:35:28+00:00",
+      "operation": "freeze-to-zero",
+      "patchSha256": "ab8f1dd379d2c0d2142df0de14ad32a386e51c932442e25750604f21c50bc057"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "deployment": "tianquan-shoubing-stable",
+      "atUtc": "2026-12-03T03:59:14+00:00",
+      "operation": "restore-original-replicas",
+      "patchSha256": "be9e1f9381feebdd029dad9d0bdd1f7d0397dc9fb8f2dfa45f200340db120b38"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "deployment": "tianshu-config",
+      "atUtc": "2026-12-03T03:59:22+00:00",
+      "operation": "restore-original-replicas",
+      "patchSha256": "361ce0eceb9b1c8feaa41566f06725c82b447d1528ba5b64968018dcf3acc2ed"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "deployment": "tianshu-admin-stable",
+      "atUtc": "2026-12-03T03:59:28+00:00",
+      "operation": "restore-original-replicas",
+      "patchSha256": "b6d62128aa97657c1a7dbac84c17a3bef0eca5c56346887f14ae9422ef2d6b25"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "deployment": "tianquan-jianshen",
+      "atUtc": "2026-12-03T03:59:36+00:00",
+      "operation": "restore-original-replicas",
+      "patchSha256": "ed49732c86b3b070814f0db0f40219bdd70f0fcb7cc0d99927f774a6190f103e"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "deployment": "tianshu-observer",
+      "atUtc": "2026-12-03T04:11:09+00:00",
+      "operation": "restore-original-replicas",
+      "patchSha256": "f41a636b4481d9cf44faafaaa921d9fe6f3aa25efa78cd46dcca92f1287c90b4"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "deployment": "tianshu-config-publisher",
+      "atUtc": "2026-12-03T04:13:31+00:00",
+      "operation": "restore-original-replicas",
+      "patchSha256": "d3d56bf7e951f0e60017c518eb4cb851307830649817b2f3dbd902858826117f"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "deployment": "yuheng-publisher",
+      "atUtc": "2026-12-03T04:13:43+00:00",
+      "operation": "restore-original-replicas",
+      "patchSha256": "fa9b6e845f35961dcd78a53206ef48fa9631d3ac940f2273a42c8cc11331b0cc"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "deployment": "yaoguang-worker",
+      "atUtc": "2026-12-03T04:13:55+00:00",
+      "operation": "restore-original-replicas",
+      "patchSha256": "ecc22c2741bbbfa84d917c480065163b8b82e350ee5e487e5e4cd2895a1ed6a0"
+    }
+  ],
+  "rawReceiptHashes": [
+    {
+      "receipt": "argo-20261203T030928.639216Z-writer-freeze-execute",
+      "sha256": "7006e0959e302231ae7be679f0015cc3e0f5ef0ae89e91fa5b79f0d4c4fab77c"
+    },
+    {
+      "receipt": "argo-20261203T033414.829351Z-writer-freeze-execute",
+      "sha256": "2d08cad9f3fd98d084bc3fa32d13db50138220b0b2a4065ed81ea7f85e4e48de"
+    },
+    {
+      "receipt": "argo-20261203T035904.323596Z-writer-restore-execute",
+      "sha256": "35e37c957eeecd265157dca961bc7cac788cbf04e3d6819049118c0fcd295646"
+    },
+    {
+      "receipt": "argo-20261203T041047.280774Z-writer-restore-resume-execute",
+      "sha256": "55cdb09e6189fe0e4c9103b1930586b6d3d86624f086766f500c16d93809a0de"
+    }
+  ]
+}

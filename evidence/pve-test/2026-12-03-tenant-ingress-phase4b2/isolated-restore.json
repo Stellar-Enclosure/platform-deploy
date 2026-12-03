@@ -1,0 +1,69 @@
+{
+  "state": "RESTORE_HARD_GATE_BLOCKED",
+  "independentBackupReadback": {
+    "indexSha256": "218b5444021f7db36344177e3d30a81d106fa6101b838d886705616628923bae",
+    "manifestEntries": 9,
+    "passed": true
+  },
+  "previousImagePreparation": [
+    {
+      "role": "pg",
+      "digest": "sha256:864f6c9626b93c04f4cd2b684f95b0625b1ae54129ed4330f9f1b60f2ff8a629",
+      "platform": "linux/amd64"
+    },
+    {
+      "role": "shoubing",
+      "digest": "sha256:05ba9f1e949c575c383e380f55d63f4bf062eeaffadbaf2ebfe9f0badc325ba4",
+      "platform": "linux/amd64"
+    },
+    {
+      "role": "jianshen",
+      "digest": "sha256:5d0515d4f449f1beaf96bd7881d939a7a8610f11f91d9524f6119822698bd1e6",
+      "platform": "linux/amd64"
+    },
+    {
+      "role": "tianshu",
+      "digest": "sha256:1bfe2b3e1a24587958eb2781a4408b57779b1104351b2a99665a5e73b3e7a074",
+      "platform": "linux/amd64"
+    }
+  ],
+  "previousEmptyProbe": {
+    "postgres": "18.7",
+    "vectorAvailable": "0.8.7",
+    "network": "none",
+    "sourceDataRestored": false
+  },
+  "currentEngineReady": false,
+  "dockerEvents": [
+    {
+      "kind": "GUI_QUIT_REQUEST",
+      "timestampUtc": "2026-12-03T03:30:36.764013000Z",
+      "logBasename": "com.docker.backend.log"
+    },
+    {
+      "kind": "GUI_QUIT_EVENT",
+      "timestampUtc": "2026-12-03T03:30:36.764229000Z",
+      "logBasename": "com.docker.backend.log"
+    },
+    {
+      "kind": "VM_SHUTDOWN_IPC_TIMEOUT",
+      "timestampUtc": "2026-12-03T03:55:48.508510000Z",
+      "logBasename": "com.docker.backend.log"
+    },
+    {
+      "kind": "START_REQUEST_UNEXPECTED_EOF",
+      "timestampUtc": "2026-12-03T03:55:48.517659000Z",
+      "logBasename": "com.docker.backend.log"
+    },
+    {
+      "kind": "BACKEND_MONITOR_EXIT_150",
+      "timestampUtc": "2026-12-03T03:55:49.664278000Z",
+      "logBasename": "com.docker.backend.log"
+    }
+  ],
+  "oomEvidence": "not established",
+  "restoreStarted": false,
+  "migrationStepsPassed": 0,
+  "migrationStepsPlanned": 7,
+  "productionDDLExecuted": false
+}

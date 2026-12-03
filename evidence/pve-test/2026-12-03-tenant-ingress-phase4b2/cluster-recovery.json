@@ -1,0 +1,1023 @@
+{
+  "applications": [
+    {
+      "automatedFieldAbsent": true,
+      "name": "stellar-test-shared",
+      "operationActive": false,
+      "sourceMatchesT0": true,
+      "sourcePath": "overlays/pve-test/shared",
+      "sourceRevision": "dev",
+      "uidMatchesT0": true
+    },
+    {
+      "automatedFieldAbsent": true,
+      "name": "stellar-test-wave-a",
+      "operationActive": false,
+      "sourceMatchesT0": false,
+      "sourcePath": "promotions/pve-test/tenant-ingress-phase4b2/wave-a",
+      "sourceRevision": "ac1770500a854e16a57d5cb207f29d4e69ca3976",
+      "uidMatchesT0": true
+    },
+    {
+      "automatedFieldAbsent": true,
+      "name": "stellar-test-wave-b",
+      "operationActive": false,
+      "sourceMatchesT0": false,
+      "sourcePath": "promotions/pve-test/tenant-ingress-phase4b2/wave-b",
+      "sourceRevision": "ac1770500a854e16a57d5cb207f29d4e69ca3976",
+      "uidMatchesT0": true
+    },
+    {
+      "automatedFieldAbsent": true,
+      "name": "stellar-test-wave-c",
+      "operationActive": false,
+      "sourceMatchesT0": false,
+      "sourcePath": "promotions/pve-test/tenant-ingress-phase4b2/wave-c",
+      "sourceRevision": "ac1770500a854e16a57d5cb207f29d4e69ca3976",
+      "uidMatchesT0": true
+    }
+  ],
+  "checkedAt": "2026-12-03T04:44:06+00:00",
+  "deployments": [
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "60afd3de7c1bb7670b64ef3867b1b0af8fa7771ee0592a9796a6bc353b30b90e",
+          "immutableDigest": "sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "60afd3de7c1bb7670b64ef3867b1b0af8fa7771ee0592a9796a6bc353b30b90e",
+          "immutableDigest": "sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "mcp-access-service",
+      "namespace": "stellar-apps-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "db14a42d7cb03aa2476dc00b9d8e34e5e8d19b7ff40809307739640c65e293bd",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "20c2faeda543614b684cfbff365b5d91d55f13d72b5a8b079a3565d4c40593d7",
+          "immutableDigest": "sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "20c2faeda543614b684cfbff365b5d91d55f13d72b5a8b079a3565d4c40593d7",
+          "immutableDigest": "sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "model-access-service",
+      "namespace": "stellar-apps-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "e3de5ba20f732966286fe73cb2f110b196a559619e55178f19bd83d4d9463d52",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "f555eb9901e7223b27632a130e90058293e264fa79167e17ffc0ecab4e3ac00e",
+          "immutableDigest": "sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "f555eb9901e7223b27632a130e90058293e264fa79167e17ffc0ecab4e3ac00e",
+          "immutableDigest": "sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianji-agent-api",
+      "namespace": "stellar-apps-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "c58768a2858576a2548052dc2e6e9f805446d36c27bb7019bb8460bc131f7ee8",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "4bde5467c4af46d62d0540ba3f687795d3781a3a92eadb16d362d6de1f1d2fad",
+          "immutableDigest": "sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "4bde5467c4af46d62d0540ba3f687795d3781a3a92eadb16d362d6de1f1d2fad",
+          "immutableDigest": "sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianji-flowable-worker",
+      "namespace": "stellar-apps-test",
+      "originalReplicaCount": 1,
+      "readyReplicas": 1,
+      "templateSpecSha256": "50f60ff57e7c70105df674a7e5935a04d891bf30954dc8ce4cef14a29cc6c31d",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "4bde5467c4af46d62d0540ba3f687795d3781a3a92eadb16d362d6de1f1d2fad",
+          "immutableDigest": "sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "4bde5467c4af46d62d0540ba3f687795d3781a3a92eadb16d362d6de1f1d2fad",
+          "immutableDigest": "sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianji-process-api",
+      "namespace": "stellar-apps-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "f438fad20217af539743849e40e5726d99b2bca6b82e0b109646becdf92256c2",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "756d27e050b87731a33d5357786ea2914d7283fb650edb151ae703717a010879",
+          "immutableDigest": "sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "756d27e050b87731a33d5357786ea2914d7283fb650edb151ae703717a010879",
+          "immutableDigest": "sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "yaoguang-canary",
+      "namespace": "stellar-apps-test",
+      "originalReplicaCount": 0,
+      "readyReplicas": 0,
+      "templateSpecSha256": "664d49c52a97bb6fd3004adddcf7a53def38d06fc5b2ecc8aa616709998507f7",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "756d27e050b87731a33d5357786ea2914d7283fb650edb151ae703717a010879",
+          "immutableDigest": "sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "756d27e050b87731a33d5357786ea2914d7283fb650edb151ae703717a010879",
+          "immutableDigest": "sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "yaoguang-stable",
+      "namespace": "stellar-apps-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "a6707f807abfbb6ccdda84ce4d9d31a5dd9ceec88b258653f481a39ff822e6e1",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "756d27e050b87731a33d5357786ea2914d7283fb650edb151ae703717a010879",
+          "immutableDigest": "sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "756d27e050b87731a33d5357786ea2914d7283fb650edb151ae703717a010879",
+          "immutableDigest": "sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "yaoguang-worker",
+      "namespace": "stellar-apps-test",
+      "originalReplicaCount": 1,
+      "readyReplicas": 1,
+      "templateSpecSha256": "1c3d88ca63a90386c625049f0415c44086e6b9c033d7b6fb480c861534171cb2",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "dce8c0d1271b9a15a9a625d472505cfa2647ee22ba33a21ef4de9b89ee762a22",
+          "immutableDigest": "sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "dce8c0d1271b9a15a9a625d472505cfa2647ee22ba33a21ef4de9b89ee762a22",
+          "immutableDigest": "sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+          "name": "prepare-runtime-inputs",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianquan-jianshen",
+      "namespace": "stellar-permission-test",
+      "originalReplicaCount": 3,
+      "readyReplicas": 3,
+      "templateSpecSha256": "a8ca87e48f7437fff156e73b913f0dc980ccb7209d30cafdf8bb1d2dee09a724",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "17103388157bf4f0e88e828c1ddb91828c35dbdb64bdb55157e707f8548f1603",
+          "immutableDigest": "sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "17103388157bf4f0e88e828c1ddb91828c35dbdb64bdb55157e707f8548f1603",
+          "immutableDigest": "sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
+          "name": "prepare-runtime-inputs",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianquan-shoubing-canary",
+      "namespace": "stellar-permission-test",
+      "originalReplicaCount": 0,
+      "readyReplicas": 0,
+      "templateSpecSha256": "50dd4bbd6c048a7268eca4364a6900ddecebb651e6532ff72afd3401184ab5af",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "17103388157bf4f0e88e828c1ddb91828c35dbdb64bdb55157e707f8548f1603",
+          "immutableDigest": "sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "17103388157bf4f0e88e828c1ddb91828c35dbdb64bdb55157e707f8548f1603",
+          "immutableDigest": "sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
+          "name": "prepare-runtime-inputs",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianquan-shoubing-stable",
+      "namespace": "stellar-permission-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "08f9ca0c9552d612a1d848c11c739df9ed245401a4b553aba3c26ba6d0a18b39",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianshu-admin-canary",
+      "namespace": "stellar-platform-test",
+      "originalReplicaCount": 0,
+      "readyReplicas": 0,
+      "templateSpecSha256": "0c62274a380fa7f29800ebf925b014f893f2917672a131e05b5ff4d3723c11f9",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianshu-admin-stable",
+      "namespace": "stellar-platform-test",
+      "originalReplicaCount": 4,
+      "readyReplicas": 4,
+      "templateSpecSha256": "8bb94260f84c79b6f8923b96b3b4b16da68b3ea3643a854611c9bce5ccf7dcff",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "1ab31e3f0eac7fb313d50aa874e7aa5ebee038003c701660ef4ea5f73decb676",
+          "immutableDigest": "sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "4fdc14f483277d325c5ae846c55921d4d7d99a3fc71bc35555afa03fe84d91a4",
+          "immutableDigest": "sha256:d7f0ee8e0e9f9f0a69443bc9c9819eca8d6b7d1925df9c6b2560dfb0dc0b8ef7",
+          "name": "https-edge",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "1ab31e3f0eac7fb313d50aa874e7aa5ebee038003c701660ef4ea5f73decb676",
+          "immutableDigest": "sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "yuheng-admin",
+      "namespace": "stellar-platform-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "1b85ba4cde2d63ef906cc66b2a44bf8d582a0bd0fa26b7a20b78f124e22b9e1e",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianshu-config",
+      "namespace": "stellar-system-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "4c3b8b62e52f0798c7732b371e303201f213a05f64d782b0614626c86adf99f0",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianshu-config-publisher",
+      "namespace": "stellar-system-test",
+      "originalReplicaCount": 1,
+      "readyReplicas": 1,
+      "templateSpecSha256": "3b3a2c62a937be7467593ace493ce94b56cbe2b0676ed1d7f53b8b245273a6a9",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "26d39af3d73e7a12993b839e8c28d79f95983fceed64293e35db6d41f8700ed4",
+          "immutableDigest": "sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "tianshu-observer",
+      "namespace": "stellar-system-test",
+      "originalReplicaCount": 1,
+      "readyReplicas": 1,
+      "templateSpecSha256": "19fae7d612719dcd1764f0cffdbe03a82e861c31fb04fc6a89b8a814b8dd2ca9",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "1ab31e3f0eac7fb313d50aa874e7aa5ebee038003c701660ef4ea5f73decb676",
+          "immutableDigest": "sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+          "name": "application",
+          "type": "container"
+        },
+        {
+          "imageRefSha256": "1ab31e3f0eac7fb313d50aa874e7aa5ebee038003c701660ef4ea5f73decb676",
+          "immutableDigest": "sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+          "name": "prepare-jdk-trust",
+          "type": "initContainer"
+        }
+      ],
+      "name": "yuheng-publisher",
+      "namespace": "stellar-system-test",
+      "originalReplicaCount": 1,
+      "readyReplicas": 1,
+      "templateSpecSha256": "7cc5c53d00dabee9b8f0c6de6d365569c6d9e1abbc70c6b0eca9c06b6a630f36",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "5315c20453c31454d282b440534d9e89067c4b2699c2560c34c1477c46ab99ae",
+          "immutableDigest": "sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea",
+          "name": "nginx",
+          "type": "container"
+        }
+      ],
+      "name": "portal-web",
+      "namespace": "stellar-web-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "d398dd1ad26d51794a2c1d5a17cde49bbdbf78aa0bb8f64ecb3909f165b41b7c",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "847ff3706dbfb70d1081a85d7c030914ca276d45b33240611f4f9bf46568c304",
+          "immutableDigest": "sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01",
+          "name": "nginx",
+          "type": "container"
+        }
+      ],
+      "name": "tianji-web",
+      "namespace": "stellar-web-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "073c7e55f116b41863931da35a755a1c30ecd14d10b92ea0607c64aa37b7fe87",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "162b9c7a5da8f751b095708504b7f93ddd3652569532ac5f638a39ed0c8d266b",
+          "immutableDigest": "sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f",
+          "name": "nginx",
+          "type": "container"
+        }
+      ],
+      "name": "tianquan-jianshen-web",
+      "namespace": "stellar-web-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "38a369062b7fc7f60d62a8458298cb58825685c2fab8d281f1218ae82b21ed36",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "54f601871b1786815856eb5779c8d48697f820eee122ee11daa5604856099558",
+          "immutableDigest": "sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+          "name": "nginx",
+          "type": "container"
+        }
+      ],
+      "name": "tianquan-shoubing-web",
+      "namespace": "stellar-web-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "1463d133e1efc0bf90b7208e3184a26d30ddb139572e1969c4a4f42f26cd518c",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "94d0cf1c7db00dbc2673668d853d927551f39ca0418cc41527a59133b5822e80",
+          "immutableDigest": "sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89",
+          "name": "nginx",
+          "type": "container"
+        }
+      ],
+      "name": "tianshu-web",
+      "namespace": "stellar-web-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "1c476190f3f74e20ba6424ffd17d240698a9a335ac110a1fdb107dc7409a9349",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "152f793459e3b4b4b2362359144afd4fe0afc666c00bba5d75396a1fafb43c2f",
+          "immutableDigest": "sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5",
+          "name": "nginx",
+          "type": "container"
+        }
+      ],
+      "name": "yaoguang-web",
+      "namespace": "stellar-web-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "200c91035598ec96ed19fd9df0894a4a6948debdd184dd0999ec5f85820cbec2",
+      "uidMatchesT0": true
+    },
+    {
+      "fullSpecMatchesT0": true,
+      "images": [
+        {
+          "imageRefSha256": "88f94390274250984b02d3af5d85e792f9b6aa2d1ac797423aa8122b642924b7",
+          "immutableDigest": "sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f",
+          "name": "nginx",
+          "type": "container"
+        }
+      ],
+      "name": "yuheng-web",
+      "namespace": "stellar-web-test",
+      "originalReplicaCount": 2,
+      "readyReplicas": 2,
+      "templateSpecSha256": "a5ffc5c55016b5a885f87b3191dc0db5df996eb65342ff8fc482dc478ea68078",
+      "uidMatchesT0": true
+    }
+  ],
+  "evidence": {
+    "resumeLedgerSha256": "55cdb09e6189fe0e4c9103b1930586b6d3d86624f086766f500c16d93809a0de",
+    "t0WriterRestoreSnapshotSha256": "5c7cb5d3ea1474bf8d7587e66363f6bfb0589cb7efd8a0294e8afa2c309fc835"
+  },
+  "gateway": {
+    "accepted": true,
+    "legacyListeners": [
+      {
+        "acceptedProgrammedResolvedRefs": true,
+        "attachedRoutes": 1,
+        "name": "portal-https"
+      },
+      {
+        "acceptedProgrammedResolvedRefs": true,
+        "attachedRoutes": 1,
+        "name": "tianshu-https"
+      },
+      {
+        "acceptedProgrammedResolvedRefs": true,
+        "attachedRoutes": 1,
+        "name": "shoubing-https"
+      },
+      {
+        "acceptedProgrammedResolvedRefs": true,
+        "attachedRoutes": 1,
+        "name": "jianshen-https"
+      },
+      {
+        "acceptedProgrammedResolvedRefs": true,
+        "attachedRoutes": 1,
+        "name": "yuheng-https"
+      },
+      {
+        "acceptedProgrammedResolvedRefs": true,
+        "attachedRoutes": 1,
+        "name": "yaoguang-https"
+      },
+      {
+        "acceptedProgrammedResolvedRefs": true,
+        "attachedRoutes": 1,
+        "name": "tianji-https"
+      }
+    ],
+    "listenerCount": 7,
+    "programmed": true,
+    "specMatchesT0": true,
+    "uidMatchesT0": true
+  },
+  "hpas": [
+    {
+      "minEqualsMax": true,
+      "name": "mcp-access-service",
+      "namespace": "stellar-apps-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "model-access-service",
+      "namespace": "stellar-apps-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianji-agent-api",
+      "namespace": "stellar-apps-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianji-process-api",
+      "namespace": "stellar-apps-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "yaoguang-stable",
+      "namespace": "stellar-apps-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianquan-jianshen",
+      "namespace": "stellar-permission-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 3
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianquan-shoubing-stable",
+      "namespace": "stellar-permission-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianshu-admin-stable",
+      "namespace": "stellar-platform-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 4
+    },
+    {
+      "minEqualsMax": true,
+      "name": "yuheng-admin",
+      "namespace": "stellar-platform-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianshu-config",
+      "namespace": "stellar-system-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "portal-web",
+      "namespace": "stellar-web-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianji-web",
+      "namespace": "stellar-web-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianquan-jianshen-web",
+      "namespace": "stellar-web-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianquan-shoubing-web",
+      "namespace": "stellar-web-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "tianshu-web",
+      "namespace": "stellar-web-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "yaoguang-web",
+      "namespace": "stellar-web-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    },
+    {
+      "minEqualsMax": true,
+      "name": "yuheng-web",
+      "namespace": "stellar-web-test",
+      "uidMatchesT0": true,
+      "windowReplicas": 2
+    }
+  ],
+  "oldRoutes": [
+    {
+      "accepted": true,
+      "name": "portal-web",
+      "namespace": "stellar-web-test",
+      "resolvedRefs": true,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "accepted": true,
+      "name": "tianji-web",
+      "namespace": "stellar-web-test",
+      "resolvedRefs": true,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "accepted": true,
+      "name": "tianquan-jianshen-web",
+      "namespace": "stellar-web-test",
+      "resolvedRefs": true,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "accepted": true,
+      "name": "tianquan-shoubing-web",
+      "namespace": "stellar-web-test",
+      "resolvedRefs": true,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "accepted": true,
+      "name": "tianshu-web",
+      "namespace": "stellar-web-test",
+      "resolvedRefs": true,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "accepted": true,
+      "name": "yaoguang-web",
+      "namespace": "stellar-web-test",
+      "resolvedRefs": true,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "accepted": true,
+      "name": "yuheng-web",
+      "namespace": "stellar-web-test",
+      "resolvedRefs": true,
+      "uidAndSpecMatchT0": true
+    }
+  ],
+  "schemaVersion": 1,
+  "services": [
+    {
+      "name": "mcp-access-service",
+      "namespace": "stellar-apps-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "model-access-service",
+      "namespace": "stellar-apps-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianji-agent-api",
+      "namespace": "stellar-apps-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianji-process-api",
+      "namespace": "stellar-apps-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "yaoguang-public",
+      "namespace": "stellar-apps-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianquan-jianshen",
+      "namespace": "stellar-permission-test",
+      "readyEndpoints": 3,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianquan-shoubing",
+      "namespace": "stellar-permission-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianquan-shoubing-rpc",
+      "namespace": "stellar-permission-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianquan-shoubing-rpc-canary",
+      "namespace": "stellar-permission-test",
+      "readyEndpoints": 0,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianquan-shoubing-rpc-stable",
+      "namespace": "stellar-permission-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianquan-shoubing-token",
+      "namespace": "stellar-permission-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianshu-admin-http",
+      "namespace": "stellar-platform-test",
+      "readyEndpoints": 4,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianshu-admin-http-canary",
+      "namespace": "stellar-platform-test",
+      "readyEndpoints": 0,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianshu-admin-http-stable",
+      "namespace": "stellar-platform-test",
+      "readyEndpoints": 4,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianshu-si-catalog",
+      "namespace": "stellar-platform-test",
+      "readyEndpoints": 4,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "yuheng-admin",
+      "namespace": "stellar-platform-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianshu-config",
+      "namespace": "stellar-system-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "cilium-gateway-stellar-test-gw",
+      "namespace": "stellar-web-test",
+      "readyEndpoints": 1,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "portal-web",
+      "namespace": "stellar-web-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianji-web",
+      "namespace": "stellar-web-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianquan-jianshen-web",
+      "namespace": "stellar-web-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianquan-shoubing-web",
+      "namespace": "stellar-web-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "tianshu-web",
+      "namespace": "stellar-web-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "yaoguang-web",
+      "namespace": "stellar-web-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    },
+    {
+      "name": "yuheng-web",
+      "namespace": "stellar-web-test",
+      "readyEndpoints": 2,
+      "uidAndSpecMatchT0": true
+    }
+  ],
+  "writers": {
+    "existingReplicaSetsReused": true,
+    "newPodCount": 15,
+    "soleKnownStartupRestart": {
+      "count": 1,
+      "firstExitCode": 1,
+      "startupGuard": "OAUTH_SECURITY_RECOVERY_REPLICA_INCOMPLETE",
+      "workload": "tianquan-shoubing-stable"
+    },
+    "workloads": [
+      {
+        "deployment": "yaoguang-worker",
+        "namespace": "stellar-apps-test",
+        "oldPodUidsReappeared": false,
+        "originalReplicaSetReused": true,
+        "readyReplicas": 1
+      },
+      {
+        "deployment": "tianshu-config-publisher",
+        "namespace": "stellar-system-test",
+        "oldPodUidsReappeared": false,
+        "originalReplicaSetReused": true,
+        "readyReplicas": 1
+      },
+      {
+        "deployment": "yuheng-publisher",
+        "namespace": "stellar-system-test",
+        "oldPodUidsReappeared": false,
+        "originalReplicaSetReused": true,
+        "readyReplicas": 1
+      },
+      {
+        "deployment": "tianshu-observer",
+        "namespace": "stellar-system-test",
+        "oldPodUidsReappeared": false,
+        "originalReplicaSetReused": true,
+        "readyReplicas": 1
+      },
+      {
+        "deployment": "tianshu-config",
+        "namespace": "stellar-system-test",
+        "oldPodUidsReappeared": false,
+        "originalReplicaSetReused": true,
+        "readyReplicas": 2
+      },
+      {
+        "deployment": "tianshu-admin-stable",
+        "namespace": "stellar-platform-test",
+        "oldPodUidsReappeared": false,
+        "originalReplicaSetReused": true,
+        "readyReplicas": 4
+      },
+      {
+        "deployment": "tianquan-jianshen",
+        "namespace": "stellar-permission-test",
+        "oldPodUidsReappeared": false,
+        "originalReplicaSetReused": true,
+        "readyReplicas": 3
+      },
+      {
+        "deployment": "tianquan-shoubing-stable",
+        "namespace": "stellar-permission-test",
+        "oldPodUidsReappeared": false,
+        "originalReplicaSetReused": true,
+        "readyReplicas": 2
+      }
+    ]
+  }
+}

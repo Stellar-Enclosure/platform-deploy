@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "type": "SERVICE",
+  "expiresAt": "2026-12-03T04:22:20+00:00",
+  "signatureVerified": true,
+  "jwksSha256": "eb265bf0d5077ff1a4e699925c2dae23abe6eaf1356a5f5b65e13ee38249c699",
+  "canonicalIssuerMatched": true,
+  "legacyAudienceMatched": true,
+  "legacyTenantClientAndSourceMatched": true,
+  "existingAllowedScope": "service:authorization:policy",
+  "scopeMatched": true,
+  "successfulTokenPosts": 1,
+  "credentialRotated": false,
+  "grantPolicyChanged": false,
+  "rawReceiptSha256": "9c5e442c31223c59cd2c6f7197997223eaf71017e4f9ddc271027c9c8868408a",
+  "transport": "Existing protected SSH channel; pve-admin fixed Gateway VIP; real CA and hostname verified",
+  "localDirectAttempt": "JWKS GET transport failed before any token POST; server HTTP not reached",
+  "t04OrT09FullAcceptance": false,
+  "protectedBusinessGet": "NOT_RUN: expired one-time smoke token; no policy GET request or replacement token submitted",
+  "actualLegacyPolicyServicePort": 18124,
+  "earlier18121Plan": "source correction before any protected GET; not executed",
+  "temporaryCredentialAndTokenFilesRemoved": true
+}

@@ -1,0 +1,33 @@
+{
+  "phase": "4B-2",
+  "finalSpecAudit": "BLOCKED",
+  "maintenanceT0Utc": "2026-12-03T02:46:43.222583+00:00",
+  "maintenanceClosedAtUtc": "2026-12-03T04:45:32.663452+00:00",
+  "elapsedSeconds": 7129.440869,
+  "clockReset": false,
+  "deadline120Utc": "2026-12-03T04:46:43.222583+00:00",
+  "newBackupAndIndependentReadback": "PASS",
+  "exactIsolatedRestore": "NOT_STARTED",
+  "isolatedMigrationStepsPassed": 0,
+  "isolatedMigrationStepsPlanned": 7,
+  "restoreHardGatePassed": false,
+  "productionDdlExecuted": false,
+  "newTenantsCreated": 0,
+  "temporaryT04AccountsCreated": 0,
+  "oldWorkloadRecovery": "PASS",
+  "oldAnonymousHttpRegression": "PASS_WITH_SAMPLING_LIMITS",
+  "legacyServiceTokenExchange": "PASS_SINGLE_EXISTING_CLIENT",
+  "protectedLegacyBusinessGet": "NOT_RUN_TOKEN_EXPIRED",
+  "t01ThroughT09": {
+    "test1": "BLOCKED_NOT_RUN",
+    "test2": "BLOCKED_NOT_RUN"
+  },
+  "actual18128And18129SocketPeerCidrs": "NOT_MEASURED_CONNECTORS_NOT_ENABLED",
+  "arbitraryCidrExpansion": false,
+  "argoApplicationsRemainPaused": 4,
+  "hpasRemainAtWindowValues": 17,
+  "futureFullSyncAllowed": false,
+  "runtimeAndPermissionModelBlockers": "blockers.md",
+  "temporaryPlaintextCleanup": "cleanup.json",
+  "finalClusterAuditSha256": "79c9cb25068b83f8d979f7c3920e720ec770aa05f5a3e351d301bcff2195a80e"
+}

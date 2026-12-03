@@ -1,0 +1,40 @@
+{
+  "completed_at": "2026-12-03T03:55:56.111488+00:00",
+  "archive_bucket": "cnpl-10-pg-test",
+  "archive_prefix": "tenant-ingress-b2/phase4b2-20261203T024643Z/",
+  "sealed_export_manifest_sha256": "218b5444021f7db36344177e3d30a81d106fa6101b838d886705616628923bae",
+  "independent_full_download_verified": true,
+  "independence_verified": true,
+  "manifest_entries": 9,
+  "writer_receipt_at": "2026-12-03T03:53:15.230825+00:00",
+  "reader_receipt_at": "2026-12-03T03:53:16.960973+00:00",
+  "databases": {
+    "tianquan_jianshen_test": {
+      "bytes": 3966287,
+      "sha256": "2431d59679dcb32e917a6dc6b25d3d77efe5e9f4080daa025f25b4f169793129",
+      "pg_restore_create_toc_passed": true
+    },
+    "tianquan_shoubing_test": {
+      "bytes": 130416640,
+      "sha256": "ce083ddcb6786a35e3891bb49579b741af9d98daa1006822b3f83fe6ba3986f4",
+      "pg_restore_create_toc_passed": true
+    },
+    "tianshu_test": {
+      "bytes": 3331386,
+      "sha256": "99df03baad53a954600db1c2b2c6918bedf153c4c7a9b7d7ea0889db0e8f6bd5",
+      "pg_restore_create_toc_passed": true
+    }
+  },
+  "source_primary_writes": false,
+  "isolated_restore_started_by_this_agent": false,
+  "backupDoesNotProveRestore": true,
+  "sourceFreezeCheckpointAtUtc": "2026-12-03T03:46:53.753691+00:00",
+  "sourceClientSessionsAcrossThreeDatabases": 0,
+  "sourcePreparedTransactions": 0,
+  "outboxFreezeClaim": "8 approved producers drained; not proof of historical external receiver commits",
+  "rootIndependentManifestCheck": {
+    "files": 9,
+    "allHashesMatch": true,
+    "atUtc": "2026-12-03T03:57:48.814210+00:00"
+  }
+}

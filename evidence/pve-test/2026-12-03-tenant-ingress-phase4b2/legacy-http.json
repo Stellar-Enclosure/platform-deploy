@@ -1,0 +1,314 @@
+{
+  "asOfUtc": "2026-12-03T04:17:00.908071+00:00",
+  "t0": "2026-12-03T02:46:43Z",
+  "stoppedAfterRestorationVerification": true,
+  "monitorStartGapFromT0Seconds": 88.34,
+  "periodicStaticMonitoring": {
+    "firstRoundStartedAtUtc": "2026-12-03T02:48:11.340221+00:00",
+    "lastRoundFinishedAtUtc": "2026-12-03T04:16:11.530778+00:00",
+    "nominalIntervalSeconds": 30,
+    "maxObservedIntervalSeconds": 30.002,
+    "rounds": 177,
+    "requests": 2478,
+    "unhealthyRounds": 0,
+    "unexpectedProbeCount": 0,
+    "homepageOrHealthBodyDifferencesBeforeT0": 0,
+    "tlsVersions": [
+      "TLSv1.3"
+    ],
+    "caAndHostnameVerifiedForAll": true,
+    "verifiedLeafMatchesB1ForAll": true,
+    "probeKinds": [
+      "homepage",
+      "static-health"
+    ]
+  },
+  "rootStageObservations": [
+    {
+      "event": "root T0",
+      "atUtc": "2026-12-03T02:46:43Z"
+    },
+    {
+      "event": "root execution state observed",
+      "observedAtUtc": "2026-12-03T02:56:14.111586+00:00",
+      "status": "ARGO_PAUSED_SOURCE_PINNED_HPA_PREFLIGHT",
+      "productionDdlStarted": false
+    },
+    {
+      "event": "root execution state observed",
+      "observedAtUtc": "2026-12-03T02:58:22Z",
+      "status": "RESUME_SERIAL_AFTER_READ_ONLY_SSH_FAILURE",
+      "productionDdlStarted": false
+    },
+    {
+      "event": "root execution state observed",
+      "observedAtUtc": "2026-12-03T03:04:30.344984+00:00",
+      "status": "WRITER_DRAIN_IN_PROGRESS",
+      "productionDdlStarted": false
+    },
+    {
+      "event": "root execution state observed",
+      "observedAtUtc": "2026-12-03T03:33:22.135085+00:00",
+      "status": "PARTIAL_WRITER_DRAIN_WAIT_EQUIVALENT_GUARD_RESUME",
+      "productionDdlStarted": false
+    },
+    {
+      "event": "root execution state observed",
+      "observedAtUtc": "2026-12-03T03:39:17.829697+00:00",
+      "status": "ALL_8_K8S_WRITERS_DRAINED_WAIT_PRIMARY_CHECKPOINT",
+      "productionDdlStarted": false
+    },
+    {
+      "event": "root execution state observed",
+      "observedAtUtc": "2026-12-03T03:58:09.366559+00:00",
+      "status": "BACKUP_INDEPENDENT_READBACK_PASSED_CLONE_ENGINE_UNAVAILABLE",
+      "productionDdlStarted": false
+    },
+    {
+      "event": "root execution state observed",
+      "observedAtUtc": "2026-12-03T04:09:08.569518+00:00",
+      "status": "STOPPED_BEFORE_DDL_OLD_WORKLOAD_RESTORATION_IN_PROGRESS",
+      "productionDdlStarted": false
+    },
+    {
+      "event": "root confirmed eight legacy components Ready at original replicas; HPA and Argo still in controlled state",
+      "atUtc": "2026-12-03T04:15:42Z",
+      "status": "OLD_EIGHT_COMPONENTS_READY",
+      "productionDdlStarted": false
+    },
+    {
+      "event": "frontend monitor SSH channel stopped after final anonymous readback",
+      "atUtc": "2026-12-03T04:16:37Z",
+      "status": "FRONTEND_MONITOR_STOPPED"
+    }
+  ],
+  "finalAnonymousReadback": {
+    "startedAtUtc": "2026-12-03T04:16:05.256463+00:00",
+    "finishedAtUtc": "2026-12-03T04:16:05.491168+00:00",
+    "requests": 16,
+    "passed": 16,
+    "probeKinds": [
+      "homepage",
+      "static-health",
+      "legacy discovery",
+      "legacy public JWKS"
+    ],
+    "observations": [
+      {
+        "application": "portal",
+        "probe": "homepage",
+        "method": "GET",
+        "expected": "200 HTML SPA document",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "edce14c4b18155e0a817297f6400c7a36e310a2ee84cb1b99039006ad152fb67",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "portal",
+        "probe": "static-health",
+        "method": "GET",
+        "expected": "200 text/plain and exact ok+newline",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "tianshu",
+        "probe": "homepage",
+        "method": "GET",
+        "expected": "200 HTML SPA document",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "97ea60285d6e32f7ceb510eb270601a4e67d8769d063362d3ae97118129d5368",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "tianshu",
+        "probe": "static-health",
+        "method": "GET",
+        "expected": "200 text/plain and exact ok+newline",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "shoubing",
+        "probe": "homepage",
+        "method": "GET",
+        "expected": "200 HTML SPA document",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "48d6d52b97ad422f419221c88cf3ed63c48ce89e08ef0f34acda2e015160ed31",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "shoubing",
+        "probe": "static-health",
+        "method": "GET",
+        "expected": "200 text/plain and exact ok+newline",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "shoubing",
+        "probe": "discovery",
+        "method": "GET",
+        "expected": "200 JSON with the exact legacy issuer, token endpoint and JWKS URI",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "f407f270e88ac5470ea3bc28142e1eae99623625bdbfa3876047286e4660679a",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "shoubing",
+        "probe": "jwks",
+        "method": "GET",
+        "expected": "200 JSON with nonempty public keys",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "eb265bf0d5077ff1a4e699925c2dae23abe6eaf1356a5f5b65e13ee38249c699",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "jianshen",
+        "probe": "homepage",
+        "method": "GET",
+        "expected": "200 HTML SPA document",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "0e7b290252ae0d4f221b2132659925bf9b9547927a1481300ee5cb1d888075c3",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "jianshen",
+        "probe": "static-health",
+        "method": "GET",
+        "expected": "200 text/plain and exact ok+newline",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "yuheng",
+        "probe": "homepage",
+        "method": "GET",
+        "expected": "200 HTML SPA document",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "ac192e48423e5200ab63ed377235e6e4991292eccd743a1aa63c11bed8200262",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "yuheng",
+        "probe": "static-health",
+        "method": "GET",
+        "expected": "200 text/plain and exact ok+newline",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "yaoguang",
+        "probe": "homepage",
+        "method": "GET",
+        "expected": "200 HTML SPA document",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "bbd77d7d84b8d9e4fdef52d6ad0177401c664526c2c9474cd34a7c77e7647139",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "yaoguang",
+        "probe": "static-health",
+        "method": "GET",
+        "expected": "200 text/plain and exact ok+newline",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "tianji",
+        "probe": "homepage",
+        "method": "GET",
+        "expected": "200 HTML SPA document",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "71915886c8a97ca9cb271a13b86e59f503200ec46db22d63f35037beca258831",
+        "bodySha256MatchesBeforeT0": true
+      },
+      {
+        "application": "tianji",
+        "probe": "static-health",
+        "method": "GET",
+        "expected": "200 text/plain and exact ok+newline",
+        "status": 200,
+        "healthy": true,
+        "tlsVersion": "TLSv1.3",
+        "caAndHostnameVerified": true,
+        "leafMatchesBaseline": true,
+        "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+        "bodySha256MatchesBeforeT0": true
+      }
+    ],
+    "allBodySha256MatchesBeforeT0": true
+  },
+  "limitations": "Sampled every 30 seconds. Anonymous GET only. This does not validate authenticated API, legacy SERVICE token exchange, session, login or production DDL.",
+  "dedicatedMonitorStopReadback": {
+    "atUtc": "2026-12-03T04:17:01.905885+00:00",
+    "matchingOldMonitorProcesses": 0,
+    "readback": "stopped"
+  }
+}

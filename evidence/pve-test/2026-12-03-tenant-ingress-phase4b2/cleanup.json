@@ -1,0 +1,37 @@
+{
+  "completedAtUtc": "2026-12-03T04:45:32.663452+00:00",
+  "backendEightAllowlistedPathsAbsent": true,
+  "backendDeletedAtFinalPass": 5,
+  "databaseTemporaryFilesRemoved": 3,
+  "localRestoreLeafPrivateKeyRemoved": true,
+  "remoteRestoreLeafPrivateKeyRemoved": true,
+  "originalRootCaPrivateKeyExported": false,
+  "originalKeysSecretsAndBackupPreserved": true,
+  "originalE2eConfigurationMode": "0600",
+  "t04TemporaryAccountsCreated": 0,
+  "existingSubjectsDisabledOrDeleted": false,
+  "taskProbeForwardCleanup": {
+    "atUtc": "2026-12-03T04:45:14.080543+00:00",
+    "terminatedExactOwnedProbeForwardProcesses": 15,
+    "guard": "same uid, exact kubeconfig/context/namespace/pod/9090 argv, orphan ppid1 and task-specific deleted stdout path; proc start ticks rechecked",
+    "runningAfter": 0,
+    "sourceProbeScripts": [
+      "health.read.remote",
+      "health-all.read.remote",
+      "probes.read.remote"
+    ],
+    "clusterResourcesChanged": false
+  },
+  "taskTransportCleanup": {
+    "atUtc": "2026-12-03T04:45:32.663452+00:00",
+    "terminatedExactTaskSshMasterPid": 79748,
+    "socketRemoved": true,
+    "localPgRelay29673ListenerAfter": false,
+    "remoteProbeForwardsTerminated": 15,
+    "otherSessionsOrSshConfigChanged": false,
+    "clusterResourcesChanged": false
+  },
+  "dockerInternalRemovalVerified": false,
+  "dockerResidueReceipt": "docker-residue.json",
+  "method": "Exact allowlist unlink; not a physical media erasure claim"
+}

@@ -1,0 +1,123 @@
+{
+  "phase": "4B-2",
+  "status": "BLOCKED_WINDOW_CLOSED_LEGACY_RESTORED",
+  "sealedAtUtc": "2026-12-03T04:47:41.707938+00:00",
+  "b15SourceCommit": "32e2acb5a74bfc2028cf4591fe7093abefb44ba2",
+  "promotionSourcesPinnedAt": "ac1770500a854e16a57d5cb207f29d4e69ca3976",
+  "publicFiles": [
+    {
+      "path": "README.md",
+      "bytes": 11572,
+      "sha256": "3ab5fe0c0cd92e26286f950e2ae8dcfaf7516feb02eff3f803a45b3f1f38da9c"
+    },
+    {
+      "path": "acceptance.md",
+      "bytes": 2843,
+      "sha256": "1e78f77a0014a70644ac57de5992d33fed5a1c1b87d366428c06cf4e31bdb5cf"
+    },
+    {
+      "path": "backup-readback.json",
+      "bytes": 1586,
+      "sha256": "7a72d319e6c5d879bc6f0d665449aaad2540fef9f52d118225db7d2ac10d16b1"
+    },
+    {
+      "path": "blockers.md",
+      "bytes": 5615,
+      "sha256": "697953c2633823e66b2265f43b5da76504e6c671f2c57fbdb3638c4276229e82"
+    },
+    {
+      "path": "cleanup.json",
+      "bytes": 1450,
+      "sha256": "79759e0aff2e573138514c204f134158194c8e44f67aebbf526098a466d8e44b"
+    },
+    {
+      "path": "cluster-recovery.json",
+      "bytes": 33392,
+      "sha256": "79c9cb25068b83f8d979f7c3920e720ec770aa05f5a3e351d301bcff2195a80e"
+    },
+    {
+      "path": "database-credential-cleanup.json",
+      "bytes": 567,
+      "sha256": "fc9683d4d7d3ab22cb117a675f4e9c2f8ad4eea0e41e210d18eb05a9a1ee7f99"
+    },
+    {
+      "path": "database-history.json",
+      "bytes": 2766,
+      "sha256": "e48298dc549aa5dc3db62b096983a0fbadaeb8ba388e577589283e1da61ae829"
+    },
+    {
+      "path": "docker-residue.json",
+      "bytes": 853,
+      "sha256": "0e94e6a50129c7aa364c9f2678c7664224735a28c35d8c47a614305611113e00"
+    },
+    {
+      "path": "isolated-restore.json",
+      "bytes": 2013,
+      "sha256": "92c3a5f128b8f9d9eaf5f8bc97838a2f40376d7c96fc4ada73782622d8f24fc6"
+    },
+    {
+      "path": "legacy-http.json",
+      "bytes": 10759,
+      "sha256": "a92ebff4675c7c7a2a524d365c10f52ae356f951afbd4e9642d1b6747d2d0cb9"
+    },
+    {
+      "path": "legacy-service.json",
+      "bytes": 1113,
+      "sha256": "1fec73bd35f8af6067acdbf7d12c67572a7f1aa32b65e4453c0e17023ff932b6"
+    },
+    {
+      "path": "spec-audit.json",
+      "bytes": 1298,
+      "sha256": "4aefa099bf0be470a1320fc578bb2a937871697e77d7f537dadb4d9e8f88ed8c"
+    },
+    {
+      "path": "writer-maintenance.json",
+      "bytes": 5336,
+      "sha256": "b0aa773f992986c992dd6c922aa5b5a0cba05fe4192a685ba5f8c74f3739429b"
+    }
+  ],
+  "protectedEvidenceHashes": [
+    {
+      "evidence": "backup-manifest-receipt",
+      "sha256": "7cd6eb5629dfe30016d492e302be93a33b8a735f8917b2e9cd42b8e58891ef2c",
+      "location": "protected working directory outside Git"
+    },
+    {
+      "evidence": "writer-drain-receipt",
+      "sha256": "4370c99c1ce9c95c3eece0d8402cb8ef2365360f1df278db4a6756bedc3b10bc",
+      "location": "protected working directory outside Git"
+    },
+    {
+      "evidence": "old-seven-http-periodic-monitor",
+      "sha256": "816858b22fe7465b5b54314cae1f581de0501dfeba683acd5474fe169cfc4473",
+      "location": "protected working directory outside Git"
+    },
+    {
+      "evidence": "old-seven-final-anonymous-readback",
+      "sha256": "93912b4064e2f49cb6a3f15ba1c56e426168aa38ec6a600f5e145c47af61bc87",
+      "location": "protected working directory outside Git"
+    },
+    {
+      "evidence": "cluster-first-recovery-audit",
+      "sha256": "5a45d77aaf55ff69c3813f78c5a0bcb0a87fe5206eadbb13dbafb7f1654d99c8",
+      "location": "protected working directory outside Git"
+    },
+    {
+      "evidence": "cluster-final-recovery-audit",
+      "sha256": "79c9cb25068b83f8d979f7c3920e720ec770aa05f5a3e351d301bcff2195a80e",
+      "location": "protected working directory outside Git"
+    },
+    {
+      "evidence": "database-history-audit",
+      "sha256": "e48298dc549aa5dc3db62b096983a0fbadaeb8ba388e577589283e1da61ae829",
+      "location": "protected working directory outside Git"
+    },
+    {
+      "evidence": "native-owner-wiring-source-audit",
+      "sha256": "cefa3a6bcb034d54767948cc592f4196e1360b26840c76243132ccc2afd8b24a",
+      "location": "protected working directory outside Git"
+    }
+  ],
+  "redactionAndLocalLinks": "PASS",
+  "credentialFilesOrIndividualCredentialHashesIncluded": false
+}

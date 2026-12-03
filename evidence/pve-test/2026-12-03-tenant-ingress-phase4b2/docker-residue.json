@@ -1,0 +1,16 @@
+{
+  "historicalContainerName": "tenant-ingress-b2-restore-024205",
+  "historicalVolumeName": "tenant-ingress-b2-restore-024205-data",
+  "noSourceDataRestored": true,
+  "engineCurrentlyUnavailable": true,
+  "createdWith": {
+    "sourceData": "no source archive imported",
+    "plaintextLeafKeyAndPasswords": "sent as tar over Docker exec stdin and written only to dedicated container tmpfs",
+    "containerEnvironmentAndArguments": "no plaintext added by the launcher",
+    "persistentVolume": "the initialized PostgreSQL data directory, config with tmpfs key pathname, and SCRAM role verifier",
+    "storedPasswordTypePreviouslyQueried": "SCRAM"
+  },
+  "hostOnlyCleanupCanBeVerified": true,
+  "engineInternalRemovalVerified": false,
+  "evidenceScope": "sealed launcher and initial empty clone readback only; no new engine, container or volume access"
+}
