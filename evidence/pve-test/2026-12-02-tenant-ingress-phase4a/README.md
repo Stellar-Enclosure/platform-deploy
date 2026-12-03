@@ -45,12 +45,14 @@
 
 ## 可复跑的本地检查和临时工具处置
 
+交付验收已收敛到 [tools/verify_delivery.py](../../../tools/verify_delivery.py)。在 platform-deploy 仓根运行以下命令：
+
 ```sh
-python3 evidence/pve-test/2026-12-02-tenant-ingress-phase4a/verify-delivery.py
+python3 tools/verify_delivery.py --phase phase4a
 ```
 
-该脚本从 platform-deploy 仓根运行，仅读取现有工作区、旧 dist、本机 Maven 和原离线缓存，将结果写回本目录，不连接环境。受保护原件与旧证据始终只读。Maven 验证使用独立副本，未覆盖主缓存的 Phase 3 Starter，也未上传新 GAV。
+统一入口读取现有工作区、旧 dist、本机 Maven 和原离线缓存，默认在新临时目录生成回执，支持 `--output-dir`。历史 `verify-delivery.py` 命令保留为兼容入口，默认仍将回执写回本目录并从本地 Git 回放原 Phase 2 验证器。保留检查仍严格比对当前工作区和阶段基线，包含本次目录整理在内的后续改动会报告差异。Maven 验证使用独立副本，未覆盖主缓存的 Phase 3 Starter，也未上传新 GAV。
 
-永久验证已收录为各仓的 JUnit、Route CRD 校验器、候选 `test_render.py` 和本目录验证器。Root 临时源码归档和一次性生成脚本在证据封存后删除；本轮没有遗留未决 `scripts/work/` 脚本。受控本机 Maven 缓存、最终 Starter/TianShu 封存制品及验证日志保留，供 4B 发布前再次核对。
+永久验证已收录为各仓的 JUnit、Route CRD 校验器、候选渲染测试和交付验收工具。Root 临时源码归档和一次性生成脚本在证据封存后删除；本轮没有遗留未决 `scripts/work/` 脚本。受控本机 Maven 缓存、最终 Starter/TianShu 封存制品及验证日志保留，供 4B 发布前再次核对。
 
 **Phase 4A：源码与约定隔离验证完成。完整入口的最终 Spec 判定仍为 PARTIAL — Spec requirements are unmet or unverified：仅剩明确属于未授权 Phase 4B 的真实环境验收，不能以本机测试宣称上线通过。**

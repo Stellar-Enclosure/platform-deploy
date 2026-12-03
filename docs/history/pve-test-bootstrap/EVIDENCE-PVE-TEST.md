@@ -21,15 +21,15 @@
 - Grafana：[Stellar-Enclosure Test](https://grafana.k8s.internal.egon.top/d/stage12-stellar-test/)。
 - Argo CD：https://argocd.k8s.internal.egon.top/ （Project `stellar-test`）。
 - Prometheus：https://prometheus.k8s.internal.egon.top/；Loki/Tempo 通过 Grafana 已配置的数据源访问。
-- 入口、SERVICE 反例和成功证据：[delivery.json](evidence/pve-test/2026-11-28-step6/delivery.json)。本轮并未声称重新完成浏览器 USER 功能验收或本机 VPN 全链路验收。
+- 入口、SERVICE 反例和成功证据：[delivery.json](../../../evidence/pve-test/2026-11-28-step6/delivery.json)。本轮并未声称重新完成浏览器 USER 功能验收或本机 VPN 全链路验收。
 
 ## 2. 验收与剩余缺口
 
 | 项目 | 结果 | 证据 / 边界 |
 | --- | --- | --- |
-| 业务稳态 | PASS：39/39 Ready；手秉 2；所有双副本跨节点，storage/cp 零业务 Pod | `2026-11-28T04:06:51.141159+00:00`；[health.json](evidence/pve-test/2026-11-28-step6/health.json) |
+| 业务稳态 | PASS：39/39 Ready；手秉 2；所有双副本跨节点，storage/cp 零业务 Pod | `2026-11-28T04:06:51.141159+00:00`；[health.json](../../../evidence/pve-test/2026-11-28-step6/health.json) |
 | Argo CD | PASS：shared / wave-a / wave-b / wave-c 均 Synced/Healthy | 最后配置修订 `7fcef8d712622ca3642fc5f651f7d3cebea939b5`；证据归档提交仅增加文档/快照 |
-| Actuator 抓取 | PASS：25/25 后端目标 up=1，保留 namespace/pod/app/node | [metrics.json](evidence/pve-test/2026-11-28-step6/metrics.json) |
+| Actuator 抓取 | PASS：25/25 后端目标 up=1，保留 namespace/pod/app/node | [metrics.json](../../../evidence/pve-test/2026-11-28-step6/metrics.json) |
 | Stage12 既有目标 | PASS：原 157 个目标完全对应，150 up / 7 个既有 down；无新增采集回归 | 旧 7 down 为 3 scheduler、3 controller-manager、infra02 cAdvisor；没有将旧故障抹掉 |
 | P99 / 大盘 | PASS（注明数据源）：19 面板持久化，15 条 PromQL 查询均有有效数；P99 覆盖 9 个在线服务 | 优先 Micrometer，缺失时用完整采样 Tempo HTTP SERVER 秒级 histogram；RPC/CLIENT/已命名 Actuator 排除，阈值 1s/3m 不变 |
 | 原生 JVM/Hikari 全实例覆盖 | **PARTIAL：heap/thread 5/25，Hikari 1/25；不能记为已补齐** | 仅玉衡 publisher 已有池级 meter；GC pause counter 观测到 3/25，未出现 counter 也不能直接视为无 GC。剑身已证实早期 Registry 漏过 Boot 初始化；其他缺失需分别核查 |
@@ -64,7 +64,7 @@
 | yaoguang-admin | `f0ba9cb1f1a71d16af8cb9c9971137728cad75c4` | 133 | `harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c855f7bf479bdea369dca21bac65d79785bfb8cd260c9784ee9655ec044a0dfe` | 1 / 6 |
 | yaoguang-web | `60d7fbd5e385e1568945141bb556a6dd5a1ab1c8` | 127 | `harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:088aefa4f98722734d88ce64f1d743b3aabb3687d5e9302343e01cb2c41460c1` | 0 / 6 |
 
-合计 Critical **3** / High **54**。逐镜像扫描时间、总数、fixable 与拉取验证：[harbor-images.json](evidence/pve-test/2026-11-28-step6/harbor-images.json)。未进行未经授权的依赖升级或 CVE 静默。
+合计 Critical **3** / High **54**。逐镜像扫描时间、总数、fixable 与拉取验证：[harbor-images.json](../../../evidence/pve-test/2026-11-28-step6/harbor-images.json)。未进行未经授权的依赖升级或 CVE 静默。
 
 本轮重建并采用：手秉 Pipeline 152、剑身 Pipeline 154、玉衡 Admin/Pub Pipeline 146。其他镜像保持锁定版本。三个源仓仅推 `pve-gitlab/dev`。玉衡原生 catalog `81000004` 激活版本 1→2，新 Admin producer 1→2，另 3 producer 不变；FULL 非 artifact 语义、policy/metadata digest 均未改变，扩展开关全程 false。实际服务 JAR、所有服务副本、Deployment UID/generation/GitOps revision 均用于原生资格核验。
 
@@ -142,7 +142,7 @@ P99 当前真实告警（没有压低阈值或静默）：
 
 Tempo 因实际内存接近旧上限导致重启/就绪抖动，受控升级到 release revision 3：request 768Mi / limit 1Gi / GOMEMLIMIT 768MiB；镜像、探针、安全设置与原 PVC UID `cd3f254d-d412-4416-9243-2ccffa6066f3` 保持。
 
-查询、trace、Loki、告警与 Telegram 时间线：[observability.json](evidence/pve-test/2026-11-28-step6/observability.json)。
+查询、trace、Loki、告警与 Telegram 时间线：[observability.json](../../../evidence/pve-test/2026-11-28-step6/observability.json)。
 
 ## 6. HA、HPA、安全反例
 
@@ -150,7 +150,7 @@ Tempo 因实际内存接近旧上限导致重启/就绪抖动，受控升级到 
 - HPA min=3 时真实出现 3 Ready 且 Argo Synced/Healthy；经 GitOps 恢复 min=2 后因 JVM 内存固定开销，控制器没有自然缩回 2，随后执行 UID 保护的 scale=2 恢复稳态。没有声称自动缩容已发生，没有改变 80%/70% 阈值与 max=4；Argo 未强行回滚 replicas。
 - 同一既有测试 Pod 到 pg-test:5432 成功、到 `pg-app-rw.data-prod.svc.cluster.local:5432` TCP 超时，并由 Hubble 确认 `DROPPED/POLICY_DENY`。未连接数据生产库认证、未发送 SQL 或修改 data-prod。
 - 5 NS 环境/业务/PSA restricted v1.35 标签通过；3 个 Stage13 CEL policy 与 6 个 binding 的 UID/完整 spec hash 不变，failurePolicy=Fail/Deny，零例外。AppProject 目的地只含 5 测试 NS，数据底座无 Argo 接管。
-- 原始驱逐/HPA/网络证据：[ha-isolation.json](evidence/pve-test/2026-11-28-step6/ha-isolation.json)，安全与权限：[security.json](evidence/pve-test/2026-11-28-step6/security.json)。
+- 原始驱逐/HPA/网络证据：[ha-isolation.json](../../../evidence/pve-test/2026-11-28-step6/ha-isolation.json)，安全与权限：[security.json](../../../evidence/pve-test/2026-11-28-step6/security.json)。
 
 ## 7. Ceph 与物理 SSD
 
@@ -159,7 +159,7 @@ Tempo 因实际内存接近旧上限导致重启/就绪抖动，受控升级到 
 - 已额外只读核查 PVE 物理 SSD `/dev/sda`，Micron `MTFDDAK960TCB`：SMART PASSED、23°C，通电 36,752h；重映射计数 1，pending/uncorrectable/CRC 均 0；寿命字段 normalized=99/raw=1，保留原值而非猜测厂商编码。
 - PVE SSD 两轮 10s：写 await 0.221–0.260ms，util 11.64–12.10%，队列均值 0.529–0.621，采样末 in-flight=0。序列号未归档。
 - 这些 VM 共享 PVE 宿主机/物理盘，Ceph 三副本不构成三个独立物理盘故障域。本轮没有做 OSD/宿主机/SSD 故障演练，也未重启 OSD。
-- 详细只读采样：[storage.json](evidence/pve-test/2026-11-28-step6/storage.json)。
+- 详细只读采样：[storage.json](../../../evidence/pve-test/2026-11-28-step6/storage.json)。
 
 ## 8. 交付、清理和人工测试边界
 
@@ -218,6 +218,6 @@ Tempo 因实际内存接近旧上限导致重启/就绪抖动，受控升级到 
 | MC-TEST-001 | Applicable | FAIL | 运行门禁多数已通过，但 JVM heap/thread 仅 5/25、Hikari 仅 1/25 有原始 meter，不能将单测或大盘有数替代全实例覆盖。 |
 | MC-BLOCKER-001 | Applicable | FAIL | 保留并公开原生指标覆盖缺口及真实 P99 告警；整体不能签全量 PASS。后续需受控源代码修复、重建及真实制品资格更新，不能复用已撤销的天枢发布上下文或恢复已取消 USER/额度流程。 |
 
-完整可机读审计：[audit.json](evidence/pve-test/2026-11-28-step6/audit.json)。源码检查通过不覆盖未完成的运行可观测要求，MC-TEST-001 / MC-BLOCKER-001 保留 FAIL，终态整体判定 **PARTIAL**。
+完整可机读审计：[audit.json](../../../evidence/pve-test/2026-11-28-step6/audit.json)。源码检查通过不覆盖未完成的运行可观测要求，MC-TEST-001 / MC-BLOCKER-001 保留 FAIL，终态整体判定 **PARTIAL**。
 
 2026-11-29 Portal 头像部署前只读核查：`business-files` 私有桶 HEAD 200，应用身份允许对象读写；既有探测 Pod `10.244.3.63` 到 RGW `172.22.92.107:443` 的连接在 storage02 实际显示节点源 `172.22.92.104`，且该主机已有 `443/tcp` 放行，瑶光两个 stable Pod 的连接超时对应现有 Cilium 无 RGW 出口许可，本次只增补瑶光 stable 的精确 RGW 出口策略，不改主机防火墙。

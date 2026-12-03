@@ -8,9 +8,8 @@ import re
 import shutil
 import subprocess
 
-APPS={'portal':('portal','/portal/'),'jianshen':('tianquan-jianshen-web','/jianshen/'),'yuheng':('yuheng-web','/yuheng/'),'tianshu':('tianshu-web','/tianshu/')}
-SHARED='@stellar-enclosure/stellar-enclosure-web-shared'
-REACT='@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk'
+from _frontend_profiles import APPS, PHASES, REACT, SHARED, WORKSPACE, phase_evidence
+
 
 def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
@@ -21,19 +20,29 @@ def read(file):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workdir',type=Path,required=True)
-    args=parser.parse_args();workspace=Path(__file__).resolve().parents[4];evidence=Path(__file__).parent
+    parser.add_argument('--phase',type=int,choices=PHASES,required=True)
+    parser.add_argument('--workspace',type=Path,default=WORKSPACE)
+    parser.add_argument('--evidence-dir',type=Path,help='Directory containing browser-validation.json and receiving the collected evidence')
+    args=parser.parse_args()
+    workspace=args.workspace.resolve()
+    evidence=args.evidence_dir or phase_evidence(args.phase, workspace / 'platform-deploy')
+    versions=PHASES[args.phase]['versions']
     browser=read(evidence/'browser-validation.json');assert browser['mode']=='NEXUS_LOCKED' and browser['staticPathStatus']=='PASS'
     snapshot=read(args.workdir/'app-candidates.json');rows=[]
     for app,(repo,base) in APPS.items():
         source=args.workdir/'src'/repo;dist=source/'dist';primary=workspace/repo
         lock=read(source/'package-lock.json');manifest=read(source/'package.json');proof=next(row for row in browser['outcomes'] if row['app']==app)
-        assert digest(primary/'package-lock.json')==digest(source/'package-lock.json')==digest(source/'package-lock.json')
+        source_lock_sha=digest(source/'package-lock.json')
+        assert digest(primary/'package-lock.json')==source_lock_sha
+        if args.phase==1:
+            assert source_lock_sha==proof['nexusLock']['sha256'], f'{app}: browser proof lock hash does not match the build'
+            assert not proof['defaultIconProbes']
         assert (primary/'package.json').read_bytes()==(source/'package.json').read_bytes()
         assert (primary/'permission-toolchain.lock.json').read_bytes()==(source/'permission-toolchain.lock.json').read_bytes()
         packages=[]
         for name in [SHARED]+([REACT] if repo=='tianquan-jianshen-web' else []):
             installed=read(primary/'node_modules'/name/'package.json');entry=lock['packages']['node_modules/'+name]
-            version='0.1.11' if name==SHARED else '0.1.5'
+            version=versions[name][1]
             assert installed['version']==entry['version']==manifest['dependencies'][name]==version
             assert entry['resolved'].startswith('https://nexus.svc.internal.egon.top/repository/npm-public/')
             assert re.fullmatch(r'sha512-[A-Za-z0-9+/]{86}==',entry['integrity'])
@@ -53,7 +62,7 @@ def main():
         assert all(path.startswith(base+'api/') for path in proof['api'])
         for p in [p for p in dist.rglob('*') if p.is_file() and p.suffix in ('.js','.json','.html')]:
             assert all(text not in p.read_text() for text in ['119667689788309504','portal.test.stellar.k8s.internal.egon.top','shoubing.test.stellar.k8s.internal.egon.top']),p
-        destination=primary/'.generated/tenant-ingress-phase2/dist'
+        destination=primary/f'.generated/tenant-ingress-phase{args.phase}/dist'
         assert not destination.is_symlink() and not destination.parent.is_symlink()
         if not destination.exists():shutil.copytree(dist,destination)
         assert {str(p.relative_to(destination)) for p in destination.rglob('*') if p.is_file()}==expected
@@ -65,11 +74,19 @@ def main():
         shutil.copy2(source/'package-lock.json',artifact_dir/'package-lock.json')
         shutil.copy2(dist/'index.html',artifact_dir/'index.html')
         shutil.copy2(dist/'config.js',artifact_dir/'config.js')
-        for suffix in ['build.log','npm-ci.log','primary-npm-ci.log']:
-            raw_log = (args.workdir/(repo+'-'+suffix)).read_text()
-            (artifact_dir/suffix).write_text('\n'.join(line.rstrip() for line in raw_log.splitlines())+'\n')
-        rows.append({'app':app,'repository':repo,'base':base,'dist':str(destination),'isolatedBuildDist':str(dist),'formalCandidateCommit':record['artifact']['commit'],'files':len(files),'artifactDigest':record['artifactDigest'],'indexReferences':refs,'callback':proof['authorizationRedirect'],'apiRequests':proof['api'],'lockSha256':digest(source/'package-lock.json'),'sameLockInPrimaryAndIsolatedBuild':True,'primaryCleanNpmCi':'PASS','packages':packages,'policyAndMetadataUnchanged':True,'oldTenantDefaultsAbsent':True})
-    report={'phase':2,'status':'PASS','scope':'Actual formal Nexus-locked local builds; browser OAuth/API fixtures are not production backend acceptance','apps':rows,'newCandidateImagesBuilt':False,'staticCandidatesApplied':False,'oldRootBuildOutputOverwritten':False,'issuer':browser['issuer']}
+        if args.phase==1:
+            for suffix in ['nexus-build.log','nexus-npm-ci.log','primary-npm-ci.log']:
+                shutil.copy2(args.workdir/(repo+'-'+suffix),artifact_dir/suffix)
+        else:
+            for suffix in ['build.log','npm-ci.log','primary-npm-ci.log']:
+                raw_log=(args.workdir/(repo+'-'+suffix)).read_text()
+                (artifact_dir/suffix).write_text('\n'.join(line.rstrip() for line in raw_log.splitlines())+'\n')
+        rows.append({'app':app,'repository':repo,'base':base,'dist':str(destination),'isolatedBuildDist':str(dist),'formalCandidateCommit':record['artifact']['commit'],'files':len(files),'artifactDigest':record['artifactDigest'],'indexReferences':refs,'callback':proof['authorizationRedirect'],'apiRequests':proof['api'],'lockSha256':source_lock_sha,'sameLockInPrimaryAndIsolatedBuild':True,'primaryCleanNpmCi':'PASS','packages':packages,'policyAndMetadataUnchanged':True,'oldTenantDefaultsAbsent':True})
+    report={'phase':args.phase,'status':'PASS','scope':'Actual formal Nexus-locked local builds; browser OAuth/API fixtures are not production backend acceptance','apps':rows,'newCandidateImagesBuilt':False,'staticCandidatesApplied':False,'oldRootBuildOutputOverwritten':False}
+    if args.phase==1:
+        report['phase2IssuerContractStatus']=browser['phase2ContractStatus']
+    else:
+        report['issuer']=browser['issuer']
     (evidence/'dist-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'status':'PASS','apps':len(rows),'copiedDist':[r['dist'] for r in rows],'oldRootDistPreserved':True},ensure_ascii=False))
 

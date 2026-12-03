@@ -45,7 +45,7 @@
 ### Prompt 0B（Stage 0.1 — 可与 0C 并行）：Nexus 私有仓 + Harbor 项目与最小权限机器人
 
 ```markdown
-你是负责 **Wave 0B（Nexus 与 Harbor 制品底座初始化）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 与 `infra-sre/pveprod/13-security-and-recovery/RUNBOOK.md`。
+你是负责 **Wave 0B（Nexus 与 Harbor 制品底座初始化）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 与 `infra-sre/pveprod/13-security-and-recovery/RUNBOOK.md`。
 
 ### 目标
 1. **Nexus（`https://nexus.svc.internal.egon.top`，`172.22.92.14`）**：
@@ -77,7 +77,7 @@
 ### Prompt 0C（Stage 0.1 — 可与 0B 并行）：`data-test` 业务库/角色、Redis ACL 与 RabbitMQ Vhost 初始化
 
 ```markdown
-你是负责 **Wave 0C（测试数据底座 `data-test` 业务初始化）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.9 节与 `infra-sre/pveprod/10-storage-and-data/records/2026-11-26-10-stateful-data.md`。
+你是负责 **Wave 0C（测试数据底座 `data-test` 业务初始化）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.9 节与 `infra-sre/pveprod/10-storage-and-data/records/2026-11-26-10-stateful-data.md`。
 
 ### 目标（通过 `admin` + `/home/ops/.kube/pveprod-07-04.conf` 幂等执行）
 1. **PostgreSQL `data-test/pg-test`**（`pg-test-rw.data-test.svc.cluster.local:5432`，PG 18.7 + pgvector 0.8.7）：
@@ -109,7 +109,7 @@
 ### Prompt 0A（Stage 0.2 — 等待 0B 完成后，与 0D 并行）：GitLab 建组迁仓、受保护 `dev`/`main` 分支与公共 CI 模板
 
 ```markdown
-你是负责 **Wave 0A（GitLab 迁仓与公共 CI 模板）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.1 节与 `infra-sre/pveprod/11-delivery-platform/ci/release.yml`。
+你是负责 **Wave 0A（GitLab 迁仓与公共 CI 模板）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.1 节与 `infra-sre/pveprod/11-delivery-platform/ci/release.yml`。
 
 ### 目标
 1. **GitLab Group & 项目创建（`https://gitlab.svc.internal.egon.top`）**：
@@ -146,7 +146,7 @@
 ### Prompt 0D（Stage 0.2 — 等待 0B & 0C 完成后，与 0A 并行）：测试 VIP `.202`、DNS、内部 CA 证书、5 个测试命名空间与 Secret 注入
 
 ```markdown
-你是负责 **Wave 0D（测试网络入口、DNS、TLS 与 5 个测试命名空间初始化）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.10 节、`infra-sre/pveprod/09-network-and-gateway/` 与 `infra-sre/pveprod/11-delivery-platform/gitops/gateway.py`。
+你是负责 **Wave 0D（测试网络入口、DNS、TLS 与 5 个测试命名空间初始化）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.10 节、`infra-sre/pveprod/09-network-and-gateway/` 与 `infra-sre/pveprod/11-delivery-platform/gitops/gateway.py`。
 
 ### 目标（经 `admin` 执行）
 1. **内网 DNS（`172.22.92.11`）**：
@@ -188,7 +188,7 @@
 ### Prompt 1A（Stage 1 — 可与 1B 并行）：Maven 8 级拓扑发布至 Nexus + 统一可观测依赖注入
 
 ```markdown
-你是负责 **Wave 1A（Maven 基础库/契约/Starter 按拓扑发布至 Nexus）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.4 节与 `/Users/mario/SelfProject/Stellar-Enclosure/Stellar-Enclosure-Parent/release/maven-release-order.json`。
+你是负责 **Wave 1A（Maven 基础库/契约/Starter 按拓扑发布至 Nexus）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.4 节与 `/Users/mario/SelfProject/Stellar-Enclosure/Stellar-Enclosure-Parent/release/maven-release-order.json`。
 
 ### 目标
 1. **父 POM 最小化增强（`Stellar-Enclosure-Parent`）**：
@@ -219,7 +219,7 @@
 ### Prompt 1B（Stage 1 — 可与 1A 并行）：`web-sdk` 发布至 Nexus `npm-hosted`
 
 ```markdown
-你是负责 **Wave 1B（`web-sdk` 发布至 Nexus `npm-hosted`）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.5 节与 `/Users/mario/SelfProject/Stellar-Enclosure/web-sdk/package.json`。
+你是负责 **Wave 1B（`web-sdk` 发布至 Nexus `npm-hosted`）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.5 节与 `/Users/mario/SelfProject/Stellar-Enclosure/web-sdk/package.json`。
 
 ### 目标
 1. 为 `web-sdk` 接入 `.gitlab-ci.yml`（引用 `stellar-enclosure/ci-templates` 的 `templates/npm-library.yml`，推送 `dev` 触发）。
@@ -245,7 +245,7 @@
 ### Prompt 2A（Stage 2 — 等待 Wave 1 完成，与 2B 并行）：9 个后端服务 Dockerfile/观测改造与 CI 推 Harbor
 
 ```markdown
-你是负责 **Wave 2A（9 个后端可执行镜像合规改造 + 观测依赖接入 + CI 构建推 Harbor `@sha256`）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.6–3.7 节。
+你是负责 **Wave 2A（9 个后端可执行镜像合规改造 + 观测依赖接入 + CI 构建推 Harbor `@sha256`）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.6–3.7 节。
 
 ### 目标（覆盖 6 个后端仓库，9 个可执行 Spring Boot 模块）
 1. **统一观测能力接入**：
@@ -281,7 +281,7 @@
 ### Prompt 2B（Stage 2 — 等待 Wave 1 完成，与 2A 并行）：7 个前端 SPA 统一 `nginx-unprivileged` 与 CI 推 Harbor
 
 ```markdown
-你是负责 **Wave 2B（7 个前端 SPA 统一 `nginx-unprivileged` Dockerfile + CI 构建推 Harbor `@sha256`）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.8 节与 `infra-sre/pveprod/11-delivery-platform/baseline-spa/{Dockerfile,nginx/default.conf}`。
+你是负责 **Wave 2B（7 个前端 SPA 统一 `nginx-unprivileged` Dockerfile + CI 构建推 Harbor `@sha256`）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.8 节与 `infra-sre/pveprod/11-delivery-platform/baseline-spa/{Dockerfile,nginx/default.conf}`。
 
 ### 目标（覆盖全部 7 个前端仓：`portal`、`tianshu-web`、`tianquan-shoubing-web`、`tianquan-jianshen-web`、`yuheng-web`、`yaoguang-web`、`tianji-web`）
 1. **统一 Nginx SPA 容器标准（已冻结决策：7 仓全部收口至 Harbor `nginx-unprivileged`）**：
@@ -311,7 +311,7 @@
 ### Prompt 3A（Stage 3.1 — 等待 Wave 2 汇总 16 镜像 `@sha256` 后执行）：编排 `overlays/pve-test/` + 注册 Argo CD + 上线并验收 Wave A
 
 ```markdown
-你是负责 **Wave 3A（`platform-deploy/overlays/pve-test/` GitOps 编排 + Argo CD 注册 + Wave A 上线验收）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.9–3.12 节，并获取 Wave 0D 的 Secret 索引与 Wave 2A/2B 产出的 **16 个 Harbor `@sha256` 镜像摘要**。
+你是负责 **Wave 3A（`platform-deploy/overlays/pve-test/` GitOps 编排 + Argo CD 注册 + Wave A 上线验收）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.9–3.12 节，并获取 Wave 0D 的 Secret 索引与 Wave 2A/2B 产出的 **16 个 Harbor `@sha256` 镜像摘要**。
 
 ### 目标
 1. **编写 `platform-deploy/overlays/pve-test/`（严格保持 `base/` 纯净与 Kustomize 可校验）**：
@@ -346,7 +346,7 @@
 ### Prompt 3B（Stage 3.2 — 等待 Wave A 门禁全绿后执行）：递进上线并验收 Wave B → Wave C
 
 ```markdown
-你是负责 **Wave 3B（Wave B 玉衡域 → Wave C 摇光与天玑域 递进上线与联调）** 的执行 Agent。前提条件：Agent 3A 的 Wave A 放行门禁已全部绿灯。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.12 节。
+你是负责 **Wave 3B（Wave B 玉衡域 → Wave C 摇光与天玑域 递进上线与联调）** 的执行 Agent。前提条件：Agent 3A 的 Wave A 放行门禁已全部绿灯。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.12 节。
 
 ### 目标（严格先 B 后 C，单波绿灯再放下一波）
 1. **上线并验收 Wave B（玉衡控制面、接入层与前端）**：
@@ -379,7 +379,7 @@
 ### Prompt 4A（Stage 4.1 — 等待 Wave 3B 全量上线后执行）：Stage 12 全栈可观测（Alloy / Prometheus / Tempo / Loki / Grafana / Telegram）
 
 ```markdown
-你是负责 **Wave 4A（星垣测试环境全栈可观测接入）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.13 节、`infra-sre/pveprod/12-observability/cluster-alloy/render.py` 与 `infra-sre/pveprod/12-observability/prometheus/rules.yaml`。
+你是负责 **Wave 4A（星垣测试环境全栈可观测接入）** 的执行 Agent。请先阅读 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.13 节、`infra-sre/pveprod/12-observability/cluster-alloy/render.py` 与 `infra-sre/pveprod/12-observability/prometheus/rules.yaml`。
 
 ### 目标（复用 Stage 12 既有 LGTM + Alloy + Telegram 底座，最小增量接入）
 1. **Prometheus Metrics 采集（`alloy-cluster`）**：
@@ -406,7 +406,7 @@
 ### Prompt 4B（Stage 4.2 — 终态收官）：高可用演练 + 安全/隔离/可观测全门禁验收与证据归档
 
 ```markdown
-你是负责 **Wave 4B（高可用演练 + 终态全门禁验收 + 证据归档）** 的执行 Agent。请对照 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/PLAN-PVE-TEST.md` 第 3.14 节全部门禁逐项实测并留存证据。
+你是负责 **Wave 4B（高可用演练 + 终态全门禁验收 + 证据归档）** 的执行 Agent。请对照 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/PLAN-PVE-TEST.md` 第 3.14 节全部门禁逐项实测并留存证据。
 
 ### 目标（全量实测验收，不跳过任何一项）
 1. **CI/CD 与制品门禁**：
@@ -424,7 +424,7 @@
    - 复核 Prometheus 指标、Tempo Service Graph、Loki `trace_id` 关联与 Grafana `Stellar-Enclosure Test` 大盘有实时数据；
    - 触发一次可控的测试告警规则（或验证告警路由）确认 Telegram 收到告警及恢复通知，演练后清理测试触发状态。
 5. **证据归档**：
-   - 将所有非敏感实测结果、镜像 `@sha256` 清单、域名清单、容量实测水位、演练耗时与截图/指标摘要汇总写入 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/EVIDENCE-PVE-TEST.md`（提交至内网 GitLab `platform-deploy` `dev` 分支）。
+   - 将所有非敏感实测结果、镜像 `@sha256` 清单、域名清单、容量实测水位、演练耗时与截图/指标摘要汇总写入 `/Users/mario/SelfProject/Stellar-Enclosure/platform-deploy/docs/history/pve-test-bootstrap/EVIDENCE-PVE-TEST.md`（提交至内网 GitLab `platform-deploy` `dev` 分支）。
 
 ### 硬性红线
 - 演练严禁破坏 `data-prod`、严禁遗留临时测试 Pod/表/策略；口令/Token 绝不写入 `EVIDENCE-PVE-TEST.md`；严禁将 `infra-sre/` 推送至公网 GitHub。

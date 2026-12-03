@@ -10,3 +10,23 @@ kubeconfig
 kubeconfig.*
 *.key
 *.pem
+
+# Raw evidence belongs in controlled object/artifact storage. Keep redacted
+# receipts and SHA-256 manifests in Git; never add reusable scripts to evidence/.
+/evidence/**/raw/
+/evidence/**/archives/
+/evidence/**/*.png
+/evidence/**/*.jpg
+/evidence/**/*.jpeg
+/evidence/**/*.gif
+/evidence/**/*.webp
+/evidence/**/*.tgz
+/evidence/**/*.tar
+/evidence/**/*.gz
+/evidence/**/*.zip
+/evidence/**/*.mp4
+/evidence/**/*.pdf
+# Preserve visibility of the four pre-existing untracked Phase 1 packages.
+# Remove these exceptions only after owner-approved archive/readback.
+!/evidence/pve-test/2026-12-02-tenant-ingress-phase1/packages/*.tgz
+!/evidence/pve-test/2026-12-02-tenant-ingress-phase1/nexus-packages/*.tgz

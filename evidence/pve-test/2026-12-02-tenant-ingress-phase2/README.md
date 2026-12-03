@@ -52,15 +52,18 @@ Phase 2 源码及隔离验证已交付；完整环境验收仍有待验证项。
 
 ```sh
 # 从 Stellar-Enclosure 根目录
-node platform-deploy/evidence/pve-test/2026-12-02-tenant-ingress-phase2/verify-contract.cjs
-uv run --cache-dir /private/tmp/stellar-phase0-uv-cache --offline --with jsonschema --with pyyaml python platform-deploy/evidence/pve-test/2026-12-02-tenant-ingress-phase2/verify-routes.py
-python3 platform-deploy/evidence/pve-test/2026-12-02-tenant-ingress-phase2/verify-preservation.py
+node platform-deploy/tools/verify_contract.mjs --output /tmp/tenant-ingress-phase2-schema-validation.json
+uv run --cache-dir /private/tmp/stellar-phase0-uv-cache --offline --with jsonschema==4.26.0 --with pyyaml==6.0.4 python platform-deploy/tools/verify_routes.py --output /tmp/tenant-ingress-phase2-route-validation.json
+# 精确回放历史保留断言时，指向当时的工作区快照
+python3 platform-deploy/tools/verify_preservation.py --workspace "$PHASE2_WORKSPACE_SNAPSHOT" --output /tmp/tenant-ingress-phase2-preservation.json
 python3 .agents/skills/stellar-enclosure-coding-writing-plan/scripts/validate_plan.py --strict platform-deploy/docs/egon/plans/2026-12-02-04-18-tenant-ingress-phase2-integration.md
 ```
 
+保留检查按原始 `baseline.json` 逐项核对，包含当时的候选渲染器文件。重构后的当前工作树仍可执行契约与路由检查，历史保留检查需要当时文件版本。
+
 29 项 Schema/语义检查、204 个路由模型用例和 12 HTTPRoute 及相关 Gateway/Service/Grant/Cilium CRD 形状通过。离线 CRD 不等于 API Server admission/全部 CEL，HTTP 模型不等于 Envoy 观测。 [route-validation.json](route-validation.json) · [schema-validation.json](schema-validation.json)
 
-浏览器入口使用 `verify-browser-dist.mjs`，`STELLAR_PHASE2_DIST_MAP` 指向四个隔离正式构建或四仓 `.generated/tenant-ingress-phase2/dist`，`STELLAR_PHASE2_PLAYWRIGHT_ROOT` 指向有 Playwright 的工作区，Chrome 为本机 Chrome。脚本本地生成 RSA 密钥和 token，验证 PKCE/ID Token/JWKS/iss；API 503 是主动夹具响应，不是线上错误。天枢公开登录文案用本地 bundle。该宿主 Chrome 对 Playwright 合成跨源 302 挂起，已以不含应用的最小实验复现；fixture 以授权页 `location.replace` 完成导航，真实 302 代理行为仍属环境验收。 [browser-validation.json](browser-validation.json)
+浏览器入口使用 `node platform-deploy/tools/verify_frontend.mjs --phase 2 --output /tmp/tenant-ingress-phase2-browser-validation.json`，`STELLAR_PHASE2_DIST_MAP` 指向四个隔离正式构建或四仓 `.generated/tenant-ingress-phase2/dist`，`STELLAR_PHASE2_PLAYWRIGHT_ROOT` 指向有 Playwright 的工作区，Chrome 为本机 Chrome。脚本本地生成 RSA 密钥和 token，验证 PKCE/ID Token/JWKS/iss；API 503 是主动夹具响应，不是线上错误。天枢公开登录文案用本地 bundle。该宿主 Chrome 对 Playwright 合成跨源 302 挂起，已以不含应用的最小实验复现；fixture 以授权页 `location.replace` 完成导航，真实 302 代理行为仍属环境验收。 [browser-validation.json](browser-validation.json)
 
 SDK 全量首次运行有两项 UI 5 秒超时；在相同源码和超时阈值下限制并发 `--maxWorkers=2` 后通过。守柄 Admin 全量有一项基线已有失败：862 中 849 通过、12 跳过、1 失败（IdpStatelessSchemaContractTest 的旧 10 项清单断言实际 11），独立 `git archive f409315` 已复现。未改无关断言，未宣称全量全绿。天枢的 2 个跳过是历史专用升级环境开关未启用，本次 ingress PG/PRIMARY/升级均实际执行。
 
@@ -112,6 +115,6 @@ SDK 全量首次运行有两项 UI 5 秒超时；在相同源码和超时阈值�
 
 ## 验证脚本与临时材料归宿
 
-`verify-contract.cjs`、`verify-routes.py` 和固定 CRD schemas、`verify-browser-dist.mjs`、`collect-dist.py`、`verify-preservation.py`、Nexus 只读回读器及锁更新器已提升为本目录可复查工具。工具只在显式调用时工作；发布/CI Pod 一次性变更脚本没有加入仓库，保存脱敏 JSON 回执。已删除上述本机一次性变更/生成脚本；隔离 checkout 是已完成构建的复查输入，不是常驻服务。所有自建 PostgreSQL 夹具已关闭。仓库 scripts/work 无本轮未确定归宿脚本。
+Schema、路由、浏览器、dist 收集、保留检查、Nexus 回读及锁更新脚本已迁入 [tools](../../../tools/README.md)。本目录保留历史回执和固定 CRD schemas。发布/CI Pod 一次性变更脚本没有加入仓库，保存脱敏 JSON 回执。已删除上述本机一次性变更/生成脚本；隔离 checkout 是已完成构建的复查输入，不是常驻服务。所有自建 PostgreSQL 夹具已关闭。仓库 scripts/work 无本轮未确定归宿脚本。
 
 SDK 本次已内部发布；其他应用没有部署，环境数据库未迁移，Route/旧 overlay 未修改。四前端 Phase 1/2 待审改动与旧构建产物保留。到此停在 Phase 2。

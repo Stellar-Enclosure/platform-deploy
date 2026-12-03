@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read both SDKs at exact versions from the private Nexus repository and proxy group."""
 
+import argparse
 import base64
 import hashlib
 import json
@@ -15,10 +16,9 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+from _frontend_profiles import PHASES, REACT, SHARED
+
 BASE = 'https://nexus.svc.internal.egon.top/repository'
-SHARED = '@stellar-enclosure/stellar-enclosure-web-shared'
-REACT = '@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk'
-PACKAGES = ((SHARED, '0.1.11'), (REACT, '0.1.5'))
 GROUPS = ('npm-hosted', 'npm-public')
 SIZE_LIMIT = 64 * 1024 * 1024
 
@@ -42,7 +42,7 @@ def read(url, authorization):
         return content
 
 
-def read_package(registry, package, version, commit, authorization):
+def read_package(registry, package, version, commit, authorization, shared_version, save):
     metadata_url = f'{BASE}/{registry}/{urllib.parse.quote(package, safe="@")}'
     record = json.loads(read(metadata_url, authorization)).get('versions', {}).get(version)
     if record is None:
@@ -54,7 +54,7 @@ def read_package(registry, package, version, commit, authorization):
             and record.get('dist', {}).get('tarball') == tarball and re.fullmatch(r'sha512-[A-Za-z0-9+/]{86}==', integrity)):
         return {'status': 'metadata_mismatch'}
     dependencies = record.get('dependencies', {})
-    if package == REACT and dependencies.get(SHARED) != PACKAGES[0][1]:
+    if package == REACT and dependencies.get(SHARED) != shared_version:
         return {'status': 'shared_dependency_mismatch'}
     try:
         content = read(tarball, authorization)
@@ -70,9 +70,8 @@ def read_package(registry, package, version, commit, authorization):
         manifest = json.load(archive.extractfile(member))
         if manifest.get('name') != package or manifest.get('version') != version:
             raise RuntimeError('tarball package manifest mismatch')
-        if package == REACT and manifest.get('dependencies', {}).get(SHARED) != PACKAGES[0][1]:
+        if package == REACT and manifest.get('dependencies', {}).get(SHARED) != shared_version:
             raise RuntimeError('tarball shared dependency mismatch')
-    save = pathlib.Path('/tmp/stellar-tenant-phase2-nexus-6322918')
     save.mkdir(mode=0o700, exist_ok=True)
     if save.stat().st_uid != os.getuid() or save.stat().st_mode & 0o077:
         raise RuntimeError('tarball save directory must be private')
@@ -85,9 +84,18 @@ def read_package(registry, package, version, commit, authorization):
 
 
 def main():
-    if len(sys.argv) != 2 or re.fullmatch(r'[a-f0-9]{40}', sys.argv[1]) is None:
-        raise ValueError('expected the exact lowercase Git commit SHA')
-    commit = sys.argv[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--phase', type=int, choices=PHASES, required=True)
+    parser.add_argument('commit', help='Exact lowercase Git commit SHA recorded in Nexus')
+    parser.add_argument('--save-dir', type=pathlib.Path, help='Private directory for verified tarballs')
+    args = parser.parse_args()
+    commit = args.commit
+    if re.fullmatch(r'[a-f0-9]{40}', commit) is None:
+        parser.error('expected the exact lowercase Git commit SHA')
+    profile = PHASES[args.phase]
+    packages_to_verify = [(package, new) for package, (_, new) in profile['versions'].items()]
+    shared_version = profile['versions'][SHARED][1]
+    save = args.save_dir or pathlib.Path(f"/tmp/stellar-tenant-phase{args.phase}-nexus-{profile['commit'][:7]}")
     credentials = pathlib.Path.home() / '.cnpl-secrets' / 'nexus-reader.password'
     private = credentials.stat()
     if private.st_uid != os.getuid() or private.st_mode & 0o077:
@@ -96,9 +104,9 @@ def main():
     registries = {}
     for registry in GROUPS:
         packages = registries[registry] = {}
-        for package, version in PACKAGES:
+        for package, version in packages_to_verify:
             try:
-                packages[package] = read_package(registry, package, version, commit, authorization)
+                packages[package] = read_package(registry, package, version, commit, authorization, shared_version, save)
             except urllib.error.HTTPError as error:
                 packages[package] = {'status': 'metadata_unavailable', 'httpStatus': error.code}
             except (urllib.error.URLError, TimeoutError):
@@ -108,7 +116,7 @@ def main():
     ready = all(
         all(registries[group][package]['status'] == 'verified' for group in GROUPS)
         and registries[GROUPS[0]][package]['integrity'] == registries[GROUPS[1]][package]['integrity']
-        for package, _ in PACKAGES
+        for package, _ in packages_to_verify
     )
     print(json.dumps({'checkedAt': datetime.now(timezone.utc).isoformat(), 'commit': commit,
                       'ready': ready, 'registries': registries}, indent=2))

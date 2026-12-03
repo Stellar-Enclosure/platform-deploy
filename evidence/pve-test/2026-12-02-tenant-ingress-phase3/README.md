@@ -47,13 +47,13 @@ Phase 3 源码与隔离验证交付完成；最终交付判定见 [独立契约�
 
 冻结620份源文件、候选与旧 overlay 的 SHA-256 全部相同；四个前端 HEAD 与未提交状态相同，Phase 1 dist 逐文件摘要保持。本次没有处理、覆盖或暂存这些保留工作。
 
-在工作区可重放静态验证：
+静态验证已收敛到 [tools/verify_delivery.py](../../../tools/verify_delivery.py)。在工作区根目录运行以下命令：
 
 ```sh
-python3 platform-deploy/evidence/pve-test/2026-12-02-tenant-ingress-phase3/verify-delivery.py
+python3 platform-deploy/tools/verify_delivery.py --phase phase3
 ```
 
-脚本只读保护输入并将回执写回本目录。复用现有 Node/uv/envsubst 和此前离线缓存的 jsonschema4.26.0/PyYAML6.0.4；没有网络、K8s、应用接口或数据库调用。冻结 Schema/语义29项、CRD形状与204条本地 HTTP 路由匹配通过。它们不证明真实 Envoy 或 Admission。
+统一入口只读保护输入，默认在新临时目录生成回执，支持 `--output-dir`。历史 `verify-delivery.py` 命令保留为兼容入口，默认仍将回执写回本目录并从本地 Git 回放原 Phase 2 验证器。保留检查仍严格比对当前工作区和阶段基线，后续改动会报告差异。复用现有 Node/uv/envsubst 和此前离线缓存的 jsonschema4.26.0/PyYAML6.0.4；没有网络、K8s、应用接口或数据库调用。冻结 Schema/语义29项、CRD形状与204条本地 HTTP 路由匹配通过。它们不证明真实 Envoy 或 Admission。
 
 ## Phase 4 门槛
 
