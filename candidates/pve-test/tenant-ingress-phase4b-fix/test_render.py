@@ -19,7 +19,17 @@ def fixture():
     parameters = BASE_TEST["fixture"]()
     parameters["receivers"]["SHOUBING"]["controlHost"] = "shoubing-tenant-entry-control.stellar-permission-test.svc.cluster.local"
     parameters["receivers"]["JIANSHEN"]["controlHost"] = "jianshen-tenant-entry-control.stellar-permission-test.svc.cluster.local"
+    release = HERE.parents[2] / "evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
+    rows = {row["image"].rsplit("/", 1)[1].split("@")[0]: row
+            for row in json.loads(release.read_text())["images"]}
+    for role, previous in parameters["images"].items():
+        repo = previous.rsplit("/", 1)[1].split("@")[0]
+        parameters["images"][role] = rows[repo]["image"]
+        if role in parameters["artifactDigests"]:
+            parameters["artifactDigests"][role] = rows[repo]["jarSha256"]
+    parameters["maintenance"]["artifactsRef"] = "platform-deploy/evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
     parameters["fix"] = {
+        "legacyPermissionReadTimeout": "12s",
         "provisioningPhase": "STRUCTURAL_ONLY",
         "catalogGateExpiresAt": None,
         "catalogProfile": None,
@@ -250,6 +260,68 @@ class FixRenderTest(unittest.TestCase):
                 parameters["fix"]["catalogGateExpiresAt"] = "2026-12-03T09:00:01Z"
             with self.subTest(failure=failure), self.assertRaises(self.fix["Refusal"]):
                 self.fix["validate_parameters"](parameters, now=NOW)
+
+    def test_legacy_snapshot_timeout_is_only_set_on_tianshu_stable(self):
+        target = "egon.cola.platform.tianquan.jianshen.authorization.current-permission-read-timeout"
+        default = "egon.cola.platform.tianquan.jianshen.authorization.timeout"
+        for parameters in (fixture(), waiting_fixture(), ready_fixture()):
+            result = self.render(parameters)
+            for filename in ("20-stable-updates.yaml", "promotions/wave-a/resources.yaml",
+                             "promotions/wave-b/resources.yaml", "promotions/wave-c/resources.yaml"):
+                configured = []
+                for obj in self.docs(result[filename]):
+                    if obj["kind"] != "Deployment":
+                        continue
+                    for container in obj["spec"]["template"]["spec"]["containers"]:
+                        settings = next((env["value"] for env in container.get("env", [])
+                                         if env["name"] == "SPRING_APPLICATION_JSON"), "{}")
+                        settings = json.loads(settings)
+                        if target in settings:
+                            configured.append((obj["metadata"]["name"], container["name"], settings[target]))
+                            self.assertNotEqual(settings.get(default), "12s")
+                expected = [("tianshu-admin-stable", "application", "12s")] if filename in (
+                    "20-stable-updates.yaml", "promotions/wave-a/resources.yaml") else []
+                self.assertEqual(configured, expected, filename)
+
+            bindings = json.loads(result["62-fix-review.json"])["sealedLegacyPermissionBindings"]
+            self.assertEqual(set(bindings), {"tianshu", "jianshen"})
+            release = self.fix["image_records"](self.fix["SEALED_ARTIFACTS"])
+            for role, binding in bindings.items():
+                record = release[self.fix["B15"]["REPOSITORIES"][role]]
+                self.assertEqual(binding["artifactDigest"], record["jarSha256"])
+                self.assertEqual(binding["manifestDigest"], record["permissionManifestDigest"])
+                self.assertEqual(binding["policyDigest"], record["permissionPolicyDigest"])
+                self.assertEqual(binding["sourceSha"], record["sourceSha"])
+                self.assertIsNone(binding["producerVersion"])
+                self.assertIsNone(binding["qualificationId"])
+
+    def test_legacy_snapshot_release_rejects_wrong_budget_or_unsealed_images(self):
+        for timeout in (None, "11s", "13s", "PT12S"):
+            altered = fixture()
+            if timeout is None:
+                altered["fix"].pop("legacyPermissionReadTimeout")
+            else:
+                altered["fix"]["legacyPermissionReadTimeout"] = timeout
+            with self.subTest(timeout=timeout), self.assertRaises(self.fix["Refusal"]):
+                self.fix["validate_parameters"](altered, now=NOW)
+        for role in ("shoubing", "tianshu", "jianshen", "tianshuWeb"):
+            altered = fixture()
+            altered["images"][role] = altered["images"][role].rsplit(":", 1)[0] + ":" + "f" * 64
+            with self.subTest(role=role), self.assertRaisesRegex(self.fix["Refusal"], "sealed OCI"):
+                self.fix["validate_parameters"](altered, now=NOW)
+        altered = fixture()
+        altered["maintenance"]["artifactsRef"] = "platform-deploy/evidence/pve-test/prior-release/artifacts.json"
+        with self.assertRaisesRegex(self.fix["Refusal"], "protected release reference"):
+            self.fix["validate_parameters"](altered, now=NOW)
+        baseline = self.fix["image_records"](self.fix["BASELINE_ARTIFACTS"])["tianshu-admin"]
+        altered = fixture()
+        altered["artifactDigests"]["tianshu"] = baseline["jarSha256"]
+        with self.assertRaisesRegex(self.fix["Refusal"], "sealed executable JAR"):
+            self.fix["validate_parameters"](altered, now=NOW)
+        altered = fixture()
+        altered["artifactDigests"]["tianshu"] = altered["images"]["tianshu"].rsplit(":", 1)[1]
+        with self.assertRaisesRegex(self.fix["Refusal"], "independent of the OCI digest"):
+            self.fix["validate_parameters"](altered, now=NOW)
 
     def test_server_preview_request_scope_and_missing_namespace_are_exact(self):
         preview = runpy.run_path(str(HERE / "preview.py"))

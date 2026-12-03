@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | 2026-12-03-11-30-legacy-permission-snapshot-fix.md |
 | Template Version | 6 |
-| Status | In Progress |
+| Status | Completed |
 | Created | 2026-12-03 11:30 UTC |
-| Updated | 2026-12-03 13:44 UTC |
+| Updated | 2026-12-03 13:48 UTC |
 | Owner | 用户 |
 | Repository | platform-deploy、tianquan-jianshen-service、tianshu-service |
 | Scope | 旧权限故障端到端修复，两个 Admin 封存和 B2 前预检 |
@@ -1328,7 +1328,7 @@ Plan Clarification PLAN-CLAR-006：正式剑身 Starter `0.0.4` 和两 Admin `0.
 
 ### 12.4 Test and release completeness
 
-RED、隔离真实验证、内部回读、前后环境一致和下一窗边界均列入。
+正式 Starter 与消费端复测通过，天枢 full APAC 八项历史失败与 13 跳过逐项有对照。两镜、八复用的封存和内网独立返回物已验证。9 项 renderer、10 项断线 owner 计划检查通过。执行 66 次真实 Server Dry-Run 请求，58 正向通过、2 CAS 预期拒绝、6 Namespace 条件待 B2。原七入口和冻结对象 UID/spec／Gateway RV 前后一致。 [验收与范围](../../../evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/final-audit.md)
 
 ### 12.5 Blocking Manual Check
 
@@ -1356,4 +1356,4 @@ RED、隔离真实验证、内部回读、前后环境一致和下一窗边界�
 
 PASS — Ready for user review
 
-计划已获实施授权。代码、制品、实际 server dry-run 以及下一窗口分别以实际回执验收。
+本计划四步实施、制品封存及真实非持久预检完成。提交的 [预检回执](../../../evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/dry-run.json) 和 [现行 B2 放行单](../../../evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-confirmation.md) 保留现场业务验收待签收状态。

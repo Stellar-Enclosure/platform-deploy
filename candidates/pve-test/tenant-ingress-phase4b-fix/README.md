@@ -14,6 +14,10 @@
 | `WAITING_CATALOG` | 两个不同的专用 ACTIVE 初始主体，当前窗口内的绝对 UTC 截止，`catalogProfile` 空。天枢 Admin 与 ConfigPublisher 都读取 `[test1,test2]` 白名单与同一截止，先停在 CREATE 同工单的 CLIENTS 成功后。 |
 | `AUTHORIZATION_READY` | 相同截止和主体，完整四目标 scope 的真正 ACTIVE readback 与六套 READY／资格，正式策略摘要。剑身只装两个既有 PUBLIC/LOW 基础模板与两个 `SKIP_DEFAULT_ROLE`，天枢 Admin、ConfigPublisher 同步读回完整模板策略摘要再继续。 |
 
+`fix.legacyPermissionReadTimeout` 固定 `12s`。只在 `stellar-platform-test/tianshu-admin-stable` 的 `application` 投影 `egon.cola.platform.tianquan.jianshen.authorization.current-permission-read-timeout=12s`。它只覆盖已有 `GET /api/v1/authorization/effective-permissions` 的目标快照，保留其他入口原 5 秒预算。Tian ConfigPublisher、服务 worker 和停用 canary 不注入此参数。启动目标读取后，本地 12 秒上限包括 SERVICE 取票和完整 HTTP 接收。过期取消等待且零自动重试。远端原 15 秒处理与事务独立存在。
+
+保护输入的 `maintenance.artifactsRef`、十个 digest 与五个 runtime executable JAR SHA-256 必须逐项匹配[本轮封存回执](../../../evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json)。仅剑身与天枢 Admin 替换，其他八条对照已封存基线；`62-fix-review.json` 列出本轮两个新 JAR 的 source、FULL、policy 与 manifest digest。生产者序号和资格只有在下一维护窗按实际回执确定。
+
 真正的 target readback 每项包含 binding、tenantId、独立 scopeId、实际 revision、descriptor SHA-256 和逐 producer 的真实注册版本、READY receipt SHA-256、qualificationId 与资格回执 SHA-256。先验平台目录的授权模板仅对处于同一已签收实际 active head 的同应用两个目标有效。如果运行得到不同活动 revision，需要停步解决，禁止填统一推测值。完成以后使用 `profile_digest(templates)` 对完整 canonical v2 策略计算，再实读两个运行端同一 SHA。固定测试向量只是离线协议对照。
 
 除模板中展开的值，还需 B2 根据实际原生回执写入以下运行投影。SDK 客户端密钥保持既有保护引用，issuer 和 audience 沿用原逻辑域名。
@@ -41,7 +45,7 @@ python3 candidates/pve-test/tenant-ingress-phase4b-fix/preview.py --server-dry-r
 
 ## 天枢 Admin FULL 权限制品的重现
 
-两个天枢生产者输入必须在 repository、commit、buildId 和 producer artifact version 上一致。原 Nexus Starter 0.0.2 的运行 JAR 已封存并继续嵌入 Admin，其所带旧编译 fragment 使用原 buildId、原 commit 和 artifact version 0.0.1。本轮从**同一个已验证 GitLab commit** 的未变 Starter `src` 单独编译聚合材料，只有 `permission.producerArtifactVersion` 覆盖为最终 Admin 的 0.0.2，Starter POM 的默认仍沿用 parent version。整个构建只发布 Admin GAV。
+两个天枢生产者输入必须在 repository、commit、buildId 和 producer artifact version 上一致。原 Nexus Starter 0.0.2 的运行 JAR 已封存并继续嵌入 Admin，其所带旧编译 fragment 使用原 buildId、原 commit 和 artifact version 0.0.1。本轮从**同一个已验证 GitLab commit** 的未变 Starter `src` 单独编译聚合材料，只有 `permission.producerArtifactVersion` 覆盖为最终 Admin 的 0.0.3，Starter POM 的默认仍沿用 parent version。整个构建只发布 Admin GAV。
 
 以下 `$release_checkout` 是正式 Admin 的干净 checkout，`$release_metadata_checkout` 是其同一 SHA 归档的上级 POM 和 Starter 工作目录，`$release_cache` 为 Nexus 唯一镜像源的 Maven 缓存。两次调用使用同一个 `$release_sha`、`$release_build_id` 和 `$release_timestamp`。全局及私有 Maven settings、HTTPS 代理和凭据在工作区外准备。发布前已独立执行测试，下面是正式制品构建阶段。
 
@@ -51,7 +55,7 @@ mvn -B -ntp -gs "$release_global_settings" -s "$release_settings" \
   -f "$release_metadata_checkout/stellar-enclosure-tianshu-starter/pom.xml" \
   "-Dpermission.commit=$release_sha" "-Dpermission.buildId=$release_build_id" \
   "-Dproject.build.outputTimestamp=$release_timestamp" \
-  -Dpermission.producerArtifactVersion=0.0.2 -DskipTests -DskipITs clean compile
+  -Dpermission.producerArtifactVersion=0.0.3 -DskipTests -DskipITs clean compile
 
 mvn -B -ntp -gs "$release_global_settings" -s "$release_settings" \
   "-Dmaven.repo.local=$release_cache" -Ppermission-producer \

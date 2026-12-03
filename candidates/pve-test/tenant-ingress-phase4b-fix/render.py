@@ -34,6 +34,12 @@ APP_KEY = f"k8s:{APP}"
 RELEASE_KEY = "k8s:release"
 MARKER_KEY = f"k8s:{MARKER}"
 PROVISIONING = "egon.cola.component.tianshu.tenant-ingress.provisioning"
+LEGACY_PERMISSION_TIMEOUT = "egon.cola.platform.tianquan.jianshen.authorization.current-permission-read-timeout"
+RELEASE_EVIDENCE = HERE.parents[2] / "evidence/pve-test"
+BASELINE_ARTIFACTS = RELEASE_EVIDENCE / "2026-12-03-tenant-ingress-phase4b-fix/artifacts.json"
+SEALED_ARTIFACTS = RELEASE_EVIDENCE / "2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
+RESEALED = {"jianshen", "tianshu"}
+ARTIFACTS_REF = "platform-deploy/evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
 
 
 def owner_host(receiver):
@@ -118,11 +124,61 @@ def validate_catalog_profile(profile):
     reject(len(set(tenant_ids.values())) != 2, "The two binding codes must have different real tenant identities")
 
 
+def image_records(path):
+    report = json.loads(path.read_text(), object_pairs_hook=CORE["unique_json"])
+    records = {}
+    for record in report["images"]:
+        reference = record["image"]
+        repository, digest = reference.rsplit("/", 1)[1].split("@")
+        reject(repository in records or digest != record["ociManifestDigest"],
+               "Sealed OCI receipt has a duplicate role or digest mismatch")
+        records[repository] = record
+    reject(set(records) != set(B15["REPOSITORIES"].values()), "Sealed receipt must bind all ten reviewed image roles")
+    return records
+
+
+def validate_sealed_release(parameters):
+    baseline, sealed = image_records(BASELINE_ARTIFACTS), image_records(SEALED_ARTIFACTS)
+    bindings = {}
+    for role, repository in B15["REPOSITORIES"].items():
+        previous, current = baseline[repository], sealed[repository]
+        resealed = role in RESEALED
+        reject(current["source"] != ("newAdmin" if resealed else "reused")
+               or (previous["image"] == current["image"]) == resealed
+               or not resealed and previous["sourceSha"] != current["sourceSha"],
+               "Sealed release must replace only Jian and Tian Admin images")
+        reject(parameters["images"][role] != current["image"], f"images.{role} does not match the sealed OCI receipt")
+        if role in parameters["artifactDigests"]:
+            jar = current["jarSha256"]
+            reject(not sha(jar) or current["executableJarSha256"] != jar
+                   or (previous["jarSha256"] == jar) == resealed
+                   or parameters["artifactDigests"][role] != jar,
+                   f"artifactDigests.{role} does not match the sealed executable JAR receipt")
+        if resealed:
+            digests = {
+                "manifestDigest": current["permissionManifestDigest"],
+                "policyDigest": current["permissionPolicyDigest"],
+                "metadataDigest": current["permissionMetadataDigest"],
+                "fullManifestRawSha256": current["permissionManifestRawSha256"],
+                "aggregationReceiptSha256": current["permissionReceiptSha256"],
+            }
+            reject(not re.fullmatch(r"[0-9a-f]{40}", current["sourceSha"]) or not all(map(sha, digests.values())),
+                   f"{role} requires the sealed source, FULL permission manifest and aggregation receipt")
+            bindings[role] = {
+                "image": current["image"], "artifactDigest": current["jarSha256"], "sourceSha": current["sourceSha"],
+                **digests, "producerVersion": None, "qualificationId": None,
+            }
+    return bindings
+
+
 def validate_parameters(parameters, now=None):
     base = {k: v for k, v in parameters.items() if k != "fix"}
     B15["validate_parameters"](base)
     fix = parameters.get("fix")
-    exact_keys(fix, "provisioningPhase catalogGateExpiresAt catalogProfile tianshuConfigPublisherRuntimeSecret", "Fix")
+    exact_keys(fix, "provisioningPhase catalogGateExpiresAt catalogProfile tianshuConfigPublisherRuntimeSecret legacyPermissionReadTimeout", "Fix")
+    reject(fix["legacyPermissionReadTimeout"] != "12s", "The legacy Tian Admin target read budget is exactly 12s")
+    reject(parameters["maintenance"]["artifactsRef"] != ARTIFACTS_REF, "The protected release reference must match the sealed candidate receipt")
+    validate_sealed_release(parameters)
     reject(parameters["gateway"]["routeNamespace"] != "stellar-tenant-entry-test"
            or set(parameters["tenants"]) != set(TWO_TENANTS), "Fix is limited to the reviewed route namespace and test1/test2")
     reject(fix["tianshuConfigPublisherRuntimeSecret"] != PUBLISHER_SECRET, "Publisher must use the approved protected runtime mount")
@@ -270,7 +326,11 @@ def configure_workload(deployment, fix):
         CORE["tls_mount"](pod, app, "tenant-receiver-runtime", PUBLISHER_SECRET, mount)
         additional = B15["by_name"](app["env"], "SPRING_CONFIG_ADDITIONAL_LOCATION")
         additional["value"] += f",file:{mount}/application.yml"
-    CORE["spring_config"](app, grow_provisioning_settings(fix))
+    settings = grow_provisioning_settings(fix)
+    if name == "tianshu-admin-stable":
+        reject(deployment["metadata"]["namespace"] != "stellar-platform-test", "Unexpected Tian Admin deployment namespace")
+        settings[LEGACY_PERMISSION_TIMEOUT] = fix["legacyPermissionReadTimeout"]
+    CORE["spring_config"](app, settings)
 
 
 def render_bundle(parameters, baseline, scratch):
@@ -301,6 +361,10 @@ def render_bundle(parameters, baseline, scratch):
         "approvedMigrationOfExistingPod": {"deployment": "tianquan-jianshen", "from": "infra01", "to": "worker02"},
         "ownerServices": OWNER_SERVICES, "ownerTlsContainerRequestsPerPod": {"cpu": "20m", "memory": "64Mi"},
         "extraOwnerPods": 0, "extraOwnerPgPools": 0, "scopeCount": 4, "qualificationCount": 6,
+        "sealedLegacyPermissionBindings": validate_sealed_release(parameters),
+        "legacyPermissionRead": {"deployment": "stellar-platform-test/tianshu-admin-stable", "method": "GET",
+                                 "path": "/api/v1/authorization/effective-permissions",
+                                 "budget": fix["legacyPermissionReadTimeout"]},
         "catalogGateExpiresAt": fix["catalogGateExpiresAt"],
         "reviewedAuthorizationProfileDigest": (fix["catalogProfile"] or {}).get("profileDigest"),
     }, indent=2) + "\n"

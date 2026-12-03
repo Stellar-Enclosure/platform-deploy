@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "phase": "STRUCTURAL_ONLY",
+  "serverDryRun": true,
+  "collectedAtUtc": "2026-12-03T13:46:18.333952+00:00",
+  "expectedContext": "kubernetes-admin@pveprod-07-04",
+  "inputSnapshotSha256": "e51c4900568dd0940a8621e25e50a4ca0f6ca9489c25d2e49fdd976b791f353c",
+  "outputSnapshotSha256": "e51c4900568dd0940a8621e25e50a4ca0f6ca9489c25d2e49fdd976b791f353c",
+  "liveProtectedProjectionEqual": true,
+  "preservedObjectCounts": {
+    "deployments.apps": 25,
+    "horizontalpodautoscalers.autoscaling": 17,
+    "services": 25,
+    "httproutes.gateway.networking.k8s.io": 8,
+    "applications": 4
+  },
+  "noArgoOperationBeforeOrAfter": true,
+  "routeNamespacePresent": false,
+  "totals": {
+    "create/accepted": 46,
+    "create/namespaceNotFound": 6,
+    "gateway-cas/accepted": 1,
+    "gateway-cas/casRejected": 2,
+    "replace/accepted": 11
+  },
+  "warningsByCategory": {},
+  "validatingAdmissionPolicyPreview": "API structural admission only; runtime policy activation and denials require B2",
+  "expectedGatewayCasRejections": 2,
+  "namespaceDependentObjects": [
+    "create/ServiceAccount/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+    "create/CiliumNetworkPolicy/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+    "create/Role/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+    "create/RoleBinding/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+    "create/Deployment/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+    "create/ConfigMap/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher"
+  ],
+  "results": [
+    {
+      "target": "replace/Deployment/stellar-permission-test/tianquan-jianshen",
+      "verb": "replace",
+      "inputSha256": "5d008a1d16c5e5d438386b0f40808d7b112b93b6dadeb665647f12eda8e846c1",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-permission-test/tianquan-shoubing-stable",
+      "verb": "replace",
+      "inputSha256": "1bac98a1ad3800d3c3058aca5d15be37f30d0d7cd2bdb5cdc3bbc52d37c397cd",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-platform-test/tianshu-admin-canary",
+      "verb": "replace",
+      "inputSha256": "6e579cb21fa100dc37ef91a09dda64f2d068ec41b3aa10f017329f6879658ee0",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-platform-test/tianshu-admin-stable",
+      "verb": "replace",
+      "inputSha256": "70b3e77dde0063edeedab8e80ccbcd47450b55531c13671f90c9619972e5213a",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-system-test/tianshu-config",
+      "verb": "replace",
+      "inputSha256": "5f274d796b0bb2cc421b337dd79feb02cecec4c81c5ce878e64cd5e8ce500f41",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-system-test/tianshu-config-publisher",
+      "verb": "replace",
+      "inputSha256": "bd0ebcf461a345f8efb32e1ab4aa8c509973d73445588a94f678b51b4ad14c36",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-system-test/tianshu-observer",
+      "verb": "replace",
+      "inputSha256": "b9cc8f4df42b8b1e89301c5867b1266c2bd4cb37fd5dd85a086a42668d5e4716",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-web-test/tianquan-shoubing-web",
+      "verb": "replace",
+      "inputSha256": "48b1c92bbbd50b7d0237162ef42017229593c93828ea4f5d90cc5cbde5ced574",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-platform-test/yuheng-admin",
+      "verb": "replace",
+      "inputSha256": "78f3ddff995bababbaeebcdc5645a289aa2bf1d9e2b5e69b6e844473670ea906",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-apps-test/yaoguang-stable",
+      "verb": "replace",
+      "inputSha256": "6b8f9f695320810c37883ba22ee672c69d986055cf40d7afa9744dac4b2ada92",
+      "outcome": "accepted"
+    },
+    {
+      "target": "replace/Deployment/stellar-apps-test/yaoguang-worker",
+      "verb": "replace",
+      "inputSha256": "151d1c5c51ffc5279ecc2b8eedd91a3455f64f6ef1b672b4115e0722828828d5",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Namespace//stellar-tenant-entry-test",
+      "verb": "create",
+      "inputSha256": "e9a41cd3b15716a51950ad5297e250187ea9308215e9f2aecb2dc24776ea409a",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ServiceAccount/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "0d96c2fe8b89616021a47ceadec444cea3405a3648c8934c3d689324ad73863f",
+      "outcome": "namespaceNotFound"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "0534d990093453b84d98c913d7f8ecbf7313ac9fbf1f400eddd4caf8feb6ba31",
+      "outcome": "namespaceNotFound"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-permission-test/tenant-entry-publisher-token",
+      "verb": "create",
+      "inputSha256": "d9b619819e8553989ce8389fae651461f8cf4f9d971b6c4d0a171885cada3b59",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ReferenceGrant/stellar-web-test/stellar-tenant-entry-backends",
+      "verb": "create",
+      "inputSha256": "88eba14ef01d02cded2c07e1e1dd90d75075068caf14aa14391a8c659bfc03ef",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ReferenceGrant/stellar-platform-test/stellar-tenant-entry-backends",
+      "verb": "create",
+      "inputSha256": "f27a16e759576416e928879f86b2910ec1835ca7aadcead726dda6124fe4d79e",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ReferenceGrant/stellar-permission-test/stellar-tenant-entry-backends",
+      "verb": "create",
+      "inputSha256": "af014d02b5d07555e61213a96429e1409b34d2213496aabbe646aa158905b2d0",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ReferenceGrant/stellar-apps-test/stellar-tenant-entry-backends",
+      "verb": "create",
+      "inputSha256": "2fe99ce60fb0468e0015502d597d23694354b12136bf20ec97c4e344a7f2c6d7",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-web-test/tenant-path-web-gateway",
+      "verb": "create",
+      "inputSha256": "ada3f821f6f82589585772fb387ca69d5b4c8bcc07490c5b4e72543a2d7ac9e1",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-platform-test/tenant-entry-ingress",
+      "verb": "create",
+      "inputSha256": "733ce87ef1310929144c381c8421b9c64bd8fb87e3e5d858261f8e1af127bb84",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-permission-test/tenant-entry-ingress",
+      "verb": "create",
+      "inputSha256": "9b5339d5f07d05d9a60618e3580c84ace3b03ab2a9dc0ba366dfd11552ed6b2b",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-apps-test/tenant-entry-ingress",
+      "verb": "create",
+      "inputSha256": "ebb427074f3a53a1507dfc5cd7319c845ba4bea21075a49e0c8875cc0e8ee37d",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Role/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "d7d2d8c767f7af5bdad4c37933677f4cae4b7f585ce0aed4661838fd94e8d83f",
+      "outcome": "namespaceNotFound"
+    },
+    {
+      "target": "create/RoleBinding/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "f8e140630625cbdc78570223167df6afaa3780dfd38744b0bcedc00d1b8baa5a",
+      "outcome": "namespaceNotFound"
+    },
+    {
+      "target": "create/Role/stellar-web-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "01ebc1a1731be067aa25b3e7f9cbb248dd4f7529b4478a235340a56d9a9dde97",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/RoleBinding/stellar-web-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "deb347f0d9d7043a6759fded3026a7bdbe94f8847b7b15557a055fa45032bcce",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Role/stellar-platform-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "c5d6167e2ac3e87e46728860670fe08d266f63c18cc4f66e2fecba3fa78a739e",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/RoleBinding/stellar-platform-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "16134584d1f7dc842f160c21579e465973581011c95185cfa78717ba77c67f43",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Role/stellar-permission-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "5873c3ec65330aac169e453010eaf89df9cbbac35cb51a622087194ae0533f25",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/RoleBinding/stellar-permission-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "c500f2cc2008a42af31b38165b86246b94b1f480bb2fcce92965bb40178ad737",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Role/stellar-apps-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "1915e14bf3783763d40b70f399c0cb6ac6fdfc6fe87d4c4866a6ccec0388d922",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/RoleBinding/stellar-apps-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "98de3bb5475f4a8d77167831640de01bd72d81b1d112d9838ddfde7fdcdd5f72",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-platform-test/tianshu-admin-tenant-entry-control",
+      "verb": "create",
+      "inputSha256": "a05bd65ca6b361fb482e9405251671114d06acd4f9c7fc546643d1ba6b8f35e9",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-permission-test/tianquan-shoubing-tenant-entry-control",
+      "verb": "create",
+      "inputSha256": "b1264fb8adca9159b1b83303cdb72f8a4b00b7fa23ef3fbf4c6c318a3ddc4891",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-permission-test/tianquan-jianshen-tenant-entry-control",
+      "verb": "create",
+      "inputSha256": "ff5d330e36126745431acb58a3bae6918d7dfa6cad936e7eecf98f7ec21434f2",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-platform-test/yuheng-admin-tenant-entry-control",
+      "verb": "create",
+      "inputSha256": "b48d9c8d89c3c55ba01c87fb3c40be549fcdbe67d0e5932b92680045379e7f9e",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-apps-test/yaoguang-tenant-entry-control",
+      "verb": "create",
+      "inputSha256": "9ed30b4d564bbb439f9ea064da953c46857c226e03bddb09994ed1d564ac3a9e",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ValidatingAdmissionPolicy//stellar-pve-test-tenant-entry-routes",
+      "verb": "create",
+      "inputSha256": "c04b371cee354cb947c05d2a3ba4d7b88c6fda971a1d2ca451d3913e4f69844e",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ValidatingAdmissionPolicyBinding//stellar-pve-test-tenant-entry-routes",
+      "verb": "create",
+      "inputSha256": "f9c0a9c213f7573b315b03f390c7e7ff52b6157161e5a013bd54fe83008aa792",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-permission-test/shoubing-owner-https",
+      "verb": "create",
+      "inputSha256": "70dae2b0306ddfe758deb65ebd40568e8030126103a682354d2ba9abff731871",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-permission-test/jianshen-owner-https",
+      "verb": "create",
+      "inputSha256": "1ff1e94d6c8c705eeb5a01148b049066dea4ba072ac1fb603ec764fa2b216984",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ConfigMap/stellar-platform-test/tianshu-tenant-route-authority",
+      "verb": "create",
+      "inputSha256": "2af40341d19b07908f1dedad2d3e6f059af706296a0f01bd3b6e5d461b251d29",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-platform-test/tianshu-tenant-route-authority",
+      "verb": "create",
+      "inputSha256": "982a80ba40031f00401f7ceeab56183431d39740f8251de03dd8ccbcfbbf8842",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-platform-test/tianshu-admin-tenant-entry",
+      "verb": "create",
+      "inputSha256": "5c4f33f0c94494c08a04b82de3c4723a0356a7129589364ad29ed737dc7b9cfc",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-permission-test/tianquan-shoubing-tenant-entry",
+      "verb": "create",
+      "inputSha256": "6995c06e3747e4f784227f432f26ae1af7c88b22ff2949d27e33aa6851bed3bd",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-permission-test/tianquan-jianshen-tenant-entry",
+      "verb": "create",
+      "inputSha256": "f5bb442a20255b7aee14f56b090fa50435bb2d366c0d65fcd58f696f06398819",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-platform-test/yuheng-admin-tenant-entry",
+      "verb": "create",
+      "inputSha256": "079bb8d6bd2ca17e8d3e59cc5d6f71042da9aeceac2fb9fcc34b192c9da90d49",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-apps-test/yaoguang-tenant-entry",
+      "verb": "create",
+      "inputSha256": "3c3757e6f243caeb38b171b9d4ff6a006442a84fc55df94ae31e4cf375eea19e",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-permission-test/shoubing-tenant-entry-control",
+      "verb": "create",
+      "inputSha256": "f068f94051303f99bcefd65ac06bfa56f455e983a551d0a0ec0f49f266f6bb60",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-permission-test/jianshen-tenant-entry-control",
+      "verb": "create",
+      "inputSha256": "fb3143c04da39127257f043fb4410933567aedf5dc71e1fd1d62a37d26450c9b",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/ConfigMap/stellar-web-test/tenant-entry-path-nginx",
+      "verb": "create",
+      "inputSha256": "12ed0e307d4117ea0306eb6c6d6d57a55d906bed15392af17b3ae8d7adc9f9d9",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Deployment/stellar-web-test/portal-web-path",
+      "verb": "create",
+      "inputSha256": "519a2bec2a12690ddca154663393d46f9b1c36b838e8d5ca23b32fffb43956de",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-web-test/portal-web-path",
+      "verb": "create",
+      "inputSha256": "96a72c7145815db35ec145aa73c84692440d40641faf2708323477f6824334eb",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Deployment/stellar-web-test/tianquan-jianshen-web-path",
+      "verb": "create",
+      "inputSha256": "83f62eff4550fa203d022b6aa51cbe7f89db81aa9824ed9c89e8aad63ec390d5",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-web-test/tianquan-jianshen-web-path",
+      "verb": "create",
+      "inputSha256": "22e2acb1e2a0a3a4b3f6286b2bec7d334ab4266b50bafaa76f093ce822eb462c",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Deployment/stellar-web-test/yuheng-web-path",
+      "verb": "create",
+      "inputSha256": "4ed99a4c0c355177cbc060b05c219d9af475396c4b920dff8e9e22f4a78cf8f1",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-web-test/yuheng-web-path",
+      "verb": "create",
+      "inputSha256": "89e041e39bc7972a8ce9963fe71aa1b7c281542a0e616d68866597affda205b1",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Deployment/stellar-web-test/tianshu-web-path",
+      "verb": "create",
+      "inputSha256": "d02ea621bad4a0907482bbfe80a9e2e246aa1619a286a85fd8c1cc8c8f0a605c",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Service/stellar-web-test/tianshu-web-path",
+      "verb": "create",
+      "inputSha256": "7445f4afa722819308a3656e9cb994a0e6c7ae78f426fda3121f77db45b7f97a",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/CiliumNetworkPolicy/stellar-web-test/tenant-entry-web-path",
+      "verb": "create",
+      "inputSha256": "2eff52fbbbe6ac0cfd7e805c59cff0e4f9a91adb834229bfd2fd33df3f3458db",
+      "outcome": "accepted"
+    },
+    {
+      "target": "create/Deployment/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "15e943def74d50911303799a5d1e4cc73530d4a604a1f6cf9d82c3cc848c54d0",
+      "outcome": "namespaceNotFound"
+    },
+    {
+      "target": "create/ConfigMap/stellar-tenant-entry-test/yuheng-tenant-ingress-publisher",
+      "verb": "create",
+      "inputSha256": "887ba6782d13395e85b94eb6c3e375e88ffce6310629b27224f073d72688ce54",
+      "outcome": "namespaceNotFound"
+    },
+    {
+      "target": "gatewayValid",
+      "verb": "gateway-cas",
+      "inputSha256": "dd05681b4390246178b82187897a1699bd4bc4cd9ab9c0cdbd1fe5b18f07c36a",
+      "outcome": "accepted"
+    },
+    {
+      "target": "gatewayBadUid",
+      "verb": "gateway-cas",
+      "inputSha256": "af386728834916a765d5cf77a3b350ac65178e487c78fa82ec388832488d64d9",
+      "outcome": "casRejected"
+    },
+    {
+      "target": "gatewayBadRv",
+      "verb": "gateway-cas",
+      "inputSha256": "40cc7ec9cd06b65eceeed28bedf344e86e8bb8278b96be28d5287a7e4b5cea52",
+      "outcome": "casRejected"
+    }
+  ],
+  "skippedAfterStop": [],
+  "priorStoppedWindowRawSnapshotSha256": "2c8c51003072f5b84e9276ae89240af4e5deff9f43d1534b7427e6419d769969",
+  "priorStoppedWindowProjectionSha256": "e51c4900568dd0940a8621e25e50a4ca0f6ca9489c25d2e49fdd976b791f353c",
+  "liveBeforeEqualsPriorStoppedWindow": true,
+  "oldExactRouteCount": 7,
+  "previewPrepWrapperSha256": "5d3cf864ab9de3fabc11821ece340b874230cecffeed419a06b9bdde7946cb12",
+  "originalPreviewReportSha256": "d0371096850cfc7ccd1af8f53eae0becde49f20e8cf0757ccbec654627d1646a",
+  "renderedSource": {
+    "stage3ParentGitCommit": "8bc04b5aa689c211931632e584c3e566fa6eede2",
+    "repositoryFilesSha256": {
+      "candidates/pve-test/tenant-ingress-phase4b-fix/render.py": "f3fc8c4cf42977541a9f30da1238ef21812e7e94afc2e0c78ba67d4a9dbaf8de",
+      "candidates/pve-test/tenant-ingress-phase4b-fix/test_render.py": "597ab6d7a17df6ba70aa20fe0ba0cc35e7af6a66161e98bf5e8f009e137cc7c4",
+      "candidates/pve-test/tenant-ingress-phase4b-fix/parameters.template.json": "c0a683e7dfbb2a9fed4207f0c1969f28d37ee51c7cfd2ab2f6f7fb70a11d0ecc",
+      "candidates/pve-test/tenant-ingress-phase4b-fix/README.md": "03ba8afd8e25a49c8a27ca5133c0dac453f7e351ca2756de4a651b3b04a30507",
+      "candidates/pve-test/tenant-ingress-phase4b-fix/preview.py": "14927746e62af3a6053c7c4a5ab00e23e636913fbda70a876e8939456267a6d7",
+      "evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-confirmation.md": "faccfe06d540250d51add08a9c73d33d01c3ee729c0b72576038226aa0e2225e",
+      "evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-runbook.md": "3827594ff4e145554282507e69d372a75e63e652df6c028c8d7a14ea79492836",
+      "evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json": "026ac472e58f9635106ed72e6191f352c00023849716973de77d46135c513335"
+    },
+    "sourceReadbackSha256": "b2fe1c563c4e34f464e942df5036c67e8f808d265b3da0a017080360a1f8003c",
+    "sourceReceiptSha256": "289287ef970b502ca7ad0ec7c56861bfe5ff9f3712051c2d01166a19316af762"
+  },
+  "offlineScopeEquivalence": {
+    "status": "PASS_OFFLINE_CANDIDATE_EQUIVALENCE",
+    "requestCount": 66,
+    "identicalRequestBodies": 60,
+    "updatedDeployments": [
+      "replace/Deployment/stellar-permission-test/tianquan-jianshen",
+      "replace/Deployment/stellar-platform-test/tianshu-admin-canary",
+      "replace/Deployment/stellar-platform-test/tianshu-admin-stable",
+      "replace/Deployment/stellar-system-test/tianshu-config",
+      "replace/Deployment/stellar-system-test/tianshu-config-publisher",
+      "replace/Deployment/stellar-system-test/tianshu-observer"
+    ],
+    "identicalFilesSha256": {
+      "00-route-namespace.yaml": "cfa38a052cd1b9bb296eb4e4209c9225f7ab185345ff9048e9bab45f59ebd65e",
+      "10-access-and-policy.yaml": "d9fc990a0a3d5b65331ae754d0413e0698f40a0635df9d1eb8939c401b33438c",
+      "21-entry-services-and-authority.yaml": "b757b4938f9e1387f70394b54a2dfa3fe233b8e02360d8e70a70bccf177f69e2",
+      "30-static-candidates.yaml": "050e040f574bb4b939ff1f87802909fa96bb971e1dbea8a0a8c863832dff43ba",
+      "40-gateway-listener-fragment.yaml": "12f301d387cfa40b606d7574aaeb263741e0242ed5a30092853cad506eb73e00",
+      "40-gateway-listener.patch.json": "64b92395f64ba0b59958f8d05570b3d4a85685bb09be4237b200136ee7474a7c",
+      "50-publisher-candidate.yaml": "2179377aff18d387feb56b433c7af9378e2068eb184bd6c8677f65bde84a583a",
+      "60-two-tenant-desired.yaml": "deb7a099b00f70911ddcc31cb574d0682eb809d07f6368886cb1875f482995f4"
+    },
+    "comparisonScriptSha256": "497d0a4dc003ae880010708585e22b7716bac02721b2e202e108bb91c494fe07",
+    "priorStoppedWindowRawSnapshotSha256": "2c8c51003072f5b84e9276ae89240af4e5deff9f43d1534b7427e6419d769969",
+    "syntax": "Only the two image refs, six exact workload image/artifact bindings, and one exact stable Spring property changed.",
+    "receiptSha256": "5ac0377b9d6ba550bace6d38c8466810414b89c3e45b79eef2837dadcb5caaa6"
+  },
+  "admittedDeploymentBindings": {
+    "admittedReplacements": 11,
+    "imageAndEnvProjectionEqualAll": true,
+    "legacyProperty": "egon.cola.platform.tianquan.jianshen.authorization.current-permission-read-timeout",
+    "uniqueAdmittedTarget": "replace/Deployment/stellar-platform-test/tianshu-admin-stable",
+    "directTimeoutEnvPresent": false,
+    "stablePropertyValue": "12s",
+    "normalizedKubernetesEnvDefaults": [
+      "missing string value -> empty",
+      "missing fieldRef.apiVersion -> v1",
+      "null env -> []"
+    ],
+    "reviewRecipeSha256": "15cd8a4f352a60e98cee9ae79d03ce153fce992c91798db130420193d34a3b8d",
+    "receiptSha256": "b569ec7d938cf376a232f8beaf17af5b0cd9810ec0c01afc7c167480e47bf468"
+  },
+  "readOnlyGatewayTimeout": {
+    "readAtUtc": "2026-12-03T11:41:08.867806+00:00",
+    "detectedEnvoyCount": 10,
+    "derivedUpstreamRouteTimeoutSeconds": 15,
+    "explicitMaxStreamDurationDisabled": true,
+    "witnessSha256": "1f8834d2e502ac128f1a5a9db961dfe35b4ecc41421ac07450461248e52dfe3e"
+  },
+  "namespaceGate": "Create the exact namespace in the authorized B2 window and repeat the six server dry-run requests before installation."
+}
