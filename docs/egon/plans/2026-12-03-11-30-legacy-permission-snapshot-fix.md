@@ -2,20 +2,20 @@
 
 | Field | Value |
 | --- | --- |
-| Document | 2026-12-03-20-30-legacy-permission-snapshot-fix.md |
+| Document | 2026-12-03-11-30-legacy-permission-snapshot-fix.md |
 | Template Version | 6 |
 | Status | In Progress |
-| Created | 2026-12-03 20:30 Asia/Tokyo |
-| Updated | 2026-12-03 20:33 Asia/Tokyo |
+| Created | 2026-12-03 11:30 UTC |
+| Updated | 2026-12-03 11:34 UTC |
 | Owner | 用户 |
 | Repository | platform-deploy、tianquan-jianshen-service、tianshu-service |
 | Scope | 旧权限故障端到端修复，两个 Admin 封存和 B2 前预检 |
 | Source Requirement | 用户正式批准五次实测的一次修复包与实施边界 |
 | Baseline Revision | platform-deploy 0bafd63；剑身 1a15da1f5ef3cee7a8055df18e9c01af7e544929；天枢 a82ce03e2340b405479581f81344e550a956d4bd |
-| Implements Spec | [修复合约](../spec/2026-12-03-20-30-legacy-permission-snapshot-fix.md) |
+| Implements Spec | [修复合约](../spec/2026-12-03-11-30-legacy-permission-snapshot-fix.md) |
 | Spec Status | Accepted |
 | Spec Revision | 用户批准本轮实测方案及此冻结合同 |
-| Effective Specs | [修复合约](../spec/2026-12-03-20-30-legacy-permission-snapshot-fix.md), [Phase 4B-Fix](../../operations/tenant-ingress-phase4b-fix-proposal.md), [Phase 0](../spec/2026-12-02-tenant-ingress-phase0/contract.md), [Phase 4A](../spec/2026-12-02-tenant-ingress-phase4a/contract.md), [B1.5](../spec/2026-12-03-tenant-ingress-phase4b15/contract.md) |
+| Effective Specs | [修复合约](../spec/2026-12-03-11-30-legacy-permission-snapshot-fix.md), [Phase 4B-Fix](../../operations/tenant-ingress-phase4b-fix-proposal.md), [Phase 0](../spec/2026-12-02-tenant-ingress-phase0/contract.md), [Phase 4A](../spec/2026-12-02-tenant-ingress-phase4a/contract.md), [B1.5](../spec/2026-12-03-tenant-ingress-phase4b15/contract.md) |
 | Depends On Plans | [Phase 4B-Fix](2026-12-03-01-15-tenant-ingress-phase4b-fix.md) |
 | Supersedes | None |
 | Superseded By | None |
@@ -119,15 +119,15 @@ Time contract: Required
 
 | Time ID | Fields/symbols | Semantics | Java/runtime type | Storage policy | Wire policy | Business zone source | Display zone source | Boundary / DST rules | Precision / Clock | Compatibility | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TIME-001 | 精确请求 deadline 及可转发剩余量 | Duration | Duration | Duration | Duration | 不涉及日历 | 报告以 ms 区别 UTC 钟 | 到期拒绝，不受 DST | 单调时间来源和 HTTP 精确夹具 | 原5秒默认保持 | Step 2 TEST-002 |
+| TIME-001 | 精确请求 deadline 及客户端剩余量 | Duration | Duration | Duration | Duration | 不涉及日历 | 报告以 ms 区别 UTC 钟 | 到期拒绝，不受 DST | 单调时间来源和 HTTP 精确夹具 | 原5秒默认保持 | Step 2 TEST-002 |
 | TIME-002 | 原 token/snapshot/audit 时效 | Occurred instant | Instant | UTC instant | UTC Z | 现有权威校验时钟 | UTC 证据 | 原独立期限到期拒绝 | 原 Clock 和边界精度 | 原持久协议未变 | Step 2 TEST-001 |
 
 ## 5. Change File Tree
 
 | Operation | Path | Current evidence/symbol | Final symbols/state | Responsibility | Step | Requirements | Validation owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CREATE | `docs/egon/spec/2026-12-03-20-30-legacy-permission-snapshot-fix.md` | 2026-12-03-20-30-legacy-permission-snapshot-fix | 锁定已批准的安全、时限、制品和环境门 | 锁定合约和五次实测基线 | Step 1 | PLAN-REQ-001 | Step 仓库负责人 |
-| CREATE | `docs/egon/plans/2026-12-03-20-30-legacy-permission-snapshot-fix.md` | 2026-12-03-20-30-legacy-permission-snapshot-fix | 记录确切基线、步骤、源码路径和验收来源 | 锁定合约和五次实测基线 | Step 1 | PLAN-REQ-001 | Step 仓库负责人 |
+| CREATE | `docs/egon/spec/2026-12-03-11-30-legacy-permission-snapshot-fix.md` | 2026-12-03-20-30-legacy-permission-snapshot-fix | 锁定已批准的安全、时限、制品和环境门 | 锁定合约和五次实测基线 | Step 1 | PLAN-REQ-001 | Step 仓库负责人 |
+| CREATE | `docs/egon/plans/2026-12-03-11-30-legacy-permission-snapshot-fix.md` | 2026-12-03-20-30-legacy-permission-snapshot-fix | 记录确切基线、步骤、源码路径和验收来源 | 锁定合约和五次实测基线 | Step 1 | PLAN-REQ-001 | Step 仓库负责人 |
 | CREATE | `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/README.md` | README | 归档既有已脱敏授权链证据及可复核摘要 | 锁定合约和五次实测基线 | Step 1 | PLAN-REQ-001 | Step 仓库负责人 |
 | CREATE | `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/cluster-readonly-baseline.json` | cluster-readonly-baseline | 归档既有已脱敏授权链证据及可复核摘要 | 锁定合约和五次实测基线 | Step 1 | PLAN-REQ-001 | Step 仓库负责人 |
 | CREATE | `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/database-readonly-receipt.json` | database-readonly-receipt | 归档既有已脱敏授权链证据及可复核摘要 | 锁定合约和五次实测基线 | Step 1 | PLAN-REQ-001 | Step 仓库负责人 |
@@ -191,7 +191,7 @@ Time contract: Required
 
 ## 6. Prerequisites, Constraints, and Plan Clarifications
 
-原连接器、权限条目、候选租户和所有已应用迁移保持。任何测试只用网络隔离、回环 DNS/TLS/HTTP 夹具及随机独立 PG。基线天枢默认全套 5 fail/1 error 需独立旧回执做差分，不能掩盖候选回归。GAV 首选 Starter 0.0.4/两 Admin 0.0.3，以真实 Nexus vacant 为准。沿用上次 Maven/Harbor 真字节 source 锁和原 TiStarter 0.0.2 FULL 的 runtime/metadata 双证据。Spring 受限键为 egon.cola.platform.tianquan.jianshen.authorization.current-permission-read-timeout。缺省禁用，仅 Tian Admin 为 REQUEST/GET 目标 12 秒，原客户端全局默认不变。真实不可变 web Tenant SDK 0.1.11 gatewayAuthClient 默认 15000ms，Tian 前端直接委派，需核封存字节与启动路径。目标专用 Reactor Netty 当前运行 JAR 版本 1.3.8，来自既有守柄 Starter 的 WebFlux 传递图，不新增依赖或升级；现场默认 JDK25 MultiExchange 仍供原 5 秒路径。目标关闭 retry/redirect/proxy，保留 TLS 校验。12 秒上限同时受 14 秒外层子预算保护，为审计暂按 2 秒预留。此次 Nexus 受保护读回 16 个新坐标位置均为空，八个既有 OCI 已完成只读等价基线读回。剑身 clean producer 原 623 全绿，隔离 AuthorizationRuntimePostgresqlIT 原 14/15，既有 fenced checkpoint 夹具以 raw EntityTransaction 未进入 Spring 事务同步；按已确认仅改同一测试文件，使用原 JpaTransactionManager/TransactionTemplate 并保留原 token fence 断言。实现中必要的依赖、配置键和同意图测试路径按执行合同逐一补齐并 strict 校验；不扩大路径和权限语义。临时 harness 仅供隔离，验收归档后删除。工作区无实际凭据或带密输出。
+原连接器、权限条目、候选租户和所有已应用迁移保持。任何测试只用网络隔离、回环 DNS/TLS/HTTP 夹具及随机独立 PG。基线天枢默认全套 5 fail/1 error 需独立旧回执做差分，不能掩盖候选回归。GAV 首选 Starter 0.0.4/两 Admin 0.0.3，以真实 Nexus vacant 为准。沿用上次 Maven/Harbor 真字节 source 锁和原 TiStarter 0.0.2 FULL 的 runtime/metadata 双证据。Spring 受限键为 egon.cola.platform.tianquan.jianshen.authorization.current-permission-read-timeout。缺省禁用，仅 Tian Admin 为 REQUEST/GET 目标 12 秒，原客户端全局默认不变。真实不可变 Tian Web JS index-CmCVz7Yq.js 读回固定默认 15000ms，已知未改前端，端到端启动路径仍按 TEST-002 隔离实测。目标专用 Reactor Netty 当前运行 JAR 版本 1.3.8，来自既有守柄 Starter 的 WebFlux 传递图，不新增依赖或升级；现场默认 JDK25 MultiExchange 仍供原 5 秒路径。目标关闭 retry/redirect/proxy，保留 TLS 校验。12 秒上限同时受 14 秒外层子预算保护，为审计暂按 2 秒预留。此次 Nexus 受保护读回 16 个新坐标位置均为空，八个既有 OCI 已完成只读等价基线读回。剑身 clean producer 原 623 全绿，隔离 AuthorizationRuntimePostgresqlIT 原 14/15，既有 fenced checkpoint 夹具以 raw EntityTransaction 未进入 Spring 事务同步；按已确认仅改同一测试文件，使用原 JpaTransactionManager/TransactionTemplate 并保留原 token fence 断言。实现中必要的依赖、配置键和同意图测试路径按执行合同逐一补齐并 strict 校验；不扩大路径和权限语义。临时 harness 仅供隔离，验收归档后删除。工作区无实际凭据或带密输出。
 
 Plan Clarification PLAN-CLAR-003：用户精确签收的 12 秒作用于目标消费者的取票和完整 HTTP 接收。旧 TiStarter 0.0.2 没有受信 per-call budget 契约，保留原远端目录处理 15 秒及既有事务。12 秒到期只承诺本地取消 HTTP 等待/接收并停止继续处理，不宣称强制撤销正在远端执行的目录 HTTP 或 PG 语句。保留 pool=4、并发/过载回归和实时目录检查，不新增 wire Header、上下文复制或额外 SDK/Starter 发布。此澄清收敛五次报告的建议，避免实施计划把消费者取消扩大为无证据的下游硬承诺。
 
@@ -209,11 +209,11 @@ Plan Clarification PLAN-CLAR-003：用户精确签收的 12 秒作用于目标�
 - Literal Rules: Rule 11
 - Ordered files:
 
-#### File 1 — `CREATE docs/egon/spec/2026-12-03-20-30-legacy-permission-snapshot-fix.md`
+#### File 1 — `CREATE docs/egon/spec/2026-12-03-11-30-legacy-permission-snapshot-fix.md`
 
 - Purpose: 锁定已批准的安全、时限、制品和环境门。
 - Symbols: 2026-12-03-20-30-legacy-permission-snapshot-fix。
-- Repository evidence: `docs/egon/spec/2026-12-03-20-30-legacy-permission-snapshot-fix.md` 所在层及 §4.5 对应入口。
+- Repository evidence: `docs/egon/spec/2026-12-03-11-30-legacy-permission-snapshot-fix.md` 所在层及 §4.5 对应入口。
 - Dependencies and consumers: 按 §4.6 当前分工及下游对象。
 - Why now: 当前步骤建立 锁定合约和五次实测基线 的必要证据。
 - Contract/signature changes: 锁定已批准的安全、时限、制品和环境门。
@@ -225,11 +225,11 @@ Plan Clarification PLAN-CLAR-003：用户精确签收的 12 秒作用于目标�
 - Verification contribution: 当前步骤命令和 §8 目标对账。
 - After this file: 当前职责已可独立纳入验收。
 
-#### File 2 — `CREATE docs/egon/plans/2026-12-03-20-30-legacy-permission-snapshot-fix.md`
+#### File 2 — `CREATE docs/egon/plans/2026-12-03-11-30-legacy-permission-snapshot-fix.md`
 
 - Purpose: 记录确切基线、步骤、源码路径和验收来源。
 - Symbols: 2026-12-03-20-30-legacy-permission-snapshot-fix。
-- Repository evidence: `docs/egon/plans/2026-12-03-20-30-legacy-permission-snapshot-fix.md` 所在层及 §4.5 对应入口。
+- Repository evidence: `docs/egon/plans/2026-12-03-11-30-legacy-permission-snapshot-fix.md` 所在层及 §4.5 对应入口。
 - Dependencies and consumers: 按 §4.6 当前分工及下游对象。
 - Why now: 当前步骤建立 锁定合约和五次实测基线 的必要证据。
 - Contract/signature changes: 记录确切基线、步骤、源码路径和验收来源。
@@ -514,12 +514,12 @@ Plan Clarification PLAN-CLAR-003：用户精确签收的 12 秒作用于目标�
 - After this file: 当前职责已可独立纳入验收。
 
 - Validation working directory: platform-deploy，制品用私有干净 clone 与只读工具
-- Verification command: python3 ../.agents/skills/stellar-enclosure-coding-writing-plan/scripts/validate_plan.py docs/egon/plans/2026-12-03-20-30-legacy-permission-snapshot-fix.md --strict，git diff --check
+- Verification command: python3 ../.agents/skills/stellar-enclosure-coding-writing-plan/scripts/validate_plan.py docs/egon/plans/2026-12-03-11-30-legacy-permission-snapshot-fix.md --strict，git diff --check
 - Expected result: 对应的 §8 门槛可实际检查。
 - Failure returns to: 精确职责文件或依赖证据，已提交发布保留。
 - Completion criteria: 逐项验证通过，清洁 diff，独立 scope 及 commit 核验。
 - Rollback: 撤回未发布代码必须限定本步，已封存坐标不可变；运行回退另签。
-- Commit paths: `docs/egon/spec/2026-12-03-20-30-legacy-permission-snapshot-fix.md`, `docs/egon/plans/2026-12-03-20-30-legacy-permission-snapshot-fix.md`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/README.md`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/cluster-readonly-baseline.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/database-readonly-receipt.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/evidence-index.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/findings.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/response-trace.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/README.md`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/cluster-baseline.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/evidence-index.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/five-request-correlation.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-01.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-02.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-03.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-04.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-05.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/requests-validated.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/snapshot-path.md`
+- Commit paths: `docs/egon/spec/2026-12-03-11-30-legacy-permission-snapshot-fix.md`, `docs/egon/plans/2026-12-03-11-30-legacy-permission-snapshot-fix.md`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/README.md`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/cluster-readonly-baseline.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/database-readonly-receipt.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/evidence-index.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/findings.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/response-trace.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/README.md`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/cluster-baseline.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/evidence-index.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/five-request-correlation.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-01.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-02.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-03.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-04.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/request-05.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/requests-validated.json`, `evidence/pve-test/2026-12-03-legacy-tianshu-five-request/snapshot-path.md`
 - Commit: docs(authorization): lock approved legacy snapshot repair
 
 ### Step 2 — 实现并隔离验证端到端修复

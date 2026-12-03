@@ -2,11 +2,11 @@
 
 | Field | Value |
 | --- | --- |
-| Document | 2026-12-03-20-30-legacy-permission-snapshot-fix.md |
+| Document | 2026-12-03-11-30-legacy-permission-snapshot-fix.md |
 | Status | Accepted |
-| Updated | 2026-12-03 20:33 Asia/Tokyo |
+| Updated | 2026-12-03 11:34 UTC |
 | Authorization | 用户明确批准五次实测所列一次修复包、隔离验证、两 Admin 正式封存和 Server Dry-Run |
-| Related Plan | [执行计划](../plans/2026-12-03-20-30-legacy-permission-snapshot-fix.md) |
+| Related Plan | [执行计划](../plans/2026-12-03-11-30-legacy-permission-snapshot-fix.md) |
 
 以[五次实测](../../../evidence/pve-test/2026-12-03-legacy-tianshu-five-request/README.md)和[历史只读定位](../../../evidence/pve-test/2026-12-03-legacy-tianshu-503-readonly/README.md)为证据，实测 503、503、200、200、200。两次失败的同 trace 剑身后到 HTTP 200 耗时 6.338/5.494 秒。三次成功重复加载两个快照。独立八条目录 trace 提供同窗回调时序旁证，SQL 执行计划不证明某个索引、CPU、GC、池或锁是慢因。
 
@@ -20,7 +20,7 @@
 
 ## 3. 等价批量资格
 
-合并剑身 A 个同类本地 SELECT。维持原事务、目录实时有效、全租户角色图、继承、跨应用 DSD、资格和拒绝语义。原目录 HTTP 保持可验证且遵守剩余时限。无新的 DDL、索引、队列、缓存和授权范围。
+合并剑身 A 个同类本地 SELECT。维持原事务、目录实时有效、全租户角色图、继承、跨应用 DSD、资格和拒绝语义。原目录 HTTP 保持可验证的实时读取和既有 15 秒处理时限。目标消费者的 12 秒取消不强停远端处理。无新的 DDL、索引、队列、缓存和授权范围。
 
 ## 4. 隔离和安全回归
 
