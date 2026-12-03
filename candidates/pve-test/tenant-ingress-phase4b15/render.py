@@ -156,7 +156,7 @@ def exclude_infra01(deployment):
         expressions.append({"key": "kubernetes.io/hostname", "operator": "NotIn", "values": ["infra01"]})
 
 
-def stable_receivers(parameters, waves, prerequisites, shared_services):
+def stable_receivers(parameters, waves, prerequisites, shared_services, deployment_counts):
     generated = CORE["candidate_receivers"](parameters, waves, prerequisites, shared_services)
     receivers = {}
     services = []
@@ -173,6 +173,9 @@ def stable_receivers(parameters, waves, prerequisites, shared_services):
         new_spec = item["spec"]
         new_spec["selector"] = copy.deepcopy(original["spec"]["selector"])
         item["metadata"] = copy.deepcopy(original["metadata"])
+        stable_key = object_key(original)
+        reject(stable_key not in deployment_counts, "A promoted stable Deployment must have a reviewed HPA window count")
+        new_spec["replicas"] = deployment_counts[stable_key]
         app = by_name(new_spec["template"]["spec"]["containers"], "application")
         old_app = by_name(original["spec"]["template"]["spec"]["containers"], "application")
         new_spec["template"]["metadata"] = copy.deepcopy(original["spec"]["template"]["metadata"])
@@ -192,7 +195,7 @@ def stable_receivers(parameters, waves, prerequisites, shared_services):
         if image_key == "tianshu":
             authority = by_name(new_spec["template"]["spec"]["containers"], "tenant-route-authority")
             authority["resources"]["requests"]["memory"] = "64Mi"
-        receivers[(namespace, item["metadata"]["name"])] = item
+        receivers[stable_key] = item
     reject(len(receivers) != len(RECEIVERS), "Exactly the five existing backend deployments must be promoted")
     return receivers, services
 
@@ -321,12 +324,25 @@ def window_hpa(hpa, counts):
     spec.update(minReplicas=count, maxReplicas=count)
 
 
-def promotion_files(parameters, waves, stable, source_digests):
-    counts = parameters["hpaWindow"]["replicas"]
-    present = ["/".join(object_key(obj)) for wave in waves.values()
-               for obj in wave if obj["kind"] == "HorizontalPodAutoscaler"]
+def window_deployment_counts(workloads, counts):
+    hpas = [obj for obj in workloads if obj["kind"] == "HorizontalPodAutoscaler"]
+    present = ["/".join(object_key(obj)) for obj in hpas]
     reject(len(present) != len(counts) or set(present) != set(counts) or not set(STEADY_STATE_CAPS) <= set(present),
            "Maintenance HPA counts must cover the three current waves")
+    deployments = {object_key(obj) for obj in workloads if obj["kind"] == "Deployment"}
+    targets = {}
+    for hpa in hpas:
+        namespace, name = object_key(hpa)
+        target = hpa["spec"]["scaleTargetRef"]
+        target_key = namespace, target["name"]
+        reject(target["kind"] != "Deployment" or target["apiVersion"] != "apps/v1" or target_key not in deployments
+               or target_key in targets, f"{namespace}/{name} must target one existing, uniquely managed Deployment")
+        targets[target_key] = counts[f"{namespace}/{name}"]
+    return targets
+
+
+def promotion_files(parameters, waves, stable, source_digests, deployment_counts):
+    counts = parameters["hpaWindow"]["replicas"]
     files = {}
     excluded_hooks = {}
     for wave, objects in waves.items():
@@ -342,6 +358,8 @@ def promotion_files(parameters, waves, stable, source_digests):
                     obj = stable[key]
                 else:
                     auxiliary_promotion(obj, parameters)
+                    if key in deployment_counts:
+                        obj["spec"]["replicas"] = deployment_counts[key]
             if obj["kind"] == "HorizontalPodAutoscaler":
                 window_hpa(obj, counts)
             promoted.append(obj)
@@ -369,7 +387,8 @@ def render_bundle(parameters, baseline, scratch):
     shared = documents((overlays / "shared/backend-services.yaml").read_text())
     waves, source_digests = local_wave_sources()
     workloads = [obj for resources in waves.values() for obj in resources]
-    stable, services = stable_receivers(parameters, workloads, prerequisites, shared)
+    deployment_counts = window_deployment_counts(workloads, parameters["hpaWindow"]["replicas"])
+    stable, services = stable_receivers(parameters, workloads, prerequisites, shared, deployment_counts)
     gateway = parameters["gateway"]
     ns = {"apiVersion": "v1", "kind": "Namespace", "metadata": {
         "name": gateway["routeNamespace"], "labels": {
@@ -394,7 +413,7 @@ def render_bundle(parameters, baseline, scratch):
     if baseline is not None:
         patch = CORE["render_gateway_patch"](fragment, baseline, gateway["addresses"])
         result["40-gateway-listener.patch.json"] = json.dumps(patch, indent=2) + "\n"
-    result.update(promotion_files(parameters, waves, stable, source_digests))
+    result.update(promotion_files(parameters, waves, stable, source_digests, deployment_counts))
     return result
 
 

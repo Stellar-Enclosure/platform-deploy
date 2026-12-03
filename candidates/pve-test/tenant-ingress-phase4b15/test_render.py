@@ -103,7 +103,8 @@ class StableIngressTest(unittest.TestCase):
                 name = dep["metadata"]["name"]
                 orig = before[name]
                 self.assertEqual(dep["spec"]["selector"], orig["spec"]["selector"])
-                self.assertEqual(dep["spec"]["replicas"], orig["spec"]["replicas"])
+                key = f"{dep['metadata']['namespace']}/{name}"
+                self.assertEqual(dep["spec"]["replicas"], HPA_COUNTS[key])
                 old_template, new_template = orig["spec"]["template"], dep["spec"]["template"]
                 self.assertEqual(new_template["metadata"]["labels"], old_template["metadata"]["labels"] | {MARKER: "tenant-ingress"})
                 old_app = CORE["by_name"](old_template["spec"]["containers"], "application")
@@ -226,6 +227,8 @@ class StableIngressTest(unittest.TestCase):
                     spec = obj["spec"]
                     self.assertEqual(spec["minReplicas"], HPA_COUNTS["/".join(key[1:])])
                     self.assertEqual(spec["maxReplicas"], spec["minReplicas"])
+                    deployment_key = ("Deployment", key[1], spec["scaleTargetRef"]["name"])
+                    self.assertEqual(after[deployment_key]["spec"]["replicas"], spec["minReplicas"])
             workloads = {key[2]: obj for key, obj in after.items() if key[0] == "Deployment"}
             for name in ("tianshu-config", "tianshu-config-publisher", "tianshu-observer", "tianshu-admin-canary"):
                 obj = workloads[name]
