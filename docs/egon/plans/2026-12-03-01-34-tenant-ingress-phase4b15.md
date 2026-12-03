@@ -98,16 +98,12 @@ Reason: The runbook records approved maintenance windows and consumes existing l
 
 ## 5. Change File Tree
 
+三波 promotions/wave-a、wave-b、wave-c 的 kustomization/resources 由上述renderer生成到工作区外0700/0600输出，属于受保护验收产物而非本阶段代码提交文件。B2签收后，先验证投影无Secret正文/主体，再由原Argo owner将精确批准产物发布Git，之后才能切换原App source path；本阶段不把App指向尚未发布的路径。
+
 - CREATE `candidates/pve-test/tenant-ingress-phase4b15/test_render.py` — stable转换与隔离反例
 - CREATE `candidates/pve-test/tenant-ingress-phase4b15/parameters.template.json` — 保护输入契约
 - CREATE `candidates/pve-test/tenant-ingress-phase4b15/render.py` — 本地稳定推广生成
 - CREATE `candidates/pve-test/tenant-ingress-phase4b15/README.md` — 执行/Argo边界
-- CREATE `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-a/kustomization.yaml` — Wave a 推广入口
-- CREATE `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-a/resources.yaml` — Wave a 可审查推广资源
-- CREATE `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-b/kustomization.yaml` — Wave b 推广入口
-- CREATE `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-b/resources.yaml` — Wave b 可审查推广资源
-- CREATE `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-c/kustomization.yaml` — Wave c 推广入口
-- CREATE `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-c/resources.yaml` — Wave c 可审查推广资源
 - CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/README.md` — 本阶段停步结论
 - CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/b2-confirmation.md` — 精确一次签收单
 
@@ -115,7 +111,7 @@ Reason: The runbook records approved maintenance windows and consumes existing l
 
 本机Python/uv离线PyYAML6.0.4/jsonschema4.26.0和kubectl已存在；不新增依赖。cluster读取必须expectedContext/API/CA/kube-system UID guard，SSH走已有ProdPVE92跳板，不改路由。真实SQL只读事务，0业务/DDL写。保护目录工作区外0700，输入0600，实际主体仅私有。
 
-现infra01只有23.121Mi余量而Tianauthority每Pod64Mi；先迁剑身stable一个Pod至worker01，required两OR terms排除infra01、HPAmax3，保留3副本和0/1。四static各2，publisher1的实读模型最小节点429.121Mi；新增sidecar总256Mi、static256Mi、publisher256Mi，无新增PG池。HPA预算现98，五处ceil后133、24普通联合运维预留后157/191；窗口的HPA扩张需实际上界或固定当前副本profile，不冒充全峰值装箱。
+现infra01只有23.121Mi余量而Tianauthority每Pod64Mi；先迁剑身stable一个Pod至worker01，required两OR terms排除infra01、HPAmax3，保留3副本和0/1。四static各2，publisher1的实读模型最小节点429.121Mi；新增sidecar总256Mi、static256Mi、publisher256Mi，无新增PG池。HPA稳态审阅预算现98，五处ceil后133、24普通联合运维预留后157/191；本次B2窗口把全部17个HPA min=max实读现副本，总池98、联合预留后122/191。未验证全HPA内存峰值，因此稳态上界仅存审阅记录，不自动恢复。
 
 权限active pointer按scope/producer唯一，不能两代FULL混跑。B2停流/排空后使用现受控operator与实际READY签短资格、完整producer集合CAS切换；不伪造取消的GitLab pipeline作成功部署证明。ordinary玉衡publisher保留旧image/持久化；天枢三Aux与瑶光worker随受影响拓扑/producer协调升级，canary保持0。
 
@@ -197,109 +193,13 @@ Reason: The runbook records approved maintenance windows and consumes existing l
 - Verification contribution: TEST-001至TEST-004按该文件责任验证。
 - After this file: 执行/Argo边界的路径、内容及失败边界具备，可推进下一依赖。
 
-#### File 5 — `CREATE candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-a/kustomization.yaml`
-
-- Purpose: Wave a 推广入口。
-- Symbols: Kustomization.resources。
-- Repository evidence: 原4B render.py、三wave源码与B1.5受保护只读回执已逐项定位。
-- Dependencies and consumers: 前序文件、固定十digest、发布owner及对应离线/服务端预检。
-- Why now: 该文件在Wave a 推广入口的首次可验证边界提供确定输入或输出。
-- Contract/signature changes: 仅1.5显式stable模式与隔离产物，不改公开Route或Java协议。
-- Input/output and state mapping: 以原stable身份和私有参数映射到受控清单；源与输出SHA、阶段和未实测值明确标识。
-- Error and edge behavior: 不覆盖旧输出；拒绝不可变摘要/身份/字段不匹配，未测peer不放流，B2持久动作不在本阶段执行。
-- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001，按实际文件断言和精确diff。
-- Literal rule enforcement: Rule 11 保持原应用结构，Java模型与Bean规则无改动。
-- Required change: 只引用同目录已封存资源，未被当前Application跟踪；供B2同App owner受控接管。
-- Verification contribution: TEST-001至TEST-004按该文件责任验证。
-- After this file: Wave a 推广入口的路径、内容及失败边界具备，可推进下一依赖。
-
-#### File 6 — `CREATE candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-a/resources.yaml`
-
-- Purpose: Wave a 可审查推广资源。
-- Symbols: Deployment, HPA, ConfigMap。
-- Repository evidence: 原4B render.py、三wave源码与B1.5受保护只读回执已逐项定位。
-- Dependencies and consumers: 前序文件、固定十digest、发布owner及对应离线/服务端预检。
-- Why now: 该文件在Wave a 可审查推广资源的首次可验证边界提供确定输入或输出。
-- Contract/signature changes: 仅1.5显式stable模式与隔离产物，不改公开Route或Java协议。
-- Input/output and state mapping: 以原stable身份和私有参数映射到受控清单；源与输出SHA、阶段和未实测值明确标识。
-- Error and edge behavior: 不覆盖旧输出；拒绝不可变摘要/身份/字段不匹配，未测peer不放流，B2持久动作不在本阶段执行。
-- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001，按实际文件断言和精确diff。
-- Literal rule enforcement: Rule 11 保持原应用结构，Java模型与Bean规则无改动。
-- Required change: 保留旧角色和资源名称、移除active历史migration/grant hooks与hook-only CM；只纳入批准的镜像、输入引用、HPA、placement与rollout变化，不写Secret正文。
-- Verification contribution: TEST-001至TEST-004按该文件责任验证。
-- After this file: Wave a 可审查推广资源的路径、内容及失败边界具备，可推进下一依赖。
-
-#### File 7 — `CREATE candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-b/kustomization.yaml`
-
-- Purpose: Wave b 推广入口。
-- Symbols: Kustomization.resources。
-- Repository evidence: 原4B render.py、三wave源码与B1.5受保护只读回执已逐项定位。
-- Dependencies and consumers: 前序文件、固定十digest、发布owner及对应离线/服务端预检。
-- Why now: 该文件在Wave b 推广入口的首次可验证边界提供确定输入或输出。
-- Contract/signature changes: 仅1.5显式stable模式与隔离产物，不改公开Route或Java协议。
-- Input/output and state mapping: 以原stable身份和私有参数映射到受控清单；源与输出SHA、阶段和未实测值明确标识。
-- Error and edge behavior: 不覆盖旧输出；拒绝不可变摘要/身份/字段不匹配，未测peer不放流，B2持久动作不在本阶段执行。
-- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001，按实际文件断言和精确diff。
-- Literal rule enforcement: Rule 11 保持原应用结构，Java模型与Bean规则无改动。
-- Required change: 只引用同目录已封存资源，未被当前Application跟踪；供B2同App owner受控接管。
-- Verification contribution: TEST-001至TEST-004按该文件责任验证。
-- After this file: Wave b 推广入口的路径、内容及失败边界具备，可推进下一依赖。
-
-#### File 8 — `CREATE candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-b/resources.yaml`
-
-- Purpose: Wave b 可审查推广资源。
-- Symbols: Deployment, HPA, ConfigMap。
-- Repository evidence: 原4B render.py、三wave源码与B1.5受保护只读回执已逐项定位。
-- Dependencies and consumers: 前序文件、固定十digest、发布owner及对应离线/服务端预检。
-- Why now: 该文件在Wave b 可审查推广资源的首次可验证边界提供确定输入或输出。
-- Contract/signature changes: 仅1.5显式stable模式与隔离产物，不改公开Route或Java协议。
-- Input/output and state mapping: 以原stable身份和私有参数映射到受控清单；源与输出SHA、阶段和未实测值明确标识。
-- Error and edge behavior: 不覆盖旧输出；拒绝不可变摘要/身份/字段不匹配，未测peer不放流，B2持久动作不在本阶段执行。
-- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001，按实际文件断言和精确diff。
-- Literal rule enforcement: Rule 11 保持原应用结构，Java模型与Bean规则无改动。
-- Required change: 保留旧角色和资源名称、移除active历史migration/grant hooks与hook-only CM；只纳入批准的镜像、输入引用、HPA、placement与rollout变化，不写Secret正文。
-- Verification contribution: TEST-001至TEST-004按该文件责任验证。
-- After this file: Wave b 可审查推广资源的路径、内容及失败边界具备，可推进下一依赖。
-
-#### File 9 — `CREATE candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-c/kustomization.yaml`
-
-- Purpose: Wave c 推广入口。
-- Symbols: Kustomization.resources。
-- Repository evidence: 原4B render.py、三wave源码与B1.5受保护只读回执已逐项定位。
-- Dependencies and consumers: 前序文件、固定十digest、发布owner及对应离线/服务端预检。
-- Why now: 该文件在Wave c 推广入口的首次可验证边界提供确定输入或输出。
-- Contract/signature changes: 仅1.5显式stable模式与隔离产物，不改公开Route或Java协议。
-- Input/output and state mapping: 以原stable身份和私有参数映射到受控清单；源与输出SHA、阶段和未实测值明确标识。
-- Error and edge behavior: 不覆盖旧输出；拒绝不可变摘要/身份/字段不匹配，未测peer不放流，B2持久动作不在本阶段执行。
-- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001，按实际文件断言和精确diff。
-- Literal rule enforcement: Rule 11 保持原应用结构，Java模型与Bean规则无改动。
-- Required change: 只引用同目录已封存资源，未被当前Application跟踪；供B2同App owner受控接管。
-- Verification contribution: TEST-001至TEST-004按该文件责任验证。
-- After this file: Wave c 推广入口的路径、内容及失败边界具备，可推进下一依赖。
-
-#### File 10 — `CREATE candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-c/resources.yaml`
-
-- Purpose: Wave c 可审查推广资源。
-- Symbols: Deployment, HPA, ConfigMap。
-- Repository evidence: 原4B render.py、三wave源码与B1.5受保护只读回执已逐项定位。
-- Dependencies and consumers: 前序文件、固定十digest、发布owner及对应离线/服务端预检。
-- Why now: 该文件在Wave c 可审查推广资源的首次可验证边界提供确定输入或输出。
-- Contract/signature changes: 仅1.5显式stable模式与隔离产物，不改公开Route或Java协议。
-- Input/output and state mapping: 以原stable身份和私有参数映射到受控清单；源与输出SHA、阶段和未实测值明确标识。
-- Error and edge behavior: 不覆盖旧输出；拒绝不可变摘要/身份/字段不匹配，未测peer不放流，B2持久动作不在本阶段执行。
-- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001，按实际文件断言和精确diff。
-- Literal rule enforcement: Rule 11 保持原应用结构，Java模型与Bean规则无改动。
-- Required change: 保留旧角色和资源名称、移除active历史migration/grant hooks与hook-only CM；只纳入批准的镜像、输入引用、HPA、placement与rollout变化，不写Secret正文。
-- Verification contribution: TEST-001至TEST-004按该文件责任验证。
-- After this file: Wave c 可审查推广资源的路径、内容及失败边界具备，可推进下一依赖。
-
 - Validation working directory: platform-deploy repository root.
 - Verification command: `UV_CACHE_DIR=/tmp/stellar-phase0-uv-cache uv run --offline --with pyyaml==6.0.4 --with jsonschema==4.26.0 python candidates/pve-test/tenant-ingress-phase4b15/test_render.py`；`python3 ../.agents/skills/stellar-enclosure-coding-writing-plan/scripts/validate_plan.py docs/egon/plans/2026-12-03-01-34-tenant-ingress-phase4b15.md --strict`；经身份guard的逐对象server dry-run。
 - Expected result: 离线反例正确拒绝、原source不变；新预检可复核，未存在Namespace造成依赖失败单列。
 - Failure returns to: 当前文件映射、模板或只读证据来源；不以正式apply绕过。
 - Completion criteria: 精确scope、所需本地/服务端证据与非空语义提交。
 - Rollback: 仅revert本Step新candidate或证据提交；保留旧文件与B1封存。
-- Commit paths: `candidates/pve-test/tenant-ingress-phase4b15/test_render.py`, `candidates/pve-test/tenant-ingress-phase4b15/parameters.template.json`, `candidates/pve-test/tenant-ingress-phase4b15/render.py`, `candidates/pve-test/tenant-ingress-phase4b15/README.md`, `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-a/kustomization.yaml`, `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-a/resources.yaml`, `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-b/kustomization.yaml`, `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-b/resources.yaml`, `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-c/kustomization.yaml`, `candidates/pve-test/tenant-ingress-phase4b15/promotions/wave-c/resources.yaml`.
+- Commit paths: `candidates/pve-test/tenant-ingress-phase4b15/test_render.py`, `candidates/pve-test/tenant-ingress-phase4b15/parameters.template.json`, `candidates/pve-test/tenant-ingress-phase4b15/render.py`, `candidates/pve-test/tenant-ingress-phase4b15/README.md`.
 - Commit: `feat(tenant-ingress): reuse stable backends in gated promotion`
 
 ### Step 2 — Seal evidence and B2 confirmation
