@@ -1,0 +1,649 @@
+{
+  "state": "B1.5 final proposal: 17 HPA window freeze, Jianshen max 3; no live changes",
+  "capture": {
+    "deployments_at": "2026-12-03T01:36:52.329307+00:00",
+    "database_at": "2026-12-03T01:37:16.77585+00:00",
+    "access": "pve-admin via approved ProdPVE92 jump, guarded explicit kubeconfig context/API/UID; local TLS verify-full; PostgreSQL read-only, per-statement 15s and lock 2s",
+    "cnpg": {
+      "namespace": "data-test",
+      "name": "pg-test",
+      "spec_instances": 3,
+      "primary": "pg-test-1",
+      "ready_instances": 3,
+      "synchronous": {
+        "dataDurability": "required",
+        "failoverQuorum": false,
+        "method": "any",
+        "number": 1
+      },
+      "has_backup_configuration": false,
+      "status_timeline": 4
+    },
+    "settings": {
+      "idle_in_transaction_session_timeout": "0",
+      "max_connections": "200",
+      "max_wal_senders": "10",
+      "reserved_connections": "6",
+      "superuser_reserved_connections": "3"
+    },
+    "live_regular_sessions_including_probe": 37,
+    "live_sessions_excluding_probe": 36,
+    "db_role_sessions_without_scan_connection": {
+      "app_ops": 1,
+      "tianji_runtime": 3,
+      "jianshen_runtime": 8,
+      "shoubing_runtime": 6,
+      "tianshu_runtime": 8,
+      "yaoguang_runtime": 1,
+      "yuheng_runtime": 9
+    },
+    "login_limits": {
+      "app_migrate": 10,
+      "app_ops": 6,
+      "app_runtime": 160,
+      "jianshen_migrate": 6,
+      "jianshen_runtime": 32,
+      "shoubing_migrate": 6,
+      "shoubing_runtime": 32,
+      "tianji_migrate": 6,
+      "tianji_runtime": 32,
+      "tianshu_migrate": 6,
+      "tianshu_runtime": 32,
+      "yaoguang_migrate": 6,
+      "yaoguang_runtime": 32,
+      "yuheng_migrate": 6,
+      "yuheng_runtime": 32
+    },
+    "live_hikari_configmaps": {
+      "stellar-permission-test/wave-a-hikari": {
+        "pool-2.properties": {
+          "maximumPoolSize": 2,
+          "minimumIdle": 0
+        },
+        "pool-3.properties": {
+          "maximumPoolSize": 3,
+          "minimumIdle": 0
+        },
+        "pool-4.properties": {
+          "maximumPoolSize": 4,
+          "minimumIdle": 0
+        }
+      },
+      "stellar-platform-test/wave-a-hikari": {
+        "pool-2.properties": {
+          "maximumPoolSize": 2,
+          "minimumIdle": 0
+        },
+        "pool-3.properties": {
+          "maximumPoolSize": 3,
+          "minimumIdle": 0
+        },
+        "pool-4.properties": {
+          "maximumPoolSize": 4,
+          "minimumIdle": 0
+        }
+      },
+      "stellar-platform-test/wave-b-hikari": {
+        "pool-2.properties": {
+          "maximumPoolSize": 2,
+          "minimumIdle": 0
+        },
+        "pool-3.properties": {
+          "maximumPoolSize": 3,
+          "minimumIdle": 0
+        },
+        "pool-4.properties": {
+          "maximumPoolSize": 4,
+          "minimumIdle": 0
+        }
+      },
+      "stellar-system-test/wave-a-hikari": {
+        "pool-2.properties": {
+          "maximumPoolSize": 2,
+          "minimumIdle": 0
+        },
+        "pool-3.properties": {
+          "maximumPoolSize": 3,
+          "minimumIdle": 0
+        },
+        "pool-4.properties": {
+          "maximumPoolSize": 4,
+          "minimumIdle": 0
+        }
+      },
+      "stellar-system-test/wave-b-hikari": {
+        "pool-2.properties": {
+          "maximumPoolSize": 2,
+          "minimumIdle": 0
+        },
+        "pool-3.properties": {
+          "maximumPoolSize": 3,
+          "minimumIdle": 0
+        },
+        "pool-4.properties": {
+          "maximumPoolSize": 4,
+          "minimumIdle": 0
+        }
+      },
+      "stellar-apps-test/wave-b-hikari": {
+        "pool-2.properties": {
+          "maximumPoolSize": 2,
+          "minimumIdle": 0
+        },
+        "pool-3.properties": {
+          "maximumPoolSize": 3,
+          "minimumIdle": 0
+        },
+        "pool-4.properties": {
+          "maximumPoolSize": 4,
+          "minimumIdle": 0
+        }
+      },
+      "stellar-apps-test/wave-c-hikari": {
+        "pool-3.properties": {
+          "maximumPoolSize": 3,
+          "minimumIdle": 0
+        },
+        "pool-4.properties": {
+          "maximumPoolSize": 4,
+          "minimumIdle": 0
+        }
+      }
+    }
+  },
+  "topology_history_readback": {
+    "shoubing": {
+      "captured_at": "2026-12-03T01:38:20.612063+00:00",
+      "status": "reconfirmed in B1.5 and matches B1",
+      "flyway_rows": 6,
+      "managed": {
+        "tianquan_oauth": {
+          "actual_rows": 2,
+          "latest_version": "20261129_001",
+          "manifest_prefix": 11,
+          "fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb"
+        },
+        "egon_outbox": {
+          "actual_rows": 3,
+          "latest_version": "20261122_001",
+          "manifest_prefix": 3,
+          "fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb"
+        }
+      }
+    },
+    "jianshen": {
+      "captured_at": "2026-12-03T01:40:23.88132+00:00",
+      "status": "reconfirmed in B1.5 and matches B1",
+      "flyway_rows": 6,
+      "managed": {
+        "jianshen_iam": {
+          "actual_rows": 1,
+          "latest_version": "20261129_001",
+          "manifest_prefix": 1,
+          "fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859"
+        },
+        "egon_outbox": {
+          "actual_rows": 3,
+          "latest_version": "20261122_001",
+          "manifest_prefix": 3,
+          "fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859"
+        }
+      }
+    },
+    "tianshu": {
+      "captured_at": "2026-12-03T01:40:28.275424+00:00",
+      "status": "reconfirmed in B1.5 and matches B1",
+      "flyway_rows": 0,
+      "managed": {
+        "public": {
+          "actual_rows": 9,
+          "latest_version": "20261123_001",
+          "manifest_prefix": 12,
+          "fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df"
+        },
+        "egon_outbox": {
+          "actual_rows": 3,
+          "latest_version": "20261122_001",
+          "manifest_prefix": 3,
+          "fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df"
+        }
+      }
+    }
+  },
+  "rollout": {
+    "extra_backend_pods": 0,
+    "backend_action": "reuse 5 existing stable deployments and hot/cold handoff without same-role pool overlap",
+    "extra_frontend_pods": 8,
+    "extra_route_publisher_pods": 1,
+    "new_direct_pg_pools": 0
+  },
+  "workloads": {
+    "stellar-apps-test/mcp-access-service": {
+      "role": "yuheng",
+      "current_replicas": 2,
+      "ready": 2,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 2,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 3,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 6,
+      "current_hpa_max_slots": 12,
+      "proposed_hpa_slots": 6
+    },
+    "stellar-apps-test/model-access-service": {
+      "role": "yuheng",
+      "current_replicas": 2,
+      "ready": 2,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 2,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 3,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 6,
+      "current_hpa_max_slots": 12,
+      "proposed_hpa_slots": 6
+    },
+    "stellar-apps-test/tianji-agent-api": {
+      "role": "tianji",
+      "current_replicas": 2,
+      "ready": 2,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 2,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 8,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 8
+    },
+    "stellar-apps-test/tianji-flowable-worker": {
+      "role": "tianji",
+      "current_replicas": 1,
+      "ready": 1,
+      "current_hpa": null,
+      "proposed_hpa_max_or_fixed_count": 1,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 3,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 3,
+      "current_hpa_max_slots": 3,
+      "proposed_hpa_slots": 3
+    },
+    "stellar-apps-test/tianji-process-api": {
+      "role": "tianji",
+      "current_replicas": 2,
+      "ready": 2,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 4,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 8,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 16
+    },
+    "stellar-apps-test/yaoguang-canary": {
+      "role": "yaoguang",
+      "current_replicas": 0,
+      "ready": 0,
+      "current_hpa": null,
+      "proposed_hpa_max_or_fixed_count": 0,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 0,
+      "current_hpa_max_slots": 0,
+      "proposed_hpa_slots": 0
+    },
+    "stellar-apps-test/yaoguang-stable": {
+      "role": "yaoguang",
+      "current_replicas": 2,
+      "ready": 2,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 4,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 8,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 16
+    },
+    "stellar-apps-test/yaoguang-worker": {
+      "role": "yaoguang",
+      "current_replicas": 1,
+      "ready": 1,
+      "current_hpa": null,
+      "proposed_hpa_max_or_fixed_count": 1,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 3,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 3,
+      "current_hpa_max_slots": 3,
+      "proposed_hpa_slots": 3
+    },
+    "stellar-permission-test/tianquan-jianshen": {
+      "role": "jianshen",
+      "current_replicas": 3,
+      "ready": 3,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 3,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 12,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 12
+    },
+    "stellar-permission-test/tianquan-shoubing-canary": {
+      "role": "shoubing",
+      "current_replicas": 0,
+      "ready": 0,
+      "current_hpa": null,
+      "proposed_hpa_max_or_fixed_count": 0,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 0,
+      "current_hpa_max_slots": 0,
+      "proposed_hpa_slots": 0
+    },
+    "stellar-permission-test/tianquan-shoubing-stable": {
+      "role": "shoubing",
+      "current_replicas": 2,
+      "ready": 2,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 4,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 8,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 16
+    },
+    "stellar-platform-test/tianshu-admin-canary": {
+      "role": "tianshu",
+      "current_replicas": 0,
+      "ready": 0,
+      "current_hpa": null,
+      "proposed_hpa_max_or_fixed_count": 0,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 0,
+      "current_hpa_max_slots": 0,
+      "proposed_hpa_slots": 0
+    },
+    "stellar-platform-test/tianshu-admin-stable": {
+      "role": "tianshu",
+      "current_replicas": 4,
+      "ready": 4,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 4,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 16,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 16
+    },
+    "stellar-platform-test/yuheng-admin": {
+      "role": "yuheng",
+      "current_replicas": 2,
+      "ready": 2,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 4,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 4,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 8,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 16
+    },
+    "stellar-system-test/tianshu-config": {
+      "role": "tianshu",
+      "current_replicas": 2,
+      "ready": 2,
+      "current_hpa": {
+        "minReplicas": 2,
+        "maxReplicas": 4
+      },
+      "proposed_hpa_max_or_fixed_count": 3,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 3,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 6,
+      "current_hpa_max_slots": 12,
+      "proposed_hpa_slots": 9
+    },
+    "stellar-system-test/tianshu-config-publisher": {
+      "role": "tianshu",
+      "current_replicas": 1,
+      "ready": 1,
+      "current_hpa": null,
+      "proposed_hpa_max_or_fixed_count": 1,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 2,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 2,
+      "current_hpa_max_slots": 2,
+      "proposed_hpa_slots": 2
+    },
+    "stellar-system-test/tianshu-observer": {
+      "role": "tianshu",
+      "current_replicas": 1,
+      "ready": 1,
+      "current_hpa": null,
+      "proposed_hpa_max_or_fixed_count": 1,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 2,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 2,
+      "current_hpa_max_slots": 2,
+      "proposed_hpa_slots": 2
+    },
+    "stellar-system-test/yuheng-publisher": {
+      "role": "yuheng",
+      "current_replicas": 1,
+      "ready": 1,
+      "current_hpa": null,
+      "proposed_hpa_max_or_fixed_count": 1,
+      "physical_pg_pools_per_pod": 1,
+      "maximum_pool_size": 2,
+      "minimum_idle": 0,
+      "max_surge": 0,
+      "existing_replicas_slots": 2,
+      "current_hpa_max_slots": 2,
+      "proposed_hpa_slots": 2
+    }
+  },
+  "per_runtime_role": {
+    "yuheng": {
+      "existing_replicas_slots": 22,
+      "current_hpa_max_slots": 42,
+      "proposed_hpa_slots": 30,
+      "login_limit": 32,
+      "proposed_headroom": 2,
+      "observed_without_probe": 9
+    },
+    "tianji": {
+      "existing_replicas_slots": 19,
+      "current_hpa_max_slots": 35,
+      "proposed_hpa_slots": 27,
+      "login_limit": 32,
+      "proposed_headroom": 5,
+      "observed_without_probe": 3
+    },
+    "yaoguang": {
+      "existing_replicas_slots": 11,
+      "current_hpa_max_slots": 19,
+      "proposed_hpa_slots": 19,
+      "login_limit": 32,
+      "proposed_headroom": 13,
+      "observed_without_probe": 1
+    },
+    "jianshen": {
+      "existing_replicas_slots": 12,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 12,
+      "login_limit": 32,
+      "proposed_headroom": 20,
+      "observed_without_probe": 8
+    },
+    "shoubing": {
+      "existing_replicas_slots": 8,
+      "current_hpa_max_slots": 16,
+      "proposed_hpa_slots": 16,
+      "login_limit": 32,
+      "proposed_headroom": 16,
+      "observed_without_probe": 6
+    },
+    "tianshu": {
+      "existing_replicas_slots": 26,
+      "current_hpa_max_slots": 32,
+      "proposed_hpa_slots": 29,
+      "login_limit": 32,
+      "proposed_headroom": 3,
+      "observed_without_probe": 8
+    }
+  },
+  "summary": {
+    "existing_replicas_slots": 98,
+    "current_hpa_max_slots": 160,
+    "proposed_hpa_slots": 133,
+    "ordinary_budget": 191,
+    "reserved_ordinary_capacity": {
+      "single_serial_owner_migrate": 6,
+      "app_ops": 6,
+      "other_ordinary_clients_approved_joint_bound": 12
+    },
+    "proposed_total_with_reserves": 157,
+    "remaining_ordinary_capacity": 34,
+    "window_application_slots": 98,
+    "window_total_with_reserves": 122,
+    "window_remaining_ordinary_capacity": 69,
+    "automatic_unfreeze": false
+  },
+  "proposed_tracked_hpa_changes": {
+    "stellar-system-test/tianshu-config": {
+      "path": "platform-deploy/overlays/pve-test/wave-a/java-ha.yaml",
+      "min_replicas_keep": 2,
+      "old_max": 4,
+      "proposed_max": 3
+    },
+    "stellar-apps-test/model-access-service": {
+      "path": "platform-deploy/overlays/pve-test/wave-b/java.yaml",
+      "min_replicas_keep": 2,
+      "old_max": 4,
+      "proposed_max": 2
+    },
+    "stellar-apps-test/mcp-access-service": {
+      "path": "platform-deploy/overlays/pve-test/wave-b/java.yaml",
+      "min_replicas_keep": 2,
+      "old_max": 4,
+      "proposed_max": 2
+    },
+    "stellar-apps-test/tianji-agent-api": {
+      "path": "platform-deploy/overlays/pve-test/wave-c/autoscaling.yaml",
+      "min_replicas_keep": 2,
+      "old_max": 4,
+      "proposed_max": 2
+    },
+    "stellar-permission-test/tianquan-jianshen": {
+      "path": "protected generated promotions/wave-a/resources.yaml",
+      "old_max": 4,
+      "proposed_max": 3,
+      "reason": "three eligible hostnames after excluding infra01"
+    }
+  },
+  "budget_gates": [
+    "B2: publish hook-free promotion sources under original Applications; freeze all 17 HPA min=max to readonly current counts, verify readback. Five later steady caps are review-only and not auto-restored.",
+    "Approve and enforce the aggregate bound for non-deployment ordinary connections; zero app_runtime and app_migrate sessions were observed, but catalog cap for app_runtime is 160. Keep unused generic clients and non-B2 jobs disconnected or inventory and bound their true maxima before permitting B2.",
+    "Confirm live rollout contains at most approved simultaneous physical PG pools per workload; await termination of old pool before successor connects where necessary.",
+    "Keep target audit pools disabled on all Tianshu workloads, or explicitly recalculate with every new pool.",
+    "Verify pool cardinality and limits for actual artifacts, PG role sessions, hot runtime headroom, maintenance headroom and test latency before enabling writes."
+  ],
+  "signoff_fields": {
+    "approval_id": null,
+    "approved_window": null,
+    "db_owner": null,
+    "runtime_owner": null,
+    "gitops_commit": null,
+    "hpa_api_readbacks": null,
+    "pool_peak_observations": null,
+    "non_deployment_inventory_and_caps": null,
+    "three_primary_role_refs": null,
+    "sealed_image_and_jar_digests": null,
+    "snapshot_wal_s3_readback": null,
+    "isolated_restore_and_rehearsal": null,
+    "stage_migration_receipts": null,
+    "stable_cold_start_receipts": null,
+    "restore_and_rollback_receipts": null,
+    "test_subject_assignment_approval": null
+  },
+  "admin_candidates_redacted": {
+    "test1": {
+      "status": "ACTIVE",
+      "unlocked": true,
+      "previous_login": true,
+      "active_password": true,
+      "password_rotation_required": false,
+      "active_memberships": 1,
+      "label": "S-0b92135b0b87"
+    },
+    "test2": {
+      "status": "ACTIVE",
+      "unlocked": true,
+      "previous_login": true,
+      "active_password": true,
+      "password_rotation_required": false,
+      "active_memberships": 2,
+      "label": "S-545b45d36f48"
+    }
+  },
+  "source_readonly_sha256": "7b310ecf89ad6b4aebeb4b81ef89bd3797f66e6928935fda83c6be25c41f51d1"
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "scope": "B1 sealed digest comparison and B1.5 readonly release input",
+  "readinessOrQualificationsIssued": false,
+  "stable": {
+    "tianshu": {
+      "namespace": "stellar-platform-test",
+      "deployment": "tianshu-admin-stable",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1bfe2b3e1a24587958eb2781a4408b57779b1104351b2a99665a5e73b3e7a074",
+      "ociDigestHex": "1bfe2b3e1a24587958eb2781a4408b57779b1104351b2a99665a5e73b3e7a074",
+      "sourceCommit": "8f53b229b4dbb3412740bd82ae84369025bd384b",
+      "buildId": "phase4b1-20261203T000909Z-tianshu",
+      "producerId": "tianshu-java",
+      "catalogScopeId": "81000001",
+      "artifactProperty": {
+        "source": "env",
+        "key": "TIANSHU_ARTIFACT_DIGEST",
+        "value": "d192c4bddc938a311430c92486fc22ee874677807eec8d62692b7275d55bc5e3"
+      },
+      "previousDeclaredCatalogBinding": {
+        "producer-version": "4",
+        "artifact-digest": "57be5faee89528599efa958524c14acf73421dd42ddf064737d2115efb912a4c",
+        "manifest-digest": "2c0a3220ff4e00aad60254be4f47473349817c36bfbc05bce7d2477626e820bc",
+        "policy-digest": "e92e194d4391c3cee0ee23b7e95cfcf5a32692dcefbe84a58b720ce2ee44a193"
+      },
+      "sealedCatalogBindingDigests": {
+        "artifact-digest": "d192c4bddc938a311430c92486fc22ee874677807eec8d62692b7275d55bc5e3",
+        "manifest-digest": "7fe2ba916f0030cbb3d8f670eeb48e1b331d45939b18599ebe9edb7d417dace7",
+        "policy-digest": "ee7d51082685f611e6f95b622cb9a55c516a5a070f657f37563b43b7eda09791"
+      },
+      "producerVersionFromB2Registration": null
+    },
+    "shoubing": {
+      "namespace": "stellar-permission-test",
+      "deployment": "tianquan-shoubing-stable",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:05ba9f1e949c575c383e380f55d63f4bf062eeaffadbaf2ebfe9f0badc325ba4",
+      "ociDigestHex": "05ba9f1e949c575c383e380f55d63f4bf062eeaffadbaf2ebfe9f0badc325ba4",
+      "sourceCommit": "feb2f872f58d8091aec39ba56dab70830c711473",
+      "buildId": "phase4b1-20261203T000909Z-shoubing",
+      "producerId": "tianquan-shoubing-java",
+      "catalogScopeId": "81000002",
+      "artifactProperty": {
+        "source": "env",
+        "key": "TIANQUAN_SHOUBING_ARTIFACT_DIGEST",
+        "value": "cd29106e0d442a265308a81a73aa46a83901f1e2666b7e74f05c3b1cbd21690c"
+      },
+      "previousDeclaredCatalogBinding": {
+        "producer-version": "8",
+        "artifact-digest": "d5d6e9e60477079746f291fc6bccf7fcdf75b812320ffba10066d580f341dccf",
+        "manifest-digest": "e3234a389d53b7f612ee49dacfdb55faebc798d58a2b3e87f4af9fb623756be0",
+        "policy-digest": "e44a9ac75d9be26f0e5b48a16ca8299338a564c9c12d6db9c02788a8c71e836e"
+      },
+      "sealedCatalogBindingDigests": {
+        "artifact-digest": "cd29106e0d442a265308a81a73aa46a83901f1e2666b7e74f05c3b1cbd21690c",
+        "manifest-digest": "512876ad3aabe5502c6d88ab5ed584a4107f6783cafaa18a279107e0b0e41669",
+        "policy-digest": "35993a88b20a036390490d22b38a3f6bf61f186b367af3510b499ce8a33ebabd"
+      },
+      "producerVersionFromB2Registration": null
+    },
+    "jianshen": {
+      "namespace": "stellar-permission-test",
+      "deployment": "tianquan-jianshen",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:5d0515d4f449f1beaf96bd7881d939a7a8610f11f91d9524f6119822698bd1e6",
+      "ociDigestHex": "5d0515d4f449f1beaf96bd7881d939a7a8610f11f91d9524f6119822698bd1e6",
+      "sourceCommit": "9004ac764a659a0ed7d02bf71ae118cfe495fe51",
+      "buildId": "phase4b1-20261203T000909Z-jianshen",
+      "producerId": "tianquan-jianshen-java",
+      "catalogScopeId": "81000003",
+      "artifactProperty": {
+        "source": "env",
+        "key": "TIANQUAN_JIANSHEN_ARTIFACT_DIGEST",
+        "value": "1a22e92b016fdb4b60b4ad24233fc13ccd6b1496c1b26d2962c46b774592ebdb"
+      },
+      "previousDeclaredCatalogBinding": {
+        "producer-version": "8",
+        "artifact-digest": "8658f9007c434c8b1d7690debb6864b02caeb49eb106342266ec0d7db0420de2",
+        "manifest-digest": "b71823e4deb13bf5efa64accca22e302fe15898645aa775bd4f7d84c72abccfb",
+        "policy-digest": "6c3f5928b03cf9ce8b895a0a65a45a26c63fa6e126807321f23ccd346a5ea6c9"
+      },
+      "sealedCatalogBindingDigests": {
+        "artifact-digest": "1a22e92b016fdb4b60b4ad24233fc13ccd6b1496c1b26d2962c46b774592ebdb",
+        "manifest-digest": "c92c92d5e244b252aee6c63a383f874a0ab89b856303d1906465e732e6ca7526",
+        "policy-digest": "76c344352fb5f350e034ad1020fdb774721397bc87eeeffe5fe66345448aa9f1"
+      },
+      "producerVersionFromB2Registration": null
+    },
+    "yuheng": {
+      "namespace": "stellar-platform-test",
+      "deployment": "yuheng-admin",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:080000d75fdca761bd2196775938af11c7e6433f497aaaaf302c95fb70423a0a",
+      "ociDigestHex": "080000d75fdca761bd2196775938af11c7e6433f497aaaaf302c95fb70423a0a",
+      "sourceCommit": "433e38b19b8b56059c44f6ca6c11506ca0b15050",
+      "buildId": "phase4b1-20261203T000909Z-yuheng",
+      "producerId": "yuheng-admin-java",
+      "catalogScopeId": "81000004",
+      "artifactProperty": {
+        "source": "SPRING_APPLICATION_JSON",
+        "key": "egon.cola.platform.tianquan.jianshen.runtime.artifact-digest",
+        "value": "9cc67f2668b7837acc9639dce98f600ecf0020894ec2fc02b9dea9ad77639826"
+      },
+      "previousDeclaredCatalogBinding": {
+        "producer-version": "2",
+        "artifact-digest": "8d8b992d36afe6bebf95c05ef5953efc1d6163c2c565607b27d2a1e746e7646d",
+        "policy-digest": "cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4",
+        "manifest-digest": "f4d6ce49753dbf3d8d854475f04d01beeaef4f6fe999c01f3ba148132e70ae7c"
+      },
+      "sealedCatalogBindingDigests": {
+        "artifact-digest": "9cc67f2668b7837acc9639dce98f600ecf0020894ec2fc02b9dea9ad77639826",
+        "manifest-digest": "6bbc4f0e8b1a7aa4b9a7972e2834201cd8d0d7df1f1d786dc6e2b5939498c253",
+        "policy-digest": "cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4"
+      },
+      "producerVersionFromB2Registration": null
+    },
+    "yaoguang": {
+      "namespace": "stellar-apps-test",
+      "deployment": "yaoguang-stable",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "ociDigestHex": "c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "sourceCommit": "b825b6e0a4aa68a629df35d320cf46c6961ee58d",
+      "buildId": "phase4b1-20261203T000909Z-yaoguang",
+      "producerId": "yaoguang-java",
+      "catalogScopeId": "81000005",
+      "artifactProperty": {
+        "source": "env",
+        "key": "STELLAR_PERMISSION_ARTIFACT_DIGEST",
+        "value": "ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d"
+      },
+      "previousDeclaredCatalogBinding": {
+        "producer-version": "7",
+        "artifact-digest": "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530",
+        "policy-digest": "92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b",
+        "manifest-digest": "f9a3c19255dc1c24ade5ccafcd87fb250014b93c32fe36bccaae8ee4096cf434"
+      },
+      "sealedCatalogBindingDigests": {
+        "artifact-digest": "ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d",
+        "manifest-digest": "a2c292836c2ca6da3b9b9476ebdab93c93dfe0eb923ac30636db7f9714d77ae4",
+        "policy-digest": "92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b"
+      },
+      "producerVersionFromB2Registration": null
+    }
+  },
+  "sameImageNonEntryRoles": {
+    "tianshu-config": {
+      "imageFrom": "tianshu",
+      "artifactEnv": "TIANSHU_ARTIFACT_DIGEST",
+      "valueSemantics": "ociDigestHex"
+    },
+    "tianshu-observer": {
+      "imageFrom": "tianshu",
+      "artifactEnv": "TIANSHU_ARTIFACT_DIGEST",
+      "valueSemantics": "ociDigestHex"
+    },
+    "tianshu-config-publisher": {
+      "imageFrom": "tianshu",
+      "artifactEnv": "TIANSHU_ARTIFACT_DIGEST",
+      "valueSemantics": "ociDigestHex"
+    },
+    "yaoguang-worker": {
+      "imageFrom": "yaoguang",
+      "artifactEnv": "STELLAR_PERMISSION_ARTIFACT_DIGEST",
+      "valueSemantics": "sealedCatalogBindingDigests.artifact-digest"
+    },
+    "tianshu-admin-canary": {
+      "imageFrom": "tianshu",
+      "artifactEnv": "TIANSHU_ARTIFACT_DIGEST",
+      "valueSemantics": "sealedCatalogBindingDigests.artifact-digest",
+      "existingZeroReplicas": true
+    }
+  }
+}

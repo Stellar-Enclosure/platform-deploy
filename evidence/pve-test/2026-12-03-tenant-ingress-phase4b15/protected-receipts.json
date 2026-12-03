@@ -1,0 +1,19 @@
+{
+  "privateDirectory": "/Users/mario/.codex/private/tenant-ingress-phase4b15-20261203T013415Z",
+  "classification": "hashes only; private payloads are not Git inputs",
+  "receipts": {
+    "backend-infrastructure-preflight.json": "932409c79263b3dbd7dbe9e146360493f2d309258fdc66f1c8a23067b62d7093",
+    "database-tianshu-persistence-proof.json": "484bec5dca9578b386545ac08eccdbef5d9b74e3a29b2699d204d53ec6d31422",
+    "database-tianshu-final-persistence.yaml": "2344817db72bc24e1b87d5409eb9f561af97c671bbddeb42a6f14dec57e5e79e",
+    "cluster-promotion-preview-summary.json": "4f03431bb66e2f99f0b60011632f4574a0be96ead437adb1aeedbfea2087cf57",
+    "cluster-promotion-code-audit.json": "9c1f95cc052e4315544c12fbdce5d2d82e64a79b664fe96349dfc66dacf37826",
+    "cluster-packing-assessment.json": "fc6c5e4de14169e64d087473e8c20ebcc7f869e25c59287dc2b7743b9f8b3014",
+    "parameters.proposed.json": "8bdec8046e698f3432b6424f54afb2f84bc47602733fab43210ebe468ad020da",
+    "parameters.proposed.classification.json": "6a2c809f6332f64b48c4353b36dc72bad48ea126b6f78459f1fa75e03970ba76",
+    "cluster-bootstrap-sequence-for-git.md": "69d9dbed3da431e8d96e3e2d7528cb2ca339c195524802ceb19f90a3886787b5",
+    "backend-owner-b15/README.md": "d24e865ee01b203c5cb8e8c2512da9a8db455b9ba3b69e59ee146c0eb145ee68",
+    "backend-owner-b15/SHA256SUMS": "7d24f55bfb6ecb6f9477a1d01d9807979f64e2bdf06fa0b2c9771f795a4fc41e",
+    "backend-owner-b15/native-owner-preparation-for-git.json": "82fabd9484b5428972c2de5cd2b31a7823e758bd20d0b130408944c0703a32e9",
+    "backend-owner-b15/native-owner-preparation-for-git.md": "349e880bbff702c9e1142d39dab7a588173bd7fec82aa4d32a9e593bbbef4fec"
+  }
+}

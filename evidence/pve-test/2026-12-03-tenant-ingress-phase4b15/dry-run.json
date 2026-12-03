@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "scope": "Phase 4B-1.5 target API server dry-run and read-only comparison",
+  "preflightCandidateCommit": "04a4560e9575dda9bc0cef705f6d6c0b95fa7c81",
+  "strictDryRun": {
+    "existingUpdates": {
+      "attempted": 28,
+      "accepted": 28,
+      "deployments": 11,
+      "horizontalPodAutoscalers": 17,
+      "freshResourceVersion": true
+    },
+    "newCreates": {
+      "attempted": 48,
+      "accepted": 42,
+      "blockedByMissingDedicatedNamespace": 6
+    },
+    "gatewayCas": {
+      "appendAccepted": true,
+      "wrongUidRejected": true,
+      "wrongResourceVersionRejected": true
+    },
+    "argoSourcePathCas": {
+      "accepted": 3,
+      "applications": [
+        "wave-a",
+        "wave-b",
+        "wave-c"
+      ],
+      "scope": "API structure only; future Git paths and controller reconciliation were outside this preview."
+    }
+  },
+  "nonPersistence": {
+    "existingUidAndSpec": {
+      "deployments": {
+        "count": 25,
+        "uidAndSpecPreserved": true,
+        "beforeSha256": "6de0b34c1a4f405ae5f100a330a40b59da7250e4a05497af7ae5059bda86a637",
+        "afterSha256": "6de0b34c1a4f405ae5f100a330a40b59da7250e4a05497af7ae5059bda86a637"
+      },
+      "hpa": {
+        "count": 17,
+        "uidAndSpecPreserved": true,
+        "beforeSha256": "0d69d5a2b7d3ee2d339c4b52155eb4e57c719cfb528b1eb03a350ac33cd042c3",
+        "afterSha256": "0d69d5a2b7d3ee2d339c4b52155eb4e57c719cfb528b1eb03a350ac33cd042c3"
+      },
+      "services": {
+        "count": 25,
+        "uidAndSpecPreserved": true,
+        "beforeSha256": "0cd10a666ae65e2476097f0085072de2e0f1a762e779638bc60c8fe6e23cae7a",
+        "afterSha256": "0cd10a666ae65e2476097f0085072de2e0f1a762e779638bc60c8fe6e23cae7a"
+      },
+      "httpRoutes": {
+        "count": 8,
+        "uidAndSpecPreserved": true,
+        "beforeSha256": "65617a1e27964c695faefcdbc36beccaacf3ff598e2531084de83eb245087ced",
+        "afterSha256": "65617a1e27964c695faefcdbc36beccaacf3ff598e2531084de83eb245087ced"
+      },
+      "applications": {
+        "count": 4,
+        "uidAndSpecPreserved": true,
+        "beforeSha256": "5c1615e8723316960c87b4d864c48488485bcf178df5a03886260164885c9481",
+        "afterSha256": "5c1615e8723316960c87b4d864c48488485bcf178df5a03886260164885c9481"
+      }
+    },
+    "gatewayAllFieldsPreserved": true,
+    "gatewayBeforeSha256": "cf4bef393d8c12676939abb16ff869e7c8dfbb00ec77ad56c35ad89c34e9d85d",
+    "gatewayAfterSha256": "cf4bef393d8c12676939abb16ff869e7c8dfbb00ec77ad56c35ad89c34e9d85d",
+    "existingPublicListenersAndRoutes": 7,
+    "all48NewObjectsAbsent": true,
+    "dedicatedNamespaceAbsent": true,
+    "proposedGatewayTlsSecretAbsent": true,
+    "protectedEvidenceSha256": {
+      "before": "f3177507e54dbbaabb612af9c046caed97a7d248fb78c0048b7e7c4df4bd2ca6",
+      "after": "1383c9cb4dbbc9353e09acd7191c1983f6f791fd263b37414c13f3bf52caa6dd",
+      "exactNewObjectsReadback": "513547472daa5ba0bbcb65bbeba4831c3284c5c44862ec034d44c62a69570319",
+      "dryRunReceiptsIndex": "4f03431bb66e2f99f0b60011632f4574a0be96ead437adb1aeedbfea2087cf57"
+    }
+  },
+  "replicaAlignmentOfflineFollowup": {
+    "changedOnlyDeclaredDeploymentsInReviewAndPromotion": {
+      "tianshu-admin-stable": {
+        "declaredBefore": 2,
+        "declaredAfter": 4,
+        "effectiveUpdateSpecSha256": "3cde9e480d2cfafcaedc74993dbc775ec90442de6e5ca4f6c80d9a1404b4e91f"
+      },
+      "tianquan-jianshen": {
+        "declaredBefore": 2,
+        "declaredAfter": 3,
+        "effectiveUpdateSpecSha256": "e0557118e0cc4969eaa4415fd27ab29386ea2d10249bf43eb8bd42825438708e"
+      }
+    },
+    "effectiveExistingUpdateSpecsIdenticalToPriorDryRun": true,
+    "newClusterRequests": false
+  },
+  "limits": "No live resource mutation, Argo reconciliation, certificate validation, deployment rollout or traffic test was performed."
+}

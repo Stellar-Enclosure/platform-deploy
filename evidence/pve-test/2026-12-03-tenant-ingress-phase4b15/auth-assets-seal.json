@@ -1,0 +1,390 @@
+{
+  "checkedAtUtc": "2026-12-03T01:42:07.018102+00:00",
+  "phase": "4B-1.5",
+  "result": "SEALED_ARTIFACT_ONLY",
+  "sourcePlan": {
+    "phase": "4B-1.5",
+    "authorization": "Explicit authorization for the fifth frontend exact approved SHA and Harbor artifact only",
+    "effectiveBaseline": "Phase 2 approved login change, B1 auth-assets-gap evidence, B1 formal approval retained the separate B2 stable Deployment gate",
+    "releaseAdjustment": "Use existing independently scoped external builder because the B1 Runner cannot schedule Pod requests. Keep default root build. Add OCI application revision during packaging outside the repo so as to preserve the reviewed source commit.",
+    "sourceSha": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+    "expectedRemoteDevBefore": "a472546897541e1e0c0e539dffb63340c11bb25e",
+    "paths": [
+      "src/auth/TenantLoginPage.test.tsx",
+      "src/auth/TenantLoginPage.tsx"
+    ],
+    "sourceChangesInThisDelivery": [],
+    "sdkPackage": {
+      "version": "0.1.9",
+      "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.9.tgz",
+      "integrity": "sha512-wFN4TAXseXV3XHO8jDGSOrl7dHZM8cWNCw8z6BuQbFFZvEZKiV85C9qrbkAtbGllTu4y89YsH2dhKE9rquNvZw==",
+      "peerDependencies": {
+        "@ant-design/icons": "^6.3.2",
+        "@tanstack/react-query": "^5.101.4",
+        "antd": "^6.5.2",
+        "i18next": "^24.0.0",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "react-i18next": "^15.0.0",
+        "react-router-dom": "^7.18.0"
+      }
+    },
+    "packageLockSha256": "61263d2439d2a9017e0721455911f040aa2ae76fe00b97517153ed35bdd1e702",
+    "manualChecks": {
+      "MC-SCOPE-001": "Exact approved commits only, no CI/lock/config edits, no deployment writes",
+      "MC-TEST-001": "GitLab exact ref, fresh Nexus two installs and toolchain, FULL dist, browser native POST and context checks, local Nginx static headers, Harbor immutable read-back"
+    }
+  },
+  "gitlabPreflight": {
+    "checkedAt": "2026-12-03T01:37:22Z",
+    "project": 22,
+    "config": null,
+    "devProtected": true,
+    "dev": "a472546897541e1e0c0e539dffb63340c11bb25e",
+    "projectHooks": [],
+    "activeIntegrations": [],
+    "lastPipeline": 268,
+    "jobNames": [
+      "build-image",
+      "stellar-ci-files",
+      "verify-build"
+    ],
+    "bridges": 0
+  },
+  "gitlabPushReadback": {
+    "checkedAt": "2026-12-03T01:41:00Z",
+    "project": 22,
+    "dev": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+    "devProtected": true,
+    "pipeline": {
+      "id": 289,
+      "iid": 16,
+      "source": "push",
+      "status": "skipped",
+      "jobs": [],
+      "bridges": 0
+    }
+  },
+  "npmSdkReadback": {
+    "checkedAtUtc": "2026-12-03T01:39:54.259998+00:00",
+    "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+    "version": "0.1.9",
+    "gitHead": "ea97edf94db388062989813af4a046b5283c77e3",
+    "repositories": {
+      "npm-hosted": {
+        "tarball": "https://nexus.svc.internal.egon.top/repository/npm-hosted/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.9.tgz",
+        "bytes": 924378,
+        "integrity": "sha512-wFN4TAXseXV3XHO8jDGSOrl7dHZM8cWNCw8z6BuQbFFZvEZKiV85C9qrbkAtbGllTu4y89YsH2dhKE9rquNvZw=="
+      },
+      "npm-public": {
+        "tarball": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.9.tgz",
+        "bytes": 924378,
+        "integrity": "sha512-wFN4TAXseXV3XHO8jDGSOrl7dHZM8cWNCw8z6BuQbFFZvEZKiV85C9qrbkAtbGllTu4y89YsH2dhKE9rquNvZw=="
+      }
+    }
+  },
+  "nexusInstalls": [
+    {
+      "repository": "tianquan-shoubing-web",
+      "sourceSha": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+      "packageCount": 315,
+      "freshCheckout": true,
+      "emptyInitialNpmCache": true,
+      "registry": "https://nexus.svc.internal.egon.top/repository/npm-public/",
+      "command": "npm ci --ignore-scripts --no-audit --no-fund"
+    },
+    {
+      "repository": "web-sdk",
+      "sourceSha": "ea97edf94db388062989813af4a046b5283c77e3",
+      "packageCount": 312,
+      "freshCheckout": true,
+      "emptyInitialNpmCache": true,
+      "registry": "https://nexus.svc.internal.egon.top/repository/npm-public/",
+      "command": "npm ci --ignore-scripts --no-audit --no-fund"
+    }
+  ],
+  "artifact": {
+    "repo": "tianquan-shoubing-web",
+    "source": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+    "basePath": "/",
+    "repository": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web",
+    "tag": "d31f62a3b6ca-auth-assets-b15",
+    "buildMode": "external-locked-nexus",
+    "lockedBuildBase": "harbor.k8s.internal.egon.top/stage11-platform/nginx-unprivileged@sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+    "platform": "linux/amd64",
+    "node": "24.17.0",
+    "npm": "11.20.0",
+    "crane": "0.22.1",
+    "permissionToolSdkCommit": "ea97edf94db388062989813af4a046b5283c77e3",
+    "packageLockSha256": "61263d2439d2a9017e0721455911f040aa2ae76fe00b97517153ed35bdd1e702",
+    "permissionToolchainLockSha256": "156ffef20fa09a07cd4bfd8468ad15a170f8186b1ccec447b3e45a4b7fccbff1",
+    "distIndexReferences": [
+      "/favicon.png",
+      "/config.js",
+      "/assets/index-CDzO7lWJ.js",
+      "/assets/rolldown-runtime-CbXtAM7H.js",
+      "/assets/AuthContext-CXcHoYC-.js",
+      "/assets/spin-DmeYUEAd.js",
+      "/assets/useQuery-DKaKIn4e.js",
+      "/assets/mutation-B-AsxolA.js",
+      "/assets/useResourcePermission-B_DBMdyx.js",
+      "/assets/FieldCatalog-CXsD_VAf.js",
+      "/assets/index-B5BXDqMa.css"
+    ],
+    "dockerfileSha256": "bd02b963bee202fec5cc971ca3d3c217ed0f4714e04c2d37de21f45edefe8869",
+    "nginxConfigSha256": "386cc840c3b8ce48c1e2342224c0e264ba938907f27d45d1fcc2989231891866",
+    "authAssets": {
+      "auth-assets/stellar-login.js": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+      "auth-assets/stellar-login.css": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+    },
+    "distArtifactDigest": "569471b9127b08e2b0b9b31a542f2e40898c1acb58e735c4efe818441b333193",
+    "manifestDigest": "e3afb5d6dd7c26aafed07b7eb46b635ce07d8663df6fc50474223c0ac1f1fbec",
+    "policyDigest": "5ac2766c87fa8b295f8615b3bf7b048a01ca8af1d957937ae42c84e3b5ea18f1",
+    "metadataDigest": "8d90b0232918eb479b6107f53012a489eac4ec87142a3fa3af05a67371f9b6fd",
+    "permissionBuildId": "tenant-ingress-phase4b15-external-tianquan-shoubing-web",
+    "permissionProducer": {
+      "clearIntent": false,
+      "expectedModules": [
+        "console"
+      ],
+      "id": "tianquan-shoubing-web",
+      "kind": "REACT_TYPESCRIPT",
+      "ownedKeyPrefixes": [
+        "tianquan-shoubing.app.",
+        "tianquan-shoubing.button.",
+        "tianquan-shoubing.component.",
+        "tianquan-shoubing.menu.",
+        "tianquan-shoubing.page."
+      ],
+      "scannedModules": [
+        "console"
+      ],
+      "snapshotMode": "FULL"
+    },
+    "permissionContractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+    "labels": {
+      "org.opencontainers.image.revision": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+      "org.opencontainers.image.source": "https://gitlab.svc.internal.egon.top/stellar-enclosure/tianquan-shoubing-web",
+      "org.opencontainers.image.base.digest": "sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+      "io.stellar-enclosure.web.base-path": "/",
+      "io.stellar-enclosure.artifact.digest": "sha256:569471b9127b08e2b0b9b31a542f2e40898c1acb58e735c4efe818441b333193",
+      "io.stellar-enclosure.build.mode": "external-locked-nexus"
+    },
+    "expectedDistFileCount": 39,
+    "pushResult": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af",
+    "immutableImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af",
+    "manifestSha256": "sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af",
+    "configSha256": "sha256:90ef78ee74c083c25beeddf5f1a79919cacce1ebdaaca1e0b34480da606282e6",
+    "appLayerDigest": "sha256:d51359398fd0e9744114e941d8b22733e2ec5c8daca5b064fca51bd5cf526907",
+    "nginxLayerDigest": "sha256:9cca026840053d3d340907de263d621b4899b9bbeec4fde957141c1c0a70b23a",
+    "exactHarborAndScannerDistFiles": true,
+    "readBackRole": "dedicated pull-only Harbor robot",
+    "readBackStatus": "PASS",
+    "baseLayerBlobsAndDiffIdsMatch": true,
+    "publishedManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json"
+  },
+  "permissionFiles": {
+    "artifactRecordSha256": "55118b838ec0f0ab37b0a57bc45aa6135038422f4348f90738d65b1bdc9a6d1e",
+    "manifestFileSha256": "6d38b70aeab9d81417ba2bf6edb7f290af8f7a7036e6e25ba69e50d15958410e",
+    "canonicalManifestDigest": "e3afb5d6dd7c26aafed07b7eb46b635ce07d8663df6fc50474223c0ac1f1fbec",
+    "distDigest": "569471b9127b08e2b0b9b31a542f2e40898c1acb58e735c4efe818441b333193"
+  },
+  "authChecks": {
+    "normal": "canonical and numeric-tenant login form mounts and sends exact native fixture POST",
+    "negative": "mismatched action and missing CSRF do not mount enhanced login",
+    "typecheck": "PASS",
+    "vitestTestsPassed": 14,
+    "chromium": {
+      "browser": "Chromium",
+      "scope": "Loopback-equivalent browser fixture with all requests intercepted. Synthetic context and form fields. No live login or data writes.",
+      "matrix": [
+        {
+          "variant": "deployedStable",
+          "artifactSource": "a472546897541e1e0c0e539dffb63340c11bb25e",
+          "test": "canonical",
+          "pagePath": "/login",
+          "action": "/login",
+          "reactFormMounted": false,
+          "nativeFallbackVisible": true,
+          "interceptedNativePost": {
+            "path": "/login",
+            "method": "POST",
+            "nativeFormEncoding": true,
+            "fixtureFieldsMatch": true
+          },
+          "jsSha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3",
+          "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "variant": "deployedStable",
+          "artifactSource": "a472546897541e1e0c0e539dffb63340c11bb25e",
+          "test": "legacy",
+          "pagePath": "/tenants/12/login",
+          "action": "/tenants/12/login",
+          "reactFormMounted": true,
+          "nativeFallbackVisible": false,
+          "interceptedNativePost": {
+            "path": "/tenants/12/login",
+            "method": "POST",
+            "nativeFormEncoding": true,
+            "fixtureFieldsMatch": true
+          },
+          "jsSha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3",
+          "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "variant": "deployedStable",
+          "artifactSource": "a472546897541e1e0c0e539dffb63340c11bb25e",
+          "test": "mismatched-action",
+          "pagePath": "/login",
+          "action": "/tenants/12/login",
+          "reactFormMounted": false,
+          "nativeFallbackVisible": true,
+          "interceptedNativePost": null,
+          "jsSha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3",
+          "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "variant": "deployedStable",
+          "artifactSource": "a472546897541e1e0c0e539dffb63340c11bb25e",
+          "test": "missing-csrf",
+          "pagePath": "/login",
+          "action": "/login",
+          "reactFormMounted": false,
+          "nativeFallbackVisible": true,
+          "interceptedNativePost": null,
+          "jsSha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3",
+          "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "variant": "formalArtifact",
+          "artifactSource": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+          "test": "canonical",
+          "pagePath": "/login",
+          "action": "/login",
+          "reactFormMounted": true,
+          "nativeFallbackVisible": false,
+          "interceptedNativePost": {
+            "path": "/login",
+            "method": "POST",
+            "nativeFormEncoding": true,
+            "fixtureFieldsMatch": true
+          },
+          "jsSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+          "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "variant": "formalArtifact",
+          "artifactSource": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+          "test": "legacy",
+          "pagePath": "/tenants/12/login",
+          "action": "/tenants/12/login",
+          "reactFormMounted": true,
+          "nativeFallbackVisible": false,
+          "interceptedNativePost": {
+            "path": "/tenants/12/login",
+            "method": "POST",
+            "nativeFormEncoding": true,
+            "fixtureFieldsMatch": true
+          },
+          "jsSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+          "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "variant": "formalArtifact",
+          "artifactSource": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+          "test": "mismatched-action",
+          "pagePath": "/login",
+          "action": "/tenants/12/login",
+          "reactFormMounted": false,
+          "nativeFallbackVisible": true,
+          "interceptedNativePost": null,
+          "jsSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+          "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "variant": "formalArtifact",
+          "artifactSource": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+          "test": "missing-csrf",
+          "pagePath": "/login",
+          "action": "/login",
+          "reactFormMounted": false,
+          "nativeFallbackVisible": true,
+          "interceptedNativePost": null,
+          "jsSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+          "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        }
+      ]
+    },
+    "nginx": {
+      "nginxTest": "PASS",
+      "hostNginxVersion": "nginx version: nginx/1.31.10",
+      "scope": "Isolated loopback host Nginx. Production configuration bytes are packaged as verified separately.",
+      "configSha256": "386cc840c3b8ce48c1e2342224c0e264ba938907f27d45d1fcc2989231891866",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/auth-assets/stellar-login.js",
+          "status": 200,
+          "contentType": "application/javascript",
+          "cacheControl": "public, no-cache, must-revalidate",
+          "xContentTypeOptions": "nosniff",
+          "bytes": 662726,
+          "fileSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4"
+        },
+        {
+          "method": "HEAD",
+          "path": "/auth-assets/stellar-login.js",
+          "status": 200,
+          "contentType": "application/javascript",
+          "cacheControl": "public, no-cache, must-revalidate",
+          "xContentTypeOptions": "nosniff",
+          "bytes": 662726,
+          "fileSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4"
+        },
+        {
+          "method": "GET",
+          "path": "/auth-assets/stellar-login.css",
+          "status": 200,
+          "contentType": "text/css",
+          "cacheControl": "public, no-cache, must-revalidate",
+          "xContentTypeOptions": "nosniff",
+          "bytes": 12984,
+          "fileSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "method": "HEAD",
+          "path": "/auth-assets/stellar-login.css",
+          "status": 200,
+          "contentType": "text/css",
+          "cacheControl": "public, no-cache, must-revalidate",
+          "xContentTypeOptions": "nosniff",
+          "bytes": 12984,
+          "fileSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+        },
+        {
+          "method": "GET",
+          "path": "/auth-assets/",
+          "status": 404
+        },
+        {
+          "method": "GET",
+          "path": "/auth-assets/other.js",
+          "status": 404
+        },
+        {
+          "method": "GET",
+          "path": "/auth-assets/stellar-login.js.map",
+          "status": 404
+        }
+      ]
+    }
+  },
+  "candidateImageInputs": {
+    "SHOUBING_AUTH_WEB_IMAGE": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af"
+  },
+  "existingStableTarget": "stellar-web-test/deployment/tianquan-shoubing-web",
+  "pendingAuthorization": "Phase 4B-2 is the separate authorization boundary for updating the stable Deployment image and live T04.",
+  "limits": "Native GitLab CI was intentionally skipped. The external builder created this image from the exact remote source and dependency locks. Browser and Nginx checks used local fixtures. No Kubernetes, DB, Deployment, DNS, or cutover operation was performed.",
+  "localRepositoryStatus": "clean"
+}

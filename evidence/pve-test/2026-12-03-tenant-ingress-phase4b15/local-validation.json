@@ -1,0 +1,34 @@
+{
+  "checkedBaseline": "e07800d4be7e412243b7900cd7d27061b43bb5af",
+  "currentCandidate": "4a85b76448444de543a67894f6ae61715ee57fa1",
+  "fourActiveSourceTreesUnchanged": [
+    "overlays/pve-test/shared",
+    "overlays/pve-test/wave-a",
+    "overlays/pve-test/wave-b",
+    "overlays/pve-test/wave-c"
+  ],
+  "actualInitialAdminSubjectsAbsentFromPublicFiles": true,
+  "privateDirMode": "0o700",
+  "proposedInputMode": "0o600",
+  "workingScope": "new candidate and evidence/docs only; three pre-existing untracked evidence directories excluded",
+  "tests": {
+    "stableReuse": {
+      "run": 5,
+      "passed": 5
+    },
+    "previous4B": {
+      "run": 5,
+      "passed": 5
+    }
+  },
+  "privateProposedRender": {
+    "files": 16,
+    "notApprovedForExecution": true,
+    "mode": "0600"
+  },
+  "planStrict": "PASS",
+  "markdownLocalLinks": "PASS",
+  "credentialPatternAndExactSubjectScan": "PASS",
+  "exactEvidenceFilesInPlan": 29,
+  "nativeHelperRecordedHashesVerified": 11
+}

@@ -1,5 +1,7 @@
 # 租户入口 Phase 4B 执行候选
 
+> 当前交付入口已更新为 [Phase 4B-1.5 stable 复用](../tenant-ingress-phase4b15/README.md) 与 [本轮停步/确认单](../../../evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/README.md)。本目录保留原独立并行后端候选作为历史与纯函数依赖；当前B2不得直接部署其 `20` 并行后端清单。五个后端使用升级后的stable，按1.5确认单及保护输入执行。
+
 用户已批准 Phase 4A，并放行 Phase 4B-1 只读采集、内部源码推送、正式制品封存和 Server Dry-Run（选择 A）。数据库写入/迁移、集群正式 apply/patch/scale、Namespace/候选 Pod 创建、Gateway/DNS 改动和切流仍须单独的 Phase 4B-2 放行。本文正式执行命令只用于后者，不能在 B1 执行。[B1 执行计划](../../../docs/egon/plans/2026-12-03-00-09-tenant-ingress-phase4b1.md) · [租户入口契约](../../../docs/egon/spec/2026-12-02-tenant-ingress-phase0/contract.md) · [Phase 4A 实施协议](../../../docs/egon/spec/2026-12-02-tenant-ingress-phase4a/contract.md) · [备份、迁移和依赖前置手册](../../../evidence/pve-test/2026-12-02-tenant-ingress-phase3/phase4-prerequisites.md)
 
 ## 1. 用户确认表

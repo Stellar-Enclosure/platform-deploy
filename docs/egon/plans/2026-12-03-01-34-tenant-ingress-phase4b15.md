@@ -4,9 +4,9 @@
 | --- | --- |
 | Document | 2026-12-03-01-34-tenant-ingress-phase4b15.md |
 | Template Version | 6 |
-| Status | In Progress |
+| Status | Completed |
 | Created | 2026-12-03 01:34 UTC |
-| Updated | 2026-12-03 02:00 UTC |
+| Updated | 2026-12-03 02:20 UTC |
 | Owner | Phase 4B-1.5 release owner |
 | Repository | platform-deploy |
 | Scope | Stable promotion candidates, isolated static/publisher inputs and B2 evidence |
@@ -107,7 +107,39 @@ Reason: The runbook records approved maintenance windows and consumes existing l
 - CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/README.md` — 本阶段停步结论
 - CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/b2-confirmation.md` — 精确一次签收单
 
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/artifacts.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/artifacts.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/auth-assets-seal.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/auth-assets-seal.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/b2-runbook.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/backend-bindings.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/backend-compatibility.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/bootstrap-sequence.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/capacity.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/catalog-baseline.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/catalog-baseline.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-budget.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-budget.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-maintenance.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/dry-run.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/dry-run.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/evidence-index.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/final-audit.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/infrastructure-preflight.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/local-validation.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/native-owner-preparation.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/native-owner-preparation.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/packing.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/parameters-redacted.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/persistence-proof.md` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/proposed-render-index.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+- GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/protected-receipts.json` — 经过脱敏和摘要核验的本轮证据或执行合同
+
+- MODIFY `candidates/pve-test/tenant-ingress-phase4b/README.md` — 在历史候选入口链接现行stable复用与停步确认单
+
 ## 6. Prerequisites, Constraints, and Plan Clarifications
+
+实施修订记录：1.5用户原四交付要求不变。4a85b7根据实际HPA窗口与Argo忽略副本的适用范围，把Tian/剑身清单声明显式对齐4/3；已通过API的实际更新spec不变。Step2将原两份汇总文档展开为下列精确GENERATED证据/合同路径，来源仍为原已授权只读/制品任务，不增加环境写、依赖或B2授权。旧阶段草案中的四cap137由五cap133与窗口98替代；feed最窄原生新source/appId及bootstrap实际顺序以最终源码证据为准。
 
 本机Python/uv离线PyYAML6.0.4/jsonschema4.26.0和kubectl已存在；不新增依赖。cluster读取必须expectedContext/API/CA/kube-system UID guard，SSH走已有ProdPVE92跳板，不改路由。真实SQL只读事务，0业务/DDL写。保护目录工作区外0700，输入0600，实际主体仅私有。
 
@@ -246,13 +278,461 @@ Reason: The runbook records approved maintenance windows and consumes existing l
 - Verification contribution: TEST-001至TEST-004按该文件责任验证。
 - After this file: 精确一次签收单的路径、内容及失败边界具备，可推进下一依赖。
 
+#### File 3 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/artifacts.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 4 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/artifacts.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 5 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/auth-assets-seal.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 6 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/auth-assets-seal.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 7 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/b2-runbook.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 8 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/backend-bindings.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 9 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/backend-compatibility.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 10 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/bootstrap-sequence.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 11 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/capacity.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 12 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/catalog-baseline.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 13 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/catalog-baseline.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 14 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-budget.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 15 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-budget.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 16 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-maintenance.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 17 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/dry-run.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 18 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/dry-run.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 19 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/evidence-index.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 20 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/final-audit.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 21 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/infrastructure-preflight.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 22 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/local-validation.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 23 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/native-owner-preparation.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 24 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/native-owner-preparation.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 25 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/packing.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 26 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/parameters-redacted.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 27 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/persistence-proof.md`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 28 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/proposed-render-index.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 29 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/protected-receipts.json`
+
+- Purpose: 封存该项只读/制品/预检证据或B2精确动作合同。
+- Symbols: report, hashes, pending runtime receipts。
+- Repository evidence: B1.5保护原件、十镜像封存与最终candidate4a85b7，逐项来源在文件和索引记录。
+- Dependencies and consumers: Step1与本轮环境/制品回执、发布owner、确认单和最终审计。
+- Why now: 首次可核验结果形成后才能为停步材料提供准确判据。
+- Contract/signature changes: 仅现意图的证据投影，不改公开业务协议。
+- Input/output and state mapping: 受保护事实转为脱敏表或SHA索引，真实subject/secret不进入Git；未执行结果保留PENDING。
+- Error and edge behavior: 源摘要/指纹/原件缺失即拒封存；Namespace依赖与运行未验证不算通过。
+- Standards impact: MC-SCOPE-001、MC-TEST-001、MC-VALID-001检查实际diff和来源。
+- Literal rule enforcement: Rule 11 保持sealed应用结构，不改业务Java或DDL源。
+- Required change: 从已审保护原件逐项核对/脱敏生成该路径，明确1.5只读与B2动作边界。
+- Verification contribution: JSON/Markdown引用和摘要校验、subject/credential扫描及TEST-004。
+- After this file: 本项证据可复算并用于下一确认/审计判据。
+
+#### File 30 — `MODIFY candidates/pve-test/tenant-ingress-phase4b/README.md`
+
+- Purpose: 避免后续维护误执行已被用户替代的并行后端拓扑。
+- Symbols: 当前入口说明。
+- Repository evidence: 本目录仍是新renderer的纯函数依赖，旧默认行为按历史保留。
+- Dependencies and consumers: 新1.5README与本轮停步文档、后续B2执行人。
+- Why now: 当前部署拓扑批准改变后，历史入口必须可发现新合同。
+- Contract/signature changes: 只加文档导向，不改旧函数或冻结协议。
+- Input/output and state mapping: 从历史候选链接到现行stable与保护参数的审阅路径。
+- Error and edge behavior: 明确不得直接部署历史20并行后端，运行验证仍在B2。
+- Standards impact: MC-SCOPE-001 检查仅新增提示。
+- Literal rule enforcement: Rule 11 保持既有实现与模块结构。
+- Required change: 加当前拓扑入口与精确相对链接，保留原历史说明。
+- Verification contribution: 链接存在性和diff检查。
+- After this file: 下次从旧入口恢复也能定位现行合同。
+
 - Validation working directory: platform-deploy repository root.
 - Verification command: `UV_CACHE_DIR=/tmp/stellar-phase0-uv-cache uv run --offline --with pyyaml==6.0.4 --with jsonschema==4.26.0 python candidates/pve-test/tenant-ingress-phase4b15/test_render.py`；`python3 ../.agents/skills/stellar-enclosure-coding-writing-plan/scripts/validate_plan.py docs/egon/plans/2026-12-03-01-34-tenant-ingress-phase4b15.md --strict`；经身份guard的逐对象server dry-run。
 - Expected result: 离线反例正确拒绝、原source不变；新预检可复核，未存在Namespace造成依赖失败单列。
 - Failure returns to: 当前文件映射、模板或只读证据来源；不以正式apply绕过。
 - Completion criteria: 精确scope、所需本地/服务端证据与非空语义提交。
 - Rollback: 仅revert本Step新candidate或证据提交；保留旧文件与B1封存。
-- Commit paths: `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/README.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/b2-confirmation.md`.
+- Commit paths: `candidates/pve-test/tenant-ingress-phase4b/README.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/README.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/b2-confirmation.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/artifacts.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/artifacts.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/auth-assets-seal.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/auth-assets-seal.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/b2-runbook.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/backend-bindings.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/backend-compatibility.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/bootstrap-sequence.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/capacity.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/catalog-baseline.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/catalog-baseline.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-budget.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-budget.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/database-maintenance.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/dry-run.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/dry-run.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/evidence-index.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/final-audit.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/infrastructure-preflight.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/local-validation.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/native-owner-preparation.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/native-owner-preparation.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/packing.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/parameters-redacted.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/persistence-proof.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/proposed-render-index.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b15/protected-receipts.json`.
 - Commit: `docs(tenant-ingress): seal B1.5 preflight and B2 confirmation`
 
 ## 8. Test, Validation, and Quality Gates
@@ -310,3 +790,7 @@ B2真实Secret签发/DNS、socket测量、备份恢复、READY资格版本和业
 ### 12.6 Final verdict
 
 PASS — Ready for user review
+
+## 13. Execution receipts
+
+Step1 committed04a4560；副本声明纠正4a85b7；最终新5+旧5测试通过。Step2在本文件同一证据提交中封存，提交后按git log和路径核验；完整Manual17/Literal10与有效Spec映射见本轮final-audit.md。1.5交付完成并停步，B2Runtime unverified且尚未授权。

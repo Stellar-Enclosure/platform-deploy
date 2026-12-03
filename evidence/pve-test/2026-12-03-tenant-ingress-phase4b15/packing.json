@@ -1,0 +1,2103 @@
+{
+  "recordedAtUtc": "2026-12-03T01:39:31.713387+00:00",
+  "scope": "Guarded read-only pve-test refresh and deterministic packing/rollout simulation. No resource, VPN or cluster route changes.",
+  "units": {
+    "cpu": "mCPU",
+    "memory": "MiB",
+    "pods": "count"
+  },
+  "endpointTime": "2026-12-03T01:36:33Z",
+  "nodes": {
+    "cp01": {
+      "ready": true,
+      "taints": [
+        {
+          "effect": "NoSchedule",
+          "key": "node-role.kubernetes.io/control-plane"
+        }
+      ],
+      "allocatable": {
+        "cpu": 3600.0,
+        "memory": 4316.125,
+        "pods": 110.0
+      },
+      "requests": {
+        "memory": 918.0,
+        "pods": 11,
+        "cpu": 970.0
+      },
+      "limits": {
+        "cpu": 2100.0,
+        "memory": 2602.0
+      },
+      "requestHeadroom": {
+        "cpu": 2630.0,
+        "memory": 3398.125,
+        "pods": 99.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:24Z",
+        "window": "10.032s",
+        "cpu": 355.752,
+        "memory": 3639.09
+      }
+    },
+    "cp02": {
+      "ready": true,
+      "taints": [
+        {
+          "effect": "NoSchedule",
+          "key": "node-role.kubernetes.io/control-plane"
+        }
+      ],
+      "allocatable": {
+        "cpu": 3600.0,
+        "memory": 4129.121,
+        "pods": 110.0
+      },
+      "requests": {
+        "memory": 848.0,
+        "pods": 10,
+        "cpu": 870.0
+      },
+      "limits": {
+        "cpu": 2100.0,
+        "memory": 2432.0
+      },
+      "requestHeadroom": {
+        "cpu": 2730.0,
+        "memory": 3281.121,
+        "pods": 100.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:28Z",
+        "window": "20.039s",
+        "cpu": 231.53,
+        "memory": 3436.684
+      }
+    },
+    "cp03": {
+      "ready": true,
+      "taints": [
+        {
+          "effect": "NoSchedule",
+          "key": "node-role.kubernetes.io/control-plane"
+        }
+      ],
+      "allocatable": {
+        "cpu": 3600.0,
+        "memory": 4316.117,
+        "pods": 110.0
+      },
+      "requests": {
+        "memory": 976.0,
+        "pods": 11,
+        "cpu": 970.0
+      },
+      "limits": {
+        "cpu": 2100.0,
+        "memory": 2432.0
+      },
+      "requestHeadroom": {
+        "cpu": 2630.0,
+        "memory": 3340.117,
+        "pods": 99.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:31Z",
+        "window": "20.049s",
+        "cpu": 325.668,
+        "memory": 3250.219
+      }
+    },
+    "infra01": {
+      "ready": true,
+      "taints": [],
+      "allocatable": {
+        "cpu": 7500.0,
+        "memory": 8291.121,
+        "pods": 110.0
+      },
+      "requests": {
+        "cpu": 4960.0,
+        "memory": 8268.0,
+        "pods": 33
+      },
+      "limits": {
+        "cpu": 19100.0,
+        "memory": 18464.0
+      },
+      "requestHeadroom": {
+        "cpu": 2540.0,
+        "memory": 23.121,
+        "pods": 77.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:30Z",
+        "window": "20.11s",
+        "cpu": 2680.084,
+        "memory": 5969.492
+      }
+    },
+    "infra02": {
+      "ready": true,
+      "taints": [],
+      "allocatable": {
+        "cpu": 7500.0,
+        "memory": 8291.105,
+        "pods": 110.0
+      },
+      "requests": {
+        "cpu": 2925.0,
+        "memory": 6672.0,
+        "pods": 39
+      },
+      "limits": {
+        "cpu": 15000.0,
+        "memory": 14064.0
+      },
+      "requestHeadroom": {
+        "cpu": 4575.0,
+        "memory": 1619.105,
+        "pods": 71.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:26Z",
+        "window": "10.087s",
+        "cpu": 412.127,
+        "memory": 5834.449
+      }
+    },
+    "storage01": {
+      "ready": true,
+      "taints": [
+        {
+          "effect": "NoSchedule",
+          "key": "node-role.kubernetes.io/storage"
+        }
+      ],
+      "allocatable": {
+        "cpu": 6200.0,
+        "memory": 8395.109,
+        "pods": 110.0
+      },
+      "requests": {
+        "memory": 8364.0,
+        "pods": 14,
+        "cpu": 1620.0
+      },
+      "limits": {
+        "cpu": 2140.0,
+        "memory": 9984.0
+      },
+      "requestHeadroom": {
+        "cpu": 4580.0,
+        "memory": 31.109,
+        "pods": 96.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:28Z",
+        "window": "20.073s",
+        "cpu": 382.889,
+        "memory": 4675.168
+      }
+    },
+    "storage02": {
+      "ready": true,
+      "taints": [
+        {
+          "effect": "NoSchedule",
+          "key": "node-role.kubernetes.io/storage"
+        }
+      ],
+      "allocatable": {
+        "cpu": 6200.0,
+        "memory": 8395.117,
+        "pods": 110.0
+      },
+      "requests": {
+        "memory": 8364.0,
+        "pods": 14,
+        "cpu": 1620.0
+      },
+      "limits": {
+        "cpu": 2140.0,
+        "memory": 9984.0
+      },
+      "requestHeadroom": {
+        "cpu": 4580.0,
+        "memory": 31.117,
+        "pods": 96.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:28Z",
+        "window": "20.064s",
+        "cpu": 575.186,
+        "memory": 5543.098
+      }
+    },
+    "storage03": {
+      "ready": true,
+      "taints": [
+        {
+          "effect": "NoSchedule",
+          "key": "node-role.kubernetes.io/storage"
+        }
+      ],
+      "allocatable": {
+        "cpu": 6200.0,
+        "memory": 8395.109,
+        "pods": 110.0
+      },
+      "requests": {
+        "memory": 8364.0,
+        "pods": 14,
+        "cpu": 1620.0
+      },
+      "limits": {
+        "cpu": 2140.0,
+        "memory": 9984.0
+      },
+      "requestHeadroom": {
+        "cpu": 4580.0,
+        "memory": 31.109,
+        "pods": 96.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:24Z",
+        "window": "10.029s",
+        "cpu": 322.725,
+        "memory": 4400.773
+      }
+    },
+    "worker01": {
+      "ready": true,
+      "taints": [],
+      "allocatable": {
+        "cpu": 7500.0,
+        "memory": 12223.121,
+        "pods": 110.0
+      },
+      "requests": {
+        "memory": 10706.0,
+        "pods": 24,
+        "cpu": 4185.0
+      },
+      "limits": {
+        "cpu": 14050.0,
+        "memory": 16314.0
+      },
+      "requestHeadroom": {
+        "cpu": 3315.0,
+        "memory": 1517.121,
+        "pods": 86.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:22Z",
+        "window": "10.033s",
+        "cpu": 456.659,
+        "memory": 8496.926
+      }
+    },
+    "worker02": {
+      "ready": true,
+      "taints": [],
+      "allocatable": {
+        "cpu": 7500.0,
+        "memory": 12223.109,
+        "pods": 110.0
+      },
+      "requests": {
+        "pods": 32,
+        "memory": 10484.0,
+        "cpu": 2790.0
+      },
+      "limits": {
+        "cpu": 14100.0,
+        "memory": 16932.0
+      },
+      "requestHeadroom": {
+        "cpu": 4710.0,
+        "memory": 1739.109,
+        "pods": 78.0
+      },
+      "usage": {
+        "timestamp": "2026-12-03T01:36:32Z",
+        "window": "20.103s",
+        "cpu": 588.995,
+        "memory": 8485.582
+      }
+    }
+  },
+  "stableAndAux": {
+    "yaoguang-stable": {
+      "namespace": "stellar-apps-test",
+      "uid": "11d93370-02fa-4f8c-8fa1-23d55016c829",
+      "replicas": 2,
+      "readyReplicas": 2,
+      "pods": [
+        {
+          "pod": "yaoguang-stable-7f87d69cf8-ndbcb",
+          "node": "worker01",
+          "ready": true,
+          "request": {
+            "cpu": 100.0,
+            "memory": 1024.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "yaoguang-stable-7f87d69cf8-rwf7c",
+          "node": "worker02",
+          "ready": true,
+          "request": {
+            "cpu": 100.0,
+            "memory": 1024.0,
+            "pods": 1
+          }
+        }
+      ],
+      "perPodRequest": {
+        "cpu": 100.0,
+        "memory": 1024.0,
+        "pods": 1
+      },
+      "perContainerLimits": {
+        "application": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 0,
+          "maxUnavailable": "50%"
+        },
+        "type": "RollingUpdate"
+      },
+      "currentMaxUnavailable": 1,
+      "minimumReadyIfProgressingNormally": 1,
+      "progressDeadlineSeconds": 600,
+      "hardAntiAffinity": [
+        {
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "yaoguang",
+              "release": "stable"
+            }
+          },
+          "topologyKey": "kubernetes.io/hostname"
+        }
+      ],
+      "requiredNodeAffinity": {
+        "nodeSelectorTerms": [
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/worker",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          },
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/infra",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          }
+        ]
+      },
+      "hpa": {
+        "min": 2,
+        "max": 4,
+        "desired": 2,
+        "current": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T15:12:37Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-30T03:43:50Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T15:13:52Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ]
+      },
+      "pdb": {
+        "minAvailable": 1,
+        "disruptionsAllowed": 1,
+        "currentHealthy": 2
+      },
+      "oldStartupProbes": {
+        "application": {
+          "failureThreshold": 36,
+          "httpGet": {
+            "path": "/actuator/health/readiness",
+            "port": 9090,
+            "scheme": "HTTP"
+          },
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 3
+        }
+      }
+    },
+    "tianquan-jianshen": {
+      "namespace": "stellar-permission-test",
+      "uid": "b9481d8b-e8c5-4c68-b39d-7e43d31b9bd0",
+      "replicas": 3,
+      "readyReplicas": 3,
+      "pods": [
+        {
+          "pod": "tianquan-jianshen-5ffc7c7c4-52xkg",
+          "node": "infra02",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 1024.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "tianquan-jianshen-5ffc7c7c4-l5pks",
+          "node": "infra01",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 1024.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "tianquan-jianshen-5ffc7c7c4-tlbh7",
+          "node": "worker02",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 1024.0,
+            "pods": 1
+          }
+        }
+      ],
+      "perPodRequest": {
+        "cpu": 200.0,
+        "memory": 1024.0,
+        "pods": 1
+      },
+      "perContainerLimits": {
+        "application": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 0,
+          "maxUnavailable": 1
+        },
+        "type": "RollingUpdate"
+      },
+      "currentMaxUnavailable": 1,
+      "minimumReadyIfProgressingNormally": 2,
+      "progressDeadlineSeconds": 600,
+      "hardAntiAffinity": [
+        {
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "tianquan-jianshen",
+              "release": "stable"
+            }
+          },
+          "topologyKey": "kubernetes.io/hostname"
+        }
+      ],
+      "requiredNodeAffinity": {
+        "nodeSelectorTerms": [
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/worker",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          },
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/infra",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          }
+        ]
+      },
+      "hpa": {
+        "min": 2,
+        "max": 4,
+        "desired": 3,
+        "current": 3,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T06:13:09Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-02T04:45:17Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T11:52:41Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ]
+      },
+      "pdb": {
+        "minAvailable": 1,
+        "disruptionsAllowed": 2,
+        "currentHealthy": 3
+      },
+      "oldStartupProbes": {
+        "application": {
+          "failureThreshold": 42,
+          "httpGet": {
+            "path": "/actuator/health/readiness",
+            "port": "management",
+            "scheme": "HTTP"
+          },
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 3
+        }
+      }
+    },
+    "tianquan-shoubing-stable": {
+      "namespace": "stellar-permission-test",
+      "uid": "990aac93-61fb-482d-86d1-4f7d263b0eec",
+      "replicas": 2,
+      "readyReplicas": 2,
+      "pods": [
+        {
+          "pod": "tianquan-shoubing-stable-59ccd77457-2lqnw",
+          "node": "worker01",
+          "ready": true,
+          "request": {
+            "cpu": 2000.0,
+            "memory": 1024.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "tianquan-shoubing-stable-59ccd77457-k6djd",
+          "node": "infra01",
+          "ready": true,
+          "request": {
+            "cpu": 2000.0,
+            "memory": 1024.0,
+            "pods": 1
+          }
+        }
+      ],
+      "perPodRequest": {
+        "cpu": 2000.0,
+        "memory": 1024.0,
+        "pods": 1
+      },
+      "perContainerLimits": {
+        "application": {
+          "cpu": "2",
+          "memory": "1Gi"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 0,
+          "maxUnavailable": 1
+        },
+        "type": "RollingUpdate"
+      },
+      "currentMaxUnavailable": 1,
+      "minimumReadyIfProgressingNormally": 1,
+      "progressDeadlineSeconds": 600,
+      "hardAntiAffinity": [
+        {
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "tianquan-shoubing",
+              "release": "stable"
+            }
+          },
+          "topologyKey": "kubernetes.io/hostname"
+        }
+      ],
+      "requiredNodeAffinity": {
+        "nodeSelectorTerms": [
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/worker",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          },
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/infra",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          }
+        ]
+      },
+      "hpa": {
+        "min": 2,
+        "max": 4,
+        "desired": 2,
+        "current": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T06:13:09Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-02T04:44:17Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T12:20:50Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ]
+      },
+      "pdb": {
+        "minAvailable": 1,
+        "disruptionsAllowed": 1,
+        "currentHealthy": 2
+      },
+      "oldStartupProbes": {
+        "application": {
+          "failureThreshold": 42,
+          "httpGet": {
+            "path": "/actuator/health/readiness",
+            "port": "management",
+            "scheme": "HTTP"
+          },
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 3
+        }
+      }
+    },
+    "tianshu-admin-stable": {
+      "namespace": "stellar-platform-test",
+      "uid": "03c0f47c-a78a-4e9d-8dcc-3523ecec783b",
+      "replicas": 4,
+      "readyReplicas": 4,
+      "pods": [
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-hj9jd",
+          "node": "infra02",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 768.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-kwjz7",
+          "node": "infra01",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 768.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-rhhnx",
+          "node": "worker02",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 768.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "tianshu-admin-stable-6566d954d7-v7qkd",
+          "node": "worker01",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 768.0,
+            "pods": 1
+          }
+        }
+      ],
+      "perPodRequest": {
+        "cpu": 200.0,
+        "memory": 768.0,
+        "pods": 1
+      },
+      "perContainerLimits": {
+        "application": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 0,
+          "maxUnavailable": 1
+        },
+        "type": "RollingUpdate"
+      },
+      "currentMaxUnavailable": 1,
+      "minimumReadyIfProgressingNormally": 3,
+      "progressDeadlineSeconds": 600,
+      "hardAntiAffinity": [
+        {
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "tianshu-admin",
+              "release": "stable"
+            }
+          },
+          "topologyKey": "kubernetes.io/hostname"
+        }
+      ],
+      "requiredNodeAffinity": {
+        "nodeSelectorTerms": [
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/worker",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          },
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/infra",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          }
+        ]
+      },
+      "hpa": {
+        "min": 2,
+        "max": 4,
+        "desired": 4,
+        "current": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T05:46:04Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-29T15:16:33Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T14:00:32Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ]
+      },
+      "pdb": {
+        "minAvailable": 1,
+        "disruptionsAllowed": 3,
+        "currentHealthy": 4
+      },
+      "oldStartupProbes": {
+        "application": {
+          "failureThreshold": 42,
+          "httpGet": {
+            "path": "/actuator/health/readiness",
+            "port": "management",
+            "scheme": "HTTP"
+          },
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 3
+        }
+      }
+    },
+    "yuheng-admin": {
+      "namespace": "stellar-platform-test",
+      "uid": "75bcdc8d-ae45-404e-8cc9-4c4cb5d54d04",
+      "replicas": 2,
+      "readyReplicas": 2,
+      "pods": [
+        {
+          "pod": "yuheng-admin-bfc4774d7-5mv85",
+          "node": "worker02",
+          "ready": true,
+          "request": {
+            "cpu": 240.0,
+            "memory": 896.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "yuheng-admin-bfc4774d7-fdbd6",
+          "node": "worker01",
+          "ready": true,
+          "request": {
+            "cpu": 240.0,
+            "memory": 896.0,
+            "pods": 1
+          }
+        }
+      ],
+      "perPodRequest": {
+        "cpu": 240.0,
+        "memory": 896.0,
+        "pods": 1
+      },
+      "perContainerLimits": {
+        "application": {
+          "memory": "880Mi"
+        },
+        "https-edge": {
+          "memory": "96Mi"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 0,
+          "maxUnavailable": 1
+        },
+        "type": "RollingUpdate"
+      },
+      "currentMaxUnavailable": 1,
+      "minimumReadyIfProgressingNormally": 1,
+      "progressDeadlineSeconds": 600,
+      "hardAntiAffinity": [
+        {
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "yuheng-admin",
+              "release": "stable"
+            }
+          },
+          "topologyKey": "kubernetes.io/hostname"
+        }
+      ],
+      "requiredNodeAffinity": {
+        "nodeSelectorTerms": [
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/worker",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          },
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/infra",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          }
+        ]
+      },
+      "hpa": {
+        "min": 2,
+        "max": 4,
+        "desired": 2,
+        "current": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T12:13:12Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-29T15:16:03Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T12:33:03Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ]
+      },
+      "pdb": {
+        "minAvailable": 1,
+        "disruptionsAllowed": 1,
+        "currentHealthy": 2
+      },
+      "oldStartupProbes": {
+        "application": {
+          "failureThreshold": 30,
+          "httpGet": {
+            "path": "/actuator/health/readiness",
+            "port": "management",
+            "scheme": "HTTP"
+          },
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 3
+        },
+        "https-edge": null
+      }
+    },
+    "tianshu-config": {
+      "namespace": "stellar-system-test",
+      "uid": "30f80c7d-3bf0-4871-a0ab-27b634af43a0",
+      "replicas": 2,
+      "readyReplicas": 2,
+      "pods": [
+        {
+          "pod": "tianshu-config-9747f88c9-dbpgt",
+          "node": "infra02",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 900.0,
+            "pods": 1
+          }
+        },
+        {
+          "pod": "tianshu-config-9747f88c9-pzf2n",
+          "node": "worker02",
+          "ready": true,
+          "request": {
+            "cpu": 200.0,
+            "memory": 900.0,
+            "pods": 1
+          }
+        }
+      ],
+      "perPodRequest": {
+        "cpu": 200.0,
+        "memory": 900.0,
+        "pods": 1
+      },
+      "perContainerLimits": {
+        "application": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 0,
+          "maxUnavailable": 1
+        },
+        "type": "RollingUpdate"
+      },
+      "currentMaxUnavailable": 1,
+      "minimumReadyIfProgressingNormally": 1,
+      "progressDeadlineSeconds": 600,
+      "hardAntiAffinity": [
+        {
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "tianshu-config",
+              "release": "stable"
+            }
+          },
+          "topologyKey": "kubernetes.io/hostname"
+        }
+      ],
+      "requiredNodeAffinity": {
+        "nodeSelectorTerms": [
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/worker",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          },
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/infra",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          }
+        ]
+      },
+      "hpa": {
+        "min": 2,
+        "max": 4,
+        "desired": 2,
+        "current": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-27T05:46:04Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-30T11:26:43Z",
+            "message": "the HPA was able to successfully calculate a replica count from memory resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-27T11:51:11Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ]
+      },
+      "pdb": {
+        "minAvailable": 1,
+        "disruptionsAllowed": 1,
+        "currentHealthy": 2
+      },
+      "oldStartupProbes": {
+        "application": {
+          "failureThreshold": 42,
+          "httpGet": {
+            "path": "/actuator/health/readiness",
+            "port": "management",
+            "scheme": "HTTP"
+          },
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 3
+        }
+      }
+    },
+    "tianshu-config-publisher": {
+      "namespace": "stellar-system-test",
+      "uid": "64a79c5e-b5dc-4f71-8d9e-3e263ae2bf38",
+      "replicas": 1,
+      "readyReplicas": 1,
+      "pods": [
+        {
+          "pod": "tianshu-config-publisher-864977ccf-mqxtr",
+          "node": "worker01",
+          "ready": true,
+          "request": {
+            "cpu": 50.0,
+            "memory": 256.0,
+            "pods": 1
+          }
+        }
+      ],
+      "perPodRequest": {
+        "cpu": 50.0,
+        "memory": 256.0,
+        "pods": 1
+      },
+      "perContainerLimits": {
+        "application": {
+          "cpu": "500m",
+          "memory": "512Mi"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 0,
+          "maxUnavailable": 1
+        },
+        "type": "RollingUpdate"
+      },
+      "currentMaxUnavailable": 1,
+      "minimumReadyIfProgressingNormally": 0,
+      "progressDeadlineSeconds": 600,
+      "hardAntiAffinity": [
+        {
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "tianshu-config-publisher",
+              "release": "stable"
+            }
+          },
+          "topologyKey": "kubernetes.io/hostname"
+        }
+      ],
+      "requiredNodeAffinity": {
+        "nodeSelectorTerms": [
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/worker",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          },
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/infra",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          }
+        ]
+      },
+      "hpa": null,
+      "pdb": {
+        "minAvailable": 1,
+        "disruptionsAllowed": 0,
+        "currentHealthy": 1
+      },
+      "oldStartupProbes": {
+        "application": {
+          "exec": {
+            "command": [
+              "/opt/stellar/probe",
+              "startup"
+            ]
+          },
+          "failureThreshold": 42,
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 3
+        }
+      }
+    },
+    "tianshu-observer": {
+      "namespace": "stellar-system-test",
+      "uid": "554c9505-51ef-4dd3-ba16-db7b91763313",
+      "replicas": 1,
+      "readyReplicas": 1,
+      "pods": [
+        {
+          "pod": "tianshu-observer-666ccc47dc-s55fp",
+          "node": "worker01",
+          "ready": true,
+          "request": {
+            "cpu": 50.0,
+            "memory": 512.0,
+            "pods": 1
+          }
+        }
+      ],
+      "perPodRequest": {
+        "cpu": 50.0,
+        "memory": 512.0,
+        "pods": 1
+      },
+      "perContainerLimits": {
+        "application": {
+          "cpu": "500m",
+          "memory": "768Mi"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 0,
+          "maxUnavailable": 1
+        },
+        "type": "RollingUpdate"
+      },
+      "currentMaxUnavailable": 1,
+      "minimumReadyIfProgressingNormally": 0,
+      "progressDeadlineSeconds": 600,
+      "hardAntiAffinity": [
+        {
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "tianshu-observer",
+              "release": "stable"
+            }
+          },
+          "topologyKey": "kubernetes.io/hostname"
+        }
+      ],
+      "requiredNodeAffinity": {
+        "nodeSelectorTerms": [
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/worker",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          },
+          {
+            "matchExpressions": [
+              {
+                "key": "node-role.kubernetes.io/infra",
+                "operator": "Exists"
+              },
+              {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "DoesNotExist"
+              },
+              {
+                "key": "node-role.kubernetes.io/storage",
+                "operator": "DoesNotExist"
+              }
+            ]
+          }
+        ]
+      },
+      "hpa": null,
+      "pdb": {
+        "minAvailable": 1,
+        "disruptionsAllowed": 0,
+        "currentHealthy": 1
+      },
+      "oldStartupProbes": {
+        "application": {
+          "exec": {
+            "command": [
+              "/opt/stellar/probe",
+              "startup"
+            ]
+          },
+          "failureThreshold": 42,
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 3
+        }
+      }
+    }
+  },
+  "quotaAndLimits": {
+    "resourceQuotas": 0,
+    "limitRanges": 0
+  },
+  "planInputs": {
+    "staticNewReplicasEach": {
+      "portal-web-path": 2,
+      "tianquan-jianshen-web-path": 2,
+      "yuheng-web-path": 2,
+      "tianshu-web-path": 2
+    },
+    "staticPerPodRequests": {
+      "portal-web-path": {
+        "cpu": 20.0,
+        "memory": 32.0,
+        "pods": 1
+      },
+      "tianquan-jianshen-web-path": {
+        "cpu": 20.0,
+        "memory": 32.0,
+        "pods": 1
+      },
+      "yuheng-web-path": {
+        "cpu": 20.0,
+        "memory": 32.0,
+        "pods": 1
+      },
+      "tianshu-web-path": {
+        "cpu": 20.0,
+        "memory": 32.0,
+        "pods": 1
+      }
+    },
+    "publisherReplicasWhenAuthorized": 1,
+    "publisherPerPodRequests": {
+      "cpu": 100.0,
+      "memory": 256.0,
+      "pods": 1
+    },
+    "existingPublisherTemplateSelectsWorkerOnly": false,
+    "TianshuAuthorityPerStablePodAddedRequest": {
+      "cpu": 20,
+      "memory": 64,
+      "pods": 0
+    },
+    "TianshuAuthorityBudgetSource": "64 MiB by Phase4B-1.5 design input; cpu 20m inherited edge, validate new manifest when supplied",
+    "YuhengHttpsEdgeAlreadyPresentPerStablePod": {
+      "cpu": 20,
+      "memory": 32
+    },
+    "YuhengAdditionalPodRequestsWithReuse": {
+      "cpu": 0,
+      "memory": 0
+    },
+    "assumption": "All other app requests, replicas, host anti-affinity and stable node feasibility stay as observed. Do not infer new image utilization from baseline metrics."
+  },
+  "withoutMitigation": {
+    "webAndPublisherOnly": {
+      "staticPlacements": {
+        "portal-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "tianquan-jianshen-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "yuheng-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "tianshu-web-path": [
+          "worker01",
+          "worker02"
+        ]
+      },
+      "publisherNode": "infra02",
+      "remainingRequests": {
+        "infra01": {
+          "cpu": 2540.0,
+          "memory": 23.121,
+          "pods": 77.0
+        },
+        "infra02": {
+          "cpu": 4475.0,
+          "memory": 1363.105,
+          "pods": 70.0
+        },
+        "worker01": {
+          "cpu": 3235.0,
+          "memory": 1389.121,
+          "pods": 82.0
+        },
+        "worker02": {
+          "cpu": 4630.0,
+          "memory": 1611.109,
+          "pods": 74.0
+        }
+      },
+      "allNodesFit": true,
+      "minNodeMemoryMi": 23.121
+    },
+    "authorityOnlyNodeHeadroom": {
+      "infra01": {
+        "cpu": 2520.0,
+        "memory": -40.879,
+        "pods": 77.0
+      },
+      "infra02": {
+        "cpu": 4555.0,
+        "memory": 1555.105,
+        "pods": 71.0
+      },
+      "worker01": {
+        "cpu": 3295.0,
+        "memory": 1453.121,
+        "pods": 86.0
+      },
+      "worker02": {
+        "cpu": 4690.0,
+        "memory": 1675.109,
+        "pods": 78.0
+      }
+    },
+    "fullWithConcretePlacement": {
+      "staticPlacements": {
+        "portal-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "tianquan-jianshen-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "yuheng-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "tianshu-web-path": [
+          "worker01",
+          "worker02"
+        ]
+      },
+      "publisherNode": "infra02",
+      "remainingRequests": {
+        "infra01": {
+          "cpu": 2520.0,
+          "memory": -40.879,
+          "pods": 77.0
+        },
+        "infra02": {
+          "cpu": 4455.0,
+          "memory": 1299.105,
+          "pods": 70.0
+        },
+        "worker01": {
+          "cpu": 3215.0,
+          "memory": 1325.121,
+          "pods": 82.0
+        },
+        "worker02": {
+          "cpu": 4610.0,
+          "memory": 1547.109,
+          "pods": 74.0
+        }
+      },
+      "allNodesFit": false,
+      "minNodeMemoryMi": -40.879
+    },
+    "infra01MinimumNetAdditionalMiToAdmitNewTianshuAtCurrentOtherRequests": 40.879,
+    "recreateSolvesFinalSteadyState": false
+  },
+  "conditionalJianshenRelocation": {
+    "from": "infra01",
+    "to": "worker01",
+    "freedRequest": {
+      "cpu": 200.0,
+      "memory": 1024.0,
+      "pods": 1
+    },
+    "compatiblePhase": {
+      "namespace": "stellar-permission-test",
+      "deployment": "tianquan-jianshen",
+      "promotionBase": "overlays/pve-test/wave-a",
+      "patchTarget": "apps/v1 Deployment/tianquan-jianshen",
+      "field": "/spec/template/spec/affinity/nodeAffinity/requiredDuringSchedulingIgnoredDuringExecution/nodeSelectorTerms",
+      "appendToEveryOrTerm": {
+        "key": "kubernetes.io/hostname",
+        "operator": "NotIn",
+        "values": [
+          "infra01"
+        ]
+      },
+      "explicitPlacementAfter": [
+        "infra02",
+        "worker01",
+        "worker02"
+      ],
+      "rollingWindow": "maxSurge 0/maxUnavailable 1 retained. Complete relocation first while desired remains 3.",
+      "modeledEveryCurrentReplicaSetDeletionAndAllowedPlacementEdgeFits": true,
+      "rollingStateCount": 12,
+      "hpaEdge": "Live HPA desired=3/max=4. During the exclusion a requested fourth HPA replica lacks a fourth hostname. A maintenance ceiling requires explicit approval; stop/re-evaluate if desired rises or readiness changes."
+    },
+    "TianConfigPublisherObserverAreNotInInfra01": true,
+    "workerPreferredFit": {
+      "staticPlacements": {
+        "portal-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "tianquan-jianshen-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "yuheng-web-path": [
+          "worker01",
+          "worker02"
+        ],
+        "tianshu-web-path": [
+          "worker01",
+          "worker02"
+        ]
+      },
+      "publisherNode": "infra02",
+      "remainingRequests": {
+        "infra01": {
+          "cpu": 2720.0,
+          "memory": 983.121,
+          "pods": 78.0
+        },
+        "infra02": {
+          "cpu": 4455.0,
+          "memory": 1299.105,
+          "pods": 70.0
+        },
+        "worker01": {
+          "cpu": 3015.0,
+          "memory": 301.121,
+          "pods": 81.0
+        },
+        "worker02": {
+          "cpu": 4610.0,
+          "memory": 1547.109,
+          "pods": 74.0
+        }
+      },
+      "allNodesFit": true,
+      "minNodeMemoryMi": 301.121
+    },
+    "maxMinimumHeadroomFit": {
+      "staticPlacements": {
+        "portal-web-path": [
+          "infra02",
+          "worker02"
+        ],
+        "tianquan-jianshen-web-path": [
+          "infra02",
+          "worker02"
+        ],
+        "yuheng-web-path": [
+          "infra02",
+          "worker02"
+        ],
+        "tianshu-web-path": [
+          "infra02",
+          "worker02"
+        ]
+      },
+      "publisherNode": "infra02",
+      "remainingRequests": {
+        "infra01": {
+          "cpu": 2720.0,
+          "memory": 983.121,
+          "pods": 78.0
+        },
+        "infra02": {
+          "cpu": 4375.0,
+          "memory": 1171.105,
+          "pods": 66.0
+        },
+        "worker01": {
+          "cpu": 3095.0,
+          "memory": 429.121,
+          "pods": 85.0
+        },
+        "worker02": {
+          "cpu": 4610.0,
+          "memory": 1547.109,
+          "pods": 74.0
+        }
+      },
+      "allNodesFit": true,
+      "minNodeMemoryMi": 429.121
+    },
+    "alternateInfrastructurePublisherPackingCount": 2592,
+    "maxNodeMinimumMemoryMi": 429.121,
+    "staticRollout": {
+      "surgeNodeByStaticDeployment": {
+        "portal-web-path": "infra01",
+        "tianquan-jianshen-web-path": "infra01",
+        "yuheng-web-path": "infra01",
+        "tianshu-web-path": "infra01"
+      },
+      "concurrentSurgeRequestHeadroom": {
+        "infra01": {
+          "cpu": 2640.0,
+          "memory": 855.121,
+          "pods": 74.0
+        },
+        "infra02": {
+          "cpu": 4375.0,
+          "memory": 1171.105,
+          "pods": 66.0
+        },
+        "worker01": {
+          "cpu": 3095.0,
+          "memory": 429.121,
+          "pods": 85.0
+        },
+        "worker02": {
+          "cpu": 4610.0,
+          "memory": 1547.109,
+          "pods": 74.0
+        }
+      },
+      "defaultPerDeployment": {
+        "maxSurge": 1,
+        "maxUnavailable": 0,
+        "justification": "25% Kubernetes defaults with 2 replicas; host anti-affinity requires a third hostname during each rollout"
+      },
+      "maxSurgePublisherAtInfra02Fits": true
+    },
+    "negativeEdge": "Relocation is required before the extra sidecar; without it the four-way Tianshu hard anti-affinity blocks return to four Ready Pods even after a Recreate."
+  },
+  "legacyRollout": {
+    "incrementalMaxSurgeMemoryFixedInPool": "Tianshu has no fifth eligible hostname with all four old replicas present. Keep zero surge.",
+    "noGenericRecreate": "Recreate makes all old endpoints unavailable temporarily and cannot overcome final-node capacity.",
+    "startupGate": "Preserve old stable startup/readiness during compatibility. 18129 first-fresh-batch may block replacement before control identity/feed/policy path is available.",
+    "trafficGate": "Keep new listener/routing inactive until eligible upgraded Ready endpoints and connector positive/negative checks. Prefer a new-capability selector only for new-port services during mixed controller versions.",
+    "rolloutObservations": "Re-read HPA/Node requests and source/image/configs immediately before each rollout. Wait for old termination before counting resource release. Check previously consumed exact Routes and all stable EndpointSlices after each step."
+  },
+  "argoApplications": [
+    {
+      "name": "stellar-test-shared",
+      "sourcePath": "overlays/pve-test/shared",
+      "branch": "dev",
+      "lastComparedRevision": "e07800d4be7e412243b7900cd7d27061b43bb5af",
+      "syncStatus": "Synced",
+      "trackedTargetDeployments": [],
+      "syncPolicy": {
+        "automated": {
+          "prune": false,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "RespectIgnoreDifferences=true",
+          "CreateNamespace=false",
+          "ServerSideApply=true",
+          "FailOnSharedResource=true"
+        ]
+      },
+      "ignoreDifferences": [
+        {
+          "group": "apps",
+          "jsonPointers": [
+            "/spec/replicas"
+          ],
+          "kind": "Deployment"
+        }
+      ]
+    },
+    {
+      "name": "stellar-test-wave-a",
+      "sourcePath": "overlays/pve-test/wave-a",
+      "branch": "dev",
+      "lastComparedRevision": "e07800d4be7e412243b7900cd7d27061b43bb5af",
+      "syncStatus": "Synced",
+      "trackedTargetDeployments": [
+        "tianquan-jianshen",
+        "tianquan-shoubing-stable",
+        "tianshu-admin-stable",
+        "tianshu-config",
+        "tianshu-config-publisher",
+        "tianshu-observer"
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": false,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "RespectIgnoreDifferences=true",
+          "CreateNamespace=false",
+          "ServerSideApply=true",
+          "FailOnSharedResource=true"
+        ]
+      },
+      "ignoreDifferences": [
+        {
+          "group": "apps",
+          "jsonPointers": [
+            "/spec/replicas"
+          ],
+          "kind": "Deployment"
+        },
+        {
+          "group": "apps",
+          "jqPathExpressions": [
+            ".spec.template.spec.volumes[] | select(.name == \"tianshu-baseline\") | .configMap.name",
+            ".spec.template.metadata.annotations[\"stellar.io/config-revision\"]",
+            ".spec.template.metadata.annotations[\"stellar.io/config-content-sha256\"]",
+            ".spec.template.metadata.annotations[\"stellar.io/config-restart-digest\"]"
+          ],
+          "kind": "Deployment",
+          "name": "tianquan-shoubing-stable",
+          "namespace": "stellar-permission-test"
+        },
+        {
+          "group": "apps",
+          "jqPathExpressions": [
+            ".spec.template.spec.volumes[] | select(.name == \"tianshu-baseline\") | .configMap.name",
+            ".spec.template.metadata.annotations[\"stellar.io/config-revision\"]",
+            ".spec.template.metadata.annotations[\"stellar.io/config-content-sha256\"]",
+            ".spec.template.metadata.annotations[\"stellar.io/config-restart-digest\"]"
+          ],
+          "kind": "Deployment",
+          "name": "tianquan-jianshen",
+          "namespace": "stellar-permission-test"
+        }
+      ]
+    },
+    {
+      "name": "stellar-test-wave-b",
+      "sourcePath": "overlays/pve-test/wave-b",
+      "branch": "dev",
+      "lastComparedRevision": "e07800d4be7e412243b7900cd7d27061b43bb5af",
+      "syncStatus": "Synced",
+      "trackedTargetDeployments": [
+        "yuheng-admin"
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": false,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "RespectIgnoreDifferences=true",
+          "CreateNamespace=false",
+          "ServerSideApply=true",
+          "FailOnSharedResource=true"
+        ]
+      },
+      "ignoreDifferences": [
+        {
+          "group": "apps",
+          "jsonPointers": [
+            "/spec/replicas"
+          ],
+          "kind": "Deployment"
+        }
+      ]
+    },
+    {
+      "name": "stellar-test-wave-c",
+      "sourcePath": "overlays/pve-test/wave-c",
+      "branch": "dev",
+      "lastComparedRevision": "e07800d4be7e412243b7900cd7d27061b43bb5af",
+      "syncStatus": "Synced",
+      "trackedTargetDeployments": [
+        "yaoguang-stable"
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": false,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "RespectIgnoreDifferences=true",
+          "CreateNamespace=false",
+          "ServerSideApply=true",
+          "FailOnSharedResource=true"
+        ]
+      },
+      "ignoreDifferences": [
+        {
+          "group": "apps",
+          "jsonPointers": [
+            "/spec/replicas"
+          ],
+          "kind": "Deployment"
+        }
+      ]
+    }
+  ],
+  "argoHasNoApplicationSet": true,
+  "legacyGateway": {
+    "name": "stellar-test-gw",
+    "namespace": "stellar-web-test",
+    "uid": "0ad14d04-48bb-4c60-9fa7-2d6940e189c2",
+    "resourceVersion": "1685867",
+    "gatewayClassName": "cnpl-internal",
+    "externalOwner": "stellar-step4-entry",
+    "listeners": 7,
+    "argoTracksGateway": false,
+    "oldRoutes": [
+      {
+        "name": "portal-web",
+        "generation": 3,
+        "readyServiceRefs": [
+          {
+            "namespace": "stellar-apps-test",
+            "service": "yaoguang-public",
+            "port": 80,
+            "readyEndpoints": 2
+          },
+          {
+            "namespace": "stellar-permission-test",
+            "service": "tianquan-jianshen",
+            "port": 18124,
+            "readyEndpoints": 3
+          },
+          {
+            "namespace": "stellar-permission-test",
+            "service": "tianquan-shoubing",
+            "port": 18120,
+            "readyEndpoints": 2
+          },
+          {
+            "namespace": "stellar-web-test",
+            "service": "portal-web",
+            "port": 8080,
+            "readyEndpoints": 2
+          }
+        ]
+      },
+      {
+        "name": "tianji-web",
+        "generation": 3,
+        "readyServiceRefs": [
+          {
+            "namespace": "stellar-apps-test",
+            "service": "tianji-agent-api",
+            "port": 8080,
+            "readyEndpoints": 2
+          },
+          {
+            "namespace": "stellar-apps-test",
+            "service": "tianji-process-api",
+            "port": 8080,
+            "readyEndpoints": 2
+          },
+          {
+            "namespace": "stellar-web-test",
+            "service": "tianji-web",
+            "port": 8080,
+            "readyEndpoints": 2
+          }
+        ]
+      },
+      {
+        "name": "tianquan-jianshen-web",
+        "generation": 4,
+        "readyServiceRefs": [
+          {
+            "namespace": "stellar-permission-test",
+            "service": "tianquan-jianshen",
+            "port": 18124,
+            "readyEndpoints": 3
+          },
+          {
+            "namespace": "stellar-web-test",
+            "service": "tianquan-jianshen-web",
+            "port": 8080,
+            "readyEndpoints": 2
+          }
+        ]
+      },
+      {
+        "name": "tianquan-shoubing-web",
+        "generation": 4,
+        "readyServiceRefs": [
+          {
+            "namespace": "stellar-permission-test",
+            "service": "tianquan-shoubing",
+            "port": 18120,
+            "readyEndpoints": 2
+          },
+          {
+            "namespace": "stellar-web-test",
+            "service": "tianquan-shoubing-web",
+            "port": 8080,
+            "readyEndpoints": 2
+          }
+        ]
+      },
+      {
+        "name": "tianshu-web",
+        "generation": 4,
+        "readyServiceRefs": [
+          {
+            "namespace": "stellar-platform-test",
+            "service": "tianshu-admin-http-stable",
+            "port": 18080,
+            "readyEndpoints": 4
+          },
+          {
+            "namespace": "stellar-web-test",
+            "service": "tianshu-web",
+            "port": 8080,
+            "readyEndpoints": 2
+          }
+        ]
+      },
+      {
+        "name": "yaoguang-web",
+        "generation": 3,
+        "readyServiceRefs": [
+          {
+            "namespace": "stellar-apps-test",
+            "service": "yaoguang-public",
+            "port": 80,
+            "readyEndpoints": 2
+          },
+          {
+            "namespace": "stellar-web-test",
+            "service": "yaoguang-web",
+            "port": 8080,
+            "readyEndpoints": 2
+          }
+        ]
+      },
+      {
+        "name": "yuheng-web",
+        "generation": 3,
+        "readyServiceRefs": [
+          {
+            "namespace": "stellar-platform-test",
+            "service": "yuheng-admin",
+            "port": 8080,
+            "readyEndpoints": 2
+          },
+          {
+            "namespace": "stellar-web-test",
+            "service": "yuheng-web",
+            "port": 8080,
+            "readyEndpoints": 2
+          }
+        ]
+      }
+    ],
+    "referenceGrantCount": 3
+  },
+  "evidence": [
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b15-20261203T013415Z/cluster-capacity.json",
+      "sha256": "5ea20198577af2c23d806e363525007bf8b46ef949a91cd50e5ae4406e73dfe9"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b15-20261203T013415Z/cluster-topology.json",
+      "sha256": "f741f36ecacf066d5eb69320d0140f4c06212371c992dde3eb03bdc656771f31"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b15-20261203T013415Z/cluster-argo-gateway.json",
+      "sha256": "18c38da464ff194cc2f05177a3773a39aa91780e660786ee9ab87d937c17a7a8"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "sealedSourceCommit": "feb2f872f58d8091aec39ba56dab70830c711473",
+  "sealedInputJarSha256": "cd29106e0d442a265308a81a73aa46a83901f1e2666b7e74f05c3b1cbd21690c",
+  "compiledWith": "Java 25",
+  "scope": {
+    "catalogScopes": 5,
+    "existingCatalogGrantRows": 18,
+    "producerVersions": 11,
+    "existingOAuthActorGroups": 8,
+    "newPublisherActors": 1,
+    "newFeedActors": 4,
+    "newPurposeLimitedOAuthGrants": 9
+  },
+  "offlineChecks": [
+    "sealed Boot PropertiesLauncher catalog and ingress plan",
+    "reject additional scope, duplicate audience, unknown field, stale version, unauthorized execute",
+    "render guarded Job with no DB inputs in plan",
+    "preserve existing projection rows"
+  ],
+  "operationsPerformed": {
+    "databaseConnection": false,
+    "databaseWrites": false,
+    "serverDryRunExecuted": false,
+    "clusterMutation": false,
+    "ownerOpenOrClose": false,
+    "tokenOrQualificationIssued": false
+  },
+  "b2Requires": [
+    "verified restored/migrated schema",
+    "actual owner roles and admission",
+    "validate transaction and receipts against true versions",
+    "verify TLS and real token/qualification"
+  ],
+  "sha256": {
+    "B15ScopedOAuthOwner.java": "c7ac93c77cab892f3f77abf7f2dce965c2bd64cf468d621126c8e2095493513f",
+    "B15ScopedOAuthOwner.jar": "1a93ab07ac1615cc629e78d735a3352ffa8f5a1f4e734a704c539ecf2463ea86",
+    "owner-command.py": "526483fa61386570f67772d395430a834a5cdca4281204fc6eb7508dcb2c1afa",
+    "owner-job.py": "4ef7abbcce2fc0b68463921aca00ae0492d13039e89f82445c9e6c03a551006a",
+    "owner-project.py": "8e8d8791c8fb02cf14ba9da9ff97d6a217ba888e9a7d87852ad9ae4a258d1313",
+    "catalog-lease.py": "f3555bbb2961c0f6544c123dd58d5cfe63280d2f9fd6c68760dc689c8078c925",
+    "inspect-ingress-audiences.sql": "d11ff852770b03d00fedfd49a6fc77a7ace9597461313ac96fc1c0acd74bbedc",
+    "base-template.json": "22b7b8c05a465d0ed6d3cccf9477ca8fefd01338779238adf1dad240e4827b08",
+    "verify-offline.py": "1450508ca75c5711a92e78fea258cb1d428dd219bf825d3c7f1ba83a136d7750",
+    "offline-checks.txt": "1296d499b21a6e7cf5e796f02dad58d9a33fa4148b7f2b9a39a20618b26c506b",
+    "native-owner-preparation-for-git.md": "349e880bbff702c9e1142d39dab7a588173bd7fec82aa4d32a9e593bbbef4fec"
+  }
+}

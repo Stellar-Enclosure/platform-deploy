@@ -1,0 +1,26 @@
+{
+  "classification": "PROPOSED_B2_NOT_APPROVED_NOT_EXECUTABLE",
+  "templateCommit": "4a85b76448444de543a67894f6ae61715ee57fa1",
+  "files": {
+    "00-route-namespace.yaml": "cfa38a052cd1b9bb296eb4e4209c9225f7ab185345ff9048e9bab45f59ebd65e",
+    "10-access-and-policy.yaml": "9a7a1e8547dbf20980bd091fa61ecfd44e6655d5b2f5e3463a7460c91d3eebaf",
+    "20-stable-updates.yaml": "ce2af585d88f592a679f6a975d9d02072d226fff6d9a0ceaf6d7909e336f205d",
+    "21-entry-services-and-authority.yaml": "b8bbee97b58ef3ad83e7b3fa25fecb6baf12e31a94b89b3b2b0a37d3bbbe4e73",
+    "30-static-candidates.yaml": "0730a185a66f045402dfde19e7649f0a50c97d4710468a27eac2997c8a5e88b5",
+    "40-gateway-listener-fragment.yaml": "12f301d387cfa40b606d7574aaeb263741e0242ed5a30092853cad506eb73e00",
+    "40-gateway-listener.patch.json": "64b92395f64ba0b59958f8d05570b3d4a85685bb09be4237b200136ee7474a7c",
+    "50-publisher-candidate.yaml": "2179377aff18d387feb56b433c7af9378e2068eb184bd6c8677f65bde84a583a",
+    "60-two-tenant-desired.yaml": "2847d5144136c785bd6195b2d7955d693b7b18db3afb66790298d6dd3c3f02c4",
+    "promotions/review.json": "63644c74a6fcf392aa8e3eab015724f9e5a389d69864c302ff096897bdc200c6",
+    "promotions/wave-a/kustomization.yaml": "4fe0245114630ad93c69d1c9c6d065f1a8d79aeabb30358883916a5f190d4fb5",
+    "promotions/wave-a/resources.yaml": "6285ad971121be880e6b0be29e1bfefda4d9c48209973548150e8bf8d674a308",
+    "promotions/wave-b/kustomization.yaml": "4fe0245114630ad93c69d1c9c6d065f1a8d79aeabb30358883916a5f190d4fb5",
+    "promotions/wave-b/resources.yaml": "a4917bc1d140e55efb004fabee88d5273d6b31e2eda4225a1ddd4c2fb5d0f10b",
+    "promotions/wave-c/kustomization.yaml": "4fe0245114630ad93c69d1c9c6d065f1a8d79aeabb30358883916a5f190d4fb5",
+    "promotions/wave-c/resources.yaml": "e5003a28f127efac2aee324e06320532477f09589b17fd97dccfb2a01b51fd75"
+  },
+  "allFilesMode0600": true,
+  "hasActualDistinctSubjects": true,
+  "hasPendingB2ReceiptReferences": true,
+  "containsMeasuredPeerCidrs": false
+}
