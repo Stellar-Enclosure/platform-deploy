@@ -1,5 +1,10 @@
 # Phase 4B-1.5 用户批准的拓扑修订
 
+| Field | Value |
+| --- | --- |
+| Status | Accepted |
+| Revision | 用户本轮 stable 复用与第十镜像决策，2026-12-02 America/Puerto_Rico |
+
 本修订落实用户本轮明确决策：五后端复用升级后的stable，取消五组独立并行backend Deployment；新增四静态应用与一个独立publisher。冻结Host、Route、三头、旧SERVICE兼容、18128网关来源与18129私有TLS/认证/来源边界、权威回执和租约协议保持。原4A独立backend候选为历史基线，1.5之后按本修订推广。
 
 入口Service通过原app/release=stable及新增入口标记选择已升级Pod；原stable selector/旧Service/Route保持。稳定生命周期探针继续验证旧健康，18129首次fresh不能阻塞旧业务；所有新Pod仍须逐实例ACK/lease和真实Gateway探测才能发布新入口。
