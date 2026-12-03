@@ -6,7 +6,7 @@
 | Template Version | 6 |
 | Status | In Progress |
 | Created | 2026-12-03 20:30 Asia/Tokyo |
-| Updated | 2026-12-03 20:30 Asia/Tokyo |
+| Updated | 2026-12-03 20:33 Asia/Tokyo |
 | Owner | 用户 |
 | Repository | platform-deploy、tianquan-jianshen-service、tianshu-service |
 | Scope | 旧权限故障端到端修复，两个 Admin 封存和 B2 前预检 |
@@ -37,7 +37,7 @@
 | Requirement | Source Spec section | Effective statement | Observable acceptance | Implementation impact |
 | --- | --- | --- | --- | --- |
 | PLAN-REQ-001 | §1 | 精确旧 GET 一次快照 | 原授权与 GET 返回共用一次快照；下一请求重新验证 | Starter 和天枢 |
-| PLAN-REQ-002 | §2 | 精确目标 12 秒 | 取票和 HTTP/子调用、取消无重试、原默认及 15 秒外层 | 原客户端和平台 |
+| PLAN-REQ-002 | §2 | 精确目标 12 秒 | 取票和完整 HTTP body、本地取消且零自动重试、原默认及 15 秒外层 | 原客户端和平台 |
 | PLAN-REQ-003 | §3 | 本地资格批量等价 | 全租户资格、DSD、角色图和实时目录同原边界 | 剑身 |
 | PLAN-REQ-004 | §4 | 隔离、安全和低基数可验证 | 真链路、负例、冷/热与并发，pool=4 | 两仓 |
 | PLAN-REQ-005 | §5 | 一个新版 Starter、两新 Admin、八旧 OCI | GAV、SHA、FULL、runtime byte 链路 | 内部制品 |
@@ -160,7 +160,7 @@ Time contract: Required
 | MODIFY | `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-starter/src/main/java/top/egon/cola/platform/tianquan/jianshen/starter/permission/CurrentEffectivePermissionView.java` | CurrentEffectivePermissionView | 响应仅使用方法授权完成的同份结果，下一请求重验 | 实现并隔离验证端到端修复 | Step 2 | PLAN-REQ-002 | Step 仓库负责人 |
 | MODIFY | `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/iam/role/service/RoleEligibilityService.java` | RoleEligibilityService | 保留全租户资格及实时目录访问，用有界批量本地读取 | 实现并隔离验证端到端修复 | Step 2 | PLAN-REQ-002 | Step 仓库负责人 |
 | MODIFY | `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/runtime/activation/repository/jpa/JpaRoleActivationFactRepository.java` | JpaRoleActivationFactRepository | 替换逐应用读取，原角色图、DSD、继承和范围等价 | 实现并隔离验证端到端修复 | Step 2 | PLAN-REQ-002 | Step 仓库负责人 |
-| MODIFY | `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/runtime/catalog/PermissionRuntimeSnapshotRepository.java` | PermissionRuntimeSnapshotRepository | 保持锁、事务与资格，在已有安全边界接入等价查询和合法剩余预算 | 实现并隔离验证端到端修复 | Step 2 | PLAN-REQ-002 | Step 仓库负责人 |
+| MODIFY | `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/runtime/catalog/PermissionRuntimeSnapshotRepository.java` | PermissionRuntimeSnapshotRepository | 保持锁、事务、资格和目录既有 15 秒处理约束，接入等价本地批量读取 | 实现并隔离验证端到端修复 | Step 2 | PLAN-REQ-002 | Step 仓库负责人 |
 | CREATE | `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/runtime/catalog/PermissionSnapshotStageMetrics.java` | PermissionSnapshotStageMetrics | 可枚举固定阶段和结果低基数记录，无认证或敏感消息 | 实现并隔离验证端到端修复 | Step 2 | PLAN-REQ-002 | Step 仓库负责人 |
 | MODIFY | `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/security/tenancy/DdcTenantContextFilter.java` | DdcTenantContextFilter | 目标从现已验证 HUMAN 和 proof 立租户范围，Header 继续严格校验 | 实现并隔离验证端到端修复 | Step 2 | PLAN-REQ-002 | Step 仓库负责人 |
 | MODIFY | `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/controller/DdcCurrentPermissionController.java` | DdcCurrentPermissionController | 固定旧 manifest resource，原响应消费已校验快照 | 实现并隔离验证端到端修复 | Step 2 | PLAN-REQ-002 | Step 仓库负责人 |
@@ -191,7 +191,9 @@ Time contract: Required
 
 ## 6. Prerequisites, Constraints, and Plan Clarifications
 
-原连接器、权限条目、候选租户和所有已应用迁移保持。任何测试只用网络隔离、回环 DNS/TLS/HTTP 夹具及随机独立 PG。基线天枢默认全套 5 fail/1 error 需独立旧回执做差分，不能掩盖候选回归。GAV 首选 Starter 0.0.4/两 Admin 0.0.3，以真实 Nexus vacant 为准。沿用上次 Maven/Harbor 真字节 source 锁和原 TiStarter 0.0.2 FULL 的 runtime/metadata 双证据。Spring 精确目标的候选入口配置键或仅原天枢链启用的等效静态边界，随两端源码锁定并录 §6，不以增加通用属性换取便利。真实不可变 web Tenant SDK 0.1.11 gatewayAuthClient 默认 15000ms，Tian 前端直接委派，需核封存字节与启动路径。目标专用 Reactor Netty 当前运行 JAR 版本 1.3.8，来自既有守柄 Starter 的 WebFlux 传递图，不新增依赖或升级；现场默认 JDK25 MultiExchange 仍供原 5 秒路径。目标关闭 retry/redirect/proxy，保留 TLS 校验。12 秒上限同时受 14 秒外层子预算保护，为审计暂按 2 秒预留。此次 Nexus 受保护读回 16 个新坐标位置均为空，八个既有 OCI 已完成只读等价基线读回。剑身 clean producer 原 623 全绿，隔离 AuthorizationRuntimePostgresqlIT 原 14/15，既有 fenced checkpoint 夹具以 raw EntityTransaction 未进入 Spring 事务同步；按已确认仅改同一测试文件，使用原 JpaTransactionManager/TransactionTemplate 并保留原 token fence 断言。实现中必要的依赖、配置键和同意图测试路径按执行合同逐一补齐并 strict 校验；不扩大路径和权限语义。临时 harness 仅供隔离，验收归档后删除。工作区无实际凭据或带密输出。
+原连接器、权限条目、候选租户和所有已应用迁移保持。任何测试只用网络隔离、回环 DNS/TLS/HTTP 夹具及随机独立 PG。基线天枢默认全套 5 fail/1 error 需独立旧回执做差分，不能掩盖候选回归。GAV 首选 Starter 0.0.4/两 Admin 0.0.3，以真实 Nexus vacant 为准。沿用上次 Maven/Harbor 真字节 source 锁和原 TiStarter 0.0.2 FULL 的 runtime/metadata 双证据。Spring 受限键为 egon.cola.platform.tianquan.jianshen.authorization.current-permission-read-timeout。缺省禁用，仅 Tian Admin 为 REQUEST/GET 目标 12 秒，原客户端全局默认不变。真实不可变 web Tenant SDK 0.1.11 gatewayAuthClient 默认 15000ms，Tian 前端直接委派，需核封存字节与启动路径。目标专用 Reactor Netty 当前运行 JAR 版本 1.3.8，来自既有守柄 Starter 的 WebFlux 传递图，不新增依赖或升级；现场默认 JDK25 MultiExchange 仍供原 5 秒路径。目标关闭 retry/redirect/proxy，保留 TLS 校验。12 秒上限同时受 14 秒外层子预算保护，为审计暂按 2 秒预留。此次 Nexus 受保护读回 16 个新坐标位置均为空，八个既有 OCI 已完成只读等价基线读回。剑身 clean producer 原 623 全绿，隔离 AuthorizationRuntimePostgresqlIT 原 14/15，既有 fenced checkpoint 夹具以 raw EntityTransaction 未进入 Spring 事务同步；按已确认仅改同一测试文件，使用原 JpaTransactionManager/TransactionTemplate 并保留原 token fence 断言。实现中必要的依赖、配置键和同意图测试路径按执行合同逐一补齐并 strict 校验；不扩大路径和权限语义。临时 harness 仅供隔离，验收归档后删除。工作区无实际凭据或带密输出。
+
+Plan Clarification PLAN-CLAR-003：用户精确签收的 12 秒作用于目标消费者的取票和完整 HTTP 接收。旧 TiStarter 0.0.2 没有受信 per-call budget 契约，保留原远端目录处理 15 秒及既有事务。12 秒到期只承诺本地取消 HTTP 等待/接收并停止继续处理，不宣称强制撤销正在远端执行的目录 HTTP 或 PG 语句。保留 pool=4、并发/过载回归和实时目录检查，不新增 wire Header、上下文复制或额外 SDK/Starter 发布。此澄清收敛五次报告的建议，避免实施计划把消费者取消扩大为无证据的下游硬承诺。
 
 ## 7. Ordered File-by-file Implementation Steps
 
@@ -902,17 +904,17 @@ Time contract: Required
 
 #### File 24 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/runtime/catalog/PermissionRuntimeSnapshotRepository.java`
 
-- Purpose: 保持锁、事务与资格，在已有安全边界接入等价查询和合法剩余预算。
+- Purpose: 保持锁、事务、资格和目录既有 15 秒处理约束，接入等价本地批量读取。
 - Symbols: PermissionRuntimeSnapshotRepository。
 - Repository evidence: `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/runtime/catalog/PermissionRuntimeSnapshotRepository.java` 所在层及 §4.5 对应入口。
 - Dependencies and consumers: 按 §4.6 当前分工及下游对象。
 - Why now: 当前步骤建立 实现并隔离验证端到端修复 的必要证据。
-- Contract/signature changes: 保持锁、事务与资格，在已有安全边界接入等价查询和合法剩余预算。
+- Contract/signature changes: 保持锁、事务、资格和目录既有 15 秒处理约束，接入等价本地批量读取。
 - Input/output and state mapping: 保持原请求、状态及回执含义，按精确范围传递经过验证的输入。
 - Error and edge behavior: 未通过权威、期限、授权、来源或 CAS 时拒绝并保全。
 - Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001，保持原层。
 - Literal rule enforcement: Rule 11 保持应用和持久边界，Java 文件还按 §4.8 独立审查。
-- Required change: 保持锁、事务与资格，在已有安全边界接入等价查询和合法剩余预算。
+- Required change: 保持锁、事务、资格和目录既有 15 秒处理约束，接入等价本地批量读取。
 - Verification contribution: 当前步骤命令和 §8 目标对账。
 - After this file: 当前职责已可独立纳入验收。
 
@@ -1276,7 +1278,7 @@ Time contract: Required
 | Gate/order | Scope | Required result |
 | --- | --- | --- |
 | TEST-001 | 原认证、方法与响应 | 恰一次新鲜快照，下一请求撤销；错误路径/主体/issuer/header/资格/审计全部严格 |
-| TEST-002 | deadline 与外层 | 取票、排队、HTTP/body、子段均受保护；取消无重试；真实 15 秒外层 ≤14 秒，长阶段+1.5秒复核 |
+| TEST-002 | deadline 与外层 | 客户端取票、排队与 HTTP/body 受同一局部预算保护；取消无重试；真实 15 秒外层 ≤14 秒，长阶段+1.5秒复核 |
 | TEST-003 | 隔离 PG 与容量 | 全租户角色和 DSD 原样，批量结果等价、pool=4、普通并发/过载 |
 | TEST-004 | 依赖字节与原兼容路径 | 新 Maven、两 Admin FULL/OCI、原八字节读回 |
 | TEST-005 | 真实 Server Dry-Run | 当前实际 Gateway CAS 正反例和保护对象前后相等，六个 Namespace 先决条件单列 |
