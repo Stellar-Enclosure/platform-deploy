@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "comparedToT0": true,
+  "allHistoriesRowEqual": true,
+  "databases": {
+    "shoubing": {
+      "history_counts": {
+        "tianquan_oauth": 2,
+        "egon_outbox": 3
+      },
+      "flyway_success_rows": 6,
+      "history_row_by_row_equal_to_b15": true,
+      "route_fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb",
+      "b2_candidate_tables_indexes_absent": 7,
+      "raw_receipt_sha256": "a8d632a6eda4de219f48b6ea4c6f3faa59c48bf817ffae05bf544e10b3283800"
+    },
+    "jianshen": {
+      "history_counts": {
+        "jianshen_iam": 1,
+        "egon_outbox": 3
+      },
+      "flyway_success_rows": 6,
+      "history_row_by_row_equal_to_b15": true,
+      "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+      "b2_candidate_tables_indexes_absent": 2,
+      "raw_receipt_sha256": "42e6127320c97322ca1a55645ccaa210decaad88024c8cf94592014d49264191"
+    },
+    "tianshu": {
+      "history_counts": {
+        "public": 9,
+        "egon_outbox": 3
+      },
+      "flyway_success_rows": null,
+      "history_row_by_row_equal_to_b15": true,
+      "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+      "b2_candidate_tables_indexes_absent": 6,
+      "raw_receipt_sha256": "b46a83857e6a2b7f49d48322dc4e268582b77d380bd86ba075313336ecc1b21f"
+    }
+  },
+  "tianshuManifestPrefix": 12,
+  "backups": "NOT_RUN",
+  "freshBackupSha256": null,
+  "independentBackupReadback": "NOT_RUN",
+  "currentWindowS3PrefixObjects": 0,
+  "previousBackupsPreserved": true,
+  "maintenanceWritesAndDdl": 0
+}

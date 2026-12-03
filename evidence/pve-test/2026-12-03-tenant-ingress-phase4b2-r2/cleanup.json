@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "temporaryQaSubjects": 0,
+  "temporaryAdoptSamples": 0,
+  "subjectDisableOrDeletion": "NOT_NEEDED_NONE_CREATED",
+  "taskOperatorPlaintextProjectionsRemoved": 2,
+  "taskCookiePkceDirectoriesRemaining": 0,
+  "accessRefreshTokensPersistedByTool": false,
+  "serverSessionRevocationAttempted": false,
+  "tokenExpiry": "Native expiry applies; exact HUMAN token exp not retained; do not claim confirmed revocation",
+  "sourceCredentialFilesUnchanged": true,
+  "databaseTemporaryPathsRemoved": [
+    "migration/shoubing-kek",
+    "migration/shoubing-db-password",
+    "migration/shoubing-connection.json",
+    "auth/pgpass",
+    "auth/pg_service.conf",
+    "pg-jvm-hosts"
+  ],
+  "jdbcRelayStopped": true,
+  "monitorStopped": true,
+  "rootSshMasterSocketAbsent": true,
+  "rootSshProcessCheck": {
+    "socketExists": false,
+    "matchingMasterProcesses": 0,
+    "action": "already absent at cleanup; unrelated SSH untouched"
+  },
+  "historicalBackupsAndOriginalSecretsUntouched": true,
+  "retainedTianshuTargetYamlHasRealPasswordsOrPrivateKeys": false,
+  "retainedTargetIsPrivateRecipeOnly": true
+}

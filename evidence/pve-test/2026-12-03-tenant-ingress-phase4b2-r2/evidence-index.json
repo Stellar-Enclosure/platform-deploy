@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "privateEvidenceOnly": "No credentials, cookies, tokens, login code/state or raw authentication payload is copied into Git.",
+  "receipts": [
+    {
+      "receipt": "state-at-stop.json",
+      "sha256": "b780429ca4d0219539471a40729cc479414e453e3e679d1db990f1c4dfd68e34"
+    },
+    {
+      "receipt": "platform-preflight/kube-baseline-summary.json",
+      "sha256": "5941a486d89deb32645bbbb1ffe9a107ffff4fe4f1cec0f425ae38c529aa53a8"
+    },
+    {
+      "receipt": "platform-preflight/old-service-smoke/actual/receipt.json",
+      "sha256": "229c32f3c9c64dbc66271873d97495eef8b5e8c30739fc27ae76283f98560e39"
+    },
+    {
+      "receipt": "platform-preflight/old-service-smoke-corrected/actual/receipt.json",
+      "sha256": "0874eaf51acf814f5b55936a6b9751a0da7c734e4d9e1f7f65792110099de235"
+    },
+    {
+      "receipt": "platform-preflight/old-service-smoke-corrected/actual/policy-receipt.json",
+      "sha256": "3a20b14b77818be0b6bc579eb47fa5f5526c5ece940dd0e6abe37b483ee72900"
+    },
+    {
+      "receipt": "platform-preflight/final-stop-redacted-summary.json",
+      "sha256": "31be36bdc8f927f014b6f5cd0d1cab2f97339c74d73645f20757d04306325bd4"
+    },
+    {
+      "receipt": "database-preflight/read-only/proof.json",
+      "sha256": "268e464de74330aca12f404452a005d1aaa60e8e96ddf9a3b6d08462a61b77bb"
+    },
+    {
+      "receipt": "database-preflight/read-only/jdbc-exec-relay-second.txt",
+      "sha256": "110bcb0aab059e875e00be226b82b262c193fce3d702030d353370792d080840"
+    },
+    {
+      "receipt": "database-preflight/stop-final/proof.json",
+      "sha256": "a0914580fd42731fe9e50eb743627f1755af85ac155859a221ee2f11eac25c1d"
+    },
+    {
+      "receipt": "database-preflight/stop-final/database-stop-and-cleanup.json",
+      "sha256": "6d27750c1a8375328e03d8f094471756579236e125d4048b28a155def8054800"
+    },
+    {
+      "receipt": "catalog-prep/operator/existing-owner-native-authorization-receipt.json",
+      "sha256": "93277acc1b5fd63fba75a69c2cdc605932810b5c5249e35172372dce63df1f6b"
+    },
+    {
+      "receipt": "catalog-prep/operator/read-native-503-logcodes.json",
+      "sha256": "6ed12a134d5934f15b1b6eafe67d0271f253133ae3eceec74fd1f46901ae9191"
+    },
+    {
+      "receipt": "catalog-prep/operator/operator-stop-cleanup.json",
+      "sha256": "5bea0e8b9833b28dce02fa202591626e77b490392149364b489dd0a75e2addcd"
+    },
+    {
+      "receipt": "catalog-prep/operator/operator-remote-transient-check.json",
+      "sha256": "a9aff1978a12676fe5e53f6d849067fe8ece6bcfaadc4dc841d1af8a9d93931b"
+    },
+    {
+      "receipt": "acceptance-prep/stopped-runtime-matrix.md",
+      "sha256": "fe9e8682ba85ffa174ab3f069c985814d6bac2c3ac1254c9abf8a0fdbef5e120"
+    },
+    {
+      "receipt": "database-preflight/stop-final/credential-audit-final.json",
+      "sha256": "78d60932d30333369edccabfb58a0268934f31637d30a5d31db96adbc136f1ce"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "test1": "NOT_CREATED",
+  "test2": "NOT_CREATED",
+  "results": [
+    {
+      "case": "T01",
+      "test1": "NOT_RUN",
+      "test2": "NOT_RUN",
+      "reason": "Stopped at authenticated legacy control API503 before deployment/tenant creation"
+    },
+    {
+      "case": "T02",
+      "test1": "NOT_RUN",
+      "test2": "NOT_RUN",
+      "reason": "Stopped at authenticated legacy control API503 before deployment/tenant creation"
+    },
+    {
+      "case": "T03",
+      "test1": "NOT_RUN",
+      "test2": "NOT_RUN",
+      "reason": "Stopped at authenticated legacy control API503 before deployment/tenant creation"
+    },
+    {
+      "case": "T04",
+      "test1": "NOT_RUN",
+      "test2": "NOT_RUN",
+      "reason": "Stopped at authenticated legacy control API503 before deployment/tenant creation"
+    },
+    {
+      "case": "T05",
+      "test1": "NOT_RUN",
+      "test2": "NOT_RUN",
+      "reason": "Stopped at authenticated legacy control API503 before deployment/tenant creation"
+    },
+    {
+      "case": "T06",
+      "test1": "NOT_RUN",
+      "test2": "NOT_RUN",
+      "reason": "Stopped at authenticated legacy control API503 before deployment/tenant creation"
+    },
+    {
+      "case": "T07",
+      "test1": "NOT_RUN",
+      "test2": "NOT_RUN",
+      "reason": "Stopped at authenticated legacy control API503 before deployment/tenant creation"
+    },
+    {
+      "case": "T08",
+      "test1": "NOT_RUN",
+      "test2": "NOT_RUN",
+      "reason": "Stopped at authenticated legacy control API503 before deployment/tenant creation"
+    },
+    {
+      "case": "T09",
+      "status": "PARTIAL_NOT_PASS",
+      "passed": [
+        "Old SERVICE genuine Token+business policy GET200",
+        "41x14 old staticTLS checks plus final14 all matchT0",
+        "Original workloads/routes/Gateway/HPA/Argo unchanged"
+      ],
+      "failed": [
+        "Old Tian HUMAN effective-permissions503 triggered stop"
+      ],
+      "notRun": [
+        "newwildcard parallel traffic",
+        "old numeric-login interactive regression",
+        "newtenant acceptance"
+      ]
+    }
+  ],
+  "specVerdict": "NOT_PASS_RUNTIME_UNVERIFIED",
+  "localDiagnosticFixtureEvidence": "Offline/local only; not counted as pve runtime"
+}

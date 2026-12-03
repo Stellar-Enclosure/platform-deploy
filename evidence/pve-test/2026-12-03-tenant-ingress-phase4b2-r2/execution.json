@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "STOPPED_BEFORE_PLACEMENT_FREEZE_BACKUP_DDL",
+  "reason": "AUTHENTICATED_OLD_TIANSHU_EFFECTIVE_PERMISSIONS_HTTP_503",
+  "rootCause": "UNKNOWN",
+  "T0Utc": "2026-12-03T07:06:22.524351+00:00",
+  "T0PuertoRico": "2026-12-03T03:06:22.524351-04:00",
+  "stopTriggerUtc": "2026-12-03T07:24:26.571474+00:00",
+  "finalStopDeclaredUtc": "2026-12-03T07:27:57.732747+00:00",
+  "cleanupCompletedUtc": "2026-12-03T07:31:46.899694+00:00",
+  "elapsedToTriggerSeconds": 1084.047,
+  "elapsedToStopSeconds": 1295.208,
+  "deadlinesUtc": {
+    "backup": "2026-12-03T09:06:22.524351+00:00",
+    "noNewStage": "2026-12-03T10:06:22.524351+00:00",
+    "end": "2026-12-03T11:06:22.524351+00:00"
+  },
+  "backupReadbackGate": "NOT_RUN",
+  "ddlGatePassed": false,
+  "dockerUsed": false,
+  "persistentOperations": {
+    "clusterChanges": 0,
+    "argoSync": 0,
+    "hpaChanges": 0,
+    "dnsChanges": 0,
+    "gatewayChanges": 0,
+    "databaseMaintenanceDDL": 0,
+    "databaseMaintenanceDML": 0,
+    "permissionDelta": 0,
+    "qaSubjectsCreated": 0,
+    "adoptSamplesCreated": 0,
+    "desiredPublications": 0
+  },
+  "authorizedAuthenticationSideEffects": "Normal native OAuth login, token issuance, one old archived-operator consent and associated session/audit writes occurred; databaseMaintenanceDML=0 is not a claim of zero authentication writes.",
+  "backupSha256": null,
+  "newNamespacePresent": false,
+  "namespaceDependentSixDryRuns": "NOT_RUN_NO_NAMESPACE_CREATED",
+  "narrowed18128Cidr": "NOT_MEASURED_NOT_CHANGED",
+  "narrowed18129Cidr": "NOT_MEASURED_NOT_CHANGED",
+  "controlThreePermissionApproval": {
+    "approvedByUser": true,
+    "applied": false,
+    "revokeAfterAcceptanceStillRequiredIfLaterApplied": true
+  },
+  "legacyBaselineService": "Fresh verified original SERVICE Token and actual policy GET 200; exact canonical issuer/aud/scope/principal binding; old catalog v4",
+  "legacyStatic": {
+    "continuousRounds": 41,
+    "checksPerRound": 14,
+    "failures": 0,
+    "finalChecks": 14,
+    "finalAllMatchT0": true
+  },
+  "legacyControlHuman": {
+    "authenticated": true,
+    "effectivePermissionsHttp": 503,
+    "configsAndRoleOwnerValidation": "NOT_RUN_AFTER_503",
+    "newConsentForExistingAdmin": false
+  },
+  "runtimeSpecVerdict": "NOT_PASS_RUNTIME_UNVERIFIED"
+}

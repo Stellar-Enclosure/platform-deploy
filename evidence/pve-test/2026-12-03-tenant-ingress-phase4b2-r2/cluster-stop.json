@@ -1,0 +1,38 @@
+{
+  "finalObservedUtc": "2026-12-03T07:27:59.997685+00:00",
+  "gateway": {
+    "listeners": 7,
+    "rv": "1685867",
+    "uid": "0ad14d04-48bb-4c60-9fa7-2d6940e189c2"
+  },
+  "jian": {
+    "allOriginalPodUIDsUnchanged": true,
+    "legacyReadyEndpoints": 3,
+    "nodes": [
+      "infra01",
+      "infra02",
+      "worker01"
+    ],
+    "ready": 3,
+    "unchangedOriginalReplicaSet": true
+  },
+  "liveProtectedUIDSpecEqualToT0": true,
+  "newNamespacePresent": false,
+  "pausedIdleApps": {
+    "stellar-test-shared": true,
+    "stellar-test-wave-a": true,
+    "stellar-test-wave-b": true,
+    "stellar-test-wave-c": true
+  },
+  "readyFrozenHpas": 17,
+  "static": {
+    "atUtc": "2026-12-03T07:27:57.651380+00:00",
+    "oldDomains": 7,
+    "requests": 14,
+    "statusBodyLeafCAAllMatch": true
+  },
+  "privateSnapshotSHA256": "2c8c51003072f5b84e9276ae89240af4e5deff9f43d1534b7427e6419d769969",
+  "allLegacyServicesAndRoutesProtected": true,
+  "clusterPersistentMutations": 0,
+  "monitorStopped": true
+}
