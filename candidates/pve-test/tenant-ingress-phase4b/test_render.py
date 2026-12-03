@@ -76,6 +76,19 @@ class TenantIngressPreparationTest(unittest.TestCase):
         result = subprocess.run(command + list(extra), check=False, capture_output=True, text=True, timeout=25)
         return result, output
 
+    def test_route_namespace_uses_live_test_security_baseline(self):
+        with tempfile.TemporaryDirectory() as path:
+            result, output = self.run_render(path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            namespace, = objects(output / "00-route-namespace.yaml")
+            self.assertEqual(namespace["metadata"]["name"], "stellar-tenant-entry-test")
+            self.assertEqual(namespace["metadata"].get("labels", {}), {
+                "pod-security.kubernetes.io/enforce": "restricted",
+                "pod-security.kubernetes.io/enforce-version": "v1.35",
+                "security.egon.top/business-workload": "true",
+                "workload.egon.top/environment": "test",
+            })
+
     def test_token_transport_is_scoped_on_both_sides(self):
         with tempfile.TemporaryDirectory() as path:
             result, output = self.run_render(path)

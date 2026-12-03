@@ -1,6 +1,6 @@
 # 租户入口 Phase 4B 执行候选
 
-当前交付授权覆盖 Phase 4A 本地准备。真实集群读取和 dry-run、数据库、发布、DNS、Gateway/Cilium、扩容和流量验证均等待单独的 Phase 4B 放行。下列命令和执行门槛用于该阶段。 [租户入口契约](../../../docs/egon/spec/2026-12-02-tenant-ingress-phase0/contract.md) · [Phase 4A 实施协议](../../../docs/egon/spec/2026-12-02-tenant-ingress-phase4a/contract.md) · [备份、迁移和依赖前置手册](../../../evidence/pve-test/2026-12-02-tenant-ingress-phase3/phase4-prerequisites.md)
+用户已批准 Phase 4A，并放行 Phase 4B-1 只读采集、内部源码推送、正式制品封存和 Server Dry-Run（选择 A）。数据库写入/迁移、集群正式 apply/patch/scale、Namespace/候选 Pod 创建、Gateway/DNS 改动和切流仍须单独的 Phase 4B-2 放行。本文正式执行命令只用于后者，不能在 B1 执行。[B1 执行计划](../../../docs/egon/plans/2026-12-03-00-09-tenant-ingress-phase4b1.md) · [租户入口契约](../../../docs/egon/spec/2026-12-02-tenant-ingress-phase0/contract.md) · [Phase 4A 实施协议](../../../docs/egon/spec/2026-12-02-tenant-ingress-phase4a/contract.md) · [备份、迁移和依赖前置手册](../../../evidence/pve-test/2026-12-02-tenant-ingress-phase3/phase4-prerequisites.md)
 
 ## 1. 用户确认表
 
@@ -34,7 +34,7 @@ UV_CACHE_DIR=/tmp/stellar-phase0-uv-cache uv run --offline --with pyyaml==6.0.4 
 
 | 输出 | 执行用途 |
 | --- | --- |
-| `00-route-namespace.yaml` | 独立 test namespace；干净环境先由集群 owner 确认和创建 |
+| `00-route-namespace.yaml` | 独立 test namespace，继承实测 restricted/v1.35 和 Stage13 business-workload 安全标签；B2 由 owner 确认和创建 |
 | `10-access-and-policy.yaml` | 专用 SA、4 个 namespace 读权限、专用 namespace 写 Route、4 组固定服务 grant、Cilium 和 ValidatingAdmissionPolicy |
 | `20-backend-candidates.yaml` | 5 个独立 Deployment 和 18128 Service；天枢加私有 HTTPS 权威 Service 和 sidecar配置 |
 | `30-static-candidates.yaml` | 4 个固定路径前端 Deployment 和 8080 Service |
@@ -59,7 +59,7 @@ UV_CACHE_DIR=/tmp/stellar-phase0-uv-cache uv run --offline --with pyyaml==6.0.4 
 
 1. **冻结旧基线和环境身份。** 使用保护文件内的 `expectedContext` 对比 `kubectl config current-context`。所有环境命令显式带 `--context "$TENANT_ENTRY_CONTEXT"`。记录 Argo/Gateway owner 来源、七个旧 listener/route、旧 Pod UID/ReplicaSet、旧 DNS/TLS/登录/换票、候选同名对象的 owner 及服务端状态。确认持续交付对现有 Gateway 的协调方式，确保它保留批准的 listener，不从未修改的声明意外回收。获得数据库、权限和 S3 维护人签收后才开始变更。
 2. **封存制品和可恢复检查点。** 沿 Phase 3 手册的依赖图引导，先固定 Parent/BOM 和 Starter，再封存实际消费新协议的五个后端和玉衡独立子命令对应的镜像、四个静态制品。Web 基线按 Phase 2 的共享包 0.1.11 和 React SDK 0.1.5，以及四个已审固定 base 路径。记录实际 Maven 解析的摘要、各 jar/镜像、权限产物和依赖回执。在已批准维护窗停写、收敛 producer/Outbox 与队列检查点，依次创建并实际读回新备份，完成独立恢复后再按保留策略处理旧备份。任何固定制品或恢复回执缺失即停止。
-3. **迁移 owner 并验证旧兼容。** 对照 Phase 3 手册按守柄 → 剑身 → 天枢。天枢现存 13 项、对应 Phase 3 唯一前任拓扑时先运行 `upgrade-tenant-ingress-management` 提交第 14 项并提升两份历史，再按下面命令追加同指纹第 15 项。已有正确的 14 项直接用 `initialize` 追加；已有完整 15 项用 `validate`。第 15 项为 `V20261202_003__tianshu_tenant_ingress_route_publication.sql`，SHA-256 `89ba7a4b183c7fd3d1c8230a73db1a3f2866eaae9a27be8a8d9fd67803a45188`。仅在准确目标和脚本/顺序/指纹读回与演练一致后运行 `initialize`。各 SQL/Outbox 操作可分别提交，遇超时或未知提交时保留停写与 dispatch 限制，使用各 PRIMARY 的持久历史和物理结构核验决定是否原参数接续。待兼容同一拓扑的守柄、剑身和天枢 Admin 及已有天枢独立 config publisher 先启动，现有入口仍走旧 Service/路由，业务写在旧入口和 Outbox 验证后按维护决策恢复。
+3. **迁移 owner 并验证旧兼容。** 对照 Phase 3 手册按守柄 → 剑身 → 天枢。先按真实 manifest 前缀和 fresh-baseline 对应关系选择路径，禁止只数物理历史行。B1 实测天枢是 manifest 12 前缀对应的 fresh baseline 后 9 行，且没有 ingress 表，必须先用 `upgrade-tenant-ingress` 升到 Phase 2 的 13 前缀，再用 `upgrade-tenant-ingress-management` 到 14 前缀；两者需匹配各自唯一前任指纹。已经核对为 13 前缀时只执行后者。已有正确的 14 前缀直接用 `initialize` 追加；已有完整 15 前缀用 `validate`。第 15 项为 `V20261202_003__tianshu_tenant_ingress_route_publication.sql`，SHA-256 `89ba7a4b183c7fd3d1c8230a73db1a3f2866eaae9a27be8a8d9fd67803a45188`。仅在准确目标和脚本/顺序/指纹读回与演练一致后运行 `initialize`。各 SQL/Outbox 操作可分别提交，遇超时或未知提交时保留停写与 dispatch 限制，使用各 PRIMARY 的持久历史和物理结构核验决定是否原参数接续。待兼容同一拓扑的守柄、剑身和天枢 Admin 及已有天枢独立 config publisher 先启动，现有入口仍走旧 Service/路由，业务写在旧入口和 Outbox 验证后按维护决策恢复。
 4. **应用控制面和并行候选。** 首次 server dry-run 时分开确认 Namespace 与其依赖。受管理 owner 先落实 `00` 与受保护 Secrets，再 dry-run `10/20/30/50`。应用准入后检查 VAP `status.typeChecking.expressionWarnings` 为空并达到有效版本。用正式专用 SA 验证冻结模板的无父 CREATE、绑定父的 UPDATE、DELETE 及劣化对象拒绝；另外验证普通调用方、未授权 namespace 和错误 backend/port 拒绝。检查 policy 权限全覆盖和拒绝结果后应用 `20/30/50`。保持 publishers 零副本，逐个 Deployment 核对 rollout status、真实 sockets、Pod UID/重启次数、旧 Service 的 EndpointSlice 完全隔离、候选 readiness、旧健康与容量信号。静态候选挂错根路径或 18129 startup 缺首次批次，先修制品/输入。
 5. **只合并批准的 listener 和 DNS。** Gateway owner 重新读回 Gateway JSON 到 owner-only 文件并生成到新的输出目录，核对 class/UID/RV、全部旧 listener 和批准证书。只提交 `--type=json` 的 `40-gateway-listener.patch.json`，先 server dry-run 再执行正式 patch。补丁 CAS 拒绝后重新读回并复核变更，禁止改用覆盖或强制冲突。复查网关 `Accepted/Programmed`、每 listener 状态、七条旧精确路由和证书。按私有区批准变更使四个测试主机解析到核准地址；再由发布器 Pod 确认同一 DNS、无代理/SNI 降级和真实证书。
 6. **放开独立发布器，再提交受控文档。** 扩容前读回真实 authority 的当前 head、预期受管 Route、RBAC、TLS 和空/现有队列，避免启动后处理未审的目标。先只扩一个副本，确认无 DB/Redis 依赖、能读取有界权威响应、Pod 逐副本枚举与专用 token、Kubernetes 写入的未提交状态均可观察。从天枢已登记正式控制 scope `xingyuan/platform-tenant-ingress/test/tenant-ingress/application.yml/YAML` 使用现有预览、保存和发布，保存 `changeId/R/attempt/fence`。已有 desired 从完整锁定 head 派生本次输入，保留所有既有项及身份绑定，不能覆盖使用仅适合首次两租户试验的 `60`。逐一核对创建/已存在的两个不同 ACTIVE identityTenantId、受限 OAuth/权限 catalog，等待所有需要 Route/endpoint/ACK/真实探测，与相同 R/digest 的 FINALIZE 为 SUCCESS 后才开展用户级验证。
@@ -77,6 +77,10 @@ tianshu_migrate() {
     -cp "$TIANSHU_JAR" org.springframework.boot.loader.launch.PropertiesLauncher \
     "$1" --target-config "$TIANSHU_TARGET_YAML"
 }
+# 按真实历史选择，不能无条件执行下面整组。
+# manifest 12 / fresh baseline 后 9 行且匹配唯一前任时，先补 Phase 2：
+tianshu_migrate upgrade-tenant-ingress
+# 已达到且精确匹配 manifest 13 前缀时：
 tianshu_migrate upgrade-tenant-ingress-management
 tianshu_migrate initialize
 tianshu_migrate validate

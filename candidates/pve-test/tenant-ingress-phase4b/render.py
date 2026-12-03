@@ -687,6 +687,12 @@ def render_bundle(parameters, existing_gateway, directory):
     route_namespace = parameters["gateway"]["routeNamespace"]
     ns = copy.deepcopy(unique([d for d in prerequisites if d["kind"] == "Namespace"], "route Namespace"))
     ns["metadata"]["name"] = route_namespace
+    ns["metadata"].setdefault("labels", {}).update({
+        "pod-security.kubernetes.io/enforce": "restricted",
+        "pod-security.kubernetes.io/enforce-version": "v1.35",
+        "security.egon.top/business-workload": "true",
+        "workload.egon.top/environment": "test",
+    })
     fragment = gateway_fragment(prerequisites, parameters)
     files = {
         "00-route-namespace.yaml": yaml_file([ns]),
