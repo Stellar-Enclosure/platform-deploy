@@ -1,0 +1,3463 @@
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: tianji-agent-api
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: tianji-flowable-worker
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: tianji-process-api
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: yaoguang
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: yaoguang-worker
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  identity.yml: "---\negon:\n  cola:\n    platform:\n      tianquan:\n        shoubing:\n\
+    \          projection:\n            required: true\n            jwks-file: \"\
+    /var/run/stellar/identity/jwks.json\"\n            service-credentials-file: \"\
+    /var/run/stellar/identity/service-credentials.json\"\n          service-client:\n\
+    \            app-id: tianji-agent\n            registration-id: tianji-agent-tenant-a\n\
+    \            tenant-registration-ids:\n              \"[119667689788309504]\"\
+    : tianji-agent-tenant-a\n            credential-versions:\n              tianji-agent-tenant-a:\
+    \ 1\n              tianji-agent-platform: 1\n          transport:\n          \
+    \  bindings:\n              tenant-a-shoubing-token:\n                version:\
+    \ 1\n                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-tenant-a\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/tenants/119667689788309504/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-jianshen-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-tenant-a\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/tenants/119667689788309504/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-authority-resolve:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-tenant-a\n                operation:\
+    \ AUTHORITY_RESOLVE\n                method: POST\n                path: \"/internal/v1/identity/security-state:resolve\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-authority-audit:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-tenant-a\n                operation:\
+    \ AUTHORITY_AUDIT\n                method: POST\n                path: \"/internal/v1/identity/audit-events\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-shoubing-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-tianshu-token:\n                version: 1\n  \
+    \              canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-jianshen-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-authority-resolve:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-platform\n                operation:\
+    \ AUTHORITY_RESOLVE\n                method: POST\n                path: \"/internal/v1/identity/security-state:resolve\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-authority-audit:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-platform\n                operation:\
+    \ AUTHORITY_AUDIT\n                method: POST\n                path: \"/internal/v1/identity/audit-events\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-jianshen-snapshots:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-tenant-a\n                operation:\
+    \ RESOURCE\n                method: GET\n                path: \"/internal/v1/authorization/snapshots/current\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-jianshen\n                port: 18124\n                transport: HTTP\n\
+    \              tenant-a-jianshen-policies:\n                version: 1\n     \
+    \           canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-agent-tenant-a\n                operation:\
+    \ RESOURCE\n                method: GET\n                path: \"/internal/v1/authorization/policies/current\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-jianshen\n                port: 18124\n                transport: HTTP\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: tianji-agent-identity-config-ctct2d9tgg
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  persistence.yml: "---\nspring:\n  datasource:\n    url: \"${SPRING_DATASOURCE_URL}\"\
+    \n    username: \"${SPRING_DATASOURCE_USERNAME}\"\n    password: \"${SPRING_DATASOURCE_PASSWORD}\"\
+    \n    driver-class-name: org.postgresql.Driver\n    hikari:\n      maximum-pool-size:\
+    \ \"${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:4}\"\n      minimum-idle: 0\n\
+    \  flyway:\n    enabled: false\n  sql:\n    init:\n      mode: never\nstellar:\n\
+    \  tianji:\n    agent:\n      storage:\n        enabled: true\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: tianji-agent-persistence-7fc2ffght6
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  application.yml: "---\nspring:\n  application:\n    name: tianji-agent-server\n\
+    \  autoconfigure:\n    exclude:\n    - org.redisson.spring.starter.RedissonAutoConfigurationV4\n\
+    \    - top.egon.cola.component.rpc.tianshu.autoconfigure.DdcRpcAutoConfiguration\n\
+    \  main:\n    web-application-type: servlet\n  flyway:\n    enabled: false\n \
+    \ sql:\n    init:\n      mode: never\n  http:\n    converters:\n      preferred-json-mapper:\
+    \ jackson2\n    codecs:\n      preferred-json-mapper: jackson2\n  lifecycle:\n\
+    \    timeout-per-shutdown-phase: 20s\negon:\n  cola:\n    component:\n      transactional-outbox:\n\
+    \        enabled: false\n      id:\n        enabled: false\n      agent-flow:\n\
+    \        legacy-static-workflow:\n          enabled: false\n      tianshu:\n \
+    \       si:\n          client:\n            enabled: false\n            env-code:\
+    \ prod\n            cache-ttl: 60s\n            debounce-window: 2s\n        \
+    \    fail-fast-on-startup: false\n            self-registration-backoff: 200ms\n\
+    \    platform:\n      tianquan:\n        shoubing:\n          usage-observation:\n\
+    \            enabled: true\n            receiver: APPLICATION\n            fallback-issuer:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            allow-local-plaintext: false\n          authority:\n            base-uri:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top\n            timeout: PT5S\n\
+    \            bindings:\n              tenant-a:\n                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                registration-id: tianji-agent-tenant-a\n                audience:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/api\n                context:\
+    \ TENANT\n                tenant-id: '119667689788309504'\n                scopes:\n\
+    \                - tianquan-shoubing:security-state:resolve\n                -\
+    \ tianquan-shoubing:audit:append\n                source-resource: https://tianji.test.stellar.k8s.internal.egon.top/api\n\
+    \                transport-bindings:\n                  AUTHORITY_RESOLVE:\n \
+    \                   binding-id: tenant-a-authority-resolve\n                 \
+    \   version: 1\n                  AUTHORITY_AUDIT:\n                    binding-id:\
+    \ tenant-a-authority-audit\n                    version: 1\n              platform:\n\
+    \                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                registration-id: tianji-agent-platform\n                audience:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/api\n                context:\
+    \ PLATFORM\n                scopes:\n                - tianquan-shoubing:security-state:resolve\n\
+    \                - tianquan-shoubing:audit:append\n                source-resource:\
+    \ https://tianji.test.stellar.k8s.internal.egon.top/api\n                transport-bindings:\n\
+    \                  AUTHORITY_RESOLVE:\n                    binding-id: platform-authority-resolve\n\
+    \                    version: 1\n                  AUTHORITY_AUDIT:\n        \
+    \            binding-id: platform-authority-audit\n                    version:\
+    \ 1\n          service-client:\n            app-id: tianji-agent\n          trusted-issuers:\n\
+    \            tenant-a:\n              issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \              jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json\n\
+    \              realm-key: tenant:119667689788309504\n              realm-type:\
+    \ TENANT\n              tenant-id: '119667689788309504'\n              status:\
+    \ ACTIVE\n              trust-version: '1'\n            platform:\n          \
+    \    issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n  \
+    \            jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json\n\
+    \              realm-key: platform\n              realm-type: PLATFORM\n     \
+    \         status: ACTIVE\n              trust-version: '1'\n          enabled:\
+    \ 'true'\n          register-filter: false\n          issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \          jwk-set-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json\n\
+    \          resource-server-id: stellar-test-tianji\n          resource-uri: https://tianji.test.stellar.k8s.internal.egon.top/api\n\
+    \          projection:\n            required: true\n            jwks-file: \"\
+    /var/run/stellar/identity/jwks.json\"\n            service-credentials-file: \"\
+    /var/run/stellar/identity/service-credentials.json\"\n        jianshen:\n    \
+    \      register-filter: false\n          user-scope-policy:\n            enabled:\
+    \ true\n            permission-scopes:\n              TIANJI_AGENT_START:\n  \
+    \            - tianji:agent:start\n              TIANJI_AGENT_READ:\n        \
+    \      - tianji:agent:read\n              TIANJI_AGENT_CANCEL:\n             \
+    \ - tianji:agent:cancel\n              TIANJI_AGENT_CHECKPOINT_RESUME:\n     \
+    \         - tianji:agent:checkpoint-resume\n              TIANJI_SESSION_DELETE:\n\
+    \              - tianji:session:delete\n              TIANJI_MEMORY_READ:\n  \
+    \            - tianji:memory:read\n              TIANJI_MEMORY_WRITE:\n      \
+    \        - tianji:memory:write\n              TIANJI_MEMORY_FORGET:\n        \
+    \      - tianji:memory:forget\n              TIANJI_AGENT_TOOL_RECEIPT_RECONCILE:\n\
+    \              - tianji:agent:tool-receipt:reconcile\n          system-code: tianji\n\
+    \          authorization:\n            endpoint: https://jianshen.test.stellar.k8s.internal.egon.top\n\
+    \            fetch-timeout: 5s\n            require-managed-transport: true\n\
+    \            service-token:\n              enabled: true\n              resource-uri:\
+    \ https://jianshen.test.stellar.k8s.internal.egon.top/api\n              scopes:\
+    \ service:authorization:snapshot,service:authorization:policy\n          enabled:\
+    \ true\n          runtime:\n            artifact-digest: \"${STELLAR_PERMISSION_ARTIFACT_DIGEST}\"\
+    \n            catalog-scopes:\n            - catalog-scope-id: '81000006'\n  \
+    \            tenant-id: '119667689788309504'\n              business-code: xingyuan\n\
+    \              application-code: tianji\n              namespace-code: default\n\
+    \              environment: test\nstellar:\n  tianji:\n    agent:\n      runtime-v2:\n\
+    \        enabled: false\n      legacy:\n        direct-start:\n          enabled:\
+    \ false\n      terminal-events:\n        span-links-enabled: false\n      result-delivery:\n\
+    \        cross-process-span-links-enabled: false\n      run-observation:\n   \
+    \     initial-claim-metrics-enabled: false\n        queued-backlog-metrics-enabled:\
+    \ false\n      storage:\n        model-usage-enabled: false\n        model-usage-cumulative-route-refs:\
+    \ []\n        enabled: true\n      recovery:\n        checkpoint-capture:\n  \
+    \        enabled: false\n        historical-start-receipt:\n          enabled:\
+    \ false\n      checkpoint-resume:\n        api:\n          enabled: false\n  \
+    \    recovery-diagnostics:\n        enabled: false\n      native-templates:\n\
+    \        enabled: false\n        model-bean-name: ''\n        model-name: ''\n\
+    \        model-route-ref: ''\n        decomposition-enabled: false\n      tools:\n\
+    \        authority:\n          enabled: false\n          timeout: PT5S\n     \
+    \     concurrency: 4\n          descriptors: []\n          bindings: []\n    \
+    \    read-only-decision:\n          enabled: false\n          concurrency: 4\n\
+    \          bindings: []\n        governed-process:\n          enabled: false\n\
+    \          concurrency: 4\n          decision-bindings: []\n          start-bindings:\
+    \ []\n          approval-bindings: []\n          mcp-bindings: []\n      memory:\n\
+    \        enabled: false\n        extraction:\n          background:\n        \
+    \    enabled: false\n          intents:\n            http:\n              enabled:\
+    \ false\n          http:\n            enabled: false\n        merge-suggestions:\n\
+    \          http:\n            enabled: false\n        retention:\n          enabled:\
+    \ false\n        http:\n          enabled: false\n      model-budgets:\n     \
+    \   enabled: false\n      context:\n        memory:\n          enabled: false\n\
+    \        rag:\n          enabled: false\n        trimming:\n          enabled:\
+    \ false\n        snapshots:\n          enabled: false\n        tianshu:\n    \
+    \      enabled: false\n      api:\n        enabled: true\nmanagement:\n  tracing:\n\
+    \    sampling:\n      probability: \"${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:1.0}\"\
+    \n    export:\n      otlp:\n        enabled: \"${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}\"\
+    \n  opentelemetry:\n    tracing:\n      export:\n        otlp:\n          endpoint:\
+    \ http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces\n  endpoints:\n\
+    \    web:\n      exposure:\n        include: health,info,metrics,prometheus\n\
+    \  server:\n    port: 9090\n    ssl:\n      enabled: false\n  endpoint:\n    health:\n\
+    \      probes:\n        enabled: true\nlogging:\n  structured:\n    format:\n\
+    \      console: \"${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}\"\nserver:\n \
+    \ port: 8080\n  shutdown: graceful\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: tianji-agent-runtime-2994hfhtd5
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  identity.yml: "---\negon:\n  cola:\n    platform:\n      tianquan:\n        shoubing:\n\
+    \          projection:\n            required: true\n            jwks-file: \"\
+    /var/run/stellar/identity/jwks.json\"\n            service-credentials-file: \"\
+    /var/run/stellar/identity/service-credentials.json\"\n          service-client:\n\
+    \            app-id: tianji-process\n            registration-id: tianji-process-tenant-a\n\
+    \            tenant-registration-ids:\n              \"[119667689788309504]\"\
+    : tianji-process-tenant-a\n            credential-versions:\n              tianji-process-tenant-a:\
+    \ 1\n              tianji-process-platform: 1\n          transport:\n        \
+    \    bindings:\n              tenant-a-shoubing-token:\n                version:\
+    \ 1\n                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-tenant-a\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/tenants/119667689788309504/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-jianshen-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-tenant-a\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/tenants/119667689788309504/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-authority-resolve:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-tenant-a\n                operation:\
+    \ AUTHORITY_RESOLVE\n                method: POST\n                path: \"/internal/v1/identity/security-state:resolve\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-authority-audit:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-tenant-a\n                operation:\
+    \ AUTHORITY_AUDIT\n                method: POST\n                path: \"/internal/v1/identity/audit-events\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-shoubing-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-tianshu-token:\n                version: 1\n  \
+    \              canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-jianshen-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-authority-resolve:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-platform\n                operation:\
+    \ AUTHORITY_RESOLVE\n                method: POST\n                path: \"/internal/v1/identity/security-state:resolve\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-authority-audit:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-platform\n                operation:\
+    \ AUTHORITY_AUDIT\n                method: POST\n                path: \"/internal/v1/identity/audit-events\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-jianshen-snapshots:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-tenant-a\n                operation:\
+    \ RESOURCE\n                method: GET\n                path: \"/internal/v1/authorization/snapshots/current\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-jianshen\n                port: 18124\n                transport: HTTP\n\
+    \              tenant-a-jianshen-policies:\n                version: 1\n     \
+    \           canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: tianji-process-tenant-a\n                operation:\
+    \ RESOURCE\n                method: GET\n                path: \"/internal/v1/authorization/policies/current\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-jianshen\n                port: 18124\n                transport: HTTP\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: tianji-process-identity-config-gdmc78c4mt
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  persistence.yml: "---\nspring:\n  datasource:\n    url: \"${SPRING_DATASOURCE_URL}\"\
+    \n    username: \"${SPRING_DATASOURCE_USERNAME}\"\n    password: \"${SPRING_DATASOURCE_PASSWORD}\"\
+    \n    driver-class-name: org.postgresql.Driver\n    hikari:\n      maximum-pool-size:\
+    \ \"${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:4}\"\n      minimum-idle: 0\n\
+    \  flyway:\n    enabled: false\n  sql:\n    init:\n      mode: never\nflowable:\n\
+    \  database-schema: tianji_process\n  database-schema-update: false\negon:\n \
+    \ cola:\n    component:\n      transactional-outbox:\n        enabled: true\n\
+    \        storage:\n          type: JDBC\n          validate-schema: true\n   \
+    \       jdbc:\n            schema: tianji_process\n          mp:\n           \
+    \ auto-initialize-ddl: false\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: tianji-process-persistence-846d7cb2kk
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  application.yml: "---\nspring:\n  application:\n    name: tianji-process-server\n\
+    \  autoconfigure:\n    exclude:\n    - org.redisson.spring.starter.RedissonAutoConfigurationV4\n\
+    \  main:\n    web-application-type: servlet\n  sql:\n    init:\n      mode: never\n\
+    \  flyway:\n    enabled: false\n  http:\n    converters:\n      preferred-json-mapper:\
+    \ jackson2\n    codecs:\n      preferred-json-mapper: jackson2\n  lifecycle:\n\
+    \    timeout-per-shutdown-phase: 20s\nflowable:\n  database-schema: tianji_process\n\
+    \  database-schema-update: false\n  async-executor-activate: \"${STELLAR_FLOWABLE_ASYNC_ENABLED:false}\"\
+    \n  async-history-executor-activate: false\n  check-process-definitions: false\n\
+    \  cmmn:\n    deploy-resources: false\n  dmn:\n    deploy-resources: false\n \
+    \ idm:\n    enabled: false\n  eventregistry:\n    enabled: false\negon:\n  cola:\n\
+    \    component:\n      id:\n        enabled: false\n      transactional-outbox:\n\
+    \        storage:\n          type: JDBC\n          jdbc:\n            schema:\
+    \ tianji_process\n          validate-schema: true\n          mp:\n           \
+    \ auto-initialize-ddl: false\n        polling:\n          enabled: false\n   \
+    \     enabled: true\n        cleanup:\n          enabled: false\n      tianshu:\n\
+    \        si:\n          client:\n            enabled: false\n            env-code:\
+    \ prod\n            cache-ttl: 60s\n            debounce-window: 2s\n        \
+    \    strict-activation-check: true\n    platform:\n      tianquan:\n        shoubing:\n\
+    \          usage-observation:\n            enabled: true\n            receiver:\
+    \ APPLICATION\n            fallback-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            allow-local-plaintext: false\n          authority:\n            base-uri:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top\n            timeout: PT5S\n\
+    \            bindings:\n              tenant-a:\n                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                registration-id: tianji-process-tenant-a\n                audience:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/api\n                context:\
+    \ TENANT\n                tenant-id: '119667689788309504'\n                scopes:\n\
+    \                - tianquan-shoubing:security-state:resolve\n                -\
+    \ tianquan-shoubing:audit:append\n                source-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n\
+    \                transport-bindings:\n                  AUTHORITY_RESOLVE:\n \
+    \                   binding-id: tenant-a-authority-resolve\n                 \
+    \   version: 1\n                  AUTHORITY_AUDIT:\n                    binding-id:\
+    \ tenant-a-authority-audit\n                    version: 1\n              platform:\n\
+    \                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                registration-id: tianji-process-platform\n                audience:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/api\n                context:\
+    \ PLATFORM\n                scopes:\n                - tianquan-shoubing:security-state:resolve\n\
+    \                - tianquan-shoubing:audit:append\n                source-resource:\
+    \ https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n       \
+    \         transport-bindings:\n                  AUTHORITY_RESOLVE:\n        \
+    \            binding-id: platform-authority-resolve\n                    version:\
+    \ 1\n                  AUTHORITY_AUDIT:\n                    binding-id: platform-authority-audit\n\
+    \                    version: 1\n          service-client:\n            app-id:\
+    \ tianji-process\n          trusted-issuers:\n            tenant-a:\n        \
+    \      issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \              jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json\n\
+    \              realm-key: tenant:119667689788309504\n              realm-type:\
+    \ TENANT\n              tenant-id: '119667689788309504'\n              status:\
+    \ ACTIVE\n              trust-version: '1'\n            platform:\n          \
+    \    issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n  \
+    \            jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json\n\
+    \              realm-key: platform\n              realm-type: PLATFORM\n     \
+    \         status: ACTIVE\n              trust-version: '1'\n          enabled:\
+    \ 'true'\n          register-filter: false\n          issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \          jwk-set-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json\n\
+    \          resource-server-id: stellar-test-tianji-process\n          resource-uri:\
+    \ https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n       \
+    \   projection:\n            required: true\n            jwks-file: \"/var/run/stellar/identity/jwks.json\"\
+    \n            service-credentials-file: \"/var/run/stellar/identity/service-credentials.json\"\
+    \n        jianshen:\n          register-filter: false\n          service-any-scope-resources:\n\
+    \          - tianji.api.process.instance.get.v2\n          - tianji.api.process.node.execution.list.v2\n\
+    \          - tianji.api.process.event.receipt.get.v2\n          user-scope-policy:\n\
+    \            enabled: true\n            permission-scopes:\n              TIANJI_PROCESS_RELEASE_PUBLISH:\n\
+    \              - tianji:process:publish\n              TIANJI_PROCESS_RELEASE_READ:\n\
+    \              - tianji:process:release:read\n              TIANJI_PROCESS_RELEASE_ACTIVATE:\n\
+    \              - tianji:process:activate\n              TIANJI_PROCESS_START:\n\
+    \              - tianji:process:start\n              TIANJI_PROCESS_READ:\n  \
+    \            - tianji:process:read\n              TIANJI_PROCESS_OBSERVE:\n  \
+    \            - tianji:process:observe\n              TIANJI_PROCESS_EVENT_INGEST:\n\
+    \              - tianji:process:event:ingest\n              TIANJI_PROCESS_DATA_READ:\n\
+    \              - tianji:process:data:read\n              TIANJI_PROCESS_DIAGNOSTIC_READ:\n\
+    \              - tianji:process:diagnostic:read\n              TIANJI_PROCESS_CANCEL:\n\
+    \              - tianji:process:cancel\n              TIANJI_PROCESS_NODE_RETRY:\n\
+    \              - tianji:process:node:retry\n              TIANJI_PROCESS_WORKER_RECOVER:\n\
+    \              - tianji:process:worker-recover\n              TIANJI_DECISION_EXECUTE:\n\
+    \              - tianji:decision:execute\n              TIANJI_WORKER_ACQUIRE:\n\
+    \              - tianji:worker:acquire\n              TIANJI_WORKER_REPORT:\n\
+    \              - tianji:worker:report\n              TIANJI_TASK_READ:\n     \
+    \         - tianji:task:read\n              TIANJI_TASK_CLAIM:\n             \
+    \ - tianji:task:claim\n              TIANJI_TASK_COMPLETE:\n              - tianji:task:complete\n\
+    \              TIANJI_TASK_TRANSFER:\n              - tianji:task:transfer\n \
+    \             TIANJI_CASE_START:\n              - tianji:case:start\n        \
+    \      TIANJI_CASE_READ:\n              - tianji:case:read\n              TIANJI_CASE_PLAN_ITEM_ACT:\n\
+    \              - tianji:case:act\n          system-code: tianji\n          authorization:\n\
+    \            endpoint: https://jianshen.test.stellar.k8s.internal.egon.top\n \
+    \           fetch-timeout: 5s\n            require-managed-transport: true\n \
+    \           service-token:\n              enabled: true\n              resource-uri:\
+    \ https://jianshen.test.stellar.k8s.internal.egon.top/api\n              scopes:\
+    \ service:authorization:snapshot,service:authorization:policy\n          enabled:\
+    \ true\n          runtime:\n            artifact-digest: \"${STELLAR_PERMISSION_ARTIFACT_DIGEST}\"\
+    \n            catalog-scopes:\n            - catalog-scope-id: '81000006'\n  \
+    \            tenant-id: '119667689788309504'\n              business-code: xingyuan\n\
+    \              application-code: tianji\n              namespace-code: default\n\
+    \              environment: test\nstellar:\n  tianji:\n    process:\n      api:\n\
+    \        start-receipt-read-enabled: false\n        enabled: true\n      automation:\n\
+    \        enabled: false\n      events:\n        enabled: false\n        admission-enabled:\
+    \ false\n        poll-interval: 1s\n      cancellation:\n        enabled: false\n\
+    \      migration-preflight:\n        enabled: false\n        http-enabled: false\n\
+    \      worker:\n        enabled: false\n        registrations: []\n        automation-registrations:\
+    \ []\n      worker-recovery:\n        enabled: false\n        trusted-authorities:\
+    \ []\n      cases:\n        enabled: false\n        new-starts-enabled: false\n\
+    \        sources: []\n        poll-interval: 1s\n        retry-delay: 1s\n   \
+    \     batch-size: 32\n        max-failures: 10\n      approval-verification:\n\
+    \        enabled: false\n      human-tasks:\n        enabled: false\n        publish-enabled:\
+    \ false\n        completion-metrics-enabled: false\n      agent-results:\n   \
+    \     receive-span-links-enabled: false\n        owner-outcomes-enabled: false\n\
+    \        lag-metrics-enabled: false\n      agent-bridge:\n        enabled: false\n\
+    management:\n  tracing:\n    sampling:\n      probability: \"${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:1.0}\"\
+    \n    export:\n      otlp:\n        enabled: \"${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}\"\
+    \n  opentelemetry:\n    tracing:\n      export:\n        otlp:\n          endpoint:\
+    \ http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces\n  endpoints:\n\
+    \    web:\n      exposure:\n        include: health,info,metrics,prometheus\n\
+    \  server:\n    port: 9090\n    ssl:\n      enabled: false\n  endpoint:\n    health:\n\
+    \      probes:\n        enabled: true\nlogging:\n  structured:\n    format:\n\
+    \      console: \"${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}\"\nserver:\n \
+    \ port: 8080\n  shutdown: graceful\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: tianji-process-runtime-2ht2bg2f86
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  pool-3.properties: 'maximumPoolSize=3
+
+    minimumIdle=0
+
+    '
+  pool-4.properties: 'maximumPoolSize=4
+
+    minimumIdle=0
+
+    '
+kind: ConfigMap
+metadata:
+  name: wave-c-hikari
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  identity.yml: "---\negon:\n  cola:\n    platform:\n      tianquan:\n        shoubing:\n\
+    \          projection:\n            required: true\n            jwks-file: \"\
+    /var/run/stellar/identity/jwks.json\"\n            service-credentials-file: \"\
+    /var/run/stellar/identity/service-credentials.json\"\n          service-client:\n\
+    \            app-id: yaoguang\n            registration-id: yaoguang-tenant-a\n\
+    \            tenant-registration-ids:\n              \"[119667689788309504]\"\
+    : yaoguang-tenant-a\n            credential-versions:\n              yaoguang-tenant-a:\
+    \ 1\n              yaoguang-platform: 1\n          transport:\n            bindings:\n\
+    \              tenant-a-shoubing-token:\n                version: 1\n        \
+    \        canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/tenants/119667689788309504/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-tianshu-token:\n                version: 1\n  \
+    \              canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \                resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/tenants/119667689788309504/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-jianshen-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/tenants/119667689788309504/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-authority-resolve:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ AUTHORITY_RESOLVE\n                method: POST\n                path: \"/internal/v1/identity/security-state:resolve\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-authority-audit:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ AUTHORITY_AUDIT\n                method: POST\n                path: \"/internal/v1/identity/audit-events\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-shoubing-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-tianshu-token:\n                version: 1\n  \
+    \              canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-jianshen-token:\n                version: 1\n \
+    \               canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-platform\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/platform/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-authority-resolve:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-platform\n                operation:\
+    \ AUTHORITY_RESOLVE\n                method: POST\n                path: \"/internal/v1/identity/security-state:resolve\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              platform-authority-audit:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \                resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-platform\n                operation:\
+    \ AUTHORITY_AUDIT\n                method: POST\n                path: \"/internal/v1/identity/audit-events\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-jianshen-snapshots:\n                version: 1\n\
+    \                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ RESOURCE\n                method: GET\n                path: \"/internal/v1/authorization/snapshots/current\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-jianshen\n                port: 18124\n                transport: HTTP\n\
+    \              tenant-a-jianshen-policies:\n                version: 1\n     \
+    \           canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current\n\
+    \                resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ RESOURCE\n                method: GET\n                path: \"/internal/v1/authorization/policies/current\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-jianshen\n                port: 18124\n                transport: HTTP\n\
+    \              tenant-a-model-token:\n                version: 1\n           \
+    \     canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ TOKEN\n                method: POST\n                path: \"/tenants/119667689788309504/oauth2/token\"\
+    \n                namespace: stellar-permission-test\n                service:\
+    \ tianquan-shoubing-token\n                port: 18120\n                transport:\
+    \ HTTP\n              tenant-a-model-model-policies:\n                version:\
+    \ 1\n                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://yuheng.test.stellar.k8s.internal.egon.top/v1/model-policies\n\
+    \                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ RESOURCE\n                method: GET\n                path: \"/v1/model-policies\"\
+    \n                namespace: stellar-apps-test\n                service: model-access-service\n\
+    \                port: 8080\n                transport: HTTP\n              tenant-a-model-embeddings:\n\
+    \                version: 1\n                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://yuheng.test.stellar.k8s.internal.egon.top/v1/embeddings\n\
+    \                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ RESOURCE\n                method: POST\n                path: \"/v1/embeddings\"\
+    \n                namespace: stellar-apps-test\n                service: model-access-service\n\
+    \                port: 8080\n                transport: HTTP\n              tenant-a-model-chat-completions:\n\
+    \                version: 1\n                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                canonical-endpoint: https://yuheng.test.stellar.k8s.internal.egon.top/v1/chat/completions\n\
+    \                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm\n\
+    \                registration-id: yaoguang-tenant-a\n                operation:\
+    \ RESOURCE\n                method: POST\n                path: \"/v1/chat/completions\"\
+    \n                namespace: stellar-apps-test\n                service: model-access-service\n\
+    \                port: 8080\n                transport: HTTP\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: yaoguang-identity-config-9h766755km
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  persistence.yml: "---\nyaoguang:\n  persistence:\n    tenant-id: '119667689788309504'\n\
+    \    identity-tenant-id: '119667689788309504'\n    service-user-id: stellar-test-yaoguang\n\
+    \    expected-schema-version: '20261129_001'\n    expected-schema-sha256: '98577ea91fe752565db4ea5bb49a2d6a1c77d0f52cc97a266480dc875e087940'\n\
+    \    managed-ddl-enabled: \"${STELLAR_YAOGUANG_MANAGED_DDL:false}\"\negon:\n \
+    \ cola:\n    component:\n      transactional-outbox:\n        enabled: false\n\
+    \      mybatis-plus:\n        enabled: true\n        ddl:\n          enabled:\
+    \ \"${STELLAR_YAOGUANG_MANAGED_DDL:false}\"\n          auto-migrate: false\n \
+    \       sharding:\n          enabled: true\n          mode: SHARDING\n       \
+    \   config-style: STRATEGY\n          transaction-default-type: LOCAL\n      \
+    \    data-sources:\n          - name: yaoguang_0\n            logical-name: yaoguang_0\n\
+    \            role: PRIMARY\n            driver-class-name: org.postgresql.Driver\n\
+    \            jdbc-url: \"${SPRING_DATASOURCE_URL}\"\n            username: \"\
+    ${SPRING_DATASOURCE_USERNAME}\"\n            password: \"${SPRING_DATASOURCE_PASSWORD}\"\
+    \n          tables:\n            yaoguang_portal_avatar:\n              type:\
+    \ STANDARD_TENANT_ID\n            yaoguang_knowledge_base:\n              type:\
+    \ STANDARD_TENANT_ID\n            yaoguang_knowledge_document:\n             \
+    \ type: STANDARD_TENANT_ID\n            yaoguang_knowledge_revision:\n       \
+    \       type: STANDARD_TENANT_ID\n            yaoguang_knowledge_chunk:\n    \
+    \          type: STANDARD_TENANT_ID\n            yaoguang_knowledge_job:\n   \
+    \           type: STANDARD_TENANT_ID\n            yaoguang_wiki_page:\n      \
+    \        type: STANDARD_TENANT_ID\n            yaoguang_wiki_revision:\n     \
+    \         type: STANDARD_TENANT_ID\n            yaoguang_idempotency_record:\n\
+    \              type: STANDARD_TENANT_ID\n            yaoguang_audit_log:\n   \
+    \           type: STANDARD_TENANT_ID\n            ddl_history:\n             \
+    \ type: SINGLE\n              data-source: yaoguang_0\n              schema: public\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: yaoguang-persistence-277dtfg475
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  application.yml: "---\nspring:\n  http:\n    converters:\n      preferred-json-mapper:\
+    \ jackson2\n    codecs:\n      preferred-json-mapper: jackson2\n  application:\n\
+    \    name: stellar-enclosure-yaoguang-admin\n  profiles:\n    active: cloud-native\n\
+    \  autoconfigure:\n    exclude:\n    - org.redisson.spring.starter.RedissonAutoConfigurationV4\n\
+    \  lifecycle:\n    timeout-per-shutdown-phase: 20s\n  servlet:\n    multipart:\n\
+    \      max-file-size: 20MB\n      max-request-size: 21MB\n  flyway:\n    enabled:\
+    \ false\n  config:\n    import:\n    - tianshu-baseline:/var/run/tianshu/config/baseline.json\n\
+    server:\n  ssl:\n    enabled: false\n  http2:\n    enabled: false\n  forward-headers-strategy:\
+    \ none\n  address: 0.0.0.0\n  port: 8080\n  shutdown: graceful\nspringdoc:\n \
+    \ api-docs:\n    enabled: \"${YAOGUANG_ADMIN_HTTP_OPENAPI_ENABLED:false}\"\n \
+    \   version: OPENAPI_3_1\n  group-configs:\n  - group: stellar-enclosure-yaoguang-admin\n\
+    \    paths-to-match:\n    - \"/api/v1/yuheng/admin/knowledge-bases/**\"\n    -\
+    \ \"/api/v1/yuheng/admin/knowledge-jobs/**\"\n    - \"/api/v1/yaoguang/auth/bootstrap\"\
+    \nmanagement:\n  tracing:\n    sampling:\n      probability: \"${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:1.0}\"\
+    \n    export:\n      otlp:\n        enabled: \"${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}\"\
+    \n  opentelemetry:\n    tracing:\n      export:\n        otlp:\n          endpoint:\
+    \ http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces\n  server:\n\
+    \    port: \"${MANAGEMENT_SERVER_PORT:${YAOGUANG_MANAGEMENT_PORT:9090}}\"\n  \
+    \  ssl:\n      enabled: false\n  endpoints:\n    web:\n      exposure:\n     \
+    \   include: health,info,metrics,prometheus\n  endpoint:\n    health:\n      probes:\n\
+    \        enabled: true\n      show-details: when-authorized\nyaoguang:\n  portal-avatar:\n\
+    \    enabled: \"${YAOGUANG_PORTAL_AVATAR_ENABLED:false}\"\n    resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
+    \    issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \    tenant-id: 119667689788309504\n    s3-endpoint: https://s3.svc.internal.egon.top\n\
+    \    s3-region: us-east-1\n    s3-bucket: business-files\n    s3-access-key-id:\
+    \ \"${YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID:}\"\n    s3-secret-access-key: \"\
+    ${YAOGUANG_PORTAL_AVATAR_S3_SECRET_ACCESS_KEY:}\"\n  public-http:\n    allowed-origins:\
+    \ https://yaoguang.test.stellar.k8s.internal.egon.top,https://portal.test.stellar.k8s.internal.egon.top\n\
+    \  persistence:\n    tenant-id: '119667689788309504'\n    identity-tenant-id:\
+    \ '119667689788309504'\n    service-user-id: stellar-test-yaoguang\n    expected-schema-version:\
+    \ '20261129_001'\n    expected-schema-sha256: '98577ea91fe752565db4ea5bb49a2d6a1c77d0f52cc97a266480dc875e087940'\n\
+    \    managed-ddl-enabled: false\n  knowledge:\n    enabled: \"${YAOGUANG_KNOWLEDGE_ENABLED:true}\"\
+    \n    worker-enabled: \"${YAOGUANG_KNOWLEDGE_WORKER_ENABLED:false}\"\n    model-client:\n\
+    \      base-url: https://yuheng.test.stellar.k8s.internal.egon.top\n      token-mode:\
+    \ MANAGED_OAUTH\n      service-registration-id: yaoguang-tenant-a\n      resource-uri:\
+    \ https://yuheng.test.stellar.k8s.internal.egon.top/llm\n      scopes:\n     \
+    \ - yuheng:llm:read\n      - yuheng:llm:invoke\n  id-authority:\n    redis:\n\
+    \      config-file: \"/var/run/stellar/id/client.yml\"\negon:\n  cola:\n    platform:\n\
+    \      tianquan:\n        shoubing:\n          usage-observation:\n          \
+    \  enabled: true\n            receiver: YAOGUANG_ADMIN\n            fallback-issuer:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            allow-local-plaintext: false\n          authority:\n            base-uri:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top\n            timeout: PT5S\n\
+    \            bindings:\n              tenant-a:\n                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                registration-id: yaoguang-tenant-a\n                audience:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/api\n                context:\
+    \ TENANT\n                tenant-id: '119667689788309504'\n                scopes:\n\
+    \                - tianquan-shoubing:security-state:resolve\n                -\
+    \ tianquan-shoubing:audit:append\n                source-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api\n\
+    \                transport-bindings:\n                  AUTHORITY_RESOLVE:\n \
+    \                   binding-id: tenant-a-authority-resolve\n                 \
+    \   version: 1\n                  AUTHORITY_AUDIT:\n                    binding-id:\
+    \ tenant-a-authority-audit\n                    version: 1\n              tenant-a-portal:\n\
+    \                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \                registration-id: yaoguang-tenant-a\n                audience:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/api\n                context:\
+    \ TENANT\n                tenant-id: '119667689788309504'\n                scopes:\n\
+    \                - tianquan-shoubing:security-state:resolve\n                -\
+    \ tianquan-shoubing:audit:append\n                source-resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
+    \                transport-bindings:\n                  AUTHORITY_RESOLVE:\n \
+    \                   binding-id: tenant-a-authority-resolve\n                 \
+    \   version: 1\n                  AUTHORITY_AUDIT:\n                    binding-id:\
+    \ tenant-a-authority-audit\n                    version: 1\n              platform:\n\
+    \                issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \                registration-id: yaoguang-platform\n                audience:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/api\n                context:\
+    \ PLATFORM\n                scopes:\n                - tianquan-shoubing:security-state:resolve\n\
+    \                - tianquan-shoubing:audit:append\n                source-resource:\
+    \ https://yaoguang.test.stellar.k8s.internal.egon.top/api\n                transport-bindings:\n\
+    \                  AUTHORITY_RESOLVE:\n                    binding-id: platform-authority-resolve\n\
+    \                    version: 1\n                  AUTHORITY_AUDIT:\n        \
+    \            binding-id: platform-authority-audit\n                    version:\
+    \ 1\n          service-client:\n            app-id: yaoguang\n          trusted-issuers:\n\
+    \            tenant-a:\n              issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \              jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json\n\
+    \              realm-key: tenant:119667689788309504\n              realm-type:\
+    \ TENANT\n              tenant-id: '119667689788309504'\n              status:\
+    \ ACTIVE\n              trust-version: '1'\n            platform:\n          \
+    \    issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n  \
+    \            jwks-uri: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json\n\
+    \              realm-key: platform\n              realm-type: PLATFORM\n     \
+    \         status: ACTIVE\n              trust-version: '1'\n          enabled:\
+    \ 'true'\n          register-filter: false\n          issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \          jwk-set-uri: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json\n\
+    \          resource-server-id: stellar-test-yaoguang\n          resource-uri:\
+    \ https://yaoguang.test.stellar.k8s.internal.egon.top/api\n          projection:\n\
+    \            required: true\n            jwks-file: \"/var/run/stellar/identity/jwks.json\"\
+    \n            service-credentials-file: \"/var/run/stellar/identity/service-credentials.json\"\
+    \n        jianshen:\n          user-scope-policy:\n            enabled: true\n\
+    \            permission-scopes:\n              \"[yuheng:knowledge:admin]\":\n\
+    \              - yuheng:knowledge:admin\n              \"[yuheng:knowledge:read]\"\
+    :\n              - yuheng:knowledge:read\n              \"[yuheng:knowledge:write]\"\
+    :\n              - yuheng:knowledge:write\n          enabled: true\n         \
+    \ register-filter: false\n          system-code: yaoguang\n          runtime:\n\
+    \            artifact-digest: \"${STELLAR_PERMISSION_ARTIFACT_DIGEST}\"\n    \
+    \        catalog-scopes:\n            - catalog-scope-id: '81000005'\n       \
+    \       tenant-id: '119667689788309504'\n              business-code: xingyuan\n\
+    \              application-code: yaoguang\n              namespace-code: default\n\
+    \              environment: test\n          authorization:\n            endpoint:\
+    \ https://jianshen.test.stellar.k8s.internal.egon.top\n            fetch-timeout:\
+    \ 5s\n            require-managed-transport: true\n            service-token:\n\
+    \              enabled: true\n              resource-uri: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \              scopes: service:authorization:snapshot,service:authorization:policy\n\
+    \    component:\n      transactional-outbox:\n        enabled: false\n      cache:\n\
+    \        enabled: false\n      mybatis-plus:\n        ddl:\n          enabled:\
+    \ false\n        tenant-id:\n          ignored-tables:\n          - ddl_history\n\
+    \        sharding:\n          enabled: true\n          mode: SHARDING\n      \
+    \    config-style: STRATEGY\n          transaction-default-type: LOCAL\n     \
+    \     data-sources:\n          - name: yaoguang_0\n            logical-name: yaoguang_0\n\
+    \            role: PRIMARY\n            driver-class-name: org.postgresql.Driver\n\
+    \            jdbc-url: \"${SPRING_DATASOURCE_URL}\"\n            username: \"\
+    ${SPRING_DATASOURCE_USERNAME}\"\n            password: \"${SPRING_DATASOURCE_PASSWORD}\"\
+    \n          tables:\n            yaoguang_portal_avatar:\n              type:\
+    \ STANDARD_TENANT_ID\n            yaoguang_knowledge_base:\n              type:\
+    \ STANDARD_TENANT_ID\n            yaoguang_knowledge_document:\n             \
+    \ type: STANDARD_TENANT_ID\n            yaoguang_knowledge_revision:\n       \
+    \       type: STANDARD_TENANT_ID\n            yaoguang_knowledge_chunk:\n    \
+    \          type: STANDARD_TENANT_ID\n            yaoguang_knowledge_job:\n   \
+    \           type: STANDARD_TENANT_ID\n            yaoguang_wiki_page:\n      \
+    \        type: STANDARD_TENANT_ID\n            yaoguang_wiki_revision:\n     \
+    \         type: STANDARD_TENANT_ID\n            yaoguang_idempotency_record:\n\
+    \              type: STANDARD_TENANT_ID\n            yaoguang_audit_log:\n   \
+    \           type: STANDARD_TENANT_ID\n            ddl_history:\n             \
+    \ type: SINGLE\n              data-source: yaoguang_0\n              schema: public\n\
+    \      tianshu:\n        enabled: false\n        delivery:\n          enabled:\
+    \ false\n        baseline:\n          file: \"/var/run/tianshu/config/baseline.json\"\
+    \n          scope:\n            tenant-id: '119667689788309504'\n            biz-code:\
+    \ xingyuan\n            env: test\n            app-code: yaoguang\n          \
+    \  resource-name: application.yml\n          target:\n            binding-id:\
+    \ \"${YAOGUANG_CONFIG_TARGET_BINDING_ID}\"\n            binding-revision: '1'\n\
+    \            cluster-id: pveprod\n            kubernetes-namespace: stellar-apps-test\n\
+    \            workload-uid: \"${WORKLOAD_UID}\"\n            container-name: application\n\
+    \      yuheng:\n        openapi:\n          enabled: \"${YAOGUANG_ADMIN_HTTP_OPENAPI_ENABLED:false}\"\
+    \n          published-groups:\n          - stellar-enclosure-yaoguang-admin\n\
+    \          biz-code: \"${YAOGUANG_ADMIN_RESOURCE_BIZ_CODE:xingyuan}\"\n      \
+    \    application-code: \"${YAOGUANG_ADMIN_RESOURCE_APP_CODE:stellar-enclosure-yaoguang-admin}\"\
+    \n          resource-uri: \"${YAOGUANG_ADMIN_RESOURCE_URI:}\"\n          artifact-version:\
+    \ \"${YAOGUANG_ADMIN_VERSION:local}\"\n          build-id: \"${YAOGUANG_ADMIN_BUILD_ID:local}\"\
+    \n      id:\n        enabled: true\n        redis:\n          enabled: true\n\
+    \          require-lease: true\n          env: test\n          app: yaoguang\n\
+    \          lease-duration: 5m\n          renew-interval: 1m\nmanagement.endpoint.health.group.readiness.include:\n\
+    - readinessState\n- gatewayAdminAuditReadiness\nmybatis-plus:\n  mapper-locations:\
+    \ classpath*:mybatis/mapper/**/*.xml,classpath*:mapper/**/*.xml\nlogging:\n  structured:\n\
+    \    format:\n      console: \"${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}\"\
+    \nSTELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE: \"/var/run/stellar/id/client.yml\"\n\
+    STELLAR_SHARED_ID_REDIS_ENDPOINTS: rediss://redis-test-leader.data-test.svc.cluster.local:6379\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: yaoguang-runtime-8b5h29htb8
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  baseline.json: "{\n  \"schemaVersion\": \"1\",\n  \"scope\": {\n    \"tenantId\"\
+    : \"119667689788309504\",\n    \"bizCode\": \"xingyuan\",\n    \"env\": \"test\"\
+    ,\n    \"appCode\": \"yaoguang\",\n    \"resourceName\": \"application.yml\"\n\
+    \  },\n  \"source\": {\n    \"configId\": \"119810040822951936\",\n    \"revision\"\
+    : \"2\"\n  },\n  \"enabled\": true,\n  \"contentSha256\": \"sha256:4584fd92b1dcf31117350963f32b00448b353007fa2e916b2bfdb584887dab5a\"\
+    ,\n  \"restartDigest\": \"sha256:9e64d0725d415bbc6c3e3e911e0c24019e0e0d68274801ce89bfc3d645598579\"\
+    ,\n  \"dependencySnapshotId\": null,\n  \"rules\": [\n    {\n      \"key\": \"\
+    yaoguang.knowledge.chunk-overlap\",\n      \"mode\": \"RESTART\",\n      \"valueType\"\
+    : \"INTEGER\",\n      \"schemaRef\": null,\n      \"nullable\": false,\n     \
+    \ \"deletionAllowed\": false\n    },\n    {\n      \"key\": \"yaoguang.knowledge.chunk-size\"\
+    ,\n      \"mode\": \"RESTART\",\n      \"valueType\": \"INTEGER\",\n      \"schemaRef\"\
+    : null,\n      \"nullable\": false,\n      \"deletionAllowed\": false\n    },\n\
+    \    {\n      \"key\": \"yaoguang.knowledge.max-upload-bytes\",\n      \"mode\"\
+    : \"RESTART\",\n      \"valueType\": \"INTEGER\",\n      \"schemaRef\": null,\n\
+    \      \"nullable\": false,\n      \"deletionAllowed\": false\n    }\n  ],\n \
+    \ \"targetBindings\": [\n    {\n      \"bindingId\": \"pve-test-yaoguang-stable\"\
+    ,\n      \"bindingRevision\": \"1\",\n      \"clusterId\": \"pveprod\",\n    \
+    \  \"kubernetesNamespace\": \"stellar-apps-test\",\n      \"workloadKind\": \"\
+    Deployment\",\n      \"workloadName\": \"yaoguang-stable\",\n      \"workloadUid\"\
+    : \"11d93370-02fa-4f8c-8fa1-23d55016c829\",\n      \"containerName\": \"application\"\
+    \n    },\n    {\n      \"bindingId\": \"pve-test-yaoguang-worker\",\n      \"\
+    bindingRevision\": \"1\",\n      \"clusterId\": \"pveprod\",\n      \"kubernetesNamespace\"\
+    : \"stellar-apps-test\",\n      \"workloadKind\": \"Deployment\",\n      \"workloadName\"\
+    : \"yaoguang-worker\",\n      \"workloadUid\": \"f092e8d4-188f-4b5c-be63-42e3e019f818\"\
+    ,\n      \"containerName\": \"application\"\n    }\n  ],\n  \"restartValues\"\
+    : {\n    \"yaoguang.knowledge.chunk-overlap\": 64,\n    \"yaoguang.knowledge.chunk-size\"\
+    : 512,\n    \"yaoguang.knowledge.max-upload-bytes\": 20971520\n  },\n  \"hotSeed\"\
+    : {},\n  \"startupDependencies\": {\n    \"tianshu.config-hot-schema\": \"sha256:e03981b8d0c6aa831c7b927e5eba8bfd6faa879d38591b07d8a232da2e51af53\"\
+    \n  },\n  \"secretReferences\": {}\n}\n"
+immutable: true
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: yaoguang-tianshu-baseline-947hm654b4
+  namespace: stellar-apps-test
+---
+apiVersion: v1
+data:
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"webOrigin":"https://tianji.test.stellar.k8s.internal.egon.top","activeResource":"tenant-a","resource":"https://tianji.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianji.test.stellar.k8s.internal.egon.top","registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-tianji","resource":"https://tianji.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianji.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianji:entry","tianji:agent:cancel","tianji:agent:checkpoint-resume","tianji:agent:read","tianji:agent:start","tianji:agent:tool-receipt:reconcile","tianji:memory:forget","tianji:memory:read","tianji:memory:write","tianji:session:delete"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://tianji.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","popupRedirectUri":"https://tianji.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","browserBound":false,"embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianji/tenant-a"},{"id":"tenant-a-process","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-tianji","resource":"https://tianji.test.stellar.k8s.internal.egon.top/process-identity","apiBaseUrl":"https://tianji.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianji:entry","tianji:case:act","tianji:case:read","tianji:case:start","tianji:decision:execute","tianji:process:activate","tianji:process:cancel","tianji:process:data:read","tianji:process:diagnostic:read","tianji:process:event:ingest","tianji:process:node:retry","tianji:process:observe","tianji:process:publish","tianji:process:read","tianji:process:release:read","tianji:process:start","tianji:process:worker-recover","tianji:task:claim","tianji:task:complete","tianji:task:read","tianji:task:transfer","tianji:worker:acquire","tianji:worker:report"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://tianji.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a-process","popupRedirectUri":"https://tianji.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a-process","browserBound":false,"embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianji/tenant-a-process"}],"processResource":"https://tianji.test.stellar.k8s.internal.egon.top/process-identity","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
+
+    '
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-web-runtime
+  namespace: stellar-web-test
+---
+apiVersion: v1
+data:
+  default.conf: "server {\n    listen 8080 default_server;\n    server_name _;\n \
+    \   root /srv/app;\n    server_tokens off;\n    access_log /dev/stdout;\n    error_log\
+    \ /dev/stderr warn;\n\n    location = /healthz {\n        access_log off;\n  \
+    \      default_type text/plain;\n        return 200 \"ok\\n\";\n    }\n\n    location\
+    \ = /api { return 404; }\n    location ^~ /api/ { return 404; }\n    location\
+    \ = /apps { return 404; }\n    location ^~ /apps/ { return 404; }\n    location\
+    \ = /oauth2 { return 404; }\n    location ^~ /oauth2/ { return 404; }\n\n    location\
+    \ = /index.html {\n        add_header Cache-Control \"no-cache, must-revalidate\"\
+    \ always;\n        try_files $uri =404;\n    }\n    location = /config.js {\n\
+    \        add_header Cache-Control \"no-cache, must-revalidate\" always;\n    \
+    \    try_files $uri =404;\n    }\n    location ~ /\\.[^/]+ { return 404; }\n \
+    \   location = /assets { return 404; }\n    # Match versioned assets after the\
+    \ hidden-file rule and before the generic extension rule.\n    location ~ ^/assets/\
+    \ {\n        add_header Cache-Control \"public, max-age=31536000, immutable\"\
+    ;\n        try_files $uri =404;\n    }\n    location ~ \\.[^/]+$ { try_files $uri\
+    \ =404; }\n    location / { try_files $uri /index.html; }\n}\n"
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: wave-c-spa-nginx-7745fc47h7
+  namespace: stellar-web-test
+---
+apiVersion: v1
+data:
+  config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"webOrigin":"https://yaoguang.test.stellar.k8s.internal.egon.top","activeResource":"tenant-a","workspaces":{"yaoguang":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-yaoguang","resource":"https://yaoguang.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://yaoguang.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","yaoguang:entry","yuheng:knowledge:admin","yuheng:knowledge:read","yuheng:knowledge:write"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://yaoguang.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","popupRedirectUri":"https://yaoguang.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","browserBound":false,"embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/yaoguang/tenant-a"}]},"embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
+
+    '
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  name: yaoguang-web-runtime
+  namespace: stellar-web-test
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianji-agent-api
+  namespace: stellar-apps-test
+spec:
+  ports:
+  - appProtocol: http
+    name: http
+    port: 8080
+    targetPort: 8080
+  selector:
+    app.kubernetes.io/name: tianji-agent-api
+    release: stable
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianji-process-api
+  namespace: stellar-apps-test
+spec:
+  ports:
+  - appProtocol: http
+    name: http
+    port: 8080
+    targetPort: 8080
+  selector:
+    app.kubernetes.io/name: tianji-process-api
+    release: stable
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yaoguang-public
+  namespace: stellar-apps-test
+spec:
+  ports:
+  - appProtocol: http
+    name: http
+    port: 80
+    targetPort: 8080
+  selector:
+    app.kubernetes.io/name: yaoguang
+    release: stable
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-web
+  namespace: stellar-web-test
+spec:
+  ports:
+  - appProtocol: http
+    name: http
+    port: 8080
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: tianji-web
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  name: yaoguang-web
+  namespace: stellar-web-test
+spec:
+  ports:
+  - appProtocol: http
+    name: http
+    port: 8080
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: yaoguang-web
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+    stellar.io/id-lease: disabled
+    stellar.io/probe-mode: http
+  name: tianji-agent-api
+  namespace: stellar-apps-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-agent-api
+      release: stable
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        app.kubernetes.io/name: tianji-agent-api
+        release: stable
+        stellar.io/management-port: '9090'
+        stellar.io/security-domain: execution-test
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tianji-agent-api
+                release: stable
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: STELLAR_TIANJI_AGENT_API_ENABLED
+          value: 'true'
+        - name: ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS
+          value: 'false'
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_agent
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: tianji-pg-runtime-auth
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: tianji-pg-runtime-auth
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: "766f63a0bb78c04ec713bce04c49212ac5531ac0c24c6d0db5b6e976d45853fc"
+        - name: STELLAR_FLOWABLE_ASYNC_ENABLED
+          value: 'false'
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/liveness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        name: application
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: management
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 800Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 36
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+          readOnly: true
+        - mountPath: /etc/stellar/hikari
+          name: hikari
+          readOnly: true
+        - mountPath: /var/run/stellar/identity
+          name: identity
+          readOnly: true
+        - mountPath: /etc/stellar/identity-config
+          name: identity-config
+          readOnly: true
+        - mountPath: /etc/stellar/runtime
+          name: runtime
+          readOnly: true
+        - mountPath: /etc/stellar/persistence
+          name: persistence
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      initContainers:
+      - args:
+        - 'umask 077
+
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
+          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt'
+        command:
+        - /bin/sh
+        - -ec
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        env: []
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
+        name: prepare-jdk-trust
+        resources:
+          limits:
+            cpu: 100m
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: tianji-agent-api
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          name: stellar-internal-ca
+        name: trust
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+        name: jdk-trust
+      - configMap:
+          name: wave-c-hikari
+        name: hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-tianji-agent-identity
+      - configMap:
+          name: tianji-agent-identity-config-ctct2d9tgg
+        name: identity-config
+      - configMap:
+          name: tianji-agent-runtime-2994hfhtd5
+        name: runtime
+      - configMap:
+          name: tianji-agent-persistence-7fc2ffght6
+        name: persistence
+      - emptyDir:
+          sizeLimit: 128Mi
+        name: tmp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+    stellar.io/id-lease: disabled
+    stellar.io/probe-mode: http
+  name: tianji-flowable-worker
+  namespace: stellar-apps-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-flowable-worker
+      release: stable
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        app.kubernetes.io/name: tianji-flowable-worker
+        release: stable
+        stellar.io/management-port: '9090'
+        stellar.io/security-domain: execution-test
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tianji-flowable-worker
+                release: stable
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: STELLAR_TIANJI_PROCESS_API_ENABLED
+          value: 'false'
+        - name: STELLAR_TIANJI_PROCESS_WORKER_ENABLED
+          value: 'false'
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '3'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: tianji-pg-runtime-auth
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: tianji-pg-runtime-auth
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: "5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836"
+        - name: STELLAR_FLOWABLE_ASYNC_ENABLED
+          value: 'true'
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/liveness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        name: application
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: management
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 800Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 36
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+          readOnly: true
+        - mountPath: /etc/stellar/hikari
+          name: hikari
+          readOnly: true
+        - mountPath: /var/run/stellar/identity
+          name: identity
+          readOnly: true
+        - mountPath: /etc/stellar/identity-config
+          name: identity-config
+          readOnly: true
+        - mountPath: /etc/stellar/runtime
+          name: runtime
+          readOnly: true
+        - mountPath: /etc/stellar/persistence
+          name: persistence
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      initContainers:
+      - args:
+        - 'umask 077
+
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
+          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt'
+        command:
+        - /bin/sh
+        - -ec
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        env: []
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        name: prepare-jdk-trust
+        resources:
+          limits:
+            cpu: 100m
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: tianji-flowable-worker
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          name: stellar-internal-ca
+        name: trust
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+        name: jdk-trust
+      - configMap:
+          name: wave-c-hikari
+        name: hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-tianji-process-identity
+      - configMap:
+          name: tianji-process-identity-config-gdmc78c4mt
+        name: identity-config
+      - configMap:
+          name: tianji-process-runtime-2ht2bg2f86
+        name: runtime
+      - configMap:
+          name: tianji-process-persistence-846d7cb2kk
+        name: persistence
+      - emptyDir:
+          sizeLimit: 128Mi
+        name: tmp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+    stellar.io/id-lease: disabled
+    stellar.io/probe-mode: http
+  name: tianji-process-api
+  namespace: stellar-apps-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-process-api
+      release: stable
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        app.kubernetes.io/name: tianji-process-api
+        release: stable
+        stellar.io/management-port: '9090'
+        stellar.io/security-domain: execution-test
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tianji-process-api
+                release: stable
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: STELLAR_TIANJI_PROCESS_API_ENABLED
+          value: 'true'
+        - name: STELLAR_TIANJI_PROCESS_WORKER_ENABLED
+          value: 'false'
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: tianji-pg-runtime-auth
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: tianji-pg-runtime-auth
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: "5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836"
+        - name: STELLAR_FLOWABLE_ASYNC_ENABLED
+          value: 'false'
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/liveness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        name: application
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: management
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 800Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 36
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+          readOnly: true
+        - mountPath: /etc/stellar/hikari
+          name: hikari
+          readOnly: true
+        - mountPath: /var/run/stellar/identity
+          name: identity
+          readOnly: true
+        - mountPath: /etc/stellar/identity-config
+          name: identity-config
+          readOnly: true
+        - mountPath: /etc/stellar/runtime
+          name: runtime
+          readOnly: true
+        - mountPath: /etc/stellar/persistence
+          name: persistence
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      initContainers:
+      - args:
+        - 'umask 077
+
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
+          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt'
+        command:
+        - /bin/sh
+        - -ec
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        env: []
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        name: prepare-jdk-trust
+        resources:
+          limits:
+            cpu: 100m
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: tianji-process-api
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          name: stellar-internal-ca
+        name: trust
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+        name: jdk-trust
+      - configMap:
+          name: wave-c-hikari
+        name: hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-tianji-process-identity
+      - configMap:
+          name: tianji-process-identity-config-gdmc78c4mt
+        name: identity-config
+      - configMap:
+          name: tianji-process-runtime-2ht2bg2f86
+        name: runtime
+      - configMap:
+          name: tianji-process-persistence-846d7cb2kk
+        name: persistence
+      - emptyDir:
+          sizeLimit: 128Mi
+        name: tmp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+    stellar.io/config-delivery: yaoguang
+    stellar.io/id-lease: required
+    stellar.io/probe-mode: http
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+  name: yaoguang-canary
+  namespace: stellar-apps-test
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yaoguang
+      release: canary
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: yaoguang
+        release: canary
+        stellar.io/exposure-tier: public
+        stellar.io/management-port: '9090'
+        stellar.io/security-domain: knowledge-test
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: yaoguang
+                release: canary
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
+        - name: YAOGUANG_ADMIN_PORT
+          value: '8080'
+        - name: YAOGUANG_KNOWLEDGE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
+          value: 'false'
+        - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
+          value: /var/run/stellar/id/client.yml
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SERVER_PORT
+          value: '8080'
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: yaoguang-pg-runtime-auth
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: yaoguang-pg-runtime-auth
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: "ba4b15956663b821a55cc64cb861ff36f795cfb98b206d95fba358a9b2e4e530"
+        - name: SPRING_PROFILES_ACTIVE
+          value: cloud-native
+        - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
+          value: pve-test-yaoguang-stable
+        - name: WORKLOAD_UID
+          value: 11d93370-02fa-4f8c-8fa1-23d55016c829
+        - name: YAOGUANG_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YAOGUANG_MANAGED_DDL
+          value: 'false'
+        - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
+          value: /var/run/stellar/id/client.yml
+        - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/liveness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        name: application
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: management
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 36
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+          readOnly: true
+        - mountPath: /etc/stellar/hikari
+          name: hikari
+          readOnly: true
+        - mountPath: /var/run/stellar/identity
+          name: identity
+          readOnly: true
+        - mountPath: /etc/stellar/identity-config
+          name: identity-config
+          readOnly: true
+        - mountPath: /etc/stellar/runtime
+          name: runtime
+          readOnly: true
+        - mountPath: /etc/stellar/persistence
+          name: persistence
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /var/run/stellar/id
+          name: id-authority
+          readOnly: true
+        - mountPath: /var/run/tianshu/config
+          name: tianshu-baseline
+          readOnly: true
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      initContainers:
+      - args:
+        - 'umask 077
+
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
+          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt'
+        command:
+        - /bin/sh
+        - -ec
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        env: []
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        name: prepare-jdk-trust
+        resources:
+          limits:
+            cpu: 100m
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: yaoguang
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          name: stellar-internal-ca
+        name: trust
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+        name: jdk-trust
+      - configMap:
+          name: wave-c-hikari
+        name: hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-yaoguang-identity
+      - configMap:
+          name: yaoguang-identity-config-9h766755km
+        name: identity-config
+      - configMap:
+          name: yaoguang-runtime-8b5h29htb8
+        name: runtime
+      - configMap:
+          name: yaoguang-persistence-277dtfg475
+        name: persistence
+      - emptyDir:
+          sizeLimit: 128Mi
+        name: tmp
+      - name: id-authority
+        secret:
+          secretName: yaoguang-id-authority
+      - configMap:
+          name: yaoguang-tianshu-baseline-947hm654b4
+        name: tianshu-baseline
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+    stellar.io/config-delivery: yaoguang
+    stellar.io/id-lease: required
+    stellar.io/probe-mode: http
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+  name: yaoguang-stable
+  namespace: stellar-apps-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yaoguang
+      release: stable
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 50%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: yaoguang
+        release: stable
+        stellar.io/exposure-tier: public
+        stellar.io/management-port: '9090'
+        stellar.io/security-domain: knowledge-test
+        stellar.io/entry-variant: tenant-ingress
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: yaoguang
+                release: stable
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
+        - name: YAOGUANG_ADMIN_PORT
+          value: '8080'
+        - name: YAOGUANG_PORTAL_AVATAR_ENABLED
+          value: 'true'
+        - name: YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              key: access-key-id
+              name: yaoguang-portal-avatar-s3
+        - name: YAOGUANG_PORTAL_AVATAR_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              key: secret-access-key
+              name: yaoguang-portal-avatar-s3
+        - name: YAOGUANG_KNOWLEDGE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
+          value: 'false'
+        - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
+          value: /var/run/stellar/id/client.yml
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml,file:/etc/stellar/tenant-receiver/application.yml
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SERVER_PORT
+          value: '8080'
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: yaoguang-pg-runtime-auth
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: yaoguang-pg-runtime-auth
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: "ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d"
+        - name: SPRING_PROFILES_ACTIVE
+          value: cloud-native
+        - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
+          value: pve-test-yaoguang-stable
+        - name: WORKLOAD_UID
+          value: 11d93370-02fa-4f8c-8fa1-23d55016c829
+        - name: YAOGUANG_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YAOGUANG_MANAGED_DDL
+          value: 'false'
+        - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
+          value: /var/run/stellar/id/client.yml
+        - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        - name: TENANT_ENTRY_POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: SPRING_APPLICATION_JSON
+          value: '{"server.forward-headers-strategy":"NONE","spring.ssl.bundle.pem.tenant-entry-control.keystore.certificate":"file:/etc/stellar/tenant-control-tls/tls.crt","spring.ssl.bundle.pem.tenant-entry-control.keystore.private-key":"file:/etc/stellar/tenant-control-tls/tls.key","egon.cola.platform.tianquan.shoubing.tenant-ingress.enabled":true,"egon.cola.platform.tianquan.shoubing.tenant-ingress.receiver":"YAOGUANG","egon.cola.platform.tianquan.shoubing.tenant-ingress.instance-id":"${TENANT_ENTRY_POD_UID}","egon.cola.platform.tianquan.shoubing.tenant-ingress.trusted-peer-cidrs":[],"egon.cola.platform.tianquan.shoubing.tenant-ingress.control.enabled":true,"egon.cola.platform.tianquan.shoubing.tenant-ingress.control.bind-address":"0.0.0.0","egon.cola.platform.tianquan.shoubing.tenant-ingress.control.host":"yaoguang-tenant-entry-control.stellar-apps-test.svc.cluster.local","egon.cola.platform.tianquan.shoubing.tenant-ingress.control.ssl-bundle":"tenant-entry-control"}'
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/liveness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        name: application
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: management
+        - name: tenant-entry
+          containerPort: 18128
+        - name: tenant-control
+          containerPort: 18129
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 36
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+          readOnly: true
+        - mountPath: /etc/stellar/hikari
+          name: hikari
+          readOnly: true
+        - mountPath: /var/run/stellar/identity
+          name: identity
+          readOnly: true
+        - mountPath: /etc/stellar/identity-config
+          name: identity-config
+          readOnly: true
+        - mountPath: /etc/stellar/runtime
+          name: runtime
+          readOnly: true
+        - mountPath: /etc/stellar/persistence
+          name: persistence
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /var/run/stellar/id
+          name: id-authority
+          readOnly: true
+        - mountPath: /var/run/tianshu/config
+          name: tianshu-baseline
+          readOnly: true
+        - name: tenant-receiver-runtime
+          mountPath: /etc/stellar/tenant-receiver
+          readOnly: true
+        - name: tenant-control-tls
+          mountPath: /etc/stellar/tenant-control-tls
+          readOnly: true
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      initContainers:
+      - args:
+        - 'umask 077
+
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
+          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt'
+        command:
+        - /bin/sh
+        - -ec
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        env: []
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a
+        name: prepare-jdk-trust
+        resources:
+          limits:
+            cpu: 100m
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: yaoguang
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          name: stellar-internal-ca
+        name: trust
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+        name: jdk-trust
+      - configMap:
+          name: wave-c-hikari
+        name: hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-yaoguang-identity
+      - configMap:
+          name: yaoguang-identity-config-9h766755km
+        name: identity-config
+      - configMap:
+          name: yaoguang-runtime-8b5h29htb8
+        name: runtime
+      - configMap:
+          name: yaoguang-persistence-277dtfg475
+        name: persistence
+      - emptyDir:
+          sizeLimit: 128Mi
+        name: tmp
+      - name: id-authority
+        secret:
+          secretName: yaoguang-id-authority
+      - configMap:
+          name: yaoguang-tianshu-baseline-947hm654b4
+        name: tianshu-baseline
+      - name: tenant-receiver-runtime
+        secret:
+          secretName: yaoguang-tenant-entry-runtime
+      - name: tenant-control-tls
+        secret:
+          secretName: yaoguang-tenant-entry-control-tls
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+    stellar.io/config-delivery: yaoguang
+    stellar.io/id-lease: required
+    stellar.io/probe-mode: http
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+  name: yaoguang-worker
+  namespace: stellar-apps-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yaoguang
+      release: worker
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: yaoguang
+        release: worker
+        stellar.io/management-port: '9090'
+        stellar.io/security-domain: knowledge-test
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: yaoguang
+                release: worker
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties
+        - name: YAOGUANG_ADMIN_PORT
+          value: '8080'
+        - name: YAOGUANG_KNOWLEDGE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
+          value: 'true'
+        - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
+          value: /var/run/stellar/id/client.yml
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yml
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+        - name: SPRING_MAIN_WEBAPPLICATIONTYPE
+          value: servlet
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: SERVER_PORT
+          value: '8080'
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
+          value: 5s
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '3'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '0'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: yaoguang-pg-runtime-auth
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: yaoguang-pg-runtime-auth
+        - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
+          value: "ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d"
+        - name: SPRING_PROFILES_ACTIVE
+          value: cloud-native
+        - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
+          value: pve-test-yaoguang-worker
+        - name: WORKLOAD_UID
+          value: f092e8d4-188f-4b5c-be63-42e3e019f818
+        - name: YAOGUANG_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YAOGUANG_MANAGED_DDL
+          value: 'false'
+        - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
+          value: /var/run/stellar/id/client.yml
+        - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/liveness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        name: application
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: management
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 800Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 36
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+          periodSeconds: 10
+          timeoutSeconds: 3
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+          readOnly: true
+        - mountPath: /etc/stellar/hikari
+          name: hikari
+          readOnly: true
+        - mountPath: /var/run/stellar/identity
+          name: identity
+          readOnly: true
+        - mountPath: /etc/stellar/identity-config
+          name: identity-config
+          readOnly: true
+        - mountPath: /etc/stellar/runtime
+          name: runtime
+          readOnly: true
+        - mountPath: /etc/stellar/persistence
+          name: persistence
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /var/run/stellar/id
+          name: id-authority
+          readOnly: true
+        - mountPath: /var/run/tianshu/config
+          name: tianshu-baseline
+          readOnly: true
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      initContainers:
+      - args:
+        - 'umask 077
+
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
+          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt'
+        command:
+        - /bin/sh
+        - -ec
+        - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
+          -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
+          PKCS12 >/dev/null
+        env: []
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a
+        name: prepare-jdk-trust
+        resources:
+          limits:
+            cpu: 100m
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/jdk
+          name: jdk-trust
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: yaoguang-worker
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          name: stellar-internal-ca
+        name: trust
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+        name: jdk-trust
+      - configMap:
+          name: wave-c-hikari
+        name: hikari
+      - name: identity
+        secret:
+          secretName: stellar-test-yaoguang-identity
+      - configMap:
+          name: yaoguang-identity-config-9h766755km
+        name: identity-config
+      - configMap:
+          name: yaoguang-runtime-8b5h29htb8
+        name: runtime
+      - configMap:
+          name: yaoguang-persistence-277dtfg475
+        name: persistence
+      - emptyDir:
+          sizeLimit: 128Mi
+        name: tmp
+      - name: id-authority
+        secret:
+          secretName: yaoguang-id-authority
+      - configMap:
+          name: yaoguang-tianshu-baseline-947hm654b4
+        name: tianshu-baseline
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-web
+  namespace: stellar-web-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-web
+  template:
+    metadata:
+      annotations:
+        stellar.io/runtime-config-sha256: "3210ae0da6b9bafd6730542736028049e4e402f124ca6cd7ec13c702f5e13aae"
+      labels:
+        app.kubernetes.io/name: tianji-web
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: tianji-web
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 10
+        name: nginx
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 5
+        resources:
+          limits:
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe:
+          failureThreshold: 12
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 5
+        volumeMounts:
+        - mountPath: /srv/app/config.js
+          name: runtime-config
+          readOnly: true
+          subPath: config.js
+        - mountPath: /etc/nginx/conf.d/default.conf
+          name: nginx-config
+          readOnly: true
+          subPath: default.conf
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          name: tianji-web-runtime
+        name: runtime-config
+      - configMap:
+          name: wave-c-spa-nginx-7745fc47h7
+        name: nginx-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  name: yaoguang-web
+  namespace: stellar-web-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yaoguang-web
+  template:
+    metadata:
+      annotations:
+        stellar.io/runtime-config-sha256: "4c7c874f263922ff663874b0153a5e848c6d494288cfc2d9dc4a26fbd4f226c5"
+      labels:
+        app.kubernetes.io/name: yaoguang-web
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: yaoguang-web
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 10
+        name: nginx
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 5
+        resources:
+          limits:
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        startupProbe:
+          failureThreshold: 12
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 5
+        volumeMounts:
+        - mountPath: /srv/app/config.js
+          name: runtime-config
+          readOnly: true
+          subPath: config.js
+        - mountPath: /etc/nginx/conf.d/default.conf
+          name: nginx-config
+          readOnly: true
+          subPath: default.conf
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          name: yaoguang-web-runtime
+        name: runtime-config
+      - configMap:
+          name: wave-c-spa-nginx-7745fc47h7
+        name: nginx-config
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-agent-api
+  namespace: stellar-apps-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-agent-api
+      release: stable
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-process-api
+  namespace: stellar-apps-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-process-api
+      release: stable
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  name: yaoguang-stable
+  namespace: stellar-apps-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yaoguang
+      release: stable
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-web
+  namespace: stellar-web-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianji-web
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  name: yaoguang-web
+  namespace: stellar-web-test
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yaoguang-web
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-agent-api
+  namespace: stellar-apps-test
+spec:
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 120
+  maxReplicas: 2
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 70
+        type: Utilization
+    type: Resource
+  - resource:
+      name: memory
+      target:
+        averageUtilization: 80
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianji-agent-api
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-process-api
+  namespace: stellar-apps-test
+spec:
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 120
+  maxReplicas: 2
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 70
+        type: Utilization
+    type: Resource
+  - resource:
+      name: memory
+      target:
+        averageUtilization: 80
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianji-process-api
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  name: yaoguang-stable
+  namespace: stellar-apps-test
+spec:
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 120
+  maxReplicas: 2
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 70
+        type: Utilization
+    type: Resource
+  - resource:
+      name: memory
+      target:
+        averageUtilization: 80
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: yaoguang-stable
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-web
+  namespace: stellar-web-test
+spec:
+  maxReplicas: 2
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 70
+        type: Utilization
+    type: Resource
+  - resource:
+      name: memory
+      target:
+        averageUtilization: 80
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianji-web
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  name: yaoguang-web
+  namespace: stellar-web-test
+spec:
+  maxReplicas: 2
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 70
+        type: Utilization
+    type: Resource
+  - resource:
+      name: memory
+      target:
+        averageUtilization: 80
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: yaoguang-web
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  name: tianji-web
+  namespace: stellar-web-test
+spec:
+  hostnames:
+  - tianji.test.stellar.k8s.internal.egon.top
+  parentRefs:
+  - name: stellar-test-gw
+    sectionName: tianji-https
+  rules:
+  - backendRefs:
+    - name: tianji-agent-api
+      namespace: stellar-apps-test
+      port: 8080
+    filters:
+    - cors:
+        allowHeaders:
+        - Authorization
+        - Content-Type
+        - Accept
+        - Idempotency-Key
+        - If-Match
+        - If-None-Match
+        - Last-Event-ID
+        - X-Request-Id
+        - X-Trace-Id
+        - X-Egon-Tianshu-Tenant
+        - X-Egon-Tianji-Tenant
+        - X-Yuheng-Contract-Version
+        - Cache-Control
+        allowMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        allowOrigins:
+        - https://portal.test.stellar.k8s.internal.egon.top
+        exposeHeaders:
+        - ETag
+        - X-Permission-Decision-Id
+        - X-Yuheng-Contract-Version
+        - X-Request-Id
+        - X-Trace-Id
+        - Content-Disposition
+        maxAge: 600
+      type: CORS
+    matches:
+    - path:
+        type: PathPrefix
+        value: /api/tianji/v1/agent-runs
+    - path:
+        type: PathPrefix
+        value: /api/tianji/v1/agent-sessions
+    - path:
+        type: PathPrefix
+        value: /api/tianji/v1/memories
+    - path:
+        type: PathPrefix
+        value: /api/tianji/v1/agent-process-dispatches
+    - path:
+        type: PathPrefix
+        value: /api/tianji/v1/agent-checkpoints
+    - path:
+        type: PathPrefix
+        value: /api/tianji/v2/agent-definitions
+    - path:
+        type: PathPrefix
+        value: /api/tianji/v2/agent-process-dispatches
+    - path:
+        type: PathPrefix
+        value: /api/v1/authorization/effective-permissions
+  - backendRefs:
+    - name: tianji-process-api
+      namespace: stellar-apps-test
+      port: 8080
+    filters:
+    - cors:
+        allowHeaders:
+        - Authorization
+        - Content-Type
+        - Accept
+        - Idempotency-Key
+        - If-Match
+        - If-None-Match
+        - Last-Event-ID
+        - X-Request-Id
+        - X-Trace-Id
+        - X-Egon-Tianshu-Tenant
+        - X-Egon-Tianji-Tenant
+        - X-Yuheng-Contract-Version
+        - Cache-Control
+        allowMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        allowOrigins:
+        - https://portal.test.stellar.k8s.internal.egon.top
+        exposeHeaders:
+        - ETag
+        - X-Permission-Decision-Id
+        - X-Yuheng-Contract-Version
+        - X-Request-Id
+        - X-Trace-Id
+        - Content-Disposition
+        maxAge: 600
+      type: CORS
+    matches:
+    - path:
+        type: PathPrefix
+        value: /api/tianji
+  - backendRefs:
+    - name: tianji-web
+      port: 8080
+    filters:
+    - responseHeaderModifier:
+        set:
+        - name: Access-Control-Allow-Origin
+          value: https://portal.test.stellar.k8s.internal.egon.top
+      type: ResponseHeaderModifier
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  name: yaoguang-web
+  namespace: stellar-web-test
+spec:
+  hostnames:
+  - yaoguang.test.stellar.k8s.internal.egon.top
+  parentRefs:
+  - name: stellar-test-gw
+    sectionName: yaoguang-https
+  rules:
+  - backendRefs:
+    - name: yaoguang-public
+      namespace: stellar-apps-test
+      port: 80
+    filters:
+    - cors:
+        allowHeaders:
+        - Authorization
+        - Content-Type
+        - Accept
+        - Idempotency-Key
+        - If-Match
+        - If-None-Match
+        - Last-Event-ID
+        - X-Request-Id
+        - X-Trace-Id
+        - X-Egon-Tianshu-Tenant
+        - X-Egon-Tianji-Tenant
+        - X-Yuheng-Contract-Version
+        - Cache-Control
+        allowMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+        allowOrigins:
+        - https://portal.test.stellar.k8s.internal.egon.top
+        exposeHeaders:
+        - ETag
+        - X-Permission-Decision-Id
+        - X-Yuheng-Contract-Version
+        - X-Request-Id
+        - X-Trace-Id
+        - Content-Disposition
+        maxAge: 600
+      type: CORS
+    matches:
+    - path:
+        type: PathPrefix
+        value: /api
+  - backendRefs:
+    - name: yaoguang-web
+      port: 8080
+    filters:
+    - responseHeaderModifier:
+        set:
+        - name: Access-Control-Allow-Origin
+          value: https://portal.test.stellar.k8s.internal.egon.top
+      type: ResponseHeaderModifier
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
