@@ -1,0 +1,74 @@
+{
+  "privateEvidenceRoot": "/private/tmp/stellar-503-ro-0x771vqc",
+  "publicFiles": {
+    "README.md": {
+      "sha256": "fba18731365f0f4b8d8a2531a4ed3eae1129bd0dcb0d421b3ab30cfde06b0f37",
+      "bytes": 11624
+    },
+    "cluster-readonly-baseline.json": {
+      "sha256": "435aff8dc561ad3b70e08e9bb199d9b90dfbdc7de09ef57b73bd049823e2cba7",
+      "bytes": 1487
+    },
+    "database-readonly-receipt.json": {
+      "sha256": "bd8d243096d58f86adb20b3b306b6c4c99e134436d6010fb38df3b5171c7582e",
+      "bytes": 6014
+    },
+    "findings.json": {
+      "sha256": "f6d0b95788a9a069cb6c4cbd962aee2ee30157ed093401afea1b6739ff402c10",
+      "bytes": 967
+    },
+    "response-trace.json": {
+      "sha256": "ad63c4cd4162786bf3de5239b8eb1023a546867d1a4f09dd815c69efbfa11188",
+      "bytes": 690
+    }
+  },
+  "privateSourceReceipts": [
+    {
+      "path": "platform/security-filter-metrics.private.json",
+      "sha256": "fea4373965f516b424f959d52c6ef171534c215d32c899afd6764a71d47177c4",
+      "bytes": 23305
+    },
+    {
+      "path": "platform/jianshen-snapshot-metrics.private.json",
+      "sha256": "de9d6a71896f11030af76cce373c02f84b7d3f3c54aa3f9f400c1f541c84c172",
+      "bytes": 8966
+    },
+    {
+      "path": "platform/jianshen-snapshot-correlation.private.json",
+      "sha256": "5d357d4c4fb260900fe59f7a71edbea0fe50fe3f5eeb09d6f86f75d5157ee714",
+      "bytes": 8348
+    },
+    {
+      "path": "platform/jianshen-resource-metrics.private.json",
+      "sha256": "244539fe27016d07a2ab78428b0955e7923eaf0d4bb0425ac55f4cb97846ce7e",
+      "bytes": 4090
+    },
+    {
+      "path": "platform/readonly-close-baseline.json",
+      "sha256": "27d73a14e4f230a688462991ce8d4ba519d49e6544c050712687b2dd2e969ec6",
+      "bytes": 1486
+    },
+    {
+      "path": "tianshu-runtime/tianshu-503-correlated-trace.json",
+      "sha256": "ad63c4cd4162786bf3de5239b8eb1023a546867d1a4f09dd815c69efbfa11188",
+      "bytes": 690
+    },
+    {
+      "path": "tianshu-runtime/tianshu-fix-sealed-authorization-byte-comparison.json",
+      "sha256": "ebfb3e4edcb7e305746c071248026b57c9c43995e4458cb00920eb188096ebb6",
+      "bytes": 5783
+    },
+    {
+      "path": "tianshu-runtime/tianshu-503-pod-full-log-receipt.json",
+      "sha256": "c568fdd4bea3c84cb397a6b9717110fa2d8794b87bf92b18a7b1e7cf1d33d1fa",
+      "bytes": 320
+    },
+    {
+      "path": "jianshen-shoubing/redacted-read-only-receipt.json",
+      "sha256": "bd8d243096d58f86adb20b3b306b6c4c99e134436d6010fb38df3b5171c7582e",
+      "bytes": 6014
+    }
+  ],
+  "rawConfigurationOrLogCommitted": false,
+  "secretMaterialCommitted": false
+}

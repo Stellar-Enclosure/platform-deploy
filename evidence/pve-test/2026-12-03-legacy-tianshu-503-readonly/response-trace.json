@@ -1,0 +1,18 @@
+[
+  {
+    "containerOriginalTimestamp": "2026-12-03T15:24:26.582530777+08:00",
+    "durationMs": "7574",
+    "errorCode": "null",
+    "internalTraceId": "bead3337aa23db304f63332dd3b4f792",
+    "logMemberSha256": "3b01207b15c9a877c012f61074efd5942eb0996605cfe4561f40964dce9a3dc3",
+    "method": "GET",
+    "path": "/api/v1/authorization/effective-permissions",
+    "pod": "tianshu-admin-stable-6566d954d7-j64qr",
+    "requestId": "b900921272b3292bf868491312a52f01",
+    "responseBytes": "121",
+    "status": "503",
+    "transportSpanId": "22c07096cf553441",
+    "transportTraceId": "c2309d3e28f4621d55081a2a20df40e6",
+    "utcTimestampMicroseconds": "2026-12-03T07:24:26.582530+00:00"
+  }
+]

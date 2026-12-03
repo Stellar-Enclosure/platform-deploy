@@ -1,0 +1,122 @@
+{
+  "elapsedMs": 4932.997,
+  "failureClass": null,
+  "finishedUtc": "2026-12-03T08:19:31.514135+00:00",
+  "index": 4,
+  "kind": "request-complete",
+  "requestId": "1dee1b037328d92b9eb47f164c7b022b",
+  "responseBody": {
+    "bytes": 1163,
+    "contentKind": "redacted-json",
+    "json": {
+      "code": 10000,
+      "data": {
+        "activeRoleContext": {
+          "applicationCode": "tianshu",
+          "effectiveRoleIds": [
+            "120028063184273408"
+          ],
+          "rootRoleIds": [
+            "120028063184273408"
+          ]
+        },
+        "authVersion": "6",
+        "catalogScope": {
+          "applicationCode": "tianshu",
+          "businessCode": "xingyuan",
+          "catalogScopeId": "81000001",
+          "environment": "test",
+          "namespaceCode": "default",
+          "tenantId": "119667689788309504"
+        },
+        "catalogVersion": "4",
+        "issuer": "https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504",
+        "permissionCodes": [
+          "TIANSHU_AI_PUBLISH",
+          "TIANSHU_AI_READ",
+          "TIANSHU_AI_WRITE",
+          "TIANSHU_CACHE",
+          "TIANSHU_I18N_READ",
+          "TIANSHU_NAMESPACE_EXPORT",
+          "TIANSHU_NAMESPACE_TEMPLATE_PERSONAL",
+          "TIANSHU_NAMESPACE_TEMPLATE_SYSTEM",
+          "TIANSHU_OPERATION_LOG_DETAIL",
+          "TIANSHU_OPERATION_LOG_READ",
+          "TIANSHU_PUBLISH",
+          "TIANSHU_READ",
+          "TIANSHU_SI_ARCHIVE",
+          "TIANSHU_SI_BINDING_WRITE",
+          "TIANSHU_SI_INDEX_MANAGE",
+          "TIANSHU_SI_PROMOTE",
+          "TIANSHU_SI_PUBLISH",
+          "TIANSHU_SI_READ",
+          "TIANSHU_SI_WRITE",
+          "TIANSHU_WRITE"
+        ],
+        "policyVersion": "46",
+        "snapshotExpiresAt": "2026-12-03T08:21:07.637288Z",
+        "subject": "S-545b45d36f48"
+      },
+      "message": "success",
+      "status": "SUCCESS",
+      "success": true,
+      "timestamp": 1796285971499,
+      "traceId": "4b7285c3ac0d543e41ac518d538b3d25"
+    },
+    "sha256": "0938cd81d81cb8af6805688a0fbf9b6f653e6695fffec3edf21fa468a7472960",
+    "text": "{\"success\":true,\"code\":10000,\"status\":\"SUCCESS\",\"message\":\"success\",\"data\":{\"issuer\":\"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\",\"subject\":\"S-545b45d36f48\",\"catalogScope\":{\"catalogScopeId\":\"81000001\",\"tenantId\":\"119667689788309504\",\"businessCode\":\"xingyuan\",\"applicationCode\":\"tianshu\",\"namespaceCode\":\"default\",\"environment\":\"test\"},\"catalogVersion\":\"4\",\"authVersion\":\"6\",\"policyVersion\":\"46\",\"activeRoleContext\":{\"applicationCode\":\"tianshu\",\"rootRoleIds\":[\"120028063184273408\"],\"effectiveRoleIds\":[\"120028063184273408\"]},\"permissionCodes\":[\"TIANSHU_AI_PUBLISH\",\"TIANSHU_AI_READ\",\"TIANSHU_AI_WRITE\",\"TIANSHU_CACHE\",\"TIANSHU_I18N_READ\",\"TIANSHU_NAMESPACE_EXPORT\",\"TIANSHU_NAMESPACE_TEMPLATE_PERSONAL\",\"TIANSHU_NAMESPACE_TEMPLATE_SYSTEM\",\"TIANSHU_OPERATION_LOG_DETAIL\",\"TIANSHU_OPERATION_LOG_READ\",\"TIANSHU_PUBLISH\",\"TIANSHU_READ\",\"TIANSHU_SI_ARCHIVE\",\"TIANSHU_SI_BINDING_WRITE\",\"TIANSHU_SI_INDEX_MANAGE\",\"TIANSHU_SI_PROMOTE\",\"TIANSHU_SI_PUBLISH\",\"TIANSHU_SI_READ\",\"TIANSHU_SI_WRITE\",\"TIANSHU_WRITE\"],\"snapshotExpiresAt\":\"2026-12-03T08:21:07.637288Z\"},\"traceId\":\"4b7285c3ac0d543e41ac518d538b3d25\",\"timestamp\":1796285971499}"
+  },
+  "responseHeaders": [
+    [
+      "traceparent",
+      "00-4b7285c3ac0d543e41ac518d538b3d25-d57c2638bc2a81ce-01"
+    ],
+    [
+      "x-egon-request-id",
+      "e16048ee171a33d8b22635855e44f4ba"
+    ],
+    [
+      "cache-control",
+      "no-store"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ],
+    [
+      "x-xss-protection",
+      "0"
+    ],
+    [
+      "x-frame-options",
+      "DENY"
+    ],
+    [
+      "content-type",
+      "application/json"
+    ],
+    [
+      "date",
+      "Thu, 03 Dec 2026 08:19:31 GMT"
+    ],
+    [
+      "x-envoy-upstream-service-time",
+      "4926"
+    ],
+    [
+      "server",
+      "envoy"
+    ],
+    [
+      "connection",
+      "close"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ]
+  ],
+  "startedUtc": "2026-12-03T08:19:26.581073+00:00",
+  "status": 200,
+  "traceparent": "00-4b7285c3ac0d543e41ac518d538b3d25-b6bac7fa59f342e8-01"
+}

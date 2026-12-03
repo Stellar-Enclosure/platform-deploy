@@ -1,0 +1,45 @@
+{
+  "collectedUtc": "2026-12-03T08:25:22.137928+00:00",
+  "comparison": "exact last B2 stop baseline spec + UID, plus Gateway RV and 3 Jian Pod IDs",
+  "expectedContext": "kubernetes-admin@pveprod-07-04",
+  "gateway": {
+    "uid": "0ad14d04-48bb-4c60-9fa7-2d6940e189c2",
+    "resourceVersion": "1685867",
+    "name": "stellar-test-gw",
+    "listeners": 7
+  },
+  "oldExactRoutes": 7,
+  "deploymentsUnchanged": 25,
+  "servicesUnchanged": 25,
+  "frozenHpa": 17,
+  "apps": {
+    "stellar-test-shared": {
+      "sourceEqual": true,
+      "automationPaused": true,
+      "operationAbsent": true
+    },
+    "stellar-test-wave-a": {
+      "sourceEqual": true,
+      "automationPaused": true,
+      "operationAbsent": true
+    },
+    "stellar-test-wave-b": {
+      "sourceEqual": true,
+      "automationPaused": true,
+      "operationAbsent": true
+    },
+    "stellar-test-wave-c": {
+      "sourceEqual": true,
+      "automationPaused": true,
+      "operationAbsent": true
+    }
+  },
+  "routeNamespacePresent": false,
+  "jianSamePodsAndReadyEndpoints": 3,
+  "proofSha256": {
+    "runtime-context.private.json": "5e8eb8a93af6e139999fd272b76f7f3341813759354f18bd3ea86e63b2a00285",
+    "runtime-resource-selected.json": "062a498f49f509df25dfaa8fbf2832b96d1166e947141f7b5e6e68c49478762e",
+    "telemetry-settled.private.json": "1516e9b30572e49374dd6d9af19056cc755b1ae5f7fa343c02081b64c4e5a83a",
+    "five-request-correlation.json": "a65e7c72f16fbe92a6ecb5c2513f984568ece7d4e244e79005335393c57227f4"
+  }
+}

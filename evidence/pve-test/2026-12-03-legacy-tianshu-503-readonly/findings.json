@@ -1,0 +1,20 @@
+{
+  "result": "FAILURE_LAYER_CONFIRMED_LOW_LEVEL_ROOT_CAUSE_NOT_CLOSED",
+  "actualResponseRawRetained": false,
+  "confirmedLayer": "Tianshu RBAC3 authorization snapshot stage",
+  "leadingExplanation": "5-second shared service-token/HTTP budget exhausted; high confidence, not a retained timeout exception",
+  "limitations": [
+    "No original response headers/body or caller audit ACK result",
+    "No exact upstream snapshot transaction exemplar/span",
+    "Jian slow successful request is a strong same-window observation, not direct per-request trace linkage",
+    "Snapshot created_at is logical transaction timestamp, not commit/HTTP completion time",
+    "No historical CFS throttle, GC, Hikari or PG lock samples to choose a lower-level slow cause"
+  ],
+  "onlineWrites": 0,
+  "applicationReproductions": 0,
+  "imagesChanged": 0,
+  "argoAppsStillPaused": 4,
+  "hpaStillFrozen": 17,
+  "b2ReopenReady": false,
+  "temporaryDatabaseCredentialCopiesRemaining": 0
+}

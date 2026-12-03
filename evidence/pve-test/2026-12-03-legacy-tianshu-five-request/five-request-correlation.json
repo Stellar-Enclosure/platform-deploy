@@ -1,0 +1,919 @@
+{
+  "scope": "Five approved native old Ti GETs; sourced solely from original response/ledger and existing read-only observability",
+  "ledgerSHA256": "b28e925c12dde92f1ef122c7621cb51346d467453ec15f07d43ffc6d0ead8ff2",
+  "telemetrySHA256": "1516e9b30572e49374dd6d9af19056cc755b1ae5f7fa343c02081b64c4e5a83a",
+  "windowUtc": [
+    "2026-12-03T08:18:47.752934+00:00",
+    "2026-12-03T08:21:02.419371+00:00"
+  ],
+  "JianTiming": "same-request trace directly establishes all eight snapshot calls; exact downstream statuses and pods shown only if exemplar available",
+  "CallbackTiming": "all eight independently traced Ti catalog calls fit one distinct Jian secured interval each and are 200 in Loki; actual caller pod not proven across trace break",
+  "requests": [
+    {
+      "index": 1,
+      "requestId": "0b415811d05bb6e748ee5cb39135ffba",
+      "startedUtc": "2026-12-03T08:19:03.752934+00:00",
+      "finishedUtc": "2026-12-03T08:19:10.447101+00:00",
+      "status": 503,
+      "elapsedMs": 6694.139,
+      "responseCode": "TIANQUAN_JIANSHEN_AUTHORIZATION_UNAVAILABLE",
+      "requestTraceId": "2178f6a9d5da87f805a294faa58b50d5",
+      "candidateTraceIds": [
+        "2178f6a9d5da87f805a294faa58b50d5"
+      ],
+      "responseHeaders": {
+        "traceparent": "00-2178f6a9d5da87f805a294faa58b50d5-0053848ac06f5f55-01",
+        "x-envoy-upstream-service-time": "6688",
+        "server": "envoy"
+      },
+      "gatewayUpstreamHeaderMs": 6688,
+      "tiServerDurationMs": 6685.786248,
+      "tiServerStartUtc": "2026-12-03T08:19:03.761966+00:00",
+      "tiServerFinishedUtc": "2026-12-03T08:19:10.447752+00:00",
+      "tiPodsExactLoki": [
+        "tianshu-admin-stable-6566d954d7-tv77d"
+      ],
+      "tiSecurity": {
+        "beforeMs": 6682.631475,
+        "afterMs": 0.097497,
+        "beforeRbac3Utc": "2026-12-03T08:19:05.308000+00:00"
+      },
+      "jian": [
+        {
+          "ordinal": 1,
+          "tempoSameTrace": true,
+          "span": "562447960c887d15",
+          "startedUtc": "2026-12-03T08:19:05.888923+00:00",
+          "finishedUtc": "2026-12-03T08:19:12.227198+00:00",
+          "serverMs": 6338.275087,
+          "podFromExactPromExemplar": "tianquan-jianshen-5ffc7c7c4-x6j7f",
+          "statusFromExactPromExemplar": "200",
+          "finishedAfterTi": true,
+          "securedBodySpanMs": 4902.829708,
+          "tiFilterPhase": "continued-after-external-response",
+          "catalogCallbackByTimeOnly": {
+            "trace": "6fa7729f727ab757914e0a2904c952ad",
+            "startedUtc": "2026-12-03T08:19:08.404437+00:00",
+            "finishedUtc": "2026-12-03T08:19:11.964458+00:00",
+            "serverMs": 3560.022,
+            "tiCallbackServingPod": "tianshu-admin-stable-6566d954d7-dxn94",
+            "callbackHttpStatusLoki": 200,
+            "tiCallbackSecurityBeforeMs": 1601.563709,
+            "tiCallbackSecurityAfterMs": 0.446473,
+            "tiCallbackSecurityEvents": [
+              {
+                "name": "before DisableEncodeUrlFilter",
+                "epochNs": "1796285948406000000"
+              },
+              {
+                "name": "before WebAsyncManagerIntegrationFilter",
+                "epochNs": "1796285948406000000"
+              },
+              {
+                "name": "before SecurityContextHolderFilter",
+                "epochNs": "1796285948406000000"
+              },
+              {
+                "name": "before HeaderWriterFilter",
+                "epochNs": "1796285948411000000"
+              },
+              {
+                "name": "before LogoutFilter",
+                "epochNs": "1796285948411000000"
+              },
+              {
+                "name": "before RequestCacheAwareFilter",
+                "epochNs": "1796285948411000000"
+              },
+              {
+                "name": "before SecurityContextHolderAwareRequestFilter",
+                "epochNs": "1796285948411000000"
+              },
+              {
+                "name": "before IdpSecurityObservationFilter",
+                "epochNs": "1796285948411000000"
+              },
+              {
+                "name": "before StrictRequestFilter",
+                "epochNs": "1796285948411000000"
+              },
+              {
+                "name": "before IdpBearerAuthenticationFilter",
+                "epochNs": "1796285948412000000"
+              },
+              {
+                "name": "before AnonymousAuthenticationFilter",
+                "epochNs": "1796285950004000000"
+              },
+              {
+                "name": "before SessionManagementFilter",
+                "epochNs": "1796285950004000000"
+              },
+              {
+                "name": "before ExceptionTranslationFilter",
+                "epochNs": "1796285950004000000"
+              },
+              {
+                "name": "before CatalogTenantFilter",
+                "epochNs": "1796285950004000000"
+              },
+              {
+                "name": "before AuthorizationFilter",
+                "epochNs": "1796285950007000000"
+              }
+            ],
+            "sourcePodNotDirectlyAttributed": true
+          }
+        }
+      ],
+      "shoubingSameTraceServer": [
+        {
+          "path": "/internal/v1/identity/security-state:resolve",
+          "durationMs": 175.692167
+        },
+        {
+          "path": "/internal/v1/identity/audit-events",
+          "durationMs": 236.335601
+        },
+        {
+          "path": "/internal/v1/identity/audit-events",
+          "durationMs": 123.150388
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "requestId": "1889e8e775bdecf481525789fe425b40",
+      "startedUtc": "2026-12-03T08:19:11.947557+00:00",
+      "finishedUtc": "2026-12-03T08:19:18.628824+00:00",
+      "status": 503,
+      "elapsedMs": 6681.207,
+      "responseCode": "TIANQUAN_JIANSHEN_AUTHORIZATION_UNAVAILABLE",
+      "requestTraceId": "d9c730f111bb20ce6809ad1ea5372c0c",
+      "candidateTraceIds": [
+        "d9c730f111bb20ce6809ad1ea5372c0c"
+      ],
+      "responseHeaders": {
+        "traceparent": "00-d9c730f111bb20ce6809ad1ea5372c0c-7201a3f0861b5ac3-01",
+        "x-envoy-upstream-service-time": "6674",
+        "server": "envoy"
+      },
+      "gatewayUpstreamHeaderMs": 6674,
+      "tiServerDurationMs": 6671.166825,
+      "tiServerStartUtc": "2026-12-03T08:19:11.957657+00:00",
+      "tiServerFinishedUtc": "2026-12-03T08:19:18.628824+00:00",
+      "tiPodsExactLoki": [
+        "tianshu-admin-stable-6566d954d7-j64qr"
+      ],
+      "tiSecurity": {
+        "beforeMs": 6667.638274,
+        "afterMs": 0.139099,
+        "beforeRbac3Utc": "2026-12-03T08:19:13.487000+00:00"
+      },
+      "jian": [
+        {
+          "ordinal": 1,
+          "tempoSameTrace": true,
+          "span": "c389b7b4a6d7c4bb",
+          "startedUtc": "2026-12-03T08:19:14.019639+00:00",
+          "finishedUtc": "2026-12-03T08:19:19.514033+00:00",
+          "serverMs": 5494.394193,
+          "podFromExactPromExemplar": "tianquan-jianshen-5ffc7c7c4-gds9m",
+          "statusFromExactPromExemplar": "200",
+          "finishedAfterTi": true,
+          "securedBodySpanMs": 3926.594097,
+          "tiFilterPhase": "continued-after-external-response",
+          "catalogCallbackByTimeOnly": {
+            "trace": "40ba690294dd015e02d113a6db21f6c9",
+            "startedUtc": "2026-12-03T08:19:16.824890+00:00",
+            "finishedUtc": "2026-12-03T08:19:18.441740+00:00",
+            "serverMs": 1616.849819,
+            "tiCallbackServingPod": "tianshu-admin-stable-6566d954d7-tv77d",
+            "callbackHttpStatusLoki": 200,
+            "tiCallbackSecurityBeforeMs": 436.082568,
+            "tiCallbackSecurityAfterMs": 0.148385,
+            "tiCallbackSecurityEvents": [
+              {
+                "name": "before DisableEncodeUrlFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before WebAsyncManagerIntegrationFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before SecurityContextHolderFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before HeaderWriterFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before LogoutFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before RequestCacheAwareFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before SecurityContextHolderAwareRequestFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before IdpSecurityObservationFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before StrictRequestFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before IdpBearerAuthenticationFilter",
+                "epochNs": "1796285956825000000"
+              },
+              {
+                "name": "before AnonymousAuthenticationFilter",
+                "epochNs": "1796285957260000000"
+              },
+              {
+                "name": "before SessionManagementFilter",
+                "epochNs": "1796285957260000000"
+              },
+              {
+                "name": "before ExceptionTranslationFilter",
+                "epochNs": "1796285957260000000"
+              },
+              {
+                "name": "before CatalogTenantFilter",
+                "epochNs": "1796285957261000000"
+              },
+              {
+                "name": "before AuthorizationFilter",
+                "epochNs": "1796285957261000000"
+              }
+            ],
+            "sourcePodNotDirectlyAttributed": true
+          }
+        }
+      ],
+      "shoubingSameTraceServer": [
+        {
+          "path": "/internal/v1/identity/security-state:resolve",
+          "durationMs": 176.828294
+        },
+        {
+          "path": "/internal/v1/identity/audit-events",
+          "durationMs": 156.009605
+        },
+        {
+          "path": "/internal/v1/identity/audit-events",
+          "durationMs": 127.801229
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "requestId": "6f8c61024512d6e1f944e8ca9883212e",
+      "startedUtc": "2026-12-03T08:19:20.129657+00:00",
+      "finishedUtc": "2026-12-03T08:19:25.080495+00:00",
+      "status": 200,
+      "elapsedMs": 4950.769,
+      "responseCode": 10000,
+      "requestTraceId": "50191831df504c003abff33b26829ff7",
+      "candidateTraceIds": [
+        "50191831df504c003abff33b26829ff7"
+      ],
+      "responseHeaders": {
+        "traceparent": "00-50191831df504c003abff33b26829ff7-7c99752c70f7db2d-01",
+        "x-envoy-upstream-service-time": "4943",
+        "server": "envoy"
+      },
+      "gatewayUpstreamHeaderMs": 4943,
+      "tiServerDurationMs": 4941.645988,
+      "tiServerStartUtc": "2026-12-03T08:19:20.138112+00:00",
+      "tiServerFinishedUtc": "2026-12-03T08:19:25.079758+00:00",
+      "tiPodsExactLoki": [
+        "tianshu-admin-stable-6566d954d7-dxn94"
+      ],
+      "tiSecurity": {
+        "beforeMs": 2771.496226,
+        "afterMs": 0.218924,
+        "beforeRbac3Utc": "2026-12-03T08:19:20.442000+00:00"
+      },
+      "jian": [
+        {
+          "ordinal": 1,
+          "tempoSameTrace": true,
+          "span": "67e211ec2b89bc21",
+          "startedUtc": "2026-12-03T08:19:20.447637+00:00",
+          "finishedUtc": "2026-12-03T08:19:22.875998+00:00",
+          "serverMs": 2428.361052,
+          "podFromExactPromExemplar": null,
+          "statusFromExactPromExemplar": null,
+          "finishedAfterTi": false,
+          "securedBodySpanMs": 2158.174477,
+          "tiFilterPhase": "before-secured-request",
+          "catalogCallbackByTimeOnly": {
+            "trace": "2bccf01fdc51fb7daacce5aaa135a897",
+            "startedUtc": "2026-12-03T08:19:21.043168+00:00",
+            "finishedUtc": "2026-12-03T08:19:22.709438+00:00",
+            "serverMs": 1666.270202,
+            "tiCallbackServingPod": "tianshu-admin-stable-6566d954d7-dxn94",
+            "callbackHttpStatusLoki": 200,
+            "tiCallbackSecurityBeforeMs": 622.278403,
+            "tiCallbackSecurityAfterMs": 0.224473,
+            "tiCallbackSecurityEvents": [
+              {
+                "name": "before DisableEncodeUrlFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before WebAsyncManagerIntegrationFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before SecurityContextHolderFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before HeaderWriterFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before LogoutFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before RequestCacheAwareFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before SecurityContextHolderAwareRequestFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before IdpSecurityObservationFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before StrictRequestFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before IdpBearerAuthenticationFilter",
+                "epochNs": "1796285961043000000"
+              },
+              {
+                "name": "before AnonymousAuthenticationFilter",
+                "epochNs": "1796285961655000000"
+              },
+              {
+                "name": "before SessionManagementFilter",
+                "epochNs": "1796285961655000000"
+              },
+              {
+                "name": "before ExceptionTranslationFilter",
+                "epochNs": "1796285961655000000"
+              },
+              {
+                "name": "before CatalogTenantFilter",
+                "epochNs": "1796285961655000000"
+              },
+              {
+                "name": "before AuthorizationFilter",
+                "epochNs": "1796285961665000000"
+              }
+            ],
+            "sourcePodNotDirectlyAttributed": true
+          }
+        },
+        {
+          "ordinal": 2,
+          "tempoSameTrace": true,
+          "span": "94fd6c67ead22235",
+          "startedUtc": "2026-12-03T08:19:22.915730+00:00",
+          "finishedUtc": "2026-12-03T08:19:25.058580+00:00",
+          "serverMs": 2142.85008,
+          "podFromExactPromExemplar": null,
+          "statusFromExactPromExemplar": null,
+          "finishedAfterTi": false,
+          "securedBodySpanMs": 1837.017653,
+          "tiFilterPhase": "inside-secured-business-phase",
+          "catalogCallbackByTimeOnly": {
+            "trace": "e237362fb88c1dd6da2eb138b5974d5f",
+            "startedUtc": "2026-12-03T08:19:23.538041+00:00",
+            "finishedUtc": "2026-12-03T08:19:24.890118+00:00",
+            "serverMs": 1352.076422,
+            "tiCallbackServingPod": "tianshu-admin-stable-6566d954d7-dxn94",
+            "callbackHttpStatusLoki": 200,
+            "tiCallbackSecurityBeforeMs": 286.746056,
+            "tiCallbackSecurityAfterMs": 0.151783,
+            "tiCallbackSecurityEvents": [
+              {
+                "name": "before DisableEncodeUrlFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before WebAsyncManagerIntegrationFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before SecurityContextHolderFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before HeaderWriterFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before LogoutFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before RequestCacheAwareFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before SecurityContextHolderAwareRequestFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before IdpSecurityObservationFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before StrictRequestFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before IdpBearerAuthenticationFilter",
+                "epochNs": "1796285963538000000"
+              },
+              {
+                "name": "before AnonymousAuthenticationFilter",
+                "epochNs": "1796285963824000000"
+              },
+              {
+                "name": "before SessionManagementFilter",
+                "epochNs": "1796285963824000000"
+              },
+              {
+                "name": "before ExceptionTranslationFilter",
+                "epochNs": "1796285963824000000"
+              },
+              {
+                "name": "before CatalogTenantFilter",
+                "epochNs": "1796285963824000000"
+              },
+              {
+                "name": "before AuthorizationFilter",
+                "epochNs": "1796285963824000000"
+              }
+            ],
+            "sourcePodNotDirectlyAttributed": true
+          }
+        }
+      ],
+      "shoubingSameTraceServer": [
+        {
+          "path": "/internal/v1/identity/security-state:resolve",
+          "durationMs": 156.083792
+        },
+        {
+          "path": "/internal/v1/identity/audit-events",
+          "durationMs": 130.915059
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "requestId": "1dee1b037328d92b9eb47f164c7b022b",
+      "startedUtc": "2026-12-03T08:19:26.581073+00:00",
+      "finishedUtc": "2026-12-03T08:19:31.514135+00:00",
+      "status": 200,
+      "elapsedMs": 4932.997,
+      "responseCode": 10000,
+      "requestTraceId": "4b7285c3ac0d543e41ac518d538b3d25",
+      "candidateTraceIds": [
+        "4b7285c3ac0d543e41ac518d538b3d25"
+      ],
+      "responseHeaders": {
+        "traceparent": "00-4b7285c3ac0d543e41ac518d538b3d25-d57c2638bc2a81ce-01",
+        "x-envoy-upstream-service-time": "4926",
+        "server": "envoy"
+      },
+      "gatewayUpstreamHeaderMs": 4926,
+      "tiServerDurationMs": 4926.379935,
+      "tiServerStartUtc": "2026-12-03T08:19:26.587240+00:00",
+      "tiServerFinishedUtc": "2026-12-03T08:19:31.513620+00:00",
+      "tiPodsExactLoki": [
+        "tianshu-admin-stable-6566d954d7-tv77d"
+      ],
+      "tiSecurity": {
+        "beforeMs": 2331.359462,
+        "afterMs": 0.149772,
+        "beforeRbac3Utc": "2026-12-03T08:19:26.886000+00:00"
+      },
+      "jian": [
+        {
+          "ordinal": 1,
+          "tempoSameTrace": true,
+          "span": "1b3d4b4dc416a405",
+          "startedUtc": "2026-12-03T08:19:26.889891+00:00",
+          "finishedUtc": "2026-12-03T08:19:28.889044+00:00",
+          "serverMs": 1999.153019,
+          "podFromExactPromExemplar": "tianquan-jianshen-5ffc7c7c4-gds9m",
+          "statusFromExactPromExemplar": "200",
+          "finishedAfterTi": false,
+          "securedBodySpanMs": 1704.794333,
+          "tiFilterPhase": "before-secured-request",
+          "catalogCallbackByTimeOnly": {
+            "trace": "26b98b34a0af0c564f9a8f8e47aa3231",
+            "startedUtc": "2026-12-03T08:19:27.531588+00:00",
+            "finishedUtc": "2026-12-03T08:19:28.680477+00:00",
+            "serverMs": 1148.888927,
+            "tiCallbackServingPod": "tianshu-admin-stable-6566d954d7-tv77d",
+            "callbackHttpStatusLoki": 200,
+            "tiCallbackSecurityBeforeMs": 287.467423,
+            "tiCallbackSecurityAfterMs": 0.165925,
+            "tiCallbackSecurityEvents": [
+              {
+                "name": "before DisableEncodeUrlFilter",
+                "epochNs": "1796285967531000000"
+              },
+              {
+                "name": "before WebAsyncManagerIntegrationFilter",
+                "epochNs": "1796285967531000000"
+              },
+              {
+                "name": "before SecurityContextHolderFilter",
+                "epochNs": "1796285967532000000"
+              },
+              {
+                "name": "before HeaderWriterFilter",
+                "epochNs": "1796285967532000000"
+              },
+              {
+                "name": "before LogoutFilter",
+                "epochNs": "1796285967532000000"
+              },
+              {
+                "name": "before RequestCacheAwareFilter",
+                "epochNs": "1796285967532000000"
+              },
+              {
+                "name": "before SecurityContextHolderAwareRequestFilter",
+                "epochNs": "1796285967532000000"
+              },
+              {
+                "name": "before IdpSecurityObservationFilter",
+                "epochNs": "1796285967532000000"
+              },
+              {
+                "name": "before StrictRequestFilter",
+                "epochNs": "1796285967532000000"
+              },
+              {
+                "name": "before IdpBearerAuthenticationFilter",
+                "epochNs": "1796285967532000000"
+              },
+              {
+                "name": "before AnonymousAuthenticationFilter",
+                "epochNs": "1796285967818000000"
+              },
+              {
+                "name": "before SessionManagementFilter",
+                "epochNs": "1796285967819000000"
+              },
+              {
+                "name": "before ExceptionTranslationFilter",
+                "epochNs": "1796285967819000000"
+              },
+              {
+                "name": "before CatalogTenantFilter",
+                "epochNs": "1796285967819000000"
+              },
+              {
+                "name": "before AuthorizationFilter",
+                "epochNs": "1796285967819000000"
+              }
+            ],
+            "sourcePodNotDirectlyAttributed": true
+          }
+        },
+        {
+          "ordinal": 2,
+          "tempoSameTrace": true,
+          "span": "c6d221c69a91af6d",
+          "startedUtc": "2026-12-03T08:19:28.923178+00:00",
+          "finishedUtc": "2026-12-03T08:19:31.492230+00:00",
+          "serverMs": 2569.051443,
+          "podFromExactPromExemplar": "tianquan-jianshen-5ffc7c7c4-x6j7f",
+          "statusFromExactPromExemplar": "200",
+          "finishedAfterTi": false,
+          "securedBodySpanMs": 1944.814584,
+          "tiFilterPhase": "inside-secured-business-phase",
+          "catalogCallbackByTimeOnly": {
+            "trace": "903c8602141126f74e5f931ad1484887",
+            "startedUtc": "2026-12-03T08:19:29.865035+00:00",
+            "finishedUtc": "2026-12-03T08:19:31.304997+00:00",
+            "serverMs": 1439.962081,
+            "tiCallbackServingPod": "tianshu-admin-stable-6566d954d7-dxn94",
+            "callbackHttpStatusLoki": 200,
+            "tiCallbackSecurityBeforeMs": 420.732393,
+            "tiCallbackSecurityAfterMs": 0.179462,
+            "tiCallbackSecurityEvents": [
+              {
+                "name": "before DisableEncodeUrlFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before WebAsyncManagerIntegrationFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before SecurityContextHolderFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before HeaderWriterFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before LogoutFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before RequestCacheAwareFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before SecurityContextHolderAwareRequestFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before IdpSecurityObservationFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before StrictRequestFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before IdpBearerAuthenticationFilter",
+                "epochNs": "1796285969865000000"
+              },
+              {
+                "name": "before AnonymousAuthenticationFilter",
+                "epochNs": "1796285970285000000"
+              },
+              {
+                "name": "before SessionManagementFilter",
+                "epochNs": "1796285970285000000"
+              },
+              {
+                "name": "before ExceptionTranslationFilter",
+                "epochNs": "1796285970285000000"
+              },
+              {
+                "name": "before CatalogTenantFilter",
+                "epochNs": "1796285970285000000"
+              },
+              {
+                "name": "before AuthorizationFilter",
+                "epochNs": "1796285970286000000"
+              }
+            ],
+            "sourcePodNotDirectlyAttributed": true
+          }
+        }
+      ],
+      "shoubingSameTraceServer": [
+        {
+          "path": "/internal/v1/identity/security-state:resolve",
+          "durationMs": 154.728915
+        },
+        {
+          "path": "/internal/v1/identity/audit-events",
+          "durationMs": 128.42133
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "requestId": "33b93944c354b0ac1ce0f3722541b32c",
+      "startedUtc": "2026-12-03T08:19:33.014704+00:00",
+      "finishedUtc": "2026-12-03T08:19:37.419371+00:00",
+      "status": 200,
+      "elapsedMs": 4404.605,
+      "responseCode": 10000,
+      "requestTraceId": "66e218d4979513ad0b1dcf718774de73",
+      "candidateTraceIds": [
+        "66e218d4979513ad0b1dcf718774de73"
+      ],
+      "responseHeaders": {
+        "traceparent": "00-66e218d4979513ad0b1dcf718774de73-b14512c55ba603cb-01",
+        "x-envoy-upstream-service-time": "4397",
+        "server": "envoy"
+      },
+      "gatewayUpstreamHeaderMs": 4397,
+      "tiServerDurationMs": 4398.296285,
+      "tiServerStartUtc": "2026-12-03T08:19:33.020526+00:00",
+      "tiServerFinishedUtc": "2026-12-03T08:19:37.418823+00:00",
+      "tiPodsExactLoki": [
+        "tianshu-admin-stable-6566d954d7-tv77d"
+      ],
+      "tiSecurity": {
+        "beforeMs": 2365.305554,
+        "afterMs": 0.172725,
+        "beforeRbac3Utc": "2026-12-03T08:19:33.371000+00:00"
+      },
+      "jian": [
+        {
+          "ordinal": 1,
+          "tempoSameTrace": true,
+          "span": "4fcf836399fe18c8",
+          "startedUtc": "2026-12-03T08:19:33.375828+00:00",
+          "finishedUtc": "2026-12-03T08:19:35.382177+00:00",
+          "serverMs": 2006.349059,
+          "podFromExactPromExemplar": null,
+          "statusFromExactPromExemplar": null,
+          "finishedAfterTi": false,
+          "securedBodySpanMs": 1704.66977,
+          "tiFilterPhase": "before-secured-request",
+          "catalogCallbackByTimeOnly": {
+            "trace": "6523cd1f31154947555ca54db610be0e",
+            "startedUtc": "2026-12-03T08:19:33.993461+00:00",
+            "finishedUtc": "2026-12-03T08:19:35.187073+00:00",
+            "serverMs": 1193.612657,
+            "tiCallbackServingPod": "tianshu-admin-stable-6566d954d7-tv77d",
+            "callbackHttpStatusLoki": 200,
+            "tiCallbackSecurityBeforeMs": 279.091811,
+            "tiCallbackSecurityAfterMs": 0.178348,
+            "tiCallbackSecurityEvents": [
+              {
+                "name": "before DisableEncodeUrlFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before WebAsyncManagerIntegrationFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before SecurityContextHolderFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before HeaderWriterFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before LogoutFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before RequestCacheAwareFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before SecurityContextHolderAwareRequestFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before IdpSecurityObservationFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before StrictRequestFilter",
+                "epochNs": "1796285973993000000"
+              },
+              {
+                "name": "before IdpBearerAuthenticationFilter",
+                "epochNs": "1796285973994000000"
+              },
+              {
+                "name": "before AnonymousAuthenticationFilter",
+                "epochNs": "1796285974272000000"
+              },
+              {
+                "name": "before SessionManagementFilter",
+                "epochNs": "1796285974272000000"
+              },
+              {
+                "name": "before ExceptionTranslationFilter",
+                "epochNs": "1796285974272000000"
+              },
+              {
+                "name": "before CatalogTenantFilter",
+                "epochNs": "1796285974272000000"
+              },
+              {
+                "name": "before AuthorizationFilter",
+                "epochNs": "1796285974272000000"
+              }
+            ],
+            "sourcePodNotDirectlyAttributed": true
+          }
+        },
+        {
+          "ordinal": 2,
+          "tempoSameTrace": true,
+          "span": "f215cb1eab615650",
+          "startedUtc": "2026-12-03T08:19:35.390571+00:00",
+          "finishedUtc": "2026-12-03T08:19:37.411318+00:00",
+          "serverMs": 2020.746447,
+          "podFromExactPromExemplar": null,
+          "statusFromExactPromExemplar": null,
+          "finishedAfterTi": false,
+          "securedBodySpanMs": 1762.883057,
+          "tiFilterPhase": "inside-secured-business-phase",
+          "catalogCallbackByTimeOnly": {
+            "trace": "aa838d877e272d955bdd323a25935c1a",
+            "startedUtc": "2026-12-03T08:19:35.950628+00:00",
+            "finishedUtc": "2026-12-03T08:19:37.233065+00:00",
+            "serverMs": 1282.436971,
+            "tiCallbackServingPod": "tianshu-admin-stable-6566d954d7-dxn94",
+            "callbackHttpStatusLoki": 200,
+            "tiCallbackSecurityBeforeMs": 309.621366,
+            "tiCallbackSecurityAfterMs": 0.159315,
+            "tiCallbackSecurityEvents": [
+              {
+                "name": "before DisableEncodeUrlFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before WebAsyncManagerIntegrationFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before SecurityContextHolderFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before HeaderWriterFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before LogoutFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before RequestCacheAwareFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before SecurityContextHolderAwareRequestFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before IdpSecurityObservationFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before StrictRequestFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before IdpBearerAuthenticationFilter",
+                "epochNs": "1796285975951000000"
+              },
+              {
+                "name": "before AnonymousAuthenticationFilter",
+                "epochNs": "1796285976260000000"
+              },
+              {
+                "name": "before SessionManagementFilter",
+                "epochNs": "1796285976260000000"
+              },
+              {
+                "name": "before ExceptionTranslationFilter",
+                "epochNs": "1796285976260000000"
+              },
+              {
+                "name": "before CatalogTenantFilter",
+                "epochNs": "1796285976260000000"
+              },
+              {
+                "name": "before AuthorizationFilter",
+                "epochNs": "1796285976260000000"
+              }
+            ],
+            "sourcePodNotDirectlyAttributed": true
+          }
+        }
+      ],
+      "shoubingSameTraceServer": [
+        {
+          "path": "/internal/v1/identity/security-state:resolve",
+          "durationMs": 149.134137
+        },
+        {
+          "path": "/internal/v1/identity/audit-events",
+          "durationMs": 186.12035
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "elapsedMs": 6681.207,
+  "failureClass": null,
+  "finishedUtc": "2026-12-03T08:19:18.628824+00:00",
+  "index": 2,
+  "kind": "request-complete",
+  "requestId": "1889e8e775bdecf481525789fe425b40",
+  "responseBody": {
+    "bytes": 121,
+    "contentKind": "redacted-json",
+    "json": {
+      "code": "TIANQUAN_JIANSHEN_AUTHORIZATION_UNAVAILABLE",
+      "message": "Tianquan-Jianshen authorization context is unavailable"
+    },
+    "sha256": "67501cd25729627b3e93a13368a4f205d7d7afb4c9cc16ddf72c5d9913a5b49a",
+    "text": "{\"message\":\"Tianquan-Jianshen authorization context is unavailable\",\"code\":\"TIANQUAN_JIANSHEN_AUTHORIZATION_UNAVAILABLE\"}"
+  },
+  "responseHeaders": [
+    [
+      "traceparent",
+      "00-d9c730f111bb20ce6809ad1ea5372c0c-7201a3f0861b5ac3-01"
+    ],
+    [
+      "x-egon-request-id",
+      "58c5b9dee52e74d17599b3b5b28e5f7c"
+    ],
+    [
+      "cache-control",
+      "no-store"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ],
+    [
+      "x-xss-protection",
+      "0"
+    ],
+    [
+      "x-frame-options",
+      "DENY"
+    ],
+    [
+      "content-type",
+      "application/json"
+    ],
+    [
+      "content-length",
+      "121"
+    ],
+    [
+      "date",
+      "Thu, 03 Dec 2026 08:19:18 GMT"
+    ],
+    [
+      "x-envoy-upstream-service-time",
+      "6674"
+    ],
+    [
+      "server",
+      "envoy"
+    ],
+    [
+      "connection",
+      "close"
+    ]
+  ],
+  "startedUtc": "2026-12-03T08:19:11.947557+00:00",
+  "status": 503,
+  "traceparent": "00-d9c730f111bb20ce6809ad1ea5372c0c-073268b8498b10f3-01"
+}

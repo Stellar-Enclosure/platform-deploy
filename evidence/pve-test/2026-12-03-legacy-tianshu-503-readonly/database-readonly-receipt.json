@@ -1,0 +1,175 @@
+{
+  "recordedAtUtc": "2026-12-03T08:09:24.719581+00:00",
+  "readOnlyReceipt": {
+    "clusterIdentityGuardPassed": true,
+    "primaryIdentityAndTlsValidated": [
+      {
+        "section": "identity",
+        "at": "2026-12-03T08:07:58.543229+00:00",
+        "db": "tianquan_shoubing_test",
+        "role": "shoubing_runtime",
+        "primary": true,
+        "txn": "on",
+        "tls": "TLSv1.3"
+      },
+      {
+        "section": "identity",
+        "at": "2026-12-03T08:07:55.452326+00:00",
+        "db": "tianquan_jianshen_test",
+        "role": "jianshen_runtime",
+        "primary": true,
+        "txn": "on",
+        "tls": "TLSv1.3"
+      },
+      {
+        "section": "identity",
+        "at": "2026-12-03T08:04:06.93609+00:00",
+        "db": "tianshu_test",
+        "role": "tianshu_runtime",
+        "primary": true,
+        "txn": "on",
+        "tls": "TLSv1.3"
+      }
+    ],
+    "transactionReadOnly": true,
+    "statementTimeout": "15s",
+    "lockTimeout": "2s",
+    "endStatement": "ROLLBACK",
+    "psqlExitCodes": [
+      0,
+      0,
+      0
+    ],
+    "secretMaterialPrinted": false,
+    "transientCredentialFilesRemaining": 0,
+    "relayProcessesClosed": true,
+    "newApplicationLoginOrTokenRequests": 0,
+    "sourceOrClusterChanges": 0,
+    "databaseWrites": 0
+  },
+  "correlatedAudits": [
+    {
+      "resource": "TIAN",
+      "sameSubjectAsTianRequest": true,
+      "eventType": "TOKEN_USE_VERIFIED",
+      "result": "SUCCESS",
+      "reason": "TOKEN_USE_VERIFIED",
+      "occurredUtc": "2026-12-03T07:24:20.675632+00:00",
+      "persistedUtc": "2026-12-03T07:24:21.366762+00:00",
+      "terminalUtc": "2026-12-03T07:24:21.370569+00:00",
+      "inboxState": "STORED",
+      "deliveryAttempts": 1
+    },
+    {
+      "resource": "JIAN",
+      "sameSubjectAsTianRequest": false,
+      "eventType": "TOKEN_USE_VERIFIED",
+      "result": "SUCCESS",
+      "reason": "TOKEN_USE_VERIFIED",
+      "occurredUtc": "2026-12-03T07:24:22.92781+00:00",
+      "persistedUtc": "2026-12-03T07:24:23.652387+00:00",
+      "terminalUtc": "2026-12-03T07:24:23.655996+00:00",
+      "inboxState": "STORED",
+      "deliveryAttempts": 1
+    },
+    {
+      "resource": "JIAN",
+      "sameSubjectAsTianRequest": true,
+      "eventType": "TOKEN_USE_VERIFIED",
+      "result": "SUCCESS",
+      "reason": "TOKEN_USE_VERIFIED",
+      "occurredUtc": "2026-12-03T07:24:24.210969+00:00",
+      "persistedUtc": "2026-12-03T07:24:24.309853+00:00",
+      "terminalUtc": "2026-12-03T07:24:24.313015+00:00",
+      "inboxState": "STORED",
+      "deliveryAttempts": 1
+    },
+    {
+      "resource": "TIAN",
+      "sameSubjectAsTianRequest": true,
+      "eventType": "TOKEN_USE_VERIFIED",
+      "result": "DENIED",
+      "reason": "AUTHORIZATION_DENIED",
+      "occurredUtc": "2026-12-03T07:24:26.409771+00:00",
+      "persistedUtc": "2026-12-03T07:24:26.54836+00:00",
+      "terminalUtc": "2026-12-03T07:24:26.552514+00:00",
+      "inboxState": "STORED",
+      "deliveryAttempts": 1
+    }
+  ],
+  "matchingJianshenSnapshot": {
+    "scopeId": "81000001",
+    "activeCatalogRevision": "4",
+    "snapshotCreatedAndHeadUpdatedUtc": "2026-12-03T07:24:24.338999+00:00",
+    "snapshotExpiresUtc": "2026-12-03T07:26:24.338999+00:00",
+    "issuerClass": "LEGACY_HUMAN",
+    "authorizationVersion": "6",
+    "tenantPolicyVersion": "46",
+    "headFence": "192",
+    "matchingSnapshotsInWindow": 1,
+    "subjectDigestAgreement": true,
+    "commitTimestampTracked": false
+  },
+  "retainedTianshuOutboxRowsInWindow": 0,
+  "startupLogCoverage": [
+    {
+      "pod": "tianquan-jianshen-5ffc7c7c4-gds9m",
+      "previous": false,
+      "numberOfLines": 6279,
+      "first": "2026-12-03T11:59:49.258527503+08:00",
+      "last": "2026-12-03T16:02:17.527552612+08:00",
+      "unavailableWarningMatches": 0
+    },
+    {
+      "pod": "tianquan-jianshen-5ffc7c7c4-r78lz",
+      "previous": false,
+      "numberOfLines": 6275,
+      "first": "2026-12-03T11:59:50.124363386+08:00",
+      "last": "2026-12-03T16:02:17.433448070+08:00",
+      "unavailableWarningMatches": 0
+    },
+    {
+      "pod": "tianquan-jianshen-5ffc7c7c4-x6j7f",
+      "previous": false,
+      "numberOfLines": 6277,
+      "first": "2026-12-03T11:59:49.541988280+08:00",
+      "last": "2026-12-03T16:02:18.279984959+08:00",
+      "unavailableWarningMatches": 0
+    },
+    {
+      "pod": "tianquan-shoubing-stable-59ccd77457-tv2dz",
+      "previous": false,
+      "numberOfLines": 1796,
+      "first": "2026-12-03T11:59:29.380903243+08:00",
+      "last": "2026-12-03T16:00:12.669548947+08:00",
+      "unavailableWarningMatches": 0
+    },
+    {
+      "pod": "tianquan-shoubing-stable-59ccd77457-w8rg5",
+      "previous": false,
+      "numberOfLines": 1794,
+      "first": "2026-12-03T12:00:15.714997139+08:00",
+      "last": "2026-12-03T16:00:12.641677805+08:00",
+      "unavailableWarningMatches": 0
+    },
+    {
+      "pod": "tianquan-shoubing-stable-59ccd77457-w8rg5",
+      "previous": true,
+      "numberOfLines": 1795,
+      "first": "2026-12-03T11:59:30.342980844+08:00",
+      "last": "2026-12-03T12:00:14.264308316+08:00",
+      "unavailableWarningMatches": 0
+    }
+  ],
+  "startupLogLineCount": 24216,
+  "sha256": {
+    "startup-to-now.raw.json": "c7e289312d4af785b4e26d2707e7dc59a581de54026c6586af67efafe71c00d3",
+    "raw-log-and-runtime-facts.json": "4d15e6ba724fba2fded0c34bce077f6bc6b35e728f237cfabc3d10a4e0c9e4ea",
+    "jianshen-digest-confirmation.ndjson": "22aa0c719f09a5df0a8ddef733f377ee08526fe1e9a75aa1bfd992374bb7bd9e",
+    "jianshen-digest-confirmation.sql": "5ca6029085d64f75eb5702b820a4081c0391e6710c452ace2400774072fd82be",
+    "shoubing-digest-confirmation.ndjson": "24e15dd31b4e295c20c5caa35eee20db54d35637d484083ddf32c78d7ef7d528",
+    "shoubing-digest-confirmation.sql": "b4f1de632b4935ae0e00a7961bbccc81847ed38b2ff0ea19c3d31b55dec04b52",
+    "tianshu-incident-read-only.ndjson": "06717e3ce30f25df6c9207387b6049accf6c4eb2b157dc530844c0ca38101212",
+    "tianshu-incident-read-only.sql": "6d07b01b37f4eb637b6aba4e6e87e4f6186f9199f970e2bb3ba04646fb70e1b0"
+  }
+}
