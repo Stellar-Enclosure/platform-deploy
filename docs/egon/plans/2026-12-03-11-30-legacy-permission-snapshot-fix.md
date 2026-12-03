@@ -6,7 +6,7 @@
 | Template Version | 6 |
 | Status | In Progress |
 | Created | 2026-12-03 11:30 UTC |
-| Updated | 2026-12-03 12:04 UTC |
+| Updated | 2026-12-03 13:44 UTC |
 | Owner | 用户 |
 | Repository | platform-deploy、tianquan-jianshen-service、tianshu-service |
 | Scope | 旧权限故障端到端修复，两个 Admin 封存和 B2 前预检 |
@@ -201,6 +201,8 @@ Plan Clarification PLAN-CLAR-004：现场同版本的 ShardingSphere 5.5.3 JDBC 
 2026-12-03T11:41:08.867806Z，原 HTTPRoute 的 `/api` 落点为 `tianshu-admin-http-stable:18080`。10/10 实际已加载 Cilium Envoy 路由均省略 upstream `timeout`，`max_stream_duration.max_stream_duration=0s`。Envoy 对应缺省 upstream 15 秒并显式禁用该项 stream 最大时长。与已封存浏览器 15 秒相互独立。读回回执 SHA-256 `1f8834d2e502ac128f1a5a9db961dfe35b4ecc41421ac07450461248e52dfe3e`。 [Envoy HTTP route protocol](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/route/v3/route_components.proto.html#envoy-v3-api-field-config-route-v3-routeaction-timeout)
 
 Plan Clarification PLAN-CLAR-005：实际隔离夹具位于工作区外并已清理，使用 [隔离验证回执](../../../evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/isolated-validation.md) 记录源码、回环时延、PG 和实际全套比较。天枢 `permission-producer` 旧版和候选逐项匹配 7 fail／1 error／13 skip，候选新增回归通过。三个实施提交范围共 33 个路径（剑身 Starter 16、剑身 Admin 10、天枢 Admin 7）。额外针对 routed 历史三个夹具错误及满池拒绝的全部测试在隔离实例执行。本轮已有精确应用链和外层配置证明，实际旧入口浏览器接受仍归新 B2。
+
+Plan Clarification PLAN-CLAR-006：正式剑身 Starter `0.0.4` 和两 Admin `0.0.3` 的 hosted／group POM 与 JAR 均由独立 reader 经 HTTPS 全字节下载后重算 SHA-256。桌面 SSH 链路中断后，两 Admin 的最终 Maven 大包和 OCI layer 的大包读回使用受控内网链路，验证 TLS、独立读身份和精确内容摘要。OCI 全层原始摘要、运行层解压 tar 与 config diff ID、实际 executable JAR 和 FULL／policy／metadata 均对账。归档的完整十镜[封存单](../../../evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json) SHA-256 `026ac472e58f9635106ed72e6191f352c00023849716973de77d46135c513335`。两个 Admin 除正式新版剑身 Starter 外其余嵌入库完整字节沿用，天枢旧 runtime Starter 保留原件与独立 FULL 编译见证。
 
 ## 7. Ordered File-by-file Implementation Steps
 
