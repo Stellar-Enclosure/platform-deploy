@@ -1,0 +1,16 @@
+{
+  "operationId": "",
+  "expiresAt": null,
+  "direction": "ADD",
+  "tenantId": "",
+  "databaseOid": "",
+  "actors": {
+    "tianshu": {"clientId": "", "rowId": 0, "version": -1, "credentialVersion": 0, "oldScopes": [], "sourceId": "", "sourceUri": "", "managerClientId": "", "sourceVersion": -1},
+    "jianshen": {"clientId": "", "rowId": 0, "version": -1, "credentialVersion": 0, "oldScopes": [], "sourceId": "", "sourceUri": "", "managerClientId": "", "sourceVersion": -1}
+  },
+  "grants": {
+    "tianshu-shoubing": {"rowId": 0, "version": -1, "resourceVersion": -1, "oldScopes": []},
+    "tianshu-jianshen": {"rowId": 0, "version": -1, "resourceVersion": -1, "oldScopes": []},
+    "jianshen-shoubing": {"rowId": 0, "version": -1, "resourceVersion": -1, "oldScopes": []}
+  }
+}

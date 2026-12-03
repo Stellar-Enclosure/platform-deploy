@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Offline behavior checks for the Phase 4B-Fix candidate."""
+import copy
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import runpy
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+BASE_TEST = runpy.run_path(str(HERE.parent / "tenant-ingress-phase4b15/test_render.py"))
+NOW = datetime(2026, 12, 3, 5, tzinfo=timezone.utc)
+FIXTURE_SHA = "b7a9fb1978b0e44ff424a879c69cfb596dc726b41b54259532bcb0d0f800eadd"
+
+
+def fixture():
+    parameters = BASE_TEST["fixture"]()
+    parameters["receivers"]["SHOUBING"]["controlHost"] = "shoubing-tenant-entry-control.stellar-permission-test.svc.cluster.local"
+    parameters["receivers"]["JIANSHEN"]["controlHost"] = "jianshen-tenant-entry-control.stellar-permission-test.svc.cluster.local"
+    parameters["fix"] = {
+        "provisioningPhase": "STRUCTURAL_ONLY",
+        "catalogGateExpiresAt": None,
+        "catalogProfile": None,
+        "tianshuConfigPublisherRuntimeSecret": "tianshu-tenant-entry-config-publisher-runtime",
+    }
+    return parameters
+
+
+def waiting_fixture():
+    parameters = fixture()
+    for i, tenant in enumerate(parameters["tenants"].values(), 1):
+        tenant["initialAdminSubject"] = f"opaque-test-subject-{i}"
+    parameters["fix"].update(provisioningPhase="WAITING_CATALOG", catalogGateExpiresAt="2026-12-03T08:30:00Z")
+    return parameters
+
+
+def ready_fixture():
+    parameters = waiting_fixture()
+    templates = {
+        app: {"templateVersion": "1", "businessCode": "xingyuan", "namespaceCode": "default",
+              "expectedActiveRevision": "1", "roleName": title, "permissionCodes": [permission]}
+        for app, title, permission in (("tianshu", "Tianshu Basic Viewer", "TIANSHU_READ"),
+                                       ("yuheng", "Yuheng Basic Viewer", "yuheng:read"))
+    }
+    activations = []
+    for i, tenant in enumerate(("test1", "test2"), 1):
+        for app, producers in (("tianshu", ("tianshu-java",)), ("yuheng", ("yuheng-admin-java", "yuheng-web"))):
+            activations.append({"bindingCode": tenant, "tenantId": str(i), "application": app,
+                "scopeId": str(len(activations) + 1), "activeRevision": "1", "descriptorSha256": f"{i:064x}",
+                "members": [{"producer": producer, "producerVersion": "1", "qualificationId": f"{tenant}-{producer}",
+                             "readyReceiptSha256": "c" * 64, "qualificationReceiptSha256": "d" * 64}
+                            for producer in producers]})
+    parameters["fix"].update(provisioningPhase="AUTHORIZATION_READY",
+                             catalogProfile={"templates": templates, "activations": activations, "profileDigest": FIXTURE_SHA})
+    return parameters
+
+
+class FixRenderTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.fix = runpy.run_path(os.environ.get("STELLAR_TEST_RENDERER", str(HERE / "render.py")))
+        cls.docs = staticmethod(cls.fix.get("B15", cls.fix)["documents"])
+
+    def render(self, parameters=None):
+        parameters = parameters or fixture()
+        self.fix["validate_parameters"](parameters, now=NOW)
+        with tempfile.TemporaryDirectory(prefix="phase4b-fix-tests-") as temp:
+            return self.fix["render_bundle"](parameters, BASE_TEST["TEST_CORE"]["gateway"](), Path(temp))
+
+    def test_exact_control_service_and_no_old_service_or_selector_changes(self):
+        result = self.render()
+        independent = self.docs(result["21-entry-services-and-authority.yaml"])
+        old_deployments = {
+            d["metadata"]["name"]: d for d in BASE_TEST["CORE"]["load_waves"]() if d["kind"] == "Deployment"
+        }
+        candidate = {d["metadata"]["name"]: d for d in self.docs(result["20-stable-updates.yaml"])}
+        self.assertEqual(len(candidate), 5)
+        for host_app, workload, cpu, cpu_limit in (
+            ("shoubing", "tianquan-shoubing-stable", "2020m", "2020m"),
+            ("jianshen", "tianquan-jianshen", "220m", "1"),
+        ):
+            with self.subTest(workload=workload):
+                name = f"{host_app}-tenant-entry-control"
+                service, = [r for r in independent if r["kind"] == "Service" and r["metadata"]["name"] == name]
+                self.assertEqual(service["spec"]["type"], "ClusterIP")
+                self.assertEqual(service["spec"]["ports"], [{
+                    "name": "https-owner", "port": 18443, "targetPort": 18443,
+                    "protocol": "TCP", "appProtocol": "https",
+                }])
+                dep, old = candidate[workload], old_deployments[workload]
+                self.assertEqual(dep["spec"]["selector"], old["spec"]["selector"])
+                self.assertEqual(service["spec"]["selector"], dep["spec"]["selector"]["matchLabels"] | {
+                    "stellar.io/entry-variant": "tenant-ingress",
+                })
+                spec = dep["spec"]["template"]["spec"]
+                old_spec = old["spec"]["template"]["spec"]
+                app = self.fix["B15"]["by_name"](spec["containers"], "application")
+                old_app = self.fix["B15"]["by_name"](old_spec["containers"], "application")
+                self.assertEqual(len(spec["containers"]), len(old_spec["containers"]))
+                for probe in ("startupProbe", "readinessProbe", "livenessProbe"):
+                    self.assertEqual(app[probe], old_app[probe])
+                self.assertEqual(app["resources"]["requests"], {"cpu": cpu, "memory": "1088Mi"})
+                self.assertEqual(app["resources"]["limits"], {"cpu": cpu_limit, "memory": "1088Mi"})
+                config = json.loads(self.fix["B15"]["by_name"](app["env"], "SPRING_APPLICATION_JSON")["value"])
+                prefix = f"egon.tianquan-{host_app}.tenant-ingress-owner-connector"
+                self.assertTrue(config[f"{prefix}.enabled"])
+                self.assertEqual(config[f"{prefix}.host"], f"{name}.stellar-permission-test.svc.cluster.local")
+                self.assertEqual(config[f"{prefix}.ssl-bundle"], "tenant-entry-control")
+
+    def test_18443_policy_partitions_allowed_from_denied(self):
+        result = self.render()
+        policies = [p for p in self.docs(result["10-access-and-policy.yaml"])
+                    if p["metadata"]["name"] in ("shoubing-owner-https", "jianshen-owner-https")]
+        self.assertEqual(len(policies), 2)
+        key_ns = "k8s:io.kubernetes.pod.namespace"
+        key_sa = "k8s:io.cilium.k8s.policy.serviceaccount"
+        key_app = "k8s:app.kubernetes.io/name"
+        key_release = "k8s:release"
+        key_marker = "k8s:stellar.io/entry-variant"
+        legitimate = [
+            {key_ns: namespace, key_sa: app, key_app: app, key_release: "stable", key_marker: "tenant-ingress"}
+            for namespace, app in (("stellar-platform-test", "tianshu-admin"),
+                                   ("stellar-system-test", "tianshu-config-publisher"),
+                                   ("stellar-permission-test", "tianquan-jianshen"))
+        ]
+
+        def matches(selector, source):
+            if any(source.get(k) != v for k, v in selector.get("matchLabels", {}).items()):
+                return False
+            for expression in selector.get("matchExpressions", []):
+                key = expression["key"]
+                if expression["operator"] == "NotIn" and source.get(key) in expression["values"]:
+                    return False
+                if expression["operator"] == "Exists" and key not in source:
+                    return False
+                if expression["operator"] == "DoesNotExist" and key in source:
+                    return False
+            return True
+
+        for policy in policies:
+            spec = policy["spec"]
+            self.assertEqual(spec["enableDefaultDeny"], {"ingress": False})
+            allowed = spec["ingress"][0]["fromEndpoints"]
+            denied = spec["ingressDeny"][0]["fromEndpoints"]
+            self.assertEqual(len(allowed), 3 if policy["metadata"]["name"] == "shoubing-owner-https" else 1)
+            for src in legitimate:
+                should_match = len(allowed) == 3 or src[key_ns] == "stellar-system-test"
+                self.assertIs(any(matches(a, src) for a in allowed), should_match)
+                self.assertIs(any(matches(a, src) for a in denied), not should_match)
+                for key in src:
+                    for invalid in (src | {key: "unexpected"}, {k: v for k, v in src.items() if k != key}):
+                        if key == key_ns and key not in invalid:
+                            continue
+                        self.assertFalse(any(matches(a, invalid) for a in allowed))
+                        self.assertTrue(any(matches(a, invalid) for a in denied))
+            for rule in spec["ingress"] + spec["ingressDeny"]:
+                self.assertEqual(rule["toPorts"], [{"ports": [{"port": "18443", "protocol": "TCP"}]}])
+            self.assertIn("remote-node", spec["ingressDeny"][1]["fromEntities"])
+            self.assertNotIn("cluster", spec["ingressDeny"][1]["fromEntities"])
+
+    def test_scheduler_exact_candidate_and_publisher_mount(self):
+        result = self.render()
+        promotion = {
+            d["metadata"]["name"]: d for d in self.docs(result["promotions/wave-a/resources.yaml"])
+            if d["kind"] == "Deployment"
+        }
+        for workload, nodes in (
+            ("tianquan-shoubing-stable", ["worker01", "worker02"]),
+            ("tianquan-jianshen", ["infra02", "worker01", "worker02"]),
+        ):
+            pod = promotion[workload]["spec"]["template"]["spec"]
+            terms = pod["affinity"]["nodeAffinity"]["requiredDuringSchedulingIgnoredDuringExecution"]["nodeSelectorTerms"]
+            expected = {"key": "kubernetes.io/hostname", "operator": "In", "values": nodes}
+            self.assertTrue(all([e for e in term["matchExpressions"] if e["key"] == expected["key"]] == [expected]
+                                for term in terms))
+        static = [x for x in self.docs(result["30-static-candidates.yaml"]) if x["kind"] == "Deployment"]
+        self.assertEqual(len(static), 4)
+        for dep in static:
+            pod = dep["spec"]["template"]["spec"]
+            terms = pod["affinity"]["nodeAffinity"]["requiredDuringSchedulingIgnoredDuringExecution"]["nodeSelectorTerms"]
+            self.assertTrue(all({"key": "kubernetes.io/hostname", "operator": "In", "values": ["infra02", "worker02"]}
+                                in term["matchExpressions"] for term in terms))
+        config_publisher = promotion["tianshu-config-publisher"]["spec"]["template"]["spec"]
+        self.assertTrue(any(v.get("secret", {}).get("secretName") == fixture()["fix"]["tianshuConfigPublisherRuntimeSecret"]
+                            for v in config_publisher["volumes"]))
+        self.assertTrue(all(x["kind"] != "Secret" for x in self.docs(result["promotions/wave-a/resources.yaml"])))
+
+    def test_fixture_cannot_supply_unready_or_guessed_profiles(self):
+        params = fixture()
+        for patch in (
+            {"provisioningPhase": "WAITING_CATALOG"},
+            {"provisioningPhase": "AUTHORIZATION_READY", "catalogGateExpiresAt": "2099-01-01T00:00:00Z"},
+            {"catalogProfile": {"profileDigest": "0" * 64}},
+            {"tianshuConfigPublisherRuntimeSecret": "use-a-different-secret"},
+        ):
+            altered = copy.deepcopy(params)
+            altered["fix"].update(patch)
+            with self.subTest(patch=patch), self.assertRaises(self.fix["Refusal"]):
+                self.fix["validate_parameters"](altered)
+
+    def test_catalog_waiting_and_ready_project_only_the_required_protocol(self):
+        ready = ready_fixture()
+        profile = ready["fix"]["catalogProfile"]
+        self.assertEqual(self.fix["profile_digest"](profile["templates"]), FIXTURE_SHA)
+        for parameters in (fixture(), waiting_fixture(), ready):
+            objects = {obj["metadata"]["name"]: obj for obj in self.docs(self.render(parameters)["promotions/wave-a/resources.yaml"])
+                       if obj["kind"] == "Deployment"}
+            def settings(workload):
+                pod = objects[workload]["spec"]["template"]["spec"]
+                app = self.fix["B15"]["by_name"](pod["containers"], "application")
+                return json.loads(self.fix["B15"]["by_name"](app["env"], "SPRING_APPLICATION_JSON")["value"])
+            config_publisher = settings("tianshu-config-publisher")
+            tian = self.fix["PROVISIONING"]
+            gate = {key: value for key, value in config_publisher.items() if key.startswith(tian)}
+            self.assertEqual(gate, {key: value for key, value in settings("tianshu-admin-stable").items()
+                                    if key.startswith(tian)})
+            phase = parameters["fix"]["provisioningPhase"]
+            self.assertEqual(gate[f"{tian}.enabled"], phase != "STRUCTURAL_ONLY")
+            self.assertEqual(gate.get(f"{tian}.catalog-gated-bindings"), None if phase == "STRUCTURAL_ONLY" else ["test1", "test2"])
+            self.assertEqual(gate.get(f"{tian}.authorization-policy-profile-digest"), FIXTURE_SHA if phase == "AUTHORIZATION_READY" else None)
+            prefix = "egon.tianquan-jianshen.tenant-ingress-provisioning.environments.test."
+            jian = {key.removeprefix(prefix): value for key, value in settings("tianquan-jianshen").items()
+                    if key.startswith(prefix)}
+            if phase == "AUTHORIZATION_READY":
+                self.assertEqual(jian["skip-default-role"], ["portal", "tianquan-jianshen"])
+                self.assertEqual(jian["authority.origin"], "https://shoubing-tenant-entry-control.stellar-permission-test.svc.cluster.local:18443")
+                self.assertEqual(jian["templates.tianshu.permission-codes"], ["TIANSHU_READ"])
+                self.assertEqual(jian["templates.yuheng.permission-codes"], ["yuheng:read"])
+            else:
+                self.assertEqual(jian, {})
+
+    def test_catalog_head_producer_and_scope_disagreement_refuse_ready(self):
+        for failure in ("head", "producer", "qualification", "scope", "role", "cutoff"):
+            parameters = ready_fixture()
+            profile = parameters["fix"]["catalogProfile"]
+            a, b, *_ = profile["activations"]
+            if failure == "head":
+                a["activeRevision"] = "2"
+            if failure == "producer":
+                a["members"][0]["producer"] = "yuheng-web"
+            if failure == "qualification":
+                a["members"][0]["qualificationId"] = b["members"][0]["qualificationId"]
+            if failure == "scope":
+                a["scopeId"] = b["scopeId"]
+            if failure == "role":
+                profile["templates"]["tianshu"]["roleName"] = "Drifted Viewer"
+            if failure == "cutoff":
+                parameters["fix"]["catalogGateExpiresAt"] = "2026-12-03T09:00:01Z"
+            with self.subTest(failure=failure), self.assertRaises(self.fix["Refusal"]):
+                self.fix["validate_parameters"](parameters, now=NOW)
+
+    def test_server_preview_request_scope_and_missing_namespace_are_exact(self):
+        preview = runpy.run_path(str(HERE / "preview.py"))
+        result = self.render()
+        baseline = {"gateway": BASE_TEST["TEST_CORE"]["gateway"](), "routeNamespace": False,
+                    "deployments.apps": [d for d in self.fix["CORE"]["load_waves"]() if d["kind"] == "Deployment"]}
+        placements = {preview["identity"](obj): obj["spec"]["replicas"]
+                      for wave in ("wave-a", "wave-b", "wave-c")
+                      for obj in self.docs(result[f"promotions/{wave}/resources.yaml"]) if obj["kind"] == "Deployment"}
+        for d in baseline["deployments.apps"]:
+            d["metadata"].update(uid=d["metadata"]["name"], resourceVersion="999")
+            d["spec"]["replicas"] = placements[preview["identity"](d)]
+        submissions = preview["requests"](result, baseline)
+        self.assertEqual(len([body for name, verb, body in submissions if verb == "replace"]), 11)
+        self.assertEqual(len([body for name, verb, body in submissions if verb == "create"]), 52)
+        self.assertEqual(len([body for name, verb, body in submissions if verb == "gateway-cas"]), 3)
+        self.assertFalse(any(body.get("kind") in ("Secret", "Application", "HorizontalPodAutoscaler", "HTTPRoute", "Job")
+                             for name, verb, body in submissions if verb != "gateway-cas"))
+        same = preview["evaluate"]({}, [], baseline, copy.deepcopy(baseline))
+        self.assertTrue(same["liveProtectedProjectionEqual"])
+        self.assertTrue(same["noArgoOperationBeforeOrAfter"])
+        self.assertFalse(preview["no_manual_sync"]({"applications": [{"operation": {"sync": {}}}]}))
+        name, verb, body = next(entry for entry in submissions if entry[0].startswith("create/Role/stellar-tenant-entry-test/"))
+        errors = {name: {"accepted": False, "object": None, "diagnostic": 'namespaces "stellar-tenant-entry-test" not found'}}
+        absent = preview["evaluate"](errors, [(name, verb, body)], baseline, baseline)
+        self.assertEqual(absent["totals"], {"create/namespaceNotFound": 1})
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

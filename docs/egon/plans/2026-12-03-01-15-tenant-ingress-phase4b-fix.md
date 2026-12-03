@@ -126,41 +126,83 @@ Time contract: Required
 Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续真实运行参数、源码构建凭据与渲染含主体产物仅进入工作区外 0700/0600 承载。公开审计只包括摘要与无主体的非敏感值。
 - Step 1 MODIFY `docs/operations/tenant-ingress-phase4b-fix-proposal.md` — 批准摘要。
 - Step 1 CREATE `docs/egon/plans/2026-12-03-01-15-tenant-ingress-phase4b-fix.md` — 精确执行范围。
-- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingTenantIngressConnectorConfigurationTest.java` — 守柄入口测试。
-- Step 2 CREATE `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingOwnerTlsConnectorConfiguration.java` — 守柄 TLS connector。
-- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingTenantIngressConnectorConfiguration.java` — 守柄 Tomcat 原装配。
-- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/filter/OAuthAuthorityAuthenticationFilter.java` — 守柄 OAuth 保护。
-- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionServiceTest.java` — 剑身角色事务测试。
-- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/TianquanTenantIngressConfigurationTest.java` — 剑身入口测试。
-- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionProperties.java` — 默认角色策略。
-- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionCommandDTO.java` — 内网命令版本。
-- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionReceiptVO.java` — 逐应用回执。
-- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/AuthorizationProvisionRepository.java` — 审计 JSON 存取。
-- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/AuthorizationProvisionService.java` — 授权事务与原值重放。
-- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/TianquanTenantIngressConfiguration.java` — 剑身 owner 防线与 TLS 装配。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningServiceTest.java` — 天枢持续等待测试。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationServiceTest.java` — 天枢继续命令测试。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClientTest.java` — 天枢授权合同测试。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressOwnerReceiptCodec.java` — 天枢回执解析。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClient.java` — 天枢授权调用。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcTenantIngressProvisioningProperties.java` — 闸门配置。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/event/DdcTenantIngressChangedEvent.java` — 确定性续跑身份。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningService.java` — 持久 gate。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressTaskProjection.java` — 任务等待可观察。
-- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationService.java` — 受权 retry 续跑。
-- Step 3 GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/artifacts.json` — 正式制品回读。
-- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/test_render.py` — 渲染负例。
-- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/parameters.template.json` — 受保护参数结构。
-- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/render.py` — Fix 候选渲染。
-- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/README.md` — 执行与保护边界。
-- Step 4 CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/owner-grant-plan.md` — 三条 owner scope 授权计划。
-- Step 4 GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/dry-run.json` — 服务端证据。
-- Step 4 CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-confirmation.md` — 下一窗一次签收。
-- Step 4 CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/final-audit.md` — 最终证据与局限。
+- Step 2 CREATE `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingOwnerTlsConnectorConfigurationTest.java` — 守柄入口测试
+- Step 2 CREATE `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingOwnerTlsConnectorConfiguration.java` — 守柄 TLS connector
+- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/filter/OAuthAuthorityAuthenticationFilter.java` — 守柄 OAuth 保护
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionServiceTest.java` — 剑身角色事务测试
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionProperties.java` — 默认角色策略
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionCommandDTO.java` — 内网命令版本
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionReceiptVO.java` — 逐应用回执
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/AuthorizationProvisionRepository.java` — 审计 JSON 存取
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/AuthorizationProvisionService.java` — 授权事务与原值重放
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningServiceTest.java` — 天枢持续等待测试
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationServiceTest.java` — 天枢继续命令测试
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClientTest.java` — 天枢授权合同测试
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressOwnerReceiptCodec.java` — 天枢回执解析
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClient.java` — 天枢授权调用
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcTenantIngressProvisioningProperties.java` — 闸门配置
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/event/DdcTenantIngressChangedEvent.java` — 确定性续跑身份
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningService.java` — 持久 gate
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressTaskProjection.java` — 任务等待可观察
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationService.java` — 受权 retry 续跑
+- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/TenantIngressIdentityProvisionController.java` — 沿既有私有原生控制器标记 OpenAPI Hidden，监测权限契约无公开泄漏。
+- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/TenantIngressIdentityProvisionHttpTest.java` — 真实 owner 测试确认入口标记缺失被拒绝，保持既有鉴权条件。
+- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/permission/PermissionProducerCoverageTest.java` — 补既有私有原生控制器精确覆盖，将旧 71 断言对齐干净基线 77 API，39 管理入口与 214 字段不变。
+- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application.yml` — 18443 独立连接器在各 profile 默认为关闭。
+- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application-local.yml` — 18443 独立连接器在各 profile 默认为关闭。
+- Step 2 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application-oauth-migration.yml` — 18443 独立连接器在各 profile 默认为关闭。
+- Step 2 CREATE `tianquan-shoubing-service/docs/egon/phase4b-fix-shoubing-verification.md` — 记录独立测试与既有基线的覆盖断言。
+- Step 2 CREATE `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionConnectorConfiguration.java` — 18443 独立 JVM TLS connector，精确 host/path/method 且必须真实 marker。
+- Step 2 CREATE `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionConnectorConfigurationTest.java` — 真实环回 TLS、缺标记、旧 connector 拒绝和旧健康回归。
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/AuthorizationProvisionController.java` — 授权入口强制物理 connector 绑定。
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionSecurityConfiguration.java` — tenant 与签名 actor 原链路复用，拒绝缺真实 owner marker。
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionHttpTest.java` — 验证 v2 传输与旧物理入口负例。
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/PermissionIngressProvisionPostgresqlIT.java` — 验证实际 PostgreSQL 角色、逐应用回执与授权事务。
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/iam/user/repository/IdentityProfileDirectoryTest.java` — 旧测试契约按既有 5000ms／retries0 配置正名。
+- Step 2 CREATE `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/package-info.java` — 为已有包提供精确职责说明，保持分层结构门槛。
+- Step 2 CREATE `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/package-info.java` — 为已有包提供精确职责说明，保持分层结构门槛。
+- Step 2 CREATE `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/package-info.java` — 为已有包提供精确职责说明，保持分层结构门槛。
+- Step 2 CREATE `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/package-info.java` — 为已有包提供精确职责说明，保持分层结构门槛。
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/resources/application.yml` — 对称声明 18443 专属 connector 默认关闭。
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/resources/application-local.yml` — 对称声明 18443 专属 connector 默认关闭。
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningClient.java` — 保留旧三参调用，增加内部授权策略摘要传输。
+- Step 2 CREATE `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressCatalogGate.java` — 共享账本等待与继续证据、摘要、attempt 栅栏和确定性协议。
+- Step 2 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/persistence/DdcTenantIngressWorkflowPersistenceIT.java` — 真实 PostgreSQL 验证同工单 gate、Outbox 原子性与 ADOPT 隔离。
+- Step 2 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/architecture/PermissionProducerCoverageTest.java` — 对既有 SERVICE-only owner 精确核对路径、方法、INTERNAL、scope、122 个 API 键及 707 USER 字段，native 回执不进入 USER 字段遍历。
+- Step 3 GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/artifacts.json` — 正式制品回读
+- Step 3 GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/reused-images.json` — 独立用只读 Harbor pull 身份读回七 OCI manifest、config 与所有 23 个唯一 payload layer SHA。
+- Step 3 MODIFY `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/pom.xml` — 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Step 3 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/pom.xml` — 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Step 3 MODIFY `tianshu-service/stellar-enclosure-tianshu-admin/pom.xml` — 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Step 3 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/AuthorizationProvisionController.java` — 补既有 owner Operation 的缺失消息标签。
+- Step 3 MODIFY `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/architecture/PermissionProducerCoverageTest.java` — 将现有唯一路径的 SERVICE-only native 回执保持在原生检查范围，精确校验 122 API 与 707 USER FIELD。
+- Step 3 MODIFY `tianshu-service/stellar-enclosure-tianshu-starter/pom.xml` — 将 APAC 的 producerArtifactVersion 变为默认沿用 parent version 的构建参数，仅在 Admin FULL 聚合时本地编译 Starter 权限成员。运行 JAR 与 Nexus GAV 均沿原封存。
+- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/test_render.py` — 渲染负例
+- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/parameters.template.json` — 受保护参数结构
+- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/render.py` — Fix 候选渲染
+- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/README.md` — 执行与保护边界
+- Step 4 CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/owner-grant-plan.md` — 三条 owner scope 授权计划
+- Step 4 GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/dry-run.json` — 服务端证据
+- Step 4 GENERATED `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/final-parent-equivalence.json` — 最终平台父提交与真实预检的离线等价回执。
+- Step 4 CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-confirmation.md` — 下一窗一次签收
+- Step 4 CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/final-audit.md` — 最终证据与局限
+- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/preview.py` — 仅从干净树和保护结构输入执行目标 API 的预检及前后读回。
+- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/OwnerScopeCommand.java` — 两原 client 三原 grant 的有限单行原生 CAS，保护回执锁定歧义重试。
+- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/owner-command.template.json` — 列真实受保护命令的精确批准结构，只含不可执行占位。
+- Step 4 CREATE `candidates/pve-test/tenant-ingress-phase4b-fix/test_owner_plan.py` — 无连接文件验证精确矩阵、scope 拒绝、期限、版本及前序记录校验。
+- Step 4 CREATE `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-runbook.md` — 按本次授权整理新窗口步骤及读回备份闸门。
 
 ## 6. Prerequisites, Constraints, and Plan Clarifications
 
 授权版本和不可变历史不改。候选在独立目录生成，不成为现有 App source。平台只使用明确 context、API、CA 和 kube-system UID，保护输入只走 owner 文件。禁止修改 HPA、Argo、Namespaces、Route、Secret 或线上 DB。沿用已批准镜像基线及同域 Nexus／Harbor。守柄、剑身采用对称的 tenant-ingress-owner-connector 配置、明确 Service Host 和具名 PEM，天枢仅保存激活读回后的实际策略摘要，初次 gate 不依赖该 SHA，继续时把完整策略摘要冻结进 gate 和 continuation。跨仓固定向量 b7a9fb1978b0e44ff424a879c69cfb596dc726b41b54259532bcb0d0f800eadd 只用于测试。
+
+后端小范围路径澄清按执行回执记录：守柄现 18128 连接器与其基线测试保持，新增 OwnerTls 真 TLS 测试并在 TenantIngressIdentityProvisionHttpTest 校验缺少物理标记拒绝。三个现有 Spring profile 声明同一默认关闭键。天枢内网 ProvisioningClient 增受控 v2 重载，DdcTenantIngressCatalogGate 共用 gate 摘要／回执／attempt fence，现 DdcTenantIngressWorkflowPersistenceIT 做物理 PG gate＋Outbox 回滚。后端私有隔离 PG 18.3/pgvector 0.8.1 仅实证行为，不宣称现场集群精确级兼容。Tian 物理测试命令使用本机随机独立数据库的显式连接参数与 TIANSHU_TENANT_INGRESS_WORKFLOW_PG_TEST=true 执行 mvn -B -o -pl stellar-enclosure-tianshu-admin -am -Dtest=DdcTenantIngressWorkflowPersistenceIT -Dsurefire.failIfNoSpecifiedTests=false test，失败就保留原测试证明边界。
+
+剑身新建独立 AuthorizationProvisionConnectorConfiguration 及实 TLS 测试，原 18128 类只做回归。守柄私有 owner 补 OpenAPI Hidden 及原生权限库存覆盖，剑身四包 package-info 与旧纯测试超时断言是原全套验证的最小对齐。新 owner 授权逐行走原框架事务，原生 grant 的 REQUIRES_NEW 不合并成外层五步事务。真实预检从干净 c1709de 归档和本次精确路径生成。随后在独立平台整理提交 dea585dd58d73f6a26510cf6ab0c2df21637201d 的归档上，以相同八个文件、实制品参数、实际前快照重跑离线测试并逐项比对。17 个输出文件字节及 66 个规范请求的顺序、身份与内容摘要完全相等。最终提交以 dea585 为父，等价校验无需重复服务器请求。
+
+Admin Maven 版本仅三 leaf POM 升至 0.0.2。受控 Nexus reader 已确认三组 hosted/group POM、标准 JAR 和 exec classifier 共 18 个现有位置均为 HTTP 404，已知 starter 对照为 HTTP 200。Jianshen contract/processor/manifest CLI 固定原 0.0.1，守柄 Admin 的 core 用局部 dependencyManagement 固定 0.0.1，剑身 Admin 的 core/contract/processor 用局部 dependencyManagement 固定旧 0.0.1，避免 child project.version 插值抬升共享坐标。FULL 的 Admin 版本保留 Maven project.version。GitLab 用 push option ci.skip，构建在既有集群外工具链进行。三个已验证 candidate 同时通过才开始正式 Maven 部署，以每个同一次构建的 POM、主 JAR、exec JAR 读回锁定 OCI 的源 JAR，不重新构建。
+
+Step 2 已验证源码提交为守柄 `0a75e52e030293f7721c6d656de02dbb7730c389`、剑身 `c2017d3678d02f18b42049cde234afc98dd6e4b3`、天枢 `049dc34ea1dfabdd01d9f64e3e3e2442d3d4f723`。独审的 T08 单边启用续跑问题已修复，回执例证明仅 enabled scoped CREATE 生成 continuation。Step 3 的正式封存源码为守柄 `fb5a397b71b214c89c5722457aad06395eaf22f2`、剑身 `1a15da1f5ef3cee7a8055df18e9c01af7e544929`、天枢 `a82ce03e2340b405479581f81344e550a956d4bd`。独立复核确认剑身最后两文件只补现有标签和所限原生 SERVICE 回执测试，122 API／707 USER FIELD 与所有原权限保护保持。
 
 ## 7. Ordered File-by-file Implementation Steps
 
@@ -229,11 +271,11 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Literal Rules: Rule 1, Rule 2, Rule 3, Rule 4, Rule 5, Rule 6, Rule 7, Rule 9, Rule 10, Rule 11
 - Ordered files:
 
-#### File 1 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingTenantIngressConnectorConfigurationTest.java`
+#### File 1 — `CREATE tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingOwnerTlsConnectorConfigurationTest.java`
 
 - Purpose: 守柄入口测试
-- Symbols: ShoubingTenantIngressConnectorConfigurationTest
-- Repository evidence: ShoubingTenantIngressConnectorConfigurationTest.java 及 §4.5 对应基线链路。
+- Symbols: ShoubingOwnerTlsConnectorConfigurationTest
+- Repository evidence: ShoubingOwnerTlsConnectorConfigurationTest.java 及 §4.5 对应基线链路。
 - Dependencies and consumers: 同仓现有入口、测试与严密合同。
 - Why now: 建立此文件责任的 RED、输入或必要装配，再验证完整边界。
 - Contract/signature changes: 原公开合同保持，新增行为具体见 Required change。
@@ -261,23 +303,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 守柄 TLS connector 所需证据或受控能力具备。
 
-#### File 3 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingTenantIngressConnectorConfiguration.java`
-
-- Purpose: 守柄 Tomcat 原装配
-- Symbols: ShoubingTenantIngressConnectorConfiguration
-- Repository evidence: ShoubingTenantIngressConnectorConfiguration.java 及 §4.5 对应基线链路。
-- Dependencies and consumers: 同仓现有入口、测试与严密合同。
-- Why now: 建立此文件责任的 RED、输入或必要装配，再验证完整边界。
-- Contract/signature changes: 原公开合同保持，新增行为具体见 Required change。
-- Input/output and state mapping: 按精准身份与现有状态输出在当前步骤范围内可验证的结果。
-- Error and edge behavior: 字段、编排、授权前提或实际 CAS 不匹配时停止或拒绝。
-- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
-- Literal rule enforcement: Rule 1 语义类型、Rule 2 边界验证、Rule 6 稳定 wire，Rule 11 保留原架构。
-- Required change: 原 18128 不接 owner，保持协议与探针。
-- Verification contribution: 按 Step 2 验证与 §8 关联。
-- After this file: 守柄 Tomcat 原装配 所需证据或受控能力具备。
-
-#### File 4 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/filter/OAuthAuthorityAuthenticationFilter.java`
+#### File 3 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/filter/OAuthAuthorityAuthenticationFilter.java`
 
 - Purpose: 守柄 OAuth 保护
 - Symbols: OAuthAuthorityAuthenticationFilter
@@ -293,7 +319,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 守柄 OAuth 保护 所需证据或受控能力具备。
 
-#### File 5 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionServiceTest.java`
+#### File 4 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionServiceTest.java`
 
 - Purpose: 剑身角色事务测试
 - Symbols: AuthorizationProvisionServiceTest
@@ -309,23 +335,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 剑身角色事务测试 所需证据或受控能力具备。
 
-#### File 6 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/TianquanTenantIngressConfigurationTest.java`
-
-- Purpose: 剑身入口测试
-- Symbols: TianquanTenantIngressConfigurationTest
-- Repository evidence: TianquanTenantIngressConfigurationTest.java 及 §4.5 对应基线链路。
-- Dependencies and consumers: 同仓现有入口、测试与严密合同。
-- Why now: 建立此文件责任的 RED、输入或必要装配，再验证完整边界。
-- Contract/signature changes: 原公开合同保持，新增行为具体见 Required change。
-- Input/output and state mapping: 按精准身份与现有状态输出在当前步骤范围内可验证的结果。
-- Error and edge behavior: 字段、编排、授权前提或实际 CAS 不匹配时停止或拒绝。
-- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
-- Literal rule enforcement: Rule 1 语义类型、Rule 2 边界验证、Rule 6 稳定 wire，Rule 11 保留原架构。
-- Required change: TLS、精确动作、原入口、别名及错误 Host 拒绝。
-- Verification contribution: 按 Step 2 验证与 §8 关联。
-- After this file: 剑身入口测试 所需证据或受控能力具备。
-
-#### File 7 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionProperties.java`
+#### File 5 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionProperties.java`
 
 - Purpose: 默认角色策略
 - Symbols: AuthorizationProvisionProperties
@@ -341,7 +351,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 默认角色策略 所需证据或受控能力具备。
 
-#### File 8 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionCommandDTO.java`
+#### File 6 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionCommandDTO.java`
 
 - Purpose: 内网命令版本
 - Symbols: AuthorizationProvisionCommandDTO
@@ -357,7 +367,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 内网命令版本 所需证据或受控能力具备。
 
-#### File 9 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionReceiptVO.java`
+#### File 7 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionReceiptVO.java`
 
 - Purpose: 逐应用回执
 - Symbols: AuthorizationProvisionReceiptVO
@@ -373,7 +383,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 逐应用回执 所需证据或受控能力具备。
 
-#### File 10 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/AuthorizationProvisionRepository.java`
+#### File 8 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/AuthorizationProvisionRepository.java`
 
 - Purpose: 审计 JSON 存取
 - Symbols: AuthorizationProvisionRepository
@@ -389,7 +399,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 审计 JSON 存取 所需证据或受控能力具备。
 
-#### File 11 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/AuthorizationProvisionService.java`
+#### File 9 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/AuthorizationProvisionService.java`
 
 - Purpose: 授权事务与原值重放
 - Symbols: AuthorizationProvisionService
@@ -405,23 +415,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 授权事务与原值重放 所需证据或受控能力具备。
 
-#### File 12 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/TianquanTenantIngressConfiguration.java`
-
-- Purpose: 剑身 owner 防线与 TLS 装配
-- Symbols: TianquanTenantIngressConfiguration
-- Repository evidence: TianquanTenantIngressConfiguration.java 及 §4.5 对应基线链路。
-- Dependencies and consumers: 同仓现有入口、测试与严密合同。
-- Why now: 建立此文件责任的 RED、输入或必要装配，再验证完整边界。
-- Contract/signature changes: 原公开合同保持，新增行为具体见 Required change。
-- Input/output and state mapping: 按精准身份与现有状态输出在当前步骤范围内可验证的结果。
-- Error and edge behavior: 字段、编排、授权前提或实际 CAS 不匹配时停止或拒绝。
-- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
-- Literal rule enforcement: Rule 1 语义类型、Rule 2 边界验证、Rule 6 稳定 wire，Rule 11 保留原架构。
-- Required change: 只让已信任 18443 的唯一授权端点进入原 guard。
-- Verification contribution: 按 Step 2 验证与 §8 关联。
-- After this file: 剑身 owner 防线与 TLS 装配 所需证据或受控能力具备。
-
-#### File 13 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningServiceTest.java`
+#### File 10 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningServiceTest.java`
 
 - Purpose: 天枢持续等待测试
 - Symbols: DdcTenantIngressProvisioningServiceTest
@@ -437,7 +431,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 天枢持续等待测试 所需证据或受控能力具备。
 
-#### File 14 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationServiceTest.java`
+#### File 11 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationServiceTest.java`
 
 - Purpose: 天枢继续命令测试
 - Symbols: DdcTenantIngressPublicationServiceTest
@@ -453,7 +447,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 天枢继续命令测试 所需证据或受控能力具备。
 
-#### File 15 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClientTest.java`
+#### File 12 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClientTest.java`
 
 - Purpose: 天枢授权合同测试
 - Symbols: HttpDdcTenantIngressProvisioningClientTest
@@ -469,7 +463,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 天枢授权合同测试 所需证据或受控能力具备。
 
-#### File 16 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressOwnerReceiptCodec.java`
+#### File 13 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressOwnerReceiptCodec.java`
 
 - Purpose: 天枢回执解析
 - Symbols: DdcTenantIngressOwnerReceiptCodec
@@ -485,7 +479,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 天枢回执解析 所需证据或受控能力具备。
 
-#### File 17 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClient.java`
+#### File 14 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClient.java`
 
 - Purpose: 天枢授权调用
 - Symbols: HttpDdcTenantIngressProvisioningClient
@@ -501,7 +495,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 天枢授权调用 所需证据或受控能力具备。
 
-#### File 18 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcTenantIngressProvisioningProperties.java`
+#### File 15 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcTenantIngressProvisioningProperties.java`
 
 - Purpose: 闸门配置
 - Symbols: DdcTenantIngressProvisioningProperties
@@ -517,7 +511,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 闸门配置 所需证据或受控能力具备。
 
-#### File 19 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/event/DdcTenantIngressChangedEvent.java`
+#### File 16 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/event/DdcTenantIngressChangedEvent.java`
 
 - Purpose: 确定性续跑身份
 - Symbols: DdcTenantIngressChangedEvent
@@ -533,7 +527,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 确定性续跑身份 所需证据或受控能力具备。
 
-#### File 20 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningService.java`
+#### File 17 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningService.java`
 
 - Purpose: 持久 gate
 - Symbols: DdcTenantIngressProvisioningService
@@ -549,7 +543,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 持久 gate 所需证据或受控能力具备。
 
-#### File 21 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressTaskProjection.java`
+#### File 18 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressTaskProjection.java`
 
 - Purpose: 任务等待可观察
 - Symbols: DdcTenantIngressTaskProjection
@@ -565,7 +559,7 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 任务等待可观察 所需证据或受控能力具备。
 
-#### File 22 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationService.java`
+#### File 19 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationService.java`
 
 - Purpose: 受权 retry 续跑
 - Symbols: DdcTenantIngressPublicationService
@@ -581,13 +575,397 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 2 验证与 §8 关联。
 - After this file: 受权 retry 续跑 所需证据或受控能力具备。
 
+#### File 20 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/TenantIngressIdentityProvisionController.java`
+
+- Purpose: 沿既有私有原生控制器标记 OpenAPI Hidden，监测权限契约无公开泄漏。
+- Symbols: TenantIngressIdentityProvisionController
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 沿既有私有原生控制器标记 OpenAPI Hidden，监测权限契约无公开泄漏。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 21 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/TenantIngressIdentityProvisionHttpTest.java`
+
+- Purpose: 真实 owner 测试确认入口标记缺失被拒绝，保持既有鉴权条件。
+- Symbols: TenantIngressIdentityProvisionHttpTest
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 真实 owner 测试确认入口标记缺失被拒绝，保持既有鉴权条件。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 22 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/permission/PermissionProducerCoverageTest.java`
+
+- Purpose: 补既有私有原生控制器精确覆盖，将旧 71 断言对齐干净基线 77 API，39 管理入口与 214 字段不变。
+- Symbols: PermissionProducerCoverageTest
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 补既有私有原生控制器精确覆盖，将旧 71 断言对齐干净基线 77 API，39 管理入口与 214 字段不变。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 23 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application.yml`
+
+- Purpose: 18443 独立连接器在各 profile 默认为关闭。
+- Symbols: application
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 18443 独立连接器在各 profile 默认为关闭。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 24 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application-local.yml`
+
+- Purpose: 18443 独立连接器在各 profile 默认为关闭。
+- Symbols: application-local
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 18443 独立连接器在各 profile 默认为关闭。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 25 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application-oauth-migration.yml`
+
+- Purpose: 18443 独立连接器在各 profile 默认为关闭。
+- Symbols: application-oauth-migration
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 18443 独立连接器在各 profile 默认为关闭。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 26 — `CREATE tianquan-shoubing-service/docs/egon/phase4b-fix-shoubing-verification.md`
+
+- Purpose: 记录独立测试与既有基线的覆盖断言。
+- Symbols: phase4b-fix-shoubing-verification
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 记录独立测试与既有基线的覆盖断言。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 27 — `CREATE tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionConnectorConfiguration.java`
+
+- Purpose: 18443 独立 JVM TLS connector，精确 host/path/method 且必须真实 marker。
+- Symbols: AuthorizationProvisionConnectorConfiguration
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 18443 独立 JVM TLS connector，精确 host/path/method 且必须真实 marker。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 28 — `CREATE tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionConnectorConfigurationTest.java`
+
+- Purpose: 真实环回 TLS、缺标记、旧 connector 拒绝和旧健康回归。
+- Symbols: AuthorizationProvisionConnectorConfigurationTest
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 真实环回 TLS、缺标记、旧 connector 拒绝和旧健康回归。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 29 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/AuthorizationProvisionController.java`
+
+- Purpose: 授权入口强制物理 connector 绑定。
+- Symbols: AuthorizationProvisionController
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 授权入口强制物理 connector 绑定。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 30 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionSecurityConfiguration.java`
+
+- Purpose: tenant 与签名 actor 原链路复用，拒绝缺真实 owner marker。
+- Symbols: AuthorizationProvisionSecurityConfiguration
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: tenant 与签名 actor 原链路复用，拒绝缺真实 owner marker。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 31 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionHttpTest.java`
+
+- Purpose: 验证 v2 传输与旧物理入口负例。
+- Symbols: AuthorizationProvisionHttpTest
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 验证 v2 传输与旧物理入口负例。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 32 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/PermissionIngressProvisionPostgresqlIT.java`
+
+- Purpose: 验证实际 PostgreSQL 角色、逐应用回执与授权事务。
+- Symbols: PermissionIngressProvisionPostgresqlIT
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 验证实际 PostgreSQL 角色、逐应用回执与授权事务。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 33 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/iam/user/repository/IdentityProfileDirectoryTest.java`
+
+- Purpose: 旧测试契约按既有 5000ms／retries0 配置正名。
+- Symbols: IdentityProfileDirectoryTest
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 旧测试契约按既有 5000ms／retries0 配置正名。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 34 — `CREATE tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/package-info.java`
+
+- Purpose: 为已有包提供精确职责说明，保持分层结构门槛。
+- Symbols: package-info
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 为已有包提供精确职责说明，保持分层结构门槛。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 35 — `CREATE tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/package-info.java`
+
+- Purpose: 为已有包提供精确职责说明，保持分层结构门槛。
+- Symbols: package-info
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 为已有包提供精确职责说明，保持分层结构门槛。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 36 — `CREATE tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/package-info.java`
+
+- Purpose: 为已有包提供精确职责说明，保持分层结构门槛。
+- Symbols: package-info
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 为已有包提供精确职责说明，保持分层结构门槛。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 37 — `CREATE tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/package-info.java`
+
+- Purpose: 为已有包提供精确职责说明，保持分层结构门槛。
+- Symbols: package-info
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 为已有包提供精确职责说明，保持分层结构门槛。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 38 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/resources/application.yml`
+
+- Purpose: 对称声明 18443 专属 connector 默认关闭。
+- Symbols: application
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 对称声明 18443 专属 connector 默认关闭。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 39 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/resources/application-local.yml`
+
+- Purpose: 对称声明 18443 专属 connector 默认关闭。
+- Symbols: application-local
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 对称声明 18443 专属 connector 默认关闭。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 40 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningClient.java`
+
+- Purpose: 保留旧三参调用，增加内部授权策略摘要传输。
+- Symbols: DdcTenantIngressProvisioningClient
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 保留旧三参调用，增加内部授权策略摘要传输。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 41 — `CREATE tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressCatalogGate.java`
+
+- Purpose: 共享账本等待与继续证据、摘要、attempt 栅栏和确定性协议。
+- Symbols: DdcTenantIngressCatalogGate
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 共享账本等待与继续证据、摘要、attempt 栅栏和确定性协议。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 42 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/persistence/DdcTenantIngressWorkflowPersistenceIT.java`
+
+- Purpose: 真实 PostgreSQL 验证同工单 gate、Outbox 原子性与 ADOPT 隔离。
+- Symbols: DdcTenantIngressWorkflowPersistenceIT
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 真实 PostgreSQL 验证同工单 gate、Outbox 原子性与 ADOPT 隔离。
+- Verification contribution: 按 Step 2 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 43 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/architecture/PermissionProducerCoverageTest.java`
+
+- Purpose: 剑身原生 scoped owner 权限清单覆盖精确校准。
+- Symbols: PermissionProducerCoverageTest
+- Repository evidence: 独立旧 9004ac7 的 permission-producer 测试重现同两项失败。
+- Dependencies and consumers: 既有 Controller、权限元数据、FULL producer 和独立校验。
+- Why now: 全量 producer 发布阻断来自已存在的 SERVICE 回执与缺失 label 表达。
+- Contract/signature changes: 原 native DTO、目标 scope、标签和权限保护契约保持。
+- Input/output and state mapping: 原 122 API 键及 707 USER FIELD 精确集合。
+- Error and edge behavior: 任意新增未审 owner 路径、scope、字段或用户暴露仍失败。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用原权限与测试架构。
+- Required change: 对既有 SERVICE-only owner 精确核对路径、方法、INTERNAL、scope、122 个 API 键及 707 USER 字段，native 回执不进入 USER 字段遍历。
+- Verification contribution: 独立 baseline 复现、clean producer 及保持 HTTP 负例。
+- After this file: 私有回执和既有权限库存通过精确覆盖验证。
+
 - Validation working directory: 各后端仓根
 - Verification command: mvn -B -ntp -pl 对应Admin模块 -am test 及隔离集成命令，按实证记录
 - Expected result: 完整单测无失败；真实本机 TLS 和隔离事务通过
 - Failure returns to: 该责任文件、精确配置或未具备的证据
 - Completion criteria: 三个各自提交
 - Rollback: 仅撤回本任务路径限定提交，对外恢复仍由下轮签收
-- Commit paths: `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingTenantIngressConnectorConfigurationTest.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingOwnerTlsConnectorConfiguration.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingTenantIngressConnectorConfiguration.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/filter/OAuthAuthorityAuthenticationFilter.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionServiceTest.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/TianquanTenantIngressConfigurationTest.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionProperties.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionCommandDTO.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionReceiptVO.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/AuthorizationProvisionRepository.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/AuthorizationProvisionService.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/TianquanTenantIngressConfiguration.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningServiceTest.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationServiceTest.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClientTest.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressOwnerReceiptCodec.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClient.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcTenantIngressProvisioningProperties.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/event/DdcTenantIngressChangedEvent.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningService.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressTaskProjection.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationService.java`
+- Commit paths: `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingOwnerTlsConnectorConfigurationTest.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/support/security/ShoubingOwnerTlsConnectorConfiguration.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/filter/OAuthAuthorityAuthenticationFilter.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionServiceTest.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionProperties.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionCommandDTO.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/AuthorizationProvisionReceiptVO.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/AuthorizationProvisionRepository.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/AuthorizationProvisionService.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningServiceTest.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationServiceTest.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClientTest.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressOwnerReceiptCodec.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/HttpDdcTenantIngressProvisioningClient.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/config/DdcTenantIngressProvisioningProperties.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/model/event/DdcTenantIngressChangedEvent.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningService.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressTaskProjection.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressPublicationService.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/TenantIngressIdentityProvisionController.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/TenantIngressIdentityProvisionHttpTest.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/test/java/top/egon/cola/platform/tianquan/shoubing/admin/permission/PermissionProducerCoverageTest.java`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application.yml`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application-local.yml`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/resources/application-oauth-migration.yml`, `tianquan-shoubing-service/docs/egon/phase4b-fix-shoubing-verification.md`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionConnectorConfiguration.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionConnectorConfigurationTest.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/AuthorizationProvisionController.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/config/security/AuthorizationProvisionSecurityConfiguration.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/AuthorizationProvisionHttpTest.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/PermissionIngressProvisionPostgresqlIT.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/iam/user/repository/IdentityProfileDirectoryTest.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/package-info.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/domain/package-info.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/repository/package-info.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/service/package-info.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/resources/application.yml`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/resources/application-local.yml`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressProvisioningClient.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/main/java/top/egon/cola/component/tianshu/admin/service/ingress/DdcTenantIngressCatalogGate.java`, `tianshu-service/stellar-enclosure-tianshu-admin/src/test/java/top/egon/cola/component/tianshu/admin/persistence/DdcTenantIngressWorkflowPersistenceIT.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/architecture/PermissionProducerCoverageTest.java`
 - Commit: feat(tenant-ingress): implement scoped fix
 
 ### Step 3 — Seal only three Admins and read back retained digests
@@ -618,13 +996,125 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 3 验证与 §8 关联。
 - After this file: 正式制品回读 所需证据或受控能力具备。
 
+#### File 2 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/reused-images.json`
+
+- Purpose: 独立用只读 Harbor pull 身份读回七 OCI manifest、config 与所有 23 个唯一 payload layer SHA。
+- Symbols: reused-images
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 独立用只读 Harbor pull 身份读回七 OCI manifest、config 与所有 23 个唯一 payload layer SHA。
+- Verification contribution: 按 Step 3 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 3 — `MODIFY tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/pom.xml`
+
+- Purpose: 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Symbols: pom
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Verification contribution: 按 Step 3 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 4 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/pom.xml`
+
+- Purpose: 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Symbols: pom
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Verification contribution: 按 Step 3 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 5 — `MODIFY tianshu-service/stellar-enclosure-tianshu-admin/pom.xml`
+
+- Purpose: 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Symbols: pom
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 只推进 Admin leaf 至新不可变 0.0.2，既有消费依赖坐标固定不变。
+- Verification contribution: 按 Step 3 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 6 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/AuthorizationProvisionController.java`
+
+- Purpose: 补既有 owner Operation 的缺失消息标签。
+- Symbols: AuthorizationProvisionController
+- Repository evidence: 独立原始 9004ac7 在相同 producer profile 重现两项旧覆盖失败。修正以 1a15da1f5ef3cee7a8055df18e9c01af7e544929 实际最终源码为准。
+- Dependencies and consumers: 既有权限 manifest 生成与独立 schema/HTTP 安全测试。
+- Why now: 完成 Step 3 的正式 producer 校验所需原生覆盖校准。
+- Contract/signature changes: 保留原 scope、路径、方法、消息结构、保护与定义集合。
+- Input/output and state mapping: 原 API 与 FIELD 精确键集，新增的文案仅属于既有条目。
+- Error and edge behavior: 其他路径、非 SERVICE、未知 scope 或 USER 返回使用仍失败。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用原架构及既有权限。
+- Required change: 补既有 owner Operation 的缺失消息标签。
+- Verification contribution: 实际 -Ppermission-producer 定向 25/25 并比对完整 manifest 键集，对 USER 请求继续拒绝。
+- After this file: 正式 producer 的现存权限库存和内网回执可审计。
+
+#### File 7 — `MODIFY tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/architecture/PermissionProducerCoverageTest.java`
+
+- Purpose: 将现有唯一路径的 SERVICE-only native 回执保持在原生检查范围，精确校验 122 API 与 707 USER FIELD。
+- Symbols: PermissionProducerCoverageTest
+- Repository evidence: 独立原始 9004ac7 在相同 producer profile 重现两项旧覆盖失败。修正以 1a15da1f5ef3cee7a8055df18e9c01af7e544929 实际最终源码为准。
+- Dependencies and consumers: 既有权限 manifest 生成与独立 schema/HTTP 安全测试。
+- Why now: 完成 Step 3 的正式 producer 校验所需原生覆盖校准。
+- Contract/signature changes: 保留原 scope、路径、方法、消息结构、保护与定义集合。
+- Input/output and state mapping: 原 API 与 FIELD 精确键集，新增的文案仅属于既有条目。
+- Error and edge behavior: 其他路径、非 SERVICE、未知 scope 或 USER 返回使用仍失败。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用原架构及既有权限。
+- Required change: 将现有唯一路径的 SERVICE-only native 回执保持在原生检查范围，精确校验 122 API 与 707 USER FIELD。
+- Verification contribution: 实际 -Ppermission-producer 定向 25/25 并比对完整 manifest 键集，对 USER 请求继续拒绝。
+- After this file: 正式 producer 的现存权限库存和内网回执可审计。
+
+#### File 8 — `MODIFY tianshu-service/stellar-enclosure-tianshu-starter/pom.xml`
+
+- Purpose: 将 APAC 的 producerArtifactVersion 变为默认沿用 parent version 的构建参数，仅在 Admin FULL 聚合时本地编译 Starter 权限成员。运行 JAR 与 Nexus GAV 均沿原封存。
+- Symbols: permission.producerArtifactVersion, Apac.version
+- Repository evidence: 原封存 Nexus Starter PARTIAL 的 artifact provenance 为旧 SHA/build/version，原聚合器精确校验两成员 artifact 相等。新源码根为 a82ce03e2340b405479581f81344e550a956d4bd。
+- Dependencies and consumers: 原 Starter 运行 JAR 与现有 APAC 处理器和 CLI 保持，Admin FULL 聚合使用从同 GitLab SHA 编译的成员目录。
+- Why now: 首次正式聚合忠实拒绝新 Admin 和旧封存 Starter fragment 的来源不匹配。
+- Contract/signature changes: 默认生成与原 parent version 一致，仅正式 Admin 构建命令显式传 0.0.2，Starter GAV 和运行 JAR 不变。
+- Input/output and state mapping: 同源代码、同 commit/buildId/producer artifact version 的编译成员进入 FULL；原运行 JAR 与嵌入依赖按 Nexus 原 SHA 另证。
+- Error and edge behavior: 任何源码子树、class/resource、fragment 语义、输入目录 SHA 或运行 JAR SHA 不符停止发布。
+- Standards impact: MC-REUSE-001、MC-DEP-001、MC-VALID-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 原运行依赖与共享工具维持。
+- Required change: 将 APAC 的 producerArtifactVersion 变为默认沿用 parent version 的构建参数，仅在 Admin FULL 聚合时本地编译 Starter 权限成员。运行 JAR 与 Nexus GAV 均沿原封存。
+- Verification contribution: 默认/override 两态 Maven effective 属性、字节等价、双来源摘要、真实 FULL 和原运行依赖核验。
+- After this file: 步骤可用相同发布坐标与同源材料完成 FULL，并能独立证明原运行依赖未变。
+
 - Validation working directory: 集群外保护 checkout
 - Verification command: git ls-remote pve-gitlab refs/heads/dev；crane digest、manifest、config 与 blob
 - Expected result: 独立读回 digest 和制品一致
 - Failure returns to: 该责任文件、精确配置或未具备的证据
 - Completion criteria: 完整镜像制品证据
 - Rollback: 仅撤回本任务路径限定提交，对外恢复仍由下轮签收
-- Commit paths: `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/artifacts.json`
+- Commit paths: `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/artifacts.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/reused-images.json`, `tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/pom.xml`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/pom.xml`, `tianshu-service/stellar-enclosure-tianshu-admin/pom.xml`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/main/java/top/egon/cola/platform/tianquan/jianshen/admin/authorization/provisioning/controller/AuthorizationProvisionController.java`, `tianquan-jianshen-service/stellar-enclosure-tianquan-jianshen-admin/src/test/java/top/egon/cola/platform/tianquan/jianshen/admin/architecture/PermissionProducerCoverageTest.java`, `tianshu-service/stellar-enclosure-tianshu-starter/pom.xml`
 - Commit: docs(tenant-ingress): record fix image seals
 
 ### Step 4 — Render the candidate and complete B2 preflight
@@ -767,13 +1257,109 @@ Step 2 路径以工作区根解析，其余以 platform-deploy 解析。后续�
 - Verification contribution: 按 Step 4 验证与 §8 关联。
 - After this file: 最终证据与局限 所需证据或受控能力具备。
 
+#### File 9 — `CREATE candidates/pve-test/tenant-ingress-phase4b-fix/preview.py`
+
+- Purpose: 仅从干净树和保护结构输入执行目标 API 的预检及前后读回。
+- Symbols: preview
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 仅从干净树和保护结构输入执行目标 API 的预检及前后读回。
+- Verification contribution: 按 Step 4 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 10 — `CREATE candidates/pve-test/tenant-ingress-phase4b-fix/OwnerScopeCommand.java`
+
+- Purpose: 两原 client 三原 grant 的有限单行原生 CAS，保护回执锁定歧义重试。
+- Symbols: OwnerScopeCommand
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 两原 client 三原 grant 的有限单行原生 CAS，保护回执锁定歧义重试。
+- Verification contribution: 按 Step 4 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 11 — `CREATE candidates/pve-test/tenant-ingress-phase4b-fix/owner-command.template.json`
+
+- Purpose: 列真实受保护命令的精确批准结构，只含不可执行占位。
+- Symbols: owner-command.template
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 列真实受保护命令的精确批准结构，只含不可执行占位。
+- Verification contribution: 按 Step 4 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 12 — `CREATE candidates/pve-test/tenant-ingress-phase4b-fix/test_owner_plan.py`
+
+- Purpose: 无连接文件验证精确矩阵、scope 拒绝、期限、版本及前序记录校验。
+- Symbols: test_owner_plan
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 无连接文件验证精确矩阵、scope 拒绝、期限、版本及前序记录校验。
+- Verification contribution: 按 Step 4 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 13 — `CREATE evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-runbook.md`
+
+- Purpose: 按本次授权整理新窗口步骤及读回备份闸门。
+- Symbols: b2-runbook
+- Repository evidence: 对应已批准方案和同仓原生路径，见 §4.5、§6。
+- Dependencies and consumers: 原接口合同及本 Step 的后续验证。
+- Why now: 将执行期间确认的必要文件纳入原授权范围和精确路径边界。
+- Contract/signature changes: 沿用原共享合同，变化限本文件的已审职责。
+- Input/output and state mapping: 以本 Step 的真实回执和预期状态验证。
+- Error and edge behavior: 失败、漂移或未核实输入停步。
+- Standards impact: MC-VALID-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用既有架构与依赖边界。
+- Required change: 按本次授权整理新窗口步骤及读回备份闸门。
+- Verification contribution: 按 Step 4 验证与 §8 关联。
+- After this file: 精确职责已实现或对应证据明确。
+
+#### File 14 — `GENERATED evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/final-parent-equivalence.json`
+
+- Purpose: 保留已推送的独立平台整理提交并验证交付树等价。
+- Symbols: final-parent-equivalence
+- Repository evidence: 最终父提交 dea585dd58d73f6a26510cf6ab0c2df21637201d；真实 server dry-run 基线 c1709de751beb06ff904547cfd493987599dd23a。
+- Dependencies and consumers: 原真实预检保护快照、十镜实制品参数及本轮八个精确候选文件。
+- Why now: 将独立平台整理保留在最终父链后，检查实际送审的 Kubernetes 请求保持相同。
+- Contract/signature changes: 预检和运行合同沿用实测值。
+- Input/output and state mapping: 复现 17 个输出文件和 66 个规范 JSON 请求，使用字节与 SHA-256 逐项比对。
+- Error and edge behavior: 任一清单、顺序或请求差异停止签收。
+- Standards impact: MC-REUSE-001、MC-SCOPE-001、MC-TEST-001
+- Literal rule enforcement: Rule 11 复用已封存制品和既有验证边界。
+- Required change: 在干净最终父树重跑七个离线测试并从已保存快照复现真实预检输入。
+- Verification contribution: 记录八个源码文件、17 个渲染输出和 66 个请求的等价证据。
+- After this file: 最终父树与实际预检材料对应且可独立重算。
+
 - Validation working directory: platform-deploy
-- Verification command: python3 candidates/pve-test/tenant-ingress-phase4b-fix/test_render.py；guarded kubectl apply --dry-run=server；Gateway JSON Patch CAS 使用 kubectl patch --dry-run=server
+- Verification command: python3 candidates/pve-test/tenant-ingress-phase4b-fix/test_render.py；python3 test_owner_plan.py <BOOT-INF>；preview.py 受控逐对象 create/replace --dry-run=server 与 Gateway JSON Patch CAS
 - Expected result: 合法对象接受，缺 namespace 依赖延期，现场前后保持
 - Failure returns to: 该责任文件、精确配置或未具备的证据
 - Completion criteria: 签收材料齐备
 - Rollback: 仅撤回本任务路径限定提交，对外恢复仍由下轮签收
-- Commit paths: `candidates/pve-test/tenant-ingress-phase4b-fix/test_render.py`, `candidates/pve-test/tenant-ingress-phase4b-fix/parameters.template.json`, `candidates/pve-test/tenant-ingress-phase4b-fix/render.py`, `candidates/pve-test/tenant-ingress-phase4b-fix/README.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/owner-grant-plan.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/dry-run.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-confirmation.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/final-audit.md`
+- Commit paths: `candidates/pve-test/tenant-ingress-phase4b-fix/test_render.py`, `candidates/pve-test/tenant-ingress-phase4b-fix/parameters.template.json`, `candidates/pve-test/tenant-ingress-phase4b-fix/render.py`, `candidates/pve-test/tenant-ingress-phase4b-fix/README.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/owner-grant-plan.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/dry-run.json`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-confirmation.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/final-audit.md`, `candidates/pve-test/tenant-ingress-phase4b-fix/preview.py`, `candidates/pve-test/tenant-ingress-phase4b-fix/OwnerScopeCommand.java`, `candidates/pve-test/tenant-ingress-phase4b-fix/owner-command.template.json`, `candidates/pve-test/tenant-ingress-phase4b-fix/test_owner_plan.py`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-runbook.md`, `evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/final-parent-equivalence.json`
 - Commit: feat(tenant-ingress): prepare fix candidate and B2 gate
 
 

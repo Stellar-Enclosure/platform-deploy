@@ -1,0 +1,399 @@
+{
+  "verifiedAtUtc": "2026-12-03T05:28:12Z",
+  "readOnly": true,
+  "verifiedImages": 7,
+  "uniquePayloadLayersRehashed": 23,
+  "images": [
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+      "ociManifestDigest": "sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+      "ociConfigDigest": "sha256:4dde7d213808e2842bc58632a418126f4c2ae5f85514e567318edb97a7e180c7",
+      "platform": "linux/amd64",
+      "layers": [
+        {
+          "digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+          "size": 3853673,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+          "size": 4360336,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+          "size": 2799,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+          "size": 627,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+          "size": 966,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+          "size": 405,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+          "size": 1204,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+          "size": 1398,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+          "size": 17360690,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:0aba4fa78477338a3c62e701ae40e68985ffbd89adf6ffaca7af4ecd69b37a2c",
+          "size": 1332537,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff",
+          "size": 517,
+          "rehashedInThisRepo": true
+        }
+      ]
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+      "ociManifestDigest": "sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+      "ociConfigDigest": "sha256:b44cad6cd980ae2c93bf4df4cac2fe3609985bad0850085b61486d1da32ddbd9",
+      "platform": "linux/amd64",
+      "layers": [
+        {
+          "digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+          "size": 3853673,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+          "size": 4360336,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+          "size": 2799,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+          "size": 627,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+          "size": 966,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+          "size": 405,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+          "size": 1204,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+          "size": 1398,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+          "size": 17360690,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:1baedc78b9f6f47a1171f333591ea756b492702289140178fbb15f10b5b33223",
+          "size": 1438484,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff",
+          "size": 517,
+          "rehashedInThisRepo": false
+        }
+      ]
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af",
+      "ociManifestDigest": "sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af",
+      "ociConfigDigest": "sha256:90ef78ee74c083c25beeddf5f1a79919cacce1ebdaaca1e0b34480da606282e6",
+      "platform": "linux/amd64",
+      "layers": [
+        {
+          "digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+          "size": 3853673,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+          "size": 4360336,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+          "size": 2799,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+          "size": 627,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+          "size": 966,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+          "size": 405,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+          "size": 1204,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+          "size": 1398,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+          "size": 17360690,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:d51359398fd0e9744114e941d8b22733e2ec5c8daca5b064fca51bd5cf526907",
+          "size": 1644312,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:9cca026840053d3d340907de263d621b4899b9bbeec4fde957141c1c0a70b23a",
+          "size": 596,
+          "rehashedInThisRepo": true
+        }
+      ]
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755",
+      "ociManifestDigest": "sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755",
+      "ociConfigDigest": "sha256:96cf204be1c6fb0e95924081a6be69b39e481a94cdf9b162b24cbc45cc17349b",
+      "platform": "linux/amd64",
+      "layers": [
+        {
+          "digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+          "size": 3853673,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+          "size": 4360336,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+          "size": 2799,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+          "size": 627,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+          "size": 966,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+          "size": 405,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+          "size": 1204,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+          "size": 1398,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+          "size": 17360690,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:63cc6cffb11d435ea68959a5e3de7a0a7528c747880200f2f3f55f525ca5b815",
+          "size": 1493058,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff",
+          "size": 517,
+          "rehashedInThisRepo": false
+        }
+      ]
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "ociManifestDigest": "sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "ociConfigDigest": "sha256:38fae6a9015df37539e8fe79206fa241ae8fc231668a9148239c1c1d917f7a17",
+      "platform": "linux/amd64",
+      "layers": [
+        {
+          "digest": "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+          "size": 29793297,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+          "size": 17554476,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+          "size": 63107457,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "size": 32,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+          "size": 2463,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:8f771a355e593903ed01724d45fb269a72b205f03646415e8d05ad623d247712",
+          "size": 199726209,
+          "rehashedInThisRepo": true
+        }
+      ]
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:080000d75fdca761bd2196775938af11c7e6433f497aaaaf302c95fb70423a0a",
+      "ociManifestDigest": "sha256:080000d75fdca761bd2196775938af11c7e6433f497aaaaf302c95fb70423a0a",
+      "ociConfigDigest": "sha256:77805577914db4a6d0017d670d7ebb49a582526eb31f2b33e91c0a83de319a41",
+      "platform": "linux/amd64",
+      "layers": [
+        {
+          "digest": "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+          "size": 29793297,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+          "size": 17554476,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+          "size": 63107457,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "size": 32,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+          "size": 2463,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:0112d4105e4274551281f50132fe5fcf192104bcf4a3d4ec0c229714a24f9ba3",
+          "size": 164592332,
+          "rehashedInThisRepo": true
+        }
+      ]
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+      "ociManifestDigest": "sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+      "ociConfigDigest": "sha256:d7dd709e0f5c688365d9d64019dbcd86d5f9667aa48fa6d2238f8cd7dd8778ab",
+      "platform": "linux/amd64",
+      "layers": [
+        {
+          "digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+          "size": 3853673,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+          "size": 4360336,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+          "size": 2799,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+          "size": 627,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+          "size": 966,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+          "size": 405,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+          "size": 1204,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+          "size": 1398,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+          "size": 17360690,
+          "rehashedInThisRepo": false
+        },
+        {
+          "digest": "sha256:991bfb85a01872b112c9612a892fdc6005e4637482106d03f15c6c9093be52b4",
+          "size": 1451020,
+          "rehashedInThisRepo": true
+        },
+        {
+          "digest": "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff",
+          "size": 517,
+          "rehashedInThisRepo": false
+        }
+      ]
+    }
+  ]
+}

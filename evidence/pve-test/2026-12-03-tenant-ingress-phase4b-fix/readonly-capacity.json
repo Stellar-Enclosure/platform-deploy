@@ -1,0 +1,458 @@
+{
+  "purpose": "Phase4B-Fix proposal-only; exact guarded read and modeled scheduling; no API/DB apply, patch, scale, Secret or SQL",
+  "contextGuard": {
+    "context": "kubernetes-admin@pveprod-07-04",
+    "api": "https://api.k8s.internal.egon.top:6443",
+    "kubeSystemUid": "d0273516-a649-4372-8292-01e7b69f9b79",
+    "configuredApiCaSha256": "840df8ea68a936651be582c9ab8563276ec6182cf526d2bac264cf16646a4172",
+    "apiTlsVerified": true,
+    "proxyConfigured": false,
+    "kubeconfigOwnerMode": "ops:600"
+  },
+  "kubeReadTimeUTC": [
+    "2026-12-03T04:56:43Z",
+    "2026-12-03T04:56:45Z"
+  ],
+  "argoPausedNoOperations": [
+    {
+      "name": "stellar-test-shared",
+      "sourcePath": "overlays/pve-test/shared",
+      "targetRevision": "dev",
+      "auto": null,
+      "operations": false
+    },
+    {
+      "name": "stellar-test-wave-a",
+      "sourcePath": "promotions/pve-test/tenant-ingress-phase4b2/wave-a",
+      "targetRevision": "ac1770500a854e16a57d5cb207f29d4e69ca3976",
+      "auto": null,
+      "operations": false
+    },
+    {
+      "name": "stellar-test-wave-b",
+      "sourcePath": "promotions/pve-test/tenant-ingress-phase4b2/wave-b",
+      "targetRevision": "ac1770500a854e16a57d5cb207f29d4e69ca3976",
+      "auto": null,
+      "operations": false
+    },
+    {
+      "name": "stellar-test-wave-c",
+      "sourcePath": "promotions/pve-test/tenant-ingress-phase4b2/wave-c",
+      "targetRevision": "ac1770500a854e16a57d5cb207f29d4e69ca3976",
+      "auto": null,
+      "operations": false
+    }
+  ],
+  "hpaFrozenCurrentEqualsDesired": [
+    {
+      "name": "mcp-access-service",
+      "namespace": "stellar-apps-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "model-access-service",
+      "namespace": "stellar-apps-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianji-agent-api",
+      "namespace": "stellar-apps-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianji-process-api",
+      "namespace": "stellar-apps-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "yaoguang-stable",
+      "namespace": "stellar-apps-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianquan-jianshen",
+      "namespace": "stellar-permission-test",
+      "min": 3,
+      "max": 3,
+      "current": 3,
+      "desired": 3
+    },
+    {
+      "name": "tianquan-shoubing-stable",
+      "namespace": "stellar-permission-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianshu-admin-stable",
+      "namespace": "stellar-platform-test",
+      "min": 4,
+      "max": 4,
+      "current": 4,
+      "desired": 4
+    },
+    {
+      "name": "yuheng-admin",
+      "namespace": "stellar-platform-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianshu-config",
+      "namespace": "stellar-system-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "portal-web",
+      "namespace": "stellar-web-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianji-web",
+      "namespace": "stellar-web-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianquan-jianshen-web",
+      "namespace": "stellar-web-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianquan-shoubing-web",
+      "namespace": "stellar-web-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "tianshu-web",
+      "namespace": "stellar-web-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "yaoguang-web",
+      "namespace": "stellar-web-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    },
+    {
+      "name": "yuheng-web",
+      "namespace": "stellar-web-test",
+      "min": 2,
+      "max": 2,
+      "current": 2,
+      "desired": 2
+    }
+  ],
+  "witnessObserved": {
+    "tianquan-shoubing-stable": [
+      "worker01",
+      "worker02"
+    ],
+    "tianquan-jianshen": [
+      "infra01",
+      "infra02",
+      "worker01"
+    ],
+    "tianshu-admin-stable": [
+      "infra01",
+      "infra02",
+      "worker01",
+      "worker02"
+    ]
+  },
+  "witnessModeled": {
+    "relocateJianPod": {
+      "from": "infra01",
+      "to": "worker02",
+      "request": {
+        "cpu_m": 200.0,
+        "memory_MiB": 1024.0,
+        "podSlots": 1.0
+      }
+    },
+    "preserveShouOn": [
+      "worker01",
+      "worker02"
+    ],
+    "TianOnEachNode": [
+      "infra01",
+      "infra02",
+      "worker01",
+      "worker02"
+    ],
+    "eachOfFourStaticAppsOn": [
+      "infra02",
+      "worker02"
+    ],
+    "publisher": "infra02",
+    "nativeOwnerConnectorsInExistingJvm": 5,
+    "HPAChangesDuringProposal": false,
+    "optionalOwnerConnectorDeltaCPUPerPod_m": 20,
+    "optionalOwnerConnectorDeltaMemoryPerPod_MiB": [
+      32,
+      64
+    ]
+  },
+  "requests": {
+    "countsInUse": {
+      "infra01": {
+        "cpu_m": 3160.0,
+        "memory_MiB": 8144.0,
+        "podSlots": 33.0
+      },
+      "infra02": {
+        "cpu_m": 2925.0,
+        "memory_MiB": 6672.0,
+        "podSlots": 39.0
+      },
+      "worker01": {
+        "cpu_m": 4285.0,
+        "memory_MiB": 10962.0,
+        "podSlots": 23.0
+      },
+      "worker02": {
+        "cpu_m": 4490.0,
+        "memory_MiB": 10352.0,
+        "podSlots": 33.0
+      }
+    },
+    "allocatable": {
+      "infra01": {
+        "cpu_m": 7500.0,
+        "memory_MiB": 8291.121,
+        "podSlots": 110.0
+      },
+      "infra02": {
+        "cpu_m": 7500.0,
+        "memory_MiB": 8291.105,
+        "podSlots": 110.0
+      },
+      "worker01": {
+        "cpu_m": 7500.0,
+        "memory_MiB": 12223.121,
+        "podSlots": 110.0
+      },
+      "worker02": {
+        "cpu_m": 7500.0,
+        "memory_MiB": 12223.109,
+        "podSlots": 110.0
+      }
+    },
+    "currentFree": {
+      "infra01": {
+        "cpu_m": 4340.0,
+        "memory_MiB": 147.121,
+        "podSlots": 77.0
+      },
+      "infra02": {
+        "cpu_m": 4575.0,
+        "memory_MiB": 1619.105,
+        "podSlots": 71.0
+      },
+      "worker01": {
+        "cpu_m": 3215.0,
+        "memory_MiB": 1261.121,
+        "podSlots": 87.0
+      },
+      "worker02": {
+        "cpu_m": 3010.0,
+        "memory_MiB": 1871.109,
+        "podSlots": 77.0
+      }
+    },
+    "b15FullModeledFree": {
+      "infra01": {
+        "cpu_m": 4520.0,
+        "memory_MiB": 1107.121,
+        "podSlots": 78.0
+      },
+      "infra02": {
+        "cpu_m": 4375.0,
+        "memory_MiB": 1171.105,
+        "podSlots": 66.0
+      },
+      "worker01": {
+        "cpu_m": 3195.0,
+        "memory_MiB": 1197.121,
+        "podSlots": 87.0
+      },
+      "worker02": {
+        "cpu_m": 2710.0,
+        "memory_MiB": 655.109,
+        "podSlots": 72.0
+      }
+    },
+    "native32ModeledFree": {
+      "infra01": {
+        "cpu_m": 4520.0,
+        "memory_MiB": 1107.121,
+        "podSlots": 78.0
+      },
+      "infra02": {
+        "cpu_m": 4355.0,
+        "memory_MiB": 1139.105,
+        "podSlots": 66.0
+      },
+      "worker01": {
+        "cpu_m": 3155.0,
+        "memory_MiB": 1133.121,
+        "podSlots": 87.0
+      },
+      "worker02": {
+        "cpu_m": 2670.0,
+        "memory_MiB": 591.109,
+        "podSlots": 72.0
+      }
+    },
+    "native64ModeledFree": {
+      "infra01": {
+        "cpu_m": 4520.0,
+        "memory_MiB": 1107.121,
+        "podSlots": 78.0
+      },
+      "infra02": {
+        "cpu_m": 4355.0,
+        "memory_MiB": 1107.105,
+        "podSlots": 66.0
+      },
+      "worker01": {
+        "cpu_m": 3155.0,
+        "memory_MiB": 1069.121,
+        "podSlots": 87.0
+      },
+      "worker02": {
+        "cpu_m": 2670.0,
+        "memory_MiB": 527.109,
+        "podSlots": 72.0
+      }
+    }
+  },
+  "scopeNotes": [
+    "Requests and measured old working set are separate. Estimates are conditional on preserved placements, fresh re-reads, no terminating old/new overlap and 17 HPA window counts.",
+    "Native connector TLS demand has not been measured. Keep 64MiB per Pod in capacity check until real cgroup peak and TLS tests support 32MiB.",
+    "Standalone proxies use 20m/64MiB per Pod at reference size. Single/dual replicas per edge imply 2/4 extra Pods and 128/256 MiB. The single edge is failure-prone and both add hop/controls."
+  ],
+  "oldApplicationWorkingSetMaxMiBLast15m": {
+    "evaluationTimeUTC": "2026-12-03T04:59:57.521000+00:00",
+    "notRssAndDoesNotCoverNewTls": true,
+    "rangeMiB": [
+      639.504,
+      668.906
+    ]
+  },
+  "pg": {
+    "primary": "pg-test-1",
+    "scrapedAtUTC": "2026-12-03T04:59:44.249000+00:00",
+    "evaluatedAtUTC": "2026-12-03T04:59:57.521000+00:00",
+    "settings": {
+      "max_connections": 200,
+      "reserved_connections": 6,
+      "superuser_reserved_connections": 3
+    },
+    "observedRoleCounts": {
+      "cnpg_metrics_exporter": 1,
+      "tianji_runtime": 3,
+      "tianshu_runtime": 9,
+      "yuheng_runtime": 9,
+      "jianshen_runtime": 8,
+      "shoubing_runtime": 7,
+      "yaoguang_runtime": 1,
+      "streaming_replica": 2,
+      "app_ops": 1
+    },
+    "runtimeTotal": 37,
+    "allReportedByExporter": 41,
+    "businessAndOps": 38,
+    "otherClientExporter": 1,
+    "streamingReplicasReported": 2,
+    "ordinarySlotBudget": 191,
+    "rolePoolCounts": {
+      "shoubing": {
+        "actual": 7,
+        "ownerRuntimeRoleLimitFromReadOnlyB15": 32,
+        "maintenanceWindow": 8,
+        "postWindowCandidate": 16
+      },
+      "jianshen": {
+        "actual": 8,
+        "ownerRuntimeRoleLimitFromReadOnlyB15": 32,
+        "maintenanceWindow": 12,
+        "postWindowCandidate": 12
+      },
+      "tianshu": {
+        "actual": 9,
+        "ownerRuntimeRoleLimitFromReadOnlyB15": 32,
+        "maintenanceWindow": 26,
+        "postWindowCandidate": 29
+      },
+      "yuheng": {
+        "actual": 9,
+        "ownerRuntimeRoleLimitFromReadOnlyB15": 32,
+        "maintenanceWindow": 22,
+        "postWindowCandidate": 30
+      },
+      "yaoguang": {
+        "actual": 1,
+        "ownerRuntimeRoleLimitFromReadOnlyB15": 32,
+        "maintenanceWindow": 11,
+        "postWindowCandidate": 19
+      },
+      "tianji": {
+        "actual": 3,
+        "ownerRuntimeRoleLimitFromReadOnlyB15": 32,
+        "maintenanceWindow": 19,
+        "postWindowCandidate": 27
+      }
+    },
+    "newOwnerTlsDirectPools": 0,
+    "maintenanceWindowFormula": "98+6(serial migration or owner bootstrap)+6(app_ops)+12(other) = 122/191, free 69",
+    "postWindowCandidateFormula": "133+6+6+12 = 157/191, free 34",
+    "limitsWarning": "Current sampled actual, PG instance settings and frozen replica counts fresh. Role pool max and per-role limits from B1.5 proven baseline. Recheck fresh pg limits and source pool configs before executing. Other ordinary clients <=12 and no pool overlap."
+  },
+  "sourceSha256": {
+    "snapshot.ndjson": "cf15b24e026c62cdadaccc6f493c072c11550964a5ede4004befd5daf9dbb2ed",
+    "pg-metrics.txt": "caed7a6af41bd939151199d5692124c3c9be43fccfbde0fcc6a45efd52ae80b2",
+    "prometheus-https-metrics.txt": "603c798aa0d28a5ea4d8cf8bd227c6394d976801211482920329f9c89ca2f8cc",
+    "prometheus-https-more-metrics.txt": "761f5362dccc7f4e56bbb94f9156d90a911361ecbc25f69cde4d86d6c0a6e1b3"
+  },
+  "protectedSummarySha256": "2f643992459b299de40488f9d1aa5fc0fef01998852b7da60ac848e8e1e14782",
+  "proposalOnly": true
+}
