@@ -1,0 +1,1055 @@
+{
+  "status": "read-only evidence collected; migration, identity approval and capacity acceptance pending",
+  "cluster": {
+    "namespace": "data-test",
+    "name": "pg-test",
+    "spec_instances": 3,
+    "primary": "pg-test-1",
+    "ready_instances": 3,
+    "synchronous": {
+      "dataDurability": "required",
+      "failoverQuorum": false,
+      "method": "any",
+      "number": 1
+    },
+    "has_backup_configuration": false,
+    "status_timeline": 4
+  },
+  "live_read": {
+    "transactions": "BEGIN READ ONLY / ROLLBACK",
+    "pgoptions": {
+      "default_transaction_read_only": "on",
+      "statement_timeout": "15s",
+      "lock_timeout": "2s"
+    },
+    "sslmode": "verify-full",
+    "all_three_migration_and_runtime_tls1_3": true,
+    "no_runner_or_business_write_executed": true,
+    "identity_probe_file": "database-history-comparison.json",
+    "secret_references": {
+      "shoubing": {
+        "namespace": "stellar-permission-test",
+        "runtime": "shoubing-pg-runtime-auth",
+        "migrate": "shoubing-pg-migrate-auth"
+      },
+      "jianshen": {
+        "namespace": "stellar-permission-test",
+        "runtime": "jianshen-pg-runtime-auth",
+        "migrate": "jianshen-pg-migrate-auth"
+      },
+      "tianshu": {
+        "namespace": "stellar-platform-test",
+        "runtime": "tianshu-pg-runtime-auth",
+        "migrate": "tianshu-pg-migrate-auth"
+      },
+      "ca_configmap": "stellar-internal-ca",
+      "ca_key": "ca.crt",
+      "username_key": "username",
+      "password_key": "password"
+    }
+  },
+  "owner_history": {
+    "shoubing": {
+      "catalog_objects_checked": 42,
+      "missing_catalog_objects": [],
+      "flyway": [
+        {
+          "version": "1",
+          "type": "SQL",
+          "script": "db/migration/V1__create_idp_schema.sql",
+          "recorded_checksum": 1498547992,
+          "source_checksum": 1498547992,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "2",
+          "type": "SQL",
+          "script": "db/migration/V2__add_oauth_resource_servers.sql",
+          "recorded_checksum": -496491453,
+          "source_checksum": -496491453,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "3",
+          "type": "SQL",
+          "script": "db/migration/V3__create_transactional_outbox_schema.sql",
+          "recorded_checksum": 875269567,
+          "source_checksum": 875269567,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "4",
+          "type": "SQL",
+          "script": "db/migration/V4__remove_user_token_version.sql",
+          "recorded_checksum": 671428607,
+          "source_checksum": 671428607,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "5",
+          "type": "SQL",
+          "script": "db/migration/V5__adopt_client_secrets_and_tenant_authority.sql",
+          "recorded_checksum": -1191022336,
+          "source_checksum": -1191022336,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "6",
+          "type": "SQL",
+          "script": "db/migration/V6__backfill_confidential_client_app_ids.sql",
+          "recorded_checksum": 1785182185,
+          "source_checksum": 1785182185,
+          "success": true,
+          "matches": true
+        }
+      ],
+      "managed": {
+        "tianquan_oauth": {
+          "manifest": "db/egon-mp/repository-manifest.json",
+          "family": "tianquan-oauth",
+          "fresh_baseline": "20261122_001",
+          "historical_prefix_manifest_length": 11,
+          "actual_rows": 2,
+          "present": [
+            {
+              "version": "20261122_001",
+              "script": "db/egon-mp/V20261122_001__fresh_oauth_baseline.sql",
+              "checksum": "2d806d64c37e6ee4abebc9430eb434556baec0028145a0c52f43c6344b5fbc2f",
+              "route_fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261129_001",
+              "script": "db/egon-mp/V20261129_001__identity_user_profile.sql",
+              "checksum": "1e40c500e767b63f9613dd0f814397e03315197ef3e05d959f1071279153d7af",
+              "route_fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            }
+          ],
+          "candidate_manifest_length": 12,
+          "unapplied": [
+            {
+              "version": "20261202_001",
+              "path": "db/egon-mp/V20261202_001__tenant_ingress_identity_provision.sql",
+              "sha256": "882478eb5c012362b9502cf321239413cfce5f75a623ed2eb641cb954197cc87",
+              "source_file_sha256": "882478eb5c012362b9502cf321239413cfce5f75a623ed2eb641cb954197cc87"
+            }
+          ]
+        },
+        "egon_outbox": {
+          "manifest": "db/egon-outbox-mp/manifest.json",
+          "family": "component-outbox",
+          "fresh_baseline": null,
+          "historical_prefix_manifest_length": 3,
+          "actual_rows": 3,
+          "present": [
+            {
+              "version": "20260924_001",
+              "script": "db/egon-outbox-mp/V20260924_001__initialize_outbox_mp_schema.sql",
+              "checksum": "2bae1d8a90cdc7bd5a2c0889ff73625593de2d5b5261f60e23c3b8d76e708902",
+              "route_fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261027_001",
+              "script": "db/egon-outbox-mp/V20261027_001__add_outbox_shard_slot.sql",
+              "checksum": "e05b26eca0b5d91f672441da2eaeaa7071787d3d5e910237e1832c3004706450",
+              "route_fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261122_001",
+              "script": "db/egon-outbox-mp/V20261122_001__add_outbox_queue_coordination.sql",
+              "checksum": "8ec593f61c04aa115c007c3389424e5fba8cb4131020f7e70589d46578812883",
+              "route_fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            }
+          ],
+          "candidate_manifest_length": 3,
+          "unapplied": []
+        }
+      },
+      "identity": {
+        "section": "identity",
+        "database": "tianquan_shoubing_test",
+        "oid": "17153",
+        "owner": "shoubing_owner",
+        "server_addr": "127.0.0.1",
+        "server_port": 5432,
+        "user": "shoubing_runtime",
+        "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+        "in_recovery": false,
+        "database_connection_limit": -1,
+        "captured_at": "2026-12-03T00:14:51.546139+00:00",
+        "tls": "TLSv1.3",
+        "tls_cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "history_and_target_lock_sample": [],
+      "role_samples": [
+        {
+          "section": "role-backends",
+          "user": "shoubing_runtime",
+          "count": 6,
+          "limit": 32,
+          "superuser": false,
+          "database_owner_member": false
+        }
+      ],
+      "runtime_cluster_backend_count_including_single_probe": 34,
+      "pre_publish_risk_checks": [],
+      "migrate": {
+        "identity": {
+          "section": "identity",
+          "database": "tianquan_shoubing_test",
+          "oid": "17153",
+          "owner": "shoubing_owner",
+          "server_addr": "127.0.0.1",
+          "server_port": 5432,
+          "user": "shoubing_owner",
+          "session_user": "shoubing_migrate",
+          "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+          "in_recovery": false,
+          "database_connection_limit": -1,
+          "captured_at": "2026-12-03T00:17:39.971966+00:00",
+          "tls": null,
+          "tls_cipher": null
+        },
+        "verified_client_tls": true,
+        "all_target_tables_owner_member": true
+      }
+    },
+    "jianshen": {
+      "catalog_objects_checked": 69,
+      "missing_catalog_objects": [],
+      "flyway": [
+        {
+          "version": "14",
+          "type": "SQL_BASELINE",
+          "script": "db/migration/B14__create_current_rbac3_schema.sql",
+          "recorded_checksum": -1358603870,
+          "source_checksum": -1358603870,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "15",
+          "type": "SQL",
+          "script": "db/migration/V15__encapsulate_skip_locked_worker_claims.sql",
+          "recorded_checksum": 1380793910,
+          "source_checksum": 1380793910,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "16",
+          "type": "SQL",
+          "script": "db/migration/V16__permission_catalog_and_runtime.sql",
+          "recorded_checksum": 1747914026,
+          "source_checksum": 1747914026,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "17",
+          "type": "SQL",
+          "script": "db/migration/V17__coordinate_catalog_scope_writes.sql",
+          "recorded_checksum": 936460244,
+          "source_checksum": 936460244,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "18",
+          "type": "SQL",
+          "script": "db/migration/V18__claim_authorization_mutations.sql",
+          "recorded_checksum": -951547904,
+          "source_checksum": -951547904,
+          "success": true,
+          "matches": true
+        },
+        {
+          "version": "19",
+          "type": "SQL",
+          "script": "db/migration/V19__coordinate_tenant_projection_membership.sql",
+          "recorded_checksum": 2105077886,
+          "source_checksum": 2105077886,
+          "success": true,
+          "matches": true
+        }
+      ],
+      "managed": {
+        "jianshen_iam": {
+          "manifest": "db/egon-jianshen-iam/manifest.json",
+          "family": "web",
+          "fresh_baseline": null,
+          "historical_prefix_manifest_length": 1,
+          "actual_rows": 1,
+          "present": [
+            {
+              "version": "20261129_001",
+              "script": "db/egon-jianshen-iam/V20261129_001__add_iam_user_directory.sql",
+              "checksum": "1d323c9141c976b5161878f650c35c49ec58a26e3a00adb9060ec1fdf0a7b2b5",
+              "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            }
+          ],
+          "candidate_manifest_length": 2,
+          "unapplied": [
+            {
+              "version": "20261202_001",
+              "path": "db/egon-jianshen-iam/V20261202_001__index_tenant_ingress_authorization_receipts.sql",
+              "sha256": "34dd189af1fb9fd3de07229ac6e15ce05016102e3636da3d62688aa956528a91",
+              "source_file_sha256": "34dd189af1fb9fd3de07229ac6e15ce05016102e3636da3d62688aa956528a91"
+            }
+          ]
+        },
+        "egon_outbox": {
+          "manifest": "db/egon-outbox-mp/manifest.json",
+          "family": "component-outbox",
+          "fresh_baseline": null,
+          "historical_prefix_manifest_length": 3,
+          "actual_rows": 3,
+          "present": [
+            {
+              "version": "20260924_001",
+              "script": "db/egon-outbox-mp/V20260924_001__initialize_outbox_mp_schema.sql",
+              "checksum": "2bae1d8a90cdc7bd5a2c0889ff73625593de2d5b5261f60e23c3b8d76e708902",
+              "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261027_001",
+              "script": "db/egon-outbox-mp/V20261027_001__add_outbox_shard_slot.sql",
+              "checksum": "e05b26eca0b5d91f672441da2eaeaa7071787d3d5e910237e1832c3004706450",
+              "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261122_001",
+              "script": "db/egon-outbox-mp/V20261122_001__add_outbox_queue_coordination.sql",
+              "checksum": "8ec593f61c04aa115c007c3389424e5fba8cb4131020f7e70589d46578812883",
+              "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            }
+          ],
+          "candidate_manifest_length": 3,
+          "unapplied": []
+        }
+      },
+      "identity": {
+        "section": "identity",
+        "database": "tianquan_jianshen_test",
+        "oid": "17164",
+        "owner": "jianshen_owner",
+        "server_addr": "127.0.0.1",
+        "server_port": 5432,
+        "user": "jianshen_runtime",
+        "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+        "in_recovery": false,
+        "database_connection_limit": -1,
+        "captured_at": "2026-12-03T00:14:54.206675+00:00",
+        "tls": "TLSv1.3",
+        "tls_cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "history_and_target_lock_sample": [],
+      "role_samples": [
+        {
+          "section": "role-backends",
+          "user": "jianshen_runtime",
+          "count": 9,
+          "limit": 32,
+          "superuser": false,
+          "database_owner_member": false
+        }
+      ],
+      "runtime_cluster_backend_count_including_single_probe": 34,
+      "pre_publish_risk_checks": [
+        {
+          "section": "rbac-audit-size",
+          "bytes": 516096,
+          "estimated_rows": 236,
+          "live_estimate": 45,
+          "dead_estimate": 0,
+          "last_autovacuum": null
+        },
+        {
+          "section": "target-audit-events",
+          "candidate_event_count": 0,
+          "duplicate_index_keys": 0
+        }
+      ],
+      "migrate": {
+        "identity": {
+          "section": "identity",
+          "database": "tianquan_jianshen_test",
+          "oid": "17164",
+          "owner": "jianshen_owner",
+          "server_addr": "127.0.0.1",
+          "server_port": 5432,
+          "user": "jianshen_owner",
+          "session_user": "jianshen_migrate",
+          "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+          "in_recovery": false,
+          "database_connection_limit": -1,
+          "captured_at": "2026-12-03T00:17:42.45988+00:00",
+          "tls": null,
+          "tls_cipher": null
+        },
+        "verified_client_tls": true,
+        "all_target_tables_owner_member": true
+      }
+    },
+    "tianshu": {
+      "catalog_objects_checked": 46,
+      "missing_catalog_objects": [],
+      "flyway": [],
+      "managed": {
+        "public": {
+          "manifest": "db/egon-mp/repository-manifest.json",
+          "family": "tianshu",
+          "fresh_baseline": "20261018_001",
+          "historical_prefix_manifest_length": 12,
+          "actual_rows": 9,
+          "present": [
+            {
+              "version": "20261018_001",
+              "script": "db/egon-mp/V20261018_001__tianshu_fresh_baseline_and_constraints.sql",
+              "checksum": "acdf95ef39c35ce673558b6027b4641bbc7f0cad674e7e902c7c695f81b3a6b1",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261022_001",
+              "script": "db/egon-mp/V20261022_001__tianshu_page_i18n.sql",
+              "checksum": "7fa986be12478e6c5df90ad17328409b969616f5f9ff5d7897a858d4ba3421c9",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261023_001",
+              "script": "db/egon-mp/V20261023_001__tianshu_permission_metadata.sql",
+              "checksum": "5772a82da5f28e3e2a188737fce57aa4d8ade2c9c8a53f205fad6dde6690280a",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261028_001",
+              "script": "db/egon-mp/V20261028_001__tianshu_list_templates.sql",
+              "checksum": "5d8dae6b95cd51b22407802c80583e788819300079942e7726d2798cffdde04e",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261116_001",
+              "script": "db/egon-mp/V20261116_001__tianshu_si_resource_governance.sql",
+              "checksum": "06a0b00da3064d97c85f88be37377a742d03c8203791129ed04906b6dcae2df1",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261117_001",
+              "script": "db/egon-mp/V20261117_001__tianshu_cloud_delivery_manifests.sql",
+              "checksum": "ec2deb49cfa03eaf3258818f79af9c9f7bba8e14dbb21c34231ca31763fa61c0",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261118_001",
+              "script": "db/egon-mp/V20261118_001__tianshu_native_config_rollout.sql",
+              "checksum": "0e2711e9aa749579ff3e0685f93aa031a00514c01bff2bfc78f3cde4b487ada8",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261119_001",
+              "script": "db/egon-mp/V20261119_001__tianshu_service_observation.sql",
+              "checksum": "637634475e14ced4476be91b148bb091fd85c25446144d9be5f76be74668e19c",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261123_001",
+              "script": "db/egon-mp/V20261123_001__tianshu_metadata_bootstrap_receipt.sql",
+              "checksum": "80b9c5626e0d7a2d8379651d798f5e6c0a978b3843deee50a64afe99491ddd23",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            }
+          ],
+          "candidate_manifest_length": 15,
+          "unapplied": [
+            {
+              "version": "20261202_001",
+              "path": "db/egon-mp/V20261202_001__tianshu_tenant_ingress.sql",
+              "sha256": "983eab7204211f46d352b9cdefafad5ebc3b813d75a105abde58b9fbd3637cb6",
+              "source_file_sha256": "983eab7204211f46d352b9cdefafad5ebc3b813d75a105abde58b9fbd3637cb6"
+            },
+            {
+              "version": "20261202_002",
+              "path": "db/egon-mp/V20261202_002__tianshu_tenant_ingress_management.sql",
+              "sha256": "6e4d1f839edbe64a65a6a1d543fe7147f09a8b0eabf8b05407d6af6f25d15d34",
+              "source_file_sha256": "6e4d1f839edbe64a65a6a1d543fe7147f09a8b0eabf8b05407d6af6f25d15d34"
+            },
+            {
+              "version": "20261202_003",
+              "path": "db/egon-mp/V20261202_003__tianshu_tenant_ingress_route_publication.sql",
+              "sha256": "89ba7a4b183c7fd3d1c8230a73db1a3f2866eaae9a27be8a8d9fd67803a45188",
+              "source_file_sha256": "89ba7a4b183c7fd3d1c8230a73db1a3f2866eaae9a27be8a8d9fd67803a45188"
+            }
+          ]
+        },
+        "egon_outbox": {
+          "manifest": "db/egon-outbox-mp/manifest.json",
+          "family": "component-outbox",
+          "fresh_baseline": null,
+          "historical_prefix_manifest_length": 3,
+          "actual_rows": 3,
+          "present": [
+            {
+              "version": "20260924_001",
+              "script": "db/egon-outbox-mp/V20260924_001__initialize_outbox_mp_schema.sql",
+              "checksum": "2bae1d8a90cdc7bd5a2c0889ff73625593de2d5b5261f60e23c3b8d76e708902",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261027_001",
+              "script": "db/egon-outbox-mp/V20261027_001__add_outbox_shard_slot.sql",
+              "checksum": "e05b26eca0b5d91f672441da2eaeaa7071787d3d5e910237e1832c3004706450",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            },
+            {
+              "version": "20261122_001",
+              "script": "db/egon-outbox-mp/V20261122_001__add_outbox_queue_coordination.sql",
+              "checksum": "8ec593f61c04aa115c007c3389424e5fba8cb4131020f7e70589d46578812883",
+              "route_fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+              "tenant_id": 0,
+              "type": "SQL",
+              "matches": true
+            }
+          ],
+          "candidate_manifest_length": 3,
+          "unapplied": []
+        }
+      },
+      "identity": {
+        "section": "identity",
+        "database": "tianshu_test",
+        "oid": "16814",
+        "owner": "tianshu_owner",
+        "server_addr": "127.0.0.1",
+        "server_port": 5432,
+        "user": "tianshu_runtime",
+        "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+        "in_recovery": false,
+        "database_connection_limit": -1,
+        "captured_at": "2026-12-03T00:14:48.891326+00:00",
+        "tls": "TLSv1.3",
+        "tls_cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "history_and_target_lock_sample": [],
+      "role_samples": [
+        {
+          "section": "role-backends",
+          "user": "tianshu_runtime",
+          "count": 7,
+          "limit": 32,
+          "superuser": false,
+          "database_owner_member": false
+        }
+      ],
+      "runtime_cluster_backend_count_including_single_probe": 34,
+      "pre_publish_risk_checks": [
+        {
+          "section": "config-version-size",
+          "bytes": 114688,
+          "estimated_rows": -1,
+          "live_estimate": 0,
+          "dead_estimate": 0,
+          "last_autovacuum": null
+        }
+      ],
+      "migrate": {
+        "identity": {
+          "section": "identity",
+          "database": "tianshu_test",
+          "oid": "16814",
+          "owner": "tianshu_owner",
+          "server_addr": "127.0.0.1",
+          "server_port": 5432,
+          "user": "tianshu_owner",
+          "session_user": "tianshu_migrate",
+          "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+          "in_recovery": false,
+          "database_connection_limit": -1,
+          "captured_at": "2026-12-03T00:19:18.870011+00:00",
+          "tls": null,
+          "tls_cipher": null
+        },
+        "verified_client_tls": true,
+        "all_target_tables_owner_member": true
+      }
+    }
+  },
+  "topology": {
+    "shoubing-current": {
+      "fingerprint": "cda1128849bdb2c14b1d2cabbd6223395c5706b1c909397636dc7a9a0cd02dfb",
+      "logical_profiles": 42
+    },
+    "shoubing-candidate": {
+      "fingerprint": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+      "logical_profiles": 44
+    },
+    "jianshen-current": {
+      "fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+      "logical_profiles": 69
+    },
+    "jianshen-candidate": {
+      "fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+      "logical_profiles": 69
+    },
+    "tianshu-current": {
+      "fingerprint": "07db191739f19bc08f22ee05d1f78c5ed3837b6ef9f77ce437472d26797313df",
+      "logical_profiles": 46
+    },
+    "tianshu-phase2": {
+      "fingerprint": "7a885eed926725794abb178b31a3a316cc319a8c1d2083a3e1808caacd7c9e31",
+      "logical_profiles": 48
+    },
+    "tianshu-phase3-phase4a": {
+      "fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+      "logical_profiles": 51
+    }
+  },
+  "commands": {
+    "guard": "Run only in approved stopped-write window on restored and validated target with pinned artifact, absolute mode-0600 target files, CA/TLS and owner role; recheck actual prefix rows/object identity before each command",
+    "shoubing": "java -jar \"$SHOUBING_JAR\" migrate-only --connection-file \"$SHOUBING_CONNECTION_JSON\" --upgrade-tenant-ingress-owner",
+    "jianshen": "java -jar \"$JIANSHEN_JAR\" migrate-only",
+    "tianshu_launcher": "java -Dloader.main=top.egon.cola.component.tianshu.admin.migration.DdcPersistenceMigrationCli -cp \"$TIANSHU_JAR\" org.springframework.boot.loader.launch.PropertiesLauncher \"$MODE\" --target-config \"$TIANSHU_TARGET_YAML\"",
+    "tianshu_steps": [
+      {
+        "command": "upgrade-tenant-ingress",
+        "manifest_positions": "12→13",
+        "history_rows": "9→10",
+        "new_sql": "20261202_001",
+        "outbox_rows": 3,
+        "fingerprint_from": "tianshu-current",
+        "fingerprint_to": "tianshu-phase2"
+      },
+      {
+        "command": "upgrade-tenant-ingress-management",
+        "manifest_positions": "13→14",
+        "history_rows": "10→11",
+        "new_sql": "20261202_002",
+        "outbox_rows": 3,
+        "fingerprint_from": "tianshu-phase2",
+        "fingerprint_to": "tianshu-phase3-phase4a"
+      },
+      {
+        "command": "initialize",
+        "manifest_positions": "14→15",
+        "history_rows": "11→12",
+        "new_sql": "20261202_003",
+        "outbox_rows": 3,
+        "fingerprint_from": "tianshu-phase3-phase4a",
+        "fingerprint_to": "tianshu-phase3-phase4a"
+      },
+      {
+        "command": "validate",
+        "manifest_positions": "15",
+        "history_rows": "12",
+        "new_sql": null,
+        "outbox_rows": 3,
+        "fingerprint_from": "tianshu-phase3-phase4a",
+        "fingerprint_to": "tianshu-phase3-phase4a"
+      }
+    ]
+  },
+  "capacity": {
+    "measured": {
+      "postgres": {
+        "shoubing": {
+          "idle_in_transaction_session_timeout": "0",
+          "max_connections": "200",
+          "max_wal_senders": "10",
+          "reserved_connections": "6",
+          "superuser_reserved_connections": "3"
+        },
+        "jianshen": {
+          "idle_in_transaction_session_timeout": "0",
+          "max_connections": "200",
+          "max_wal_senders": "10",
+          "reserved_connections": "6",
+          "superuser_reserved_connections": "3"
+        },
+        "tianshu": {
+          "idle_in_transaction_session_timeout": "0",
+          "max_connections": "200",
+          "max_wal_senders": "10",
+          "reserved_connections": "6",
+          "superuser_reserved_connections": "3"
+        }
+      },
+      "ordinary_budget": 191,
+      "sample_cluster_connections_including_one_probe": 34,
+      "first_probe_excluded": 33,
+      "ordinary_idle_slots_at_sample": 158,
+      "live_roles": [
+        {
+          "section": "identity",
+          "database": "tianquan_shoubing_test",
+          "oid": "17153",
+          "owner": "shoubing_owner",
+          "server_addr": "127.0.0.1",
+          "server_port": 5432,
+          "user": "shoubing_runtime",
+          "version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+          "in_recovery": false,
+          "database_connection_limit": -1,
+          "captured_at": "2026-12-03T00:19:22.696988+00:00",
+          "tls": "TLSv1.3",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384"
+        },
+        {
+          "section": "all-live-client-roles",
+          "database": "app",
+          "role": "app_ops",
+          "connections": 1,
+          "role_limit": 6,
+          "reserved_role": true,
+          "superuser": false,
+          "all_state_visible": false,
+          "active": 0,
+          "idle-in-transaction": 0
+        },
+        {
+          "section": "all-live-client-roles",
+          "database": "tianji_test",
+          "role": "tianji_runtime",
+          "connections": 3,
+          "role_limit": 32,
+          "reserved_role": false,
+          "superuser": false,
+          "all_state_visible": false,
+          "active": 0,
+          "idle-in-transaction": 0
+        },
+        {
+          "section": "all-live-client-roles",
+          "database": "tianquan_jianshen_test",
+          "role": "jianshen_runtime",
+          "connections": 7,
+          "role_limit": 32,
+          "reserved_role": false,
+          "superuser": false,
+          "all_state_visible": false,
+          "active": 0,
+          "idle-in-transaction": 0
+        },
+        {
+          "section": "all-live-client-roles",
+          "database": "tianquan_shoubing_test",
+          "role": "shoubing_runtime",
+          "connections": 6,
+          "role_limit": 32,
+          "reserved_role": false,
+          "superuser": false,
+          "all_state_visible": true,
+          "active": 0,
+          "idle-in-transaction": 0
+        },
+        {
+          "section": "all-live-client-roles",
+          "database": "tianshu_test",
+          "role": "tianshu_runtime",
+          "connections": 6,
+          "role_limit": 32,
+          "reserved_role": false,
+          "superuser": false,
+          "all_state_visible": false,
+          "active": 0,
+          "idle-in-transaction": 0
+        },
+        {
+          "section": "all-live-client-roles",
+          "database": "yaoguang_test",
+          "role": "yaoguang_runtime",
+          "connections": 1,
+          "role_limit": 32,
+          "reserved_role": false,
+          "superuser": false,
+          "all_state_visible": false,
+          "active": 0,
+          "idle-in-transaction": 0
+        },
+        {
+          "section": "all-live-client-roles",
+          "database": "yuheng_test",
+          "role": "yuheng_runtime",
+          "connections": 9,
+          "role_limit": 32,
+          "reserved_role": false,
+          "superuser": false,
+          "all_state_visible": false,
+          "active": 0,
+          "idle-in-transaction": 0
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "jianshen_migrate",
+          "limit": 6,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "jianshen_runtime",
+          "limit": 32,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "shoubing_migrate",
+          "limit": 6,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "shoubing_runtime",
+          "limit": 32,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "tianji_migrate",
+          "limit": 6,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "tianji_runtime",
+          "limit": 32,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "tianshu_migrate",
+          "limit": 6,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "tianshu_runtime",
+          "limit": 32,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "yaoguang_migrate",
+          "limit": 6,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "yaoguang_runtime",
+          "limit": 32,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "yuheng_migrate",
+          "limit": 6,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "runtime-and-migrate-role-limits",
+          "role": "yuheng_runtime",
+          "limit": 32,
+          "superuser": false,
+          "roles_reserved": false
+        },
+        {
+          "section": "current-primary-wal",
+          "lsn": "8/254C4A78",
+          "live_recovery": false
+        }
+      ],
+      "login_migration_role_limit": 6,
+      "login_service_runtime_role_limit": 32
+    },
+    "configured_and_projected": {
+      "scope": "observed DB-backed deployments, fixed current counts and sum of each current HPA maximum. Each candidate matches one configured single physical pool at 4 using inherited Hikari JVM properties, assuming no persistence changes in protected overlay. Additional jobs and non-Deployment clients excluded.",
+      "deployment_pools_current": 98,
+      "deployment_pools_all_hpa_maxima": 160,
+      "candidate_pg_backends": 5,
+      "candidate_replicas_per_backend": 2,
+      "candidate_physical_pools_per_pod": 1,
+      "candidate_connections_per_pool": 4,
+      "candidate_new_client_slots": 40,
+      "candidate_one_per_backend_alternative": 20,
+      "frontend_pg_slots": 0,
+      "new_yuheng_tenant_entry_publisher_pg_slots": 0,
+      "deployment_total_with_candidate_current": 138,
+      "deployment_total_with_candidate_hpa_maxima": 200,
+      "shared_roles": {
+        "shoubing": {
+          "current": 8,
+          "two_candidate_replicas": 16,
+          "hpa_max_before": 16,
+          "hpa_max_with_candidates": 24,
+          "role_limit": 32
+        },
+        "jianshen": {
+          "current": 12,
+          "two_candidate_replicas": 20,
+          "hpa_max_before": 16,
+          "hpa_max_with_candidates": 24,
+          "role_limit": 32
+        },
+        "tianshu": {
+          "current": 26,
+          "two_candidate_replicas": 34,
+          "hpa_max_before": 32,
+          "hpa_max_with_candidates": 40,
+          "role_limit": 32
+        },
+        "yuheng": {
+          "current": 22,
+          "two_candidate_replicas": 30,
+          "hpa_max_before": 42,
+          "hpa_max_with_candidates": 50,
+          "role_limit": 32
+        },
+        "yaoguang": {
+          "current": 11,
+          "two_candidate_replicas": 19,
+          "hpa_max_before": 19,
+          "hpa_max_with_candidates": 27,
+          "role_limit": 32
+        },
+        "tianji": {
+          "current": 19,
+          "two_candidate_replicas": 19,
+          "hpa_max_before": 35,
+          "hpa_max_with_candidates": 35,
+          "role_limit": 32
+        }
+      }
+    },
+    "pending": [
+      "Approve a pool and HPA budget that covers role caps, peak demand, maintenance connection reserve, and independent system job sessions.",
+      "Check final protected target and candidate configurations for any new physical datasource and runtime activation.",
+      "Verify Hikari pool instance and max/pending metrics, actual PG login and saturation under concurrent load."
+    ]
+  },
+  "initial_admin": {
+    "count": 2,
+    "qualifies_owner_read_facts": true,
+    "identity_and_business_acceptance_pending": true,
+    "proposed_private_file": "database-initial-admin-proposed-private.json",
+    "proposed": {
+      "test1": {
+        "status": "ACTIVE",
+        "unlocked": true,
+        "previous_login": true,
+        "active_password": true,
+        "password_rotation_required": false,
+        "active_memberships": 1,
+        "label": "S-0b92135b0b87"
+      },
+      "test2": {
+        "status": "ACTIVE",
+        "unlocked": true,
+        "previous_login": true,
+        "active_password": true,
+        "password_rotation_required": false,
+        "active_memberships": 2,
+        "label": "S-545b45d36f48"
+      }
+    }
+  },
+  "recovery": {
+    "dedicated_pve_backup_and_pitr_for_this_change": "pending",
+    "historical_backup_full_readback_only": "platform-deploy/evidence/pve-test/2026-12-01-database-recovery/recovery.json",
+    "isolated_real_predecessor_12_to_15_migration": "pending verified restore and approved maintenance exercise",
+    "rollback": "Keep writes and dispatch frozen. Determine committed state per target and resume only from recognized prefix/fingerprint. If old application cold start is required, use coordinated pre-migration restore including related Outbox histories and delivery checkpoints."
+  },
+  "primaryIdentitySummary": {
+    "shoubing": {
+      "database": "tianquan_shoubing_test",
+      "oid": "17153",
+      "owner": "shoubing_owner",
+      "in_recovery": false,
+      "tls": "TLSv1.3"
+    },
+    "jianshen": {
+      "database": "tianquan_jianshen_test",
+      "oid": "17164",
+      "owner": "jianshen_owner",
+      "in_recovery": false,
+      "tls": "TLSv1.3"
+    },
+    "tianshu": {
+      "database": "tianshu_test",
+      "oid": "16814",
+      "owner": "tianshu_owner",
+      "in_recovery": false,
+      "tls": "TLSv1.3"
+    }
+  }
+}

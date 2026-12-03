@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | tenant-ingress-phase4a-v1 |
-| Status | Active implementation appendix under the user-approved Phase 4A scope |
+| Status | Phase 4A delivery approved; implementation appendix retained as the accepted baseline |
 | Created | 2026-12-02 11:25 America/Puerto_Rico |
 | Primary Spec | [已批准入口契约 §2/4.2/6/7](../2026-12-02-tenant-ingress-phase0/contract.md) |
 | Baseline | platform-deploy `56f3b51`；玉衡 `d1df615`；天枢 `81a26ab`；守柄 `9f5c928` |

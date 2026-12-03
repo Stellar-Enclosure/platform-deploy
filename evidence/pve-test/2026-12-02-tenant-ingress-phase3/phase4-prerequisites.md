@@ -2,6 +2,8 @@
 
 本手册交接 Phase 3 源码与本地验证。Phase 4 的库读取、迁移、制品发布、部署和真实探测须获该阶段授权后执行。真实流量切换按 Phase 4 批准的步骤执行。Phase 3 的 PREPARED 材料和 PUBLISHING 任务仅表示后端开通已具备后续发布条件。现有 Phase 2 浏览器制品与旧入口继续使用原批准基线。 [阶段契约 §4–7](../../../docs/egon/spec/2026-12-02-tenant-ingress-phase0/contract.md) · [Phase 2 验证基线](../2026-12-02-tenant-ingress-phase2/README.md)
 
+**Phase 4B-1 现场更正（2026-12-03 UTC）：** 用户已批准 4A 与 B1-A 的只读采集、内部推送/封存及 Server Dry-Run；B2 写维护窗未放行。下文保留 Phase 3 的依赖顺序与条件前任记录，正式制品以 B1 最终新坐标、源码 SHA 和 digest 回执为准，不覆盖已有 release。天枢现场实测是 manifest 12 前缀（fresh baseline 后 9 行），须先补 `upgrade-tenant-ingress`，再做 13→14→15；不是现场已处于 13。[实测历史、完整脚本差值与连接预算](../2026-12-03-tenant-ingress-phase4b1/database-assessment.md)指出节点调度和数据库角色预算尚未满足。备份、恢复演练、DDL 与部署仍按 B2 独立门槛执行。
+
 ## 1. 制品解析、构建与发布顺序
 
 以下坐标统一使用 `top.egon`，表内省略 `stellar-enclosure-` 前缀。使用 Java 25、Parent Maven Wrapper 和干净的隔离 Maven 缓存。先用本地依赖完成候选验证。发布由批准的制品仓库和渠道完成，Admin POM 自带 `maven.deploy.skip=true`，由部署流水线封存其可执行 `*-exec.jar` 并生成不可变镜像。Parent 的 `bootstrap-workspace.sh` 可装入本地依赖，默认跳过部分测试，不能充当发布或最终测试证据。旧版本已存在时比对内容与批准摘要，内容变化须分配新坐标并重新解析所有消费者。 [Parent 构建说明](../../../../Stellar-Enclosure-Parent/README.md) · [依赖引导脚本](../../../../Stellar-Enclosure-Parent/scripts/bootstrap-workspace.sh) · [分模块发布规则](../../../../Stellar-Enclosure-Parent/docs/first-release.md)

@@ -1,0 +1,13 @@
+{
+  "oldMainMavenStarterSha256": "043f57f2a1a608230dedc327c692d4d2653a0075ff4a9969b13413adf6c391b4",
+  "mainMavenPreserved": true,
+  "namespaceRegression": {
+    "redExitCode": 1,
+    "greenExitCode": 0,
+    "greenTests": 5,
+    "redLogSha256": "f7623ae53c6b9db81051180150c8ae08a5a37d19da82bc613dec961552dbdb45",
+    "greenLogSha256": "9f1ce33fcf59ba4e171e2ec7c9b0cc721a0c63344ba140975459b025296cd13f"
+  },
+  "protectedParametersMode": "0o600",
+  "privateDirectoryMode": "0o700"
+}

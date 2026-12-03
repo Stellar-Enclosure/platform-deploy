@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "evidenceFilesScanned": 23,
+  "sensitiveValueFingerprintsChecked": 5,
+  "checks": [
+    "exact protected subject bytes",
+    "publication credential bytes via length+SHA window matching",
+    "private key PEM markers"
+  ],
+  "matches": [],
+  "parameterFileMode": "0o600",
+  "privateDirectoryMode": "0o700"
+}

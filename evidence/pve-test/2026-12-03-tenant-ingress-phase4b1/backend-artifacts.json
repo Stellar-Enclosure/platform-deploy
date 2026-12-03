@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "1.0",
+  "builder": {
+    "java": "openjdk 25.0.5.1 2026-11-17",
+    "maven": "Apache Maven 3.9.14 (996c630dbc656c76214ce58821dcc58be960875b)",
+    "crane": "0.22.1",
+    "kind": "controlled macOS builder from protected GitLab dev checkout and Nexus-only Maven caches, OCI linux/amd64"
+  },
+  "sealedAt": "2026-12-03T00:42:50.571145+00:00",
+  "source": {
+    "tianquan-shoubing-service": {
+      "id": 13,
+      "sha": "feb2f872f58d8091aec39ba56dab70830c711473",
+      "protected": true,
+      "pipelines": [
+        {
+          "id": 284,
+          "iid": 32,
+          "status": "canceled",
+          "source": "push",
+          "jobs": [
+            [
+              643,
+              "stellar-ci-files",
+              "canceled"
+            ],
+            [
+              644,
+              "verify-build",
+              "canceled"
+            ],
+            [
+              645,
+              "build-image",
+              "canceled"
+            ]
+          ]
+        }
+      ]
+    },
+    "tianquan-jianshen-service": {
+      "id": 14,
+      "sha": "9004ac764a659a0ed7d02bf71ae118cfe495fe51",
+      "protected": true,
+      "pipelines": [
+        {
+          "id": 287,
+          "iid": 31,
+          "status": "skipped",
+          "source": "push",
+          "jobs": []
+        }
+      ]
+    },
+    "tianshu-service": {
+      "id": 12,
+      "sha": "8f53b229b4dbb3412740bd82ae84369025bd384b",
+      "protected": true,
+      "pipelines": [
+        {
+          "id": 283,
+          "iid": 19,
+          "status": "skipped",
+          "source": "push",
+          "jobs": []
+        }
+      ]
+    },
+    "yuheng-service": {
+      "id": 15,
+      "sha": "433e38b19b8b56059c44f6ca6c11506ca0b15050",
+      "protected": true,
+      "pipelines": [
+        {
+          "id": 286,
+          "iid": 12,
+          "status": "skipped",
+          "source": "push",
+          "jobs": []
+        }
+      ]
+    },
+    "yaoguang-service": {
+      "id": 16,
+      "sha": "b825b6e0a4aa68a629df35d320cf46c6961ee58d",
+      "protected": true,
+      "pipelines": [
+        {
+          "id": 280,
+          "iid": 13,
+          "status": "skipped",
+          "source": "push",
+          "jobs": []
+        }
+      ]
+    },
+    "Stellar-Enclosure-Components": {
+      "id": 9,
+      "sha": "9aa98ae8e4e7630cc8c293e5163f4674e62c5a1b",
+      "protected": true,
+      "pipelines": [
+        {
+          "id": 288,
+          "iid": 4,
+          "status": "skipped",
+          "source": "push",
+          "jobs": []
+        }
+      ]
+    },
+    "ci-templates": {
+      "id": 7,
+      "sha": "1dad52d9bd3a36247bbaff70171e4bbbf062f1f6",
+      "protected": true,
+      "pipelines": [
+        {
+          "id": 278,
+          "iid": 10,
+          "status": "skipped",
+          "source": "push",
+          "jobs": []
+        }
+      ]
+    }
+  },
+  "tests": {
+    "libraryUnitTests": {
+      "shoubing": 290,
+      "jianshen": 185,
+      "tianshu": 255,
+      "yuheng": 22,
+      "components": 31
+    },
+    "total": 783,
+    "shoubingIndependentPreflight": {
+      "test": "HttpExecutionGrantClientTest.timeout_cancels_the_inflight_exchange_and_preserves_unknown_outcome",
+      "timeoutMs": 40,
+      "observed": "pending.isCancelled() was false once",
+      "testChanged": false,
+      "skipped": false,
+      "formalRerun": "290 passing"
+    },
+    "adminVerification": {
+      "maven": "clean verify -Ppermission-producer -DskipTests -DskipITs",
+      "testsCompiled": true,
+      "testsExecuted": false,
+      "fullManifestAndJar": 5
+    }
+  },
+  "nativeGitLab": {
+    "pipeline": 284,
+    "iid": 32,
+    "status": "canceled",
+    "jobs": [
+      {
+        "id": 643,
+        "name": "stellar-ci-files",
+        "status": "canceled"
+      },
+      {
+        "id": 644,
+        "name": "verify-build",
+        "status": "canceled"
+      },
+      {
+        "id": 645,
+        "name": "build-image",
+        "status": "canceled"
+      }
+    ],
+    "reason": "The eligible workers could not schedule stellar-ci-files because of insufficient memory."
+  },
+  "publishedMaven": {
+    "top.egon:stellar-enclosure-tianquan-shoubing-starter:0.0.2": {
+      "pom": "7bf6deff42bcd391485ecae6d2cdb0104afe85e34ba9cf6fc891a70814da09ef",
+      "jar": "9d00aad51e1bf1ffa4f53b53e76d203e30071a7f84faaa5075cee3b14f3f8c63"
+    },
+    "top.egon:stellar-enclosure-tianquan-jianshen-starter:0.0.3": {
+      "pom": "7101fa790c1b36aac1463548cbd8416216aa7e9f2b751a3ff2129154ada3b659",
+      "jar": "0cc77bd5c150bd81954c3257428a48dfde37f60bc1958481ca907fb93af195fd"
+    },
+    "top.egon:stellar-enclosure-tianshu-starter:0.0.2": {
+      "pom": "77b65688325bf0408938d7181cd94b2075d80c93809dcf8babae2eab74d51d70",
+      "jar": "1280f79d1605f24d79782b84b21bbb46a67bcf50d8321b9da8e2d99492733a86"
+    },
+    "top.egon:stellar-enclosure-yuheng-starter-openapi-webmvc:0.0.2": {
+      "pom": "99a1b239424185a20d51a452815ca0fc907943534a0b0afe7c66d9c6f2db2a28",
+      "jar": "db8e2ef4268cda43456461ff577c8c9dc8b8190bfb310ca117d0ff667ec67761"
+    },
+    "top.egon:stellar-enclosure-component-rpc-tianshu-adapter:0.0.2": {
+      "pom": "72473ea7280a78a7cbe94f77a39318008aec6b7d82988e261a53fafeb5299df5",
+      "jar": "39ebd5bb7793c0f51f3361d8e054fcd7bb4dfbaf92841373edf25515aa0167f2"
+    }
+  },
+  "mavenReadback": {
+    "sources": [
+      "maven-public",
+      "maven-releases"
+    ],
+    "independentAdminCaches": 5,
+    "firstPartyCoordinates": 24,
+    "packedDependencies": 103,
+    "originalShoubingStarterNexus": {
+      "maven-public": {
+        "jar": "fa2e1189b579032bffd81ecbd6b0e495118d055565ea5463e833e2a5c99cd8bd",
+        "pom": "ee2e7cf4c04e24b692c3b03ff2161969b7e2a2911bc2b4253f9ad9c06afd1cc8"
+      },
+      "maven-releases": {
+        "jar": "fa2e1189b579032bffd81ecbd6b0e495118d055565ea5463e833e2a5c99cd8bd",
+        "pom": "ee2e7cf4c04e24b692c3b03ff2161969b7e2a2911bc2b4253f9ad9c06afd1cc8"
+      }
+    },
+    "originalShoubingStarterLocalJarSha256": "043f57f2a1a608230dedc327c692d4d2653a0075ff4a9969b13413adf6c391b4",
+    "outbox": {
+      "timestampVersion": "0.0.2-20261127.005907-1",
+      "pomSha256": "85c447b02524a1e201c408f4ac7cae6597239ca70e4e62bb8b8cadce9326e40d",
+      "jarSha256": "6c02259238a4e8a17deed1c514a3b0bb5e72450f8a440cce7c5758ab66dbfbc3"
+    }
+  },
+  "candidates": {
+    "tianquan-shoubing-service": {
+      "manifestSha256": "512876ad3aabe5502c6d88ab5ed584a4107f6783cafaa18a279107e0b0e41669",
+      "jarSha256": "cd29106e0d442a265308a81a73aa46a83901f1e2666b7e74f05c3b1cbd21690c",
+      "permissionReceiptSha256": "02d8417f7cdd5334e4e3b450f9a2c03820f5bcc5aa5be11d975ad5216e4bc2b2",
+      "permissionArtifact": {
+        "buildId": "phase4b1-20261203T000909Z-shoubing",
+        "commit": "feb2f872f58d8091aec39ba56dab70830c711473",
+        "repository": "tianquan-shoubing-service",
+        "version": "0.0.1"
+      },
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:05ba9f1e949c575c383e380f55d63f4bf062eeaffadbaf2ebfe9f0badc325ba4",
+      "registryConfigSha256": "sha256:7a3e880e00afe6a4c82c8490d502a9477b1b373f7eaeae5ffc8b6d3a6f9a43f8",
+      "registryLayerSha256": "sha256:6c3fcfeffcbf2fc92d3613f8c7d34ca1a3006c09946d5f62f5b432647219a670",
+      "dependencyCount": 20
+    },
+    "tianquan-jianshen-service": {
+      "manifestSha256": "c92c92d5e244b252aee6c63a383f874a0ab89b856303d1906465e732e6ca7526",
+      "jarSha256": "1a22e92b016fdb4b60b4ad24233fc13ccd6b1496c1b26d2962c46b774592ebdb",
+      "permissionReceiptSha256": "ce4c5ab9437bac7e82616166b03f74066181afd7f3f92015f3d054a93fc2697b",
+      "permissionArtifact": {
+        "buildId": "phase4b1-20261203T000909Z-jianshen",
+        "commit": "9004ac764a659a0ed7d02bf71ae118cfe495fe51",
+        "repository": "tianquan-jianshen-service",
+        "version": "0.0.1"
+      },
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:5d0515d4f449f1beaf96bd7881d939a7a8610f11f91d9524f6119822698bd1e6",
+      "registryConfigSha256": "sha256:5f5302b922395c4b8b7868977e4dba77611f19cb46682255cf6dfd063e9dacaa",
+      "registryLayerSha256": "sha256:9907ffc0cebfc2d3789cc2a92f2396d48e72d1dd08ade72c1027a294e8f2fb11",
+      "dependencyCount": 20
+    },
+    "tianshu-service": {
+      "manifestSha256": "7fe2ba916f0030cbb3d8f670eeb48e1b331d45939b18599ebe9edb7d417dace7",
+      "jarSha256": "d192c4bddc938a311430c92486fc22ee874677807eec8d62692b7275d55bc5e3",
+      "permissionReceiptSha256": "5823437a2f327a4d2a49b4a7399679affe818432b8aada1b168acc33ad8f59bd",
+      "permissionArtifact": {
+        "buildId": "phase4b1-20261203T000909Z-tianshu",
+        "commit": "8f53b229b4dbb3412740bd82ae84369025bd384b",
+        "repository": "tianshu-service",
+        "version": "0.0.1"
+      },
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:1bfe2b3e1a24587958eb2781a4408b57779b1104351b2a99665a5e73b3e7a074",
+      "registryConfigSha256": "sha256:e1b2ae43cd663c86f1287a32f1831fd84eaa5189561f5bfe835a2fe8e3affcfd",
+      "registryLayerSha256": "sha256:6411b7a2030fa86d0784a43318e60d2201e1aa3091e04496e6538ea6364e1155",
+      "dependencyCount": 22
+    },
+    "yuheng-service": {
+      "manifestSha256": "6bbc4f0e8b1a7aa4b9a7972e2834201cd8d0d7df1f1d786dc6e2b5939498c253",
+      "jarSha256": "9cc67f2668b7837acc9639dce98f600ecf0020894ec2fc02b9dea9ad77639826",
+      "permissionReceiptSha256": "7d895f6a845e0fd640bb36530328293136770104d14fc3a6fad4056fcdd8aac6",
+      "permissionArtifact": {
+        "buildId": "phase4b1-20261203T000909Z-yuheng",
+        "commit": "433e38b19b8b56059c44f6ca6c11506ca0b15050",
+        "repository": "yuheng-service",
+        "version": "0.0.1"
+      },
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:080000d75fdca761bd2196775938af11c7e6433f497aaaaf302c95fb70423a0a",
+      "registryConfigSha256": "sha256:77805577914db4a6d0017d670d7ebb49a582526eb31f2b33e91c0a83de319a41",
+      "registryLayerSha256": "sha256:0112d4105e4274551281f50132fe5fcf192104bcf4a3d4ec0c229714a24f9ba3",
+      "dependencyCount": 21
+    },
+    "yaoguang-service": {
+      "manifestSha256": "a2c292836c2ca6da3b9b9476ebdab93c93dfe0eb923ac30636db7f9714d77ae4",
+      "jarSha256": "ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d",
+      "permissionReceiptSha256": "9db05d636196d6ab669ce5231a119608e0360f65f5cff64b3c332cf41393a8e6",
+      "permissionArtifact": {
+        "buildId": "phase4b1-20261203T000909Z-yaoguang",
+        "commit": "b825b6e0a4aa68a629df35d320cf46c6961ee58d",
+        "repository": "yaoguang-service",
+        "version": "0.0.1"
+      },
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "registryConfigSha256": "sha256:38fae6a9015df37539e8fe79206fa241ae8fc231668a9148239c1c1d917f7a17",
+      "registryLayerSha256": "sha256:8f771a355e593903ed01724d45fb269a72b205f03646415e8d05ad623d247712",
+      "dependencyCount": 20
+    }
+  },
+  "scope": {
+    "kubernetesMutation": false,
+    "databaseMutation": false,
+    "trafficSwitch": false,
+    "runtimeDeploymentVerified": false
+  }
+}

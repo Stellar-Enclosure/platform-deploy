@@ -1,0 +1,84 @@
+{
+  "scope": "Independent final internal pve-gitlab dev readback; tianquan-shoubing-web retained old SHA and is outside four-frontend publication.",
+  "verified": true,
+  "repositories": [
+    {
+      "repository": "portal",
+      "expectedSha": "73854bd3fa0146c9ec4d0e7204654b225e24d473",
+      "observedSha": "73854bd3fa0146c9ec4d0e7204654b225e24d473",
+      "verified": true
+    },
+    {
+      "repository": "tianquan-jianshen-web",
+      "expectedSha": "533e66428705f1ff3428b1406daa7ec40f7c11f3",
+      "observedSha": "533e66428705f1ff3428b1406daa7ec40f7c11f3",
+      "verified": true
+    },
+    {
+      "repository": "yuheng-web",
+      "expectedSha": "484617ee4b1df4bfec89f0e867800ecd2670990a",
+      "observedSha": "484617ee4b1df4bfec89f0e867800ecd2670990a",
+      "verified": true
+    },
+    {
+      "repository": "tianshu-web",
+      "expectedSha": "0b6e6f004f1547365c60f74949c8ac068d661e8e",
+      "observedSha": "0b6e6f004f1547365c60f74949c8ac068d661e8e",
+      "verified": true
+    },
+    {
+      "repository": "tianquan-shoubing-service",
+      "expectedSha": "feb2f872f58d8091aec39ba56dab70830c711473",
+      "observedSha": "feb2f872f58d8091aec39ba56dab70830c711473",
+      "verified": true
+    },
+    {
+      "repository": "tianquan-jianshen-service",
+      "expectedSha": "9004ac764a659a0ed7d02bf71ae118cfe495fe51",
+      "observedSha": "9004ac764a659a0ed7d02bf71ae118cfe495fe51",
+      "verified": true
+    },
+    {
+      "repository": "tianshu-service",
+      "expectedSha": "8f53b229b4dbb3412740bd82ae84369025bd384b",
+      "observedSha": "8f53b229b4dbb3412740bd82ae84369025bd384b",
+      "verified": true
+    },
+    {
+      "repository": "yuheng-service",
+      "expectedSha": "433e38b19b8b56059c44f6ca6c11506ca0b15050",
+      "observedSha": "433e38b19b8b56059c44f6ca6c11506ca0b15050",
+      "verified": true
+    },
+    {
+      "repository": "yaoguang-service",
+      "expectedSha": "b825b6e0a4aa68a629df35d320cf46c6961ee58d",
+      "observedSha": "b825b6e0a4aa68a629df35d320cf46c6961ee58d",
+      "verified": true
+    },
+    {
+      "repository": "ci-templates",
+      "expectedSha": "1dad52d9bd3a36247bbaff70171e4bbbf062f1f6",
+      "observedSha": "1dad52d9bd3a36247bbaff70171e4bbbf062f1f6",
+      "verified": true
+    },
+    {
+      "repository": "Stellar-Enclosure-Components",
+      "expectedSha": "9aa98ae8e4e7630cc8c293e5163f4674e62c5a1b",
+      "observedSha": "9aa98ae8e4e7630cc8c293e5163f4674e62c5a1b",
+      "verified": true
+    },
+    {
+      "repository": "web-sdk",
+      "expectedSha": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+      "observedSha": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+      "verified": true
+    },
+    {
+      "repository": "tianquan-shoubing-web",
+      "expectedSha": "a472546897541e1e0c0e539dffb63340c11bb25e",
+      "observedSha": "a472546897541e1e0c0e539dffb63340c11bb25e",
+      "verified": true
+    }
+  ]
+}

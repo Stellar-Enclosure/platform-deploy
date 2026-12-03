@@ -1,0 +1,201 @@
+{
+  "collectedAt": "2026-12-03T00:46:08.017973+00:00",
+  "context": "kubernetes-admin@pveprod-07-04",
+  "gatewayFullJsonUnchanged": true,
+  "gatewayListeners": 7,
+  "oldResourceComparison": {
+    "HTTPRoutes": {
+      "baselineCount": 7,
+      "finalCount": 8,
+      "baselineSpecAndUidUnchanged": true,
+      "changes": [],
+      "outsideBaselineScope": [
+        {
+          "name": "stellar-platform-test/tianshu-app-list-internal",
+          "createdAt": "2026-11-27T04:14:17Z",
+          "parentRefs": [
+            {
+              "group": "",
+              "kind": "Service",
+              "name": "tianshu-admin-http",
+              "port": 18080
+            }
+          ]
+        }
+      ]
+    },
+    "Services": {
+      "baselineCount": 25,
+      "finalCount": 25,
+      "baselineSpecAndUidUnchanged": true,
+      "changes": [],
+      "outsideBaselineScope": []
+    },
+    "Deployments": {
+      "baselineCount": 25,
+      "finalCount": 25,
+      "baselineSpecAndUidUnchanged": true,
+      "changes": [],
+      "outsideBaselineScope": []
+    }
+  },
+  "namespaceAbsent": true,
+  "vapAbsent": true,
+  "bindingAbsent": true,
+  "argocd": [
+    {
+      "name": "stellar-test-shared",
+      "source": {
+        "path": "overlays/pve-test/shared",
+        "repoURL": "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git",
+        "targetRevision": "dev"
+      },
+      "sync": {
+        "comparedTo": {
+          "destination": {
+            "namespace": "stellar-platform-test",
+            "server": "https://kubernetes.default.svc"
+          },
+          "ignoreDifferences": [
+            {
+              "group": "apps",
+              "jsonPointers": [
+                "/spec/replicas"
+              ],
+              "kind": "Deployment"
+            }
+          ],
+          "source": {
+            "path": "overlays/pve-test/shared",
+            "repoURL": "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git",
+            "targetRevision": "dev"
+          }
+        },
+        "revision": "b3ac1e20f2de3f045271fbb394a604673b4190cc",
+        "status": "Synced"
+      }
+    },
+    {
+      "name": "stellar-test-wave-a",
+      "source": {
+        "path": "overlays/pve-test/wave-a",
+        "repoURL": "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git",
+        "targetRevision": "dev"
+      },
+      "sync": {
+        "comparedTo": {
+          "destination": {
+            "namespace": "stellar-web-test",
+            "server": "https://kubernetes.default.svc"
+          },
+          "ignoreDifferences": [
+            {
+              "group": "apps",
+              "jsonPointers": [
+                "/spec/replicas"
+              ],
+              "kind": "Deployment"
+            },
+            {
+              "group": "apps",
+              "jqPathExpressions": [
+                ".spec.template.spec.volumes[] | select(.name == \"tianshu-baseline\") | .configMap.name",
+                ".spec.template.metadata.annotations[\"stellar.io/config-revision\"]",
+                ".spec.template.metadata.annotations[\"stellar.io/config-content-sha256\"]",
+                ".spec.template.metadata.annotations[\"stellar.io/config-restart-digest\"]"
+              ],
+              "kind": "Deployment",
+              "name": "tianquan-shoubing-stable",
+              "namespace": "stellar-permission-test"
+            },
+            {
+              "group": "apps",
+              "jqPathExpressions": [
+                ".spec.template.spec.volumes[] | select(.name == \"tianshu-baseline\") | .configMap.name",
+                ".spec.template.metadata.annotations[\"stellar.io/config-revision\"]",
+                ".spec.template.metadata.annotations[\"stellar.io/config-content-sha256\"]",
+                ".spec.template.metadata.annotations[\"stellar.io/config-restart-digest\"]"
+              ],
+              "kind": "Deployment",
+              "name": "tianquan-jianshen",
+              "namespace": "stellar-permission-test"
+            }
+          ],
+          "source": {
+            "path": "overlays/pve-test/wave-a",
+            "repoURL": "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git",
+            "targetRevision": "dev"
+          }
+        },
+        "revision": "b3ac1e20f2de3f045271fbb394a604673b4190cc",
+        "status": "Synced"
+      }
+    },
+    {
+      "name": "stellar-test-wave-b",
+      "source": {
+        "path": "overlays/pve-test/wave-b",
+        "repoURL": "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git",
+        "targetRevision": "dev"
+      },
+      "sync": {
+        "comparedTo": {
+          "destination": {
+            "namespace": "stellar-web-test",
+            "server": "https://kubernetes.default.svc"
+          },
+          "ignoreDifferences": [
+            {
+              "group": "apps",
+              "jsonPointers": [
+                "/spec/replicas"
+              ],
+              "kind": "Deployment"
+            }
+          ],
+          "source": {
+            "path": "overlays/pve-test/wave-b",
+            "repoURL": "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git",
+            "targetRevision": "dev"
+          }
+        },
+        "revision": "b3ac1e20f2de3f045271fbb394a604673b4190cc",
+        "status": "Synced"
+      }
+    },
+    {
+      "name": "stellar-test-wave-c",
+      "source": {
+        "path": "overlays/pve-test/wave-c",
+        "repoURL": "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git",
+        "targetRevision": "dev"
+      },
+      "sync": {
+        "comparedTo": {
+          "destination": {
+            "namespace": "stellar-web-test",
+            "server": "https://kubernetes.default.svc"
+          },
+          "ignoreDifferences": [
+            {
+              "group": "apps",
+              "jsonPointers": [
+                "/spec/replicas"
+              ],
+              "kind": "Deployment"
+            }
+          ],
+          "source": {
+            "path": "overlays/pve-test/wave-c",
+            "repoURL": "https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git",
+            "targetRevision": "dev"
+          }
+        },
+        "revision": "b3ac1e20f2de3f045271fbb394a604673b4190cc",
+        "status": "Synced"
+      }
+    }
+  ],
+  "rawReadbackSha256": "7566797ae7d8cc43a3406d73022c3d2c8cb887910112f184aa8edd21a7e29bc4",
+  "comparisonScopeNote": "Baseline HTTPRoutes intentionally contains seven exact public routes; final all-namespace list additionally includes pre-existing 2026-11-27 tianshu-app-list-internal Service-parent route. It was not created by B1. Gateway readback includes managedFields for exact equality."
+}

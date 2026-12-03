@@ -1,0 +1,773 @@
+{
+  "recordedAt": "2026-12-03T00:21:46.206633+00:00",
+  "scope": "Individually validated each rendered API object in 00,10,20,30,50 using kubectl create --dry-run=server --validate=strict. The 40 listener fragment was validated separately through scoped JSON Patch CAS. The 60 tenant desired document was outside server checks.",
+  "inputAssumption": "The real Phase 4B assembler ran with a local synthetic fixture for images, receiver peers, runtime references and tenants. Structural validation of rendered objects was authorized. Fixture values provide no evidence of usable credentials, trust or images.",
+  "countsByGroup": {
+    "00": {
+      "attempted": 1,
+      "accepted": 1
+    },
+    "10": {
+      "attempted": 29,
+      "blockedByNamespaceNotFound": 4,
+      "accepted": 25
+    },
+    "20": {
+      "attempted": 12,
+      "accepted": 12
+    },
+    "30": {
+      "attempted": 10,
+      "accepted": 10
+    },
+    "50": {
+      "attempted": 2,
+      "blockedByNamespaceNotFound": 2
+    }
+  },
+  "total": {
+    "attempted": 54,
+    "accepted": 48,
+    "blockedByNamespaceNotFound": 6,
+    "otherFailures": 0
+  },
+  "existingNamespaceDeploymentTemplateAccepted": [
+    {
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-admin-tenant-entry"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-shoubing-tenant-entry"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-jianshen-tenant-entry"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-admin-tenant-entry"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-tenant-entry"
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "portal-web-path"
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianquan-jianshen-web-path"
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "yuheng-web-path"
+    },
+    {
+      "namespace": "stellar-web-test",
+      "name": "tianshu-web-path"
+    }
+  ],
+  "absentNamespaceObjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "yuheng-tenant-ingress-publisher"
+    },
+    {
+      "kind": "CiliumNetworkPolicy",
+      "name": "yuheng-tenant-ingress-publisher"
+    },
+    {
+      "kind": "Role",
+      "name": "yuheng-tenant-ingress-publisher"
+    },
+    {
+      "kind": "RoleBinding",
+      "name": "yuheng-tenant-ingress-publisher"
+    },
+    {
+      "kind": "Deployment",
+      "name": "yuheng-tenant-ingress-publisher"
+    },
+    {
+      "kind": "ConfigMap",
+      "name": "yuheng-tenant-ingress-publisher"
+    }
+  ],
+  "verifiedNonPersistence": {
+    "namedObjectGroupQueries": 35,
+    "allExactNamesAbsent": true,
+    "gatewayIdenticalToBeforeAllServerDryRuns": true,
+    "gatewayListenerCount": 7,
+    "gatewayBefore": {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-gateway-before.json",
+      "sha256": "d6b31a230a80262fe8d013702db0814c7e2c1589acd9ae199b3cdadcb2fccfe1"
+    },
+    "namedObjectAndGatewayPostReadback": {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-renderer-post-readback.json",
+      "sha256": "013b0711eb20475413a29fd5655c144dcca9e04dd13d70ddcfb488456d58b546"
+    }
+  },
+  "relatedGatewayAndAdmissionProof": {
+    "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-server-dry-run-summary.json",
+    "sha256": "86880b3a02b7d2283e79f5db5672f23b9c398653c5a83c9d884bf5d5a8e46c89"
+  },
+  "limitations": [
+    "The existing business namespaces accepted nine app Deployment create requests. Pod-controller child admission, actual Stage13 Pod execution and scheduling were out of scope.",
+    "The authoring namespace was accepted by dry-run but deliberately does not exist. Its RBAC, Cilium and publisher objects require a subsequent protected stage for server admission.",
+    "VAP create and Binding schema checks passed. Effective binding and asynchronous status.typeChecking.expressionWarnings were not verified. No HTTPRoute traffic or authorization check was performed.",
+    "Server dry-run does not exercise Cilium identity match and packet path, TLS chain, DNS, HPA/PDB isolation and rollout, or credentials and image pull.",
+    "The independent capacity, hard anti-affinity, TLS/DNS and socket-peer preconditions remain open."
+  ],
+  "objects": [
+    {
+      "group": "00",
+      "kind": "Namespace",
+      "namespace": null,
+      "name": "stellar-tenant-entry-test",
+      "assessment": "accepted",
+      "inputSha256": "7960773c4b09749676e29dd32326b0a9eab2024a9fd5068219e04771ac222b72",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-00-01-namespace-stellar-tenant-entry-test.json",
+        "sha256": "f5e938ae4482e88065419cdf20584dacb394f6b2f98993f9dc95e1aa742fe47d"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "ServiceAccount",
+      "namespace": "stellar-tenant-entry-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "blockedByNamespaceNotFound",
+      "inputSha256": "586ed5e4233209cebf43859962d9b7bd08bb87e6c8111844b9efafdb38005725",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-01-serviceaccount-yuheng-tenant-ingress-publisher.json",
+        "sha256": "f30e1f5b9cfa7802fd3a537cbf5c194f6fdca6690462c91412d637382497c29b"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-tenant-entry-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "blockedByNamespaceNotFound",
+      "inputSha256": "2289d5dc43e9cce87726d460570e852c84e7a1be379f3cd9e981d12006e0c7e2",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-02-ciliumnetworkpolicy-yuheng-tenant-ingress-publisher.json",
+        "sha256": "6b462ff0eb93f9f591534e44052c87a2b9cb5a4b046d5c7ea3814ee2e063d198"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-permission-test",
+      "name": "tenant-entry-publisher-token",
+      "assessment": "accepted",
+      "inputSha256": "9454fd219a8aad51b531b0c54c34d25e3f7188dbeecf60a2e713f762ce6f6bcc",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-03-ciliumnetworkpolicy-tenant-entry-publisher-token.json",
+        "sha256": "8e1141336d6893386158492752965837c38ff38498cade7a3bf1474828680b26"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "ReferenceGrant",
+      "namespace": "stellar-web-test",
+      "name": "stellar-tenant-entry-backends",
+      "assessment": "accepted",
+      "inputSha256": "81631775467d7d91753d47c7c9202451c805db89ec8a18a56c608c0fcbc4cccf",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-04-referencegrant-stellar-tenant-entry-backends.json",
+        "sha256": "189dbd4b4d4f9ac992f8794ba8bc32177e8c6f2929356a0365648e3535628909"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "ReferenceGrant",
+      "namespace": "stellar-platform-test",
+      "name": "stellar-tenant-entry-backends",
+      "assessment": "accepted",
+      "inputSha256": "4c3b93b8773e48e240c3f9fe25e161e66cd3c18425134bc9ee448bd3d1e97c38",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-05-referencegrant-stellar-tenant-entry-backends.json",
+        "sha256": "e45541a675fc4806253c3d77f4412c417431e6c5f4a954ff6da0c61411f5cebd"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "ReferenceGrant",
+      "namespace": "stellar-permission-test",
+      "name": "stellar-tenant-entry-backends",
+      "assessment": "accepted",
+      "inputSha256": "f0f37f1a800dee74b6fc6931e0c733eb86c2e9bb6b0dfb9b2e774ff8e55e51bf",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-06-referencegrant-stellar-tenant-entry-backends.json",
+        "sha256": "89613162271b8377757d45b7b80992e2def1edc39858426bb39cdb9bf65aaab9"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "ReferenceGrant",
+      "namespace": "stellar-apps-test",
+      "name": "stellar-tenant-entry-backends",
+      "assessment": "accepted",
+      "inputSha256": "1542600a78c1c1ef3573c7a37b9b11a4fb0564a496dc13bdc5ef4b25fa225c33",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-07-referencegrant-stellar-tenant-entry-backends.json",
+        "sha256": "ca6c0e859aafd8ab279c4380f5fd8c084ab725dbdc4f81d37da6307357ee5912"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-web-test",
+      "name": "tenant-path-web-gateway",
+      "assessment": "accepted",
+      "inputSha256": "af0467041d9207ec3548370f2a65729e2b2b2353e933085dc77a2291af7781cb",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-08-ciliumnetworkpolicy-tenant-path-web-gateway.json",
+        "sha256": "904db3e5834372231f240ace2f0d7c80c48df1e38402a69c8c12b9d312725e42"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-platform-test",
+      "name": "tenant-entry-ingress",
+      "assessment": "accepted",
+      "inputSha256": "f58f20ac1a47e76ccb9f4d4b1150a85476330e7fd7993c8af6d66228a81f9786",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-09-ciliumnetworkpolicy-tenant-entry-ingress.json",
+        "sha256": "e23685f1c8f49ee3cfae9fc26936ed40836e1e7ffc6e209b36c6e14521e5a9fa"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-permission-test",
+      "name": "tenant-entry-ingress",
+      "assessment": "accepted",
+      "inputSha256": "98862c18c4c56b115f1b28fa65f0562b0bf0bbfb8c519bd254901d114964f8ca",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-10-ciliumnetworkpolicy-tenant-entry-ingress.json",
+        "sha256": "d1b40cc45bfef4fd06adf62058a022e260d0405f4abc60a3799afd6dddc05cda"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-apps-test",
+      "name": "tenant-entry-ingress",
+      "assessment": "accepted",
+      "inputSha256": "41f67883ea69dfcfe654f1c53ed7db2fbdfd36e32fa83b22b56718e5716c9b67",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-11-ciliumnetworkpolicy-tenant-entry-ingress.json",
+        "sha256": "d31d2709b39829d05ec7fbd1ac14ef07d568ad1d4980c404c5fcbbe5534fa244"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "Role",
+      "namespace": "stellar-tenant-entry-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "blockedByNamespaceNotFound",
+      "inputSha256": "dd37eb2653a796aa14f4dc97acecd418b13d3eb108cfb63fa8702196002daf64",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-12-role-yuheng-tenant-ingress-publisher.json",
+        "sha256": "798f6acf63ca48671426a448c825af5d998dc62f673ab98951956f2b01267909"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "RoleBinding",
+      "namespace": "stellar-tenant-entry-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "blockedByNamespaceNotFound",
+      "inputSha256": "2402f5d529e03eea412a763f2c816f05e5e5cdf0b8f0f343aae56715972537c4",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-13-rolebinding-yuheng-tenant-ingress-publisher.json",
+        "sha256": "e5d57829b310b3eb2b8b89a087cc0dc95ee515f15e0dfde6695ff72b08dd08b4"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "Role",
+      "namespace": "stellar-web-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "accepted",
+      "inputSha256": "f5494ea18fe508ce0baaa84d26e3a83bc039a96c704de8eb221cc2087700e9c8",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-14-role-yuheng-tenant-ingress-publisher.json",
+        "sha256": "ef534d1653f77f3e67bcc7bf99b591de9d889d139fa77822c323a3cd591cc4e7"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "RoleBinding",
+      "namespace": "stellar-web-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "accepted",
+      "inputSha256": "214066a95a0c16470d452c4f046508526afe06316d0013f2eb54957764d0abed",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-15-rolebinding-yuheng-tenant-ingress-publisher.json",
+        "sha256": "d860db2bb907c28d94261f93dc3f9eded9921028f093515e29340ae0f17cee79"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "Role",
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "accepted",
+      "inputSha256": "2314725f353f1f66c1149bd2d57cc3b4e3ab4daf03e7be5527885752085bf930",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-16-role-yuheng-tenant-ingress-publisher.json",
+        "sha256": "9392def1cd47ef773844eccb1bbe707bd8ad6fd6b684425683ceb0ebc5e9f04d"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "RoleBinding",
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "accepted",
+      "inputSha256": "df9790becc7d87f561daa98b243c93c7af2907143645d0aaffbebbc792b4e2db",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-17-rolebinding-yuheng-tenant-ingress-publisher.json",
+        "sha256": "8a5ead074ed435f84756f1b090075856f8c1c7215f5ca346269bae19134cadc8"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "Role",
+      "namespace": "stellar-permission-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "accepted",
+      "inputSha256": "51e280921445de1ba274a6106637b27698db494f0bf36950ea02549d168a2aba",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-18-role-yuheng-tenant-ingress-publisher.json",
+        "sha256": "5d7d18f83552578bc70b5fa4587473f64cd4615c05f160b28d99651aa2ae3899"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "RoleBinding",
+      "namespace": "stellar-permission-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "accepted",
+      "inputSha256": "fc3aa6ff50eeb7a10e14afca21d06229edf9454171571d2e4cf5fe1f8c5ce116",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-19-rolebinding-yuheng-tenant-ingress-publisher.json",
+        "sha256": "2a7098124fc7f5d99235ca1ffec7c105c8036cd65fba520d6314538e0796c20c"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "Role",
+      "namespace": "stellar-apps-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "accepted",
+      "inputSha256": "a1ff3f5d6c9123a3bb63ed917973e96a454bcfa96ff606fd5e78ec8e8d3b1a5f",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-20-role-yuheng-tenant-ingress-publisher.json",
+        "sha256": "50520ee780873b7fc1b115a11a3eec7c6de473ff121ffe48153bb2a6fdbe4697"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "RoleBinding",
+      "namespace": "stellar-apps-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "accepted",
+      "inputSha256": "2ba6e685a4d9cba72f095ce8bbc70cdb9ac342054a3b67bcf612cfa1fbbd7a30",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-21-rolebinding-yuheng-tenant-ingress-publisher.json",
+        "sha256": "2232299beffccdf38a60c344fa35adcaa8fe8aa5531fc9ee9b36bcf3174093e4"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-admin-tenant-entry-control",
+      "assessment": "accepted",
+      "inputSha256": "6efdf500f70f328c26c783d15065f1806f0f97904cf62a01084bafdb77201970",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-22-ciliumnetworkpolicy-tianshu-admin-tenant-entry-control.json",
+        "sha256": "7c36b5f53e58443537e1055eec9606884e72bfe081567b0e19724512e06cef1f"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-shoubing-tenant-entry-control",
+      "assessment": "accepted",
+      "inputSha256": "308d3556b49b22e793407613162f80bd044fe94bdeed5fe33be69eb2a27b430c",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-23-ciliumnetworkpolicy-tianquan-shoubing-tenant-entry-control.json",
+        "sha256": "97ceb77195183e367d9bd2165d05662d0ceebd87d4d968fc53afc1314e88964d"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-jianshen-tenant-entry-control",
+      "assessment": "accepted",
+      "inputSha256": "af5d7f099730b88f92c765d90b9cbd756a69df285cb5d4ca2ddd7bc89444ee48",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-24-ciliumnetworkpolicy-tianquan-jianshen-tenant-entry-control.json",
+        "sha256": "60d7e355d3b07af75614c2b35f3ed4ccb8e2031135b909a4ebd4f47e2bc958d8"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-admin-tenant-entry-control",
+      "assessment": "accepted",
+      "inputSha256": "a841881e339f831b34697a9300863a465adb543c27d7b967424f30cafc8f6d7d",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-25-ciliumnetworkpolicy-yuheng-admin-tenant-entry-control.json",
+        "sha256": "cc357d28f73cd4bddc7fca636bb3a0cc86f6d015a709781bbb0a6600b8c43d8a"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-tenant-entry-control",
+      "assessment": "accepted",
+      "inputSha256": "a5fa4a9dd9c1ebe6b2e5d110b27b5f757466288c4b18100cd4e44dbfab587ec2",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-26-ciliumnetworkpolicy-yaoguang-tenant-entry-control.json",
+        "sha256": "2ea3b20ee600f98274e0e41ddf847a280191c8a4153bdd407a3bfd6a50ca044d"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-portal-avatar-s3-candidate",
+      "assessment": "accepted",
+      "inputSha256": "29e8354df77b3d849d130d0961701f64358e4dc73f6711ae75ad5bcdcffdee71",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-27-ciliumnetworkpolicy-yaoguang-portal-avatar-s3-candidate.json",
+        "sha256": "e6ce03459a6eb13ec31c995de509b562c1f109aca4b3e6502b59504c7c07ae09"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "ValidatingAdmissionPolicy",
+      "namespace": null,
+      "name": "stellar-pve-test-tenant-entry-routes",
+      "assessment": "accepted",
+      "inputSha256": "fcfffd6b79719698f322f2126462d71e3c716b6f57ad690d8a83a7afbb70fd51",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-28-validatingadmissionpolicy-stellar-pve-test-tenant-entry-routes.json",
+        "sha256": "ee04e504ae6ffebc4629042b69a0fab165c33db146229dddd85e91325c08d80b"
+      }
+    },
+    {
+      "group": "10",
+      "kind": "ValidatingAdmissionPolicyBinding",
+      "namespace": null,
+      "name": "stellar-pve-test-tenant-entry-routes",
+      "assessment": "accepted",
+      "inputSha256": "fbafbe82a9b7ae2ec306b8534539d93e3d6d41ad28f91e161b58b62f862af712",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-10-29-validatingadmissionpolicybinding-stellar-pve-test-tenant-entry-routes.json",
+        "sha256": "b5fba833499106dfb9f176f93e428a03059ba42fc6498f553949cafd03b91c36"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "ConfigMap",
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-tenant-route-authority",
+      "assessment": "accepted",
+      "inputSha256": "a6a9cc63030a7687b686df712d915ba8af4902bff3067bebe97a5b519683887a",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-01-configmap-tianshu-tenant-route-authority.json",
+        "sha256": "12aa14253d7a0236a728caf07f6c33624dbb0b6292a01194a206041a2ead6660"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Service",
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-tenant-route-authority",
+      "assessment": "accepted",
+      "inputSha256": "9a5b8411bf584422eeb443ba60a8f74b33f036be1e71536f6e95f987e7a5cb8a",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-02-service-tianshu-tenant-route-authority.json",
+        "sha256": "5e191494470a4ac99b845d64f0d416e93f41bf3f5582e4b68953fa8fa2066e1f"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Deployment",
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-admin-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "c36c1ef265ed75800ab08d4398524e54e6256d177b1ea829a801b0b8be8ef95a",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-03-deployment-tianshu-admin-tenant-entry.json",
+        "sha256": "a3f32e13e33567ac931f3c3ed4877bdc54b8fa7b10e4afd01276003e3aef441b"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Service",
+      "namespace": "stellar-platform-test",
+      "name": "tianshu-admin-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "739c71c5edfdae8f53c5be32c7adcb82107dbb622d44150680f0ad7ecbfb24c4",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-04-service-tianshu-admin-tenant-entry.json",
+        "sha256": "9df65257cb92368018f0e68e4ef81419253b5fad2754a1aa5bd77bf7a502863d"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Deployment",
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-shoubing-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "0881e9fafa50b3803e983e555e0deebc8dd2b65a605e558ae2bce9fd34e074f5",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-05-deployment-tianquan-shoubing-tenant-entry.json",
+        "sha256": "e3e86ede3918187478f47e6fc79a4b7f267d408b54492d0d12a052d8de8351b1"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Service",
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-shoubing-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "c96768588c04c352fc49d325c40d7b400e5718a15ff4a02e342b560f1a5fe854",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-06-service-tianquan-shoubing-tenant-entry.json",
+        "sha256": "ee8e6c949f44500ae8f34737e15e8fb6a22f607dddc7150bfe8b572a52582504"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Deployment",
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-jianshen-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "3f144e7b70818a3d44140117c44319c9c2723ede8bfa137c8a1a68e557df4b6c",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-07-deployment-tianquan-jianshen-tenant-entry.json",
+        "sha256": "26d7ae1005e68ed585fb10b9451df7de72b00791e0f97a8dafa5742ab795cf08"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Service",
+      "namespace": "stellar-permission-test",
+      "name": "tianquan-jianshen-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "8f83109c8a0fd61ee85dc3227900e5c3068ed65780787a62125d72b2256681c9",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-08-service-tianquan-jianshen-tenant-entry.json",
+        "sha256": "dd2b3b54f1a9df03c1849faa460b6892f6bf9b47e435d707a476914f5c8055fc"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Deployment",
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-admin-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "6971a9912c0ece449f64d45445e5a39a165cde7661f44945620d849568d4c43b",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-09-deployment-yuheng-admin-tenant-entry.json",
+        "sha256": "83d47c279df9aa02952edf7a6a2c57d664414d35624d8369c4936f1ed068a146"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Service",
+      "namespace": "stellar-platform-test",
+      "name": "yuheng-admin-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "c077a685a27e7575ea5995b375ebfc327e0f59d02144b29ad69d2f16804dfdf7",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-10-service-yuheng-admin-tenant-entry.json",
+        "sha256": "fd364388ccac841e9daa2e5cfc56da143422031bf2a2c7db7981ae92f43eab8a"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Deployment",
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "6b7b3be788bd199baf1fe39803457359cf00b53bb70cd502bd536ce871b8998f",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-11-deployment-yaoguang-tenant-entry.json",
+        "sha256": "0f392449da4f1890af8de3fe932850a7bdf1a50eb93dabd1fbf4e19a60150486"
+      }
+    },
+    {
+      "group": "20",
+      "kind": "Service",
+      "namespace": "stellar-apps-test",
+      "name": "yaoguang-tenant-entry",
+      "assessment": "accepted",
+      "inputSha256": "c76179707be4144f510155172ea15d1e982812a82803135977ee5c684416dec2",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-20-12-service-yaoguang-tenant-entry.json",
+        "sha256": "59768791cbe71435fa1fab9dd5d1a4f7360372be83e2088e2c16982ad804bb53"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "ConfigMap",
+      "namespace": "stellar-web-test",
+      "name": "tenant-entry-path-nginx",
+      "assessment": "accepted",
+      "inputSha256": "0ad748fbf13d94e29dfbee3348f020d1fcd2a9535a937f29ee1f31e8b8f3feee",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-01-configmap-tenant-entry-path-nginx.json",
+        "sha256": "761a799be53dcdabf5e136e242e2d84370c89944341db79a6c34dfd69c26f7db"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "Deployment",
+      "namespace": "stellar-web-test",
+      "name": "portal-web-path",
+      "assessment": "accepted",
+      "inputSha256": "938af3e19d18fb5ed2b6c7e9a14a21a7ed2bd02d8a9a67534cbd3cf05ff535fa",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-02-deployment-portal-web-path.json",
+        "sha256": "7e17527e9bd00dead509b9e5a760fd80ffcb567b3ca8de795b59c404229b03c7"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "Service",
+      "namespace": "stellar-web-test",
+      "name": "portal-web-path",
+      "assessment": "accepted",
+      "inputSha256": "53af1ec2f171634e3de79daa4807e5f01361decf99892cd0d64d08c444d19aca",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-03-service-portal-web-path.json",
+        "sha256": "5db26c8bc860160e617dc344dc1fea68f779da4c50a222c0211be52b0ad032f7"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "Deployment",
+      "namespace": "stellar-web-test",
+      "name": "tianquan-jianshen-web-path",
+      "assessment": "accepted",
+      "inputSha256": "9c97f58bfdbf95bcf081a8627c29e6fb995afb97336a00f68b9a5bb2e2ffe022",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-04-deployment-tianquan-jianshen-web-path.json",
+        "sha256": "65b71c37f5a522a62bc391a899e54ec0a514ab0961e81a82eeaf5fd478fcb238"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "Service",
+      "namespace": "stellar-web-test",
+      "name": "tianquan-jianshen-web-path",
+      "assessment": "accepted",
+      "inputSha256": "cbebb7acae53713ad28d624fb10e22b730d5c605d8c8333ce045d9172887f30a",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-05-service-tianquan-jianshen-web-path.json",
+        "sha256": "2d95b1d9466dc38573ac0ca1034291fec6c34f6da3912ba7f151061f354a8590"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "Deployment",
+      "namespace": "stellar-web-test",
+      "name": "yuheng-web-path",
+      "assessment": "accepted",
+      "inputSha256": "fadb5df757e89491aa5f924e432bc1350b94c7975b9e5593bac21a052fe5802f",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-06-deployment-yuheng-web-path.json",
+        "sha256": "ffebb5a0ee927100e68a67299b9fcfa432dab1b1488450a9eba65bd1edbce722"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "Service",
+      "namespace": "stellar-web-test",
+      "name": "yuheng-web-path",
+      "assessment": "accepted",
+      "inputSha256": "71f10f11dad73c80e722a747cb7f7d149177ef17c57068af1cae6583f15c5630",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-07-service-yuheng-web-path.json",
+        "sha256": "957cd784ddfb1692d0f3f9be862000248b76384500e43b234ed9e9d4805babd1"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "Deployment",
+      "namespace": "stellar-web-test",
+      "name": "tianshu-web-path",
+      "assessment": "accepted",
+      "inputSha256": "1106191379aa1317a2eb8618b139d36b1d39b2dd95a1a846f8ee6a98d02be408",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-08-deployment-tianshu-web-path.json",
+        "sha256": "fce86ced49a37757b996f63d54a6f688c9eaa2f8382bb0f610b86c0a40153c40"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "Service",
+      "namespace": "stellar-web-test",
+      "name": "tianshu-web-path",
+      "assessment": "accepted",
+      "inputSha256": "0bc54aa3ba910fb58f90019078fb217117b6c7cf9654311b80fffeb8e3fa7614",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-09-service-tianshu-web-path.json",
+        "sha256": "d079d4b3f9bb76b29fe86129ae12ca29f756e400cb47afba8d4737ffe133f76d"
+      }
+    },
+    {
+      "group": "30",
+      "kind": "CiliumNetworkPolicy",
+      "namespace": "stellar-web-test",
+      "name": "tenant-entry-web-path",
+      "assessment": "accepted",
+      "inputSha256": "34226779f9cebfc3159ef6aeb442f6f60e887bf53261dc8f8fde7ace4c593125",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-30-10-ciliumnetworkpolicy-tenant-entry-web-path.json",
+        "sha256": "dbfa643640e8c3cd48fb465821deb76db3218c1de3d84d41af35bee86209b9d0"
+      }
+    },
+    {
+      "group": "50",
+      "kind": "Deployment",
+      "namespace": "stellar-tenant-entry-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "blockedByNamespaceNotFound",
+      "inputSha256": "cdd5e5b169daa9cce58303daf4dd89776474396c6a237505c4e64e1bdd56247e",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-50-01-deployment-yuheng-tenant-ingress-publisher.json",
+        "sha256": "dae95f2e02b1c8f2a425dddb0debb68f8008b22434499579a630e545cbd13032"
+      }
+    },
+    {
+      "group": "50",
+      "kind": "ConfigMap",
+      "namespace": "stellar-tenant-entry-test",
+      "name": "yuheng-tenant-ingress-publisher",
+      "assessment": "blockedByNamespaceNotFound",
+      "inputSha256": "1f193698a12014302f826e36ba8748920a28c07b032a571eb65cc1bb0953246a",
+      "result": {
+        "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-renderer-50-02-configmap-yuheng-tenant-ingress-publisher.json",
+        "sha256": "b0db2107b8881d780c4aae5b198b0fa0f143a2bb539b2cc0dbd1e94c121ff228"
+      }
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "checkedAtUtc": "2026-12-03T00:23:41.788267+00:00",
+  "authorizedScope": "tenant-ingress phase 4B-1 A",
+  "buildRoute": "external-locked-nexus",
+  "nativePortalScheduling": {
+    "reason": "Insufficient memory",
+    "jobId": 640,
+    "canceled": true,
+    "checkedAtUtc": "2026-12-03T00:18:02Z",
+    "status": "Pending",
+    "condition": {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-03T00:16:56Z",
+      "message": "0/10 nodes are available: 2 Insufficient memory, 2 node(s) didn't match Pod's node affinity/selector, 6 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/10 nodes are available: 2 No preemption victims found for incoming pod, 8 Preemption is not helpful for scheduling.",
+      "observedGeneration": 1,
+      "reason": "Unschedulable",
+      "status": "False",
+      "type": "PodScheduled"
+    },
+    "requests": {
+      "build": {
+        "cpu": "1",
+        "ephemeral-storage": "256Mi",
+        "memory": "2Gi"
+      },
+      "helper": {
+        "cpu": "50m",
+        "memory": "64Mi"
+      }
+    },
+    "cancelAction": "GitLab CancelPipelineService with pipeline owner permission",
+    "cancelAtUtc": "2026-12-03T00:19:49Z"
+  },
+  "validated": {
+    "exactGitLabProtectedDevReadBack": true,
+    "freshPerCheckoutOnlineNexusCaches": true,
+    "fullPermissionProducers": true,
+    "portalAvatarVitestPassed": 7,
+    "allFourTypechecked": true,
+    "browserFixtures": "four fixed app bases, same-origin independent PKCE transactions and authenticated layouts",
+    "noDeploymentPerformed": true,
+    "candidateStaticRender": {
+      "result": "PASS",
+      "objects": 10,
+      "digestLockedDeployments": 4,
+      "operations": "offline"
+    },
+    "ciPathGuard": {
+      "fixedPath": "PASS",
+      "defaultRoot": "PASS",
+      "rejectsRootDistForPathBuild": "PASS"
+    }
+  },
+  "frontends": {
+    "portal": {
+      "base": "/portal/",
+      "remoteBefore": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+      "sourceCommit": "e1f40157eb87dcfdb639b7c21b428fd193cc38ba",
+      "sha": "73854bd3fa0146c9ec4d0e7204654b225e24d473",
+      "validatedTree": "6990d7d91304d8c005d270b6eddde40c8e2f6489",
+      "sourcePaths": [
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "permission-toolchain.lock.json",
+        "src/auth/portalAuth.ts",
+        "src/auth/portalAvatar.test.tsx",
+        "src/auth/portalAvatarPath.ts",
+        "src/pages/PortalProfilePage.tsx",
+        "vite.config.ts"
+      ],
+      "ciPaths": [
+        ".gitlab-ci.yml"
+      ],
+      "statusAfter": [
+        "M .gitignore",
+        "?? .superdesign/",
+        "?? docs/"
+      ],
+      "gitlabProjectId": 18,
+      "pipeline": {
+        "id": 274,
+        "iid": 21,
+        "source": "push",
+        "status": "canceled",
+        "createdAt": "2026-12-03T00:16:54Z",
+        "viteBasePath": [
+          "/portal/"
+        ],
+        "jobs": [
+          {
+            "id": 640,
+            "name": "stellar-ci-files",
+            "stage": ".pre",
+            "status": "canceled",
+            "failure": "unknown_failure"
+          },
+          {
+            "id": 641,
+            "name": "verify-build",
+            "stage": "verify-build",
+            "status": "canceled",
+            "failure": "unknown_failure"
+          },
+          {
+            "id": 642,
+            "name": "build-image",
+            "stage": "build-image",
+            "status": "canceled",
+            "failure": "unknown_failure"
+          }
+        ]
+      },
+      "artifact": {
+        "repo": "portal",
+        "source": "73854bd3fa0146c9ec4d0e7204654b225e24d473",
+        "basePath": "/portal/",
+        "repository": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web",
+        "tag": "73854bd3fa01-tenant-path-b1",
+        "buildMode": "external-locked-nexus",
+        "lockedBuildBase": "harbor.k8s.internal.egon.top/stage11-platform/nginx-unprivileged@sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+        "platform": "linux/amd64",
+        "node": "24.17.0",
+        "npm": "11.20.0",
+        "crane": "0.22.1",
+        "permissionToolSdkCommit": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+        "packageLockSha256": "0b2dc941b65f39404aeee03b03a3be3779272bea1e3469bde46dd2dee0f780c8",
+        "permissionToolchainLockSha256": "637f52a3a166bc53d65e6b8802ef2f7dacfb95b01c810717f9df0e13c40084e2",
+        "distIndexReferences": [
+          "/portal/favicon.png",
+          "/portal/config.js",
+          "/portal/assets/index-aRNQPVoX.js",
+          "/portal/assets/index-D86P8s8e.css"
+        ],
+        "dockerfileSha256": "bd02b963bee202fec5cc971ca3d3c217ed0f4714e04c2d37de21f45edefe8869",
+        "nginxConfigSha256": "7ededb6ed134209bb8c52b5613f300b2d367af231ada9aa17657219abeb3c9a6",
+        "distArtifactDigest": "99994fc26c7cad4bca6e781541149d578a825e273275c83f8544f00d1cc69a9f",
+        "manifestDigest": "e7a495b7d0d7acc596c0e0dc0347762dd9fd5895444e2c0ca3391057835beb3a",
+        "policyDigest": "c9f88ef7298f576f81b554ca449844c2d977c5a6c22344d7ecb0b7d1776b9010",
+        "metadataDigest": "30450780399335d69d05e9660ae36bab1ccffeca452bc354db9f40af8e07e5d8",
+        "permissionBuildId": "tenant-ingress-phase4b1-external-portal",
+        "permissionProducer": {
+          "clearIntent": false,
+          "expectedModules": [
+            "shell"
+          ],
+          "id": "portal-web",
+          "kind": "REACT_TYPESCRIPT",
+          "ownedKeyPrefixes": [
+            "portal."
+          ],
+          "scannedModules": [
+            "shell"
+          ],
+          "snapshotMode": "FULL"
+        },
+        "permissionContractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+        "labels": {
+          "org.opencontainers.image.revision": "73854bd3fa0146c9ec4d0e7204654b225e24d473",
+          "org.opencontainers.image.base.digest": "sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+          "io.stellar-enclosure.web.base-path": "/portal/",
+          "io.stellar-enclosure.artifact.digest": "sha256:99994fc26c7cad4bca6e781541149d578a825e273275c83f8544f00d1cc69a9f",
+          "io.stellar-enclosure.build.mode": "external-locked-nexus"
+        },
+        "expectedDistFileCount": 8,
+        "pushResult": "Uploaded once to a new source-specific tag. Independent verification reused the tag without another publication.",
+        "immutableImage": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+        "manifestSha256": "sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+        "configSha256": "sha256:4dde7d213808e2842bc58632a418126f4c2ae5f85514e567318edb97a7e180c7",
+        "appLayerDigest": "sha256:0aba4fa78477338a3c62e701ae40e68985ffbd89adf6ffaca7af4ecd69b37a2c",
+        "nginxLayerDigest": "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff",
+        "exactHarborAndScannerDistFiles": true,
+        "readBackRole": "dedicated pull-only Harbor robot",
+        "readBackStatus": "PASS",
+        "baseLayerBlobsAndDiffIdsMatch": true,
+        "publishedManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "permissionManifestRawSha256": "979cf02d8067c6da9ef4e6a2781188592e6bfbb2ee7426fb118c9126e7e2df14",
+        "permissionArtifactRecordRawSha256": "763bb528047b02f6e3ec301145c809d0be0fdff15dc68f63a6f1c6777e459f77",
+        "tagReadBackSha256": "sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+        "sameLockedBaseBlobDigestsSizesAndUncompressedDiffIds": true,
+        "verificationNote": "The push preserved the base layer blobs and uncompressed identities. The manifest uses Docker schema 2 descriptor media types through the crane tarball round trip."
+      }
+    },
+    "tianquan-jianshen-web": {
+      "base": "/jianshen/",
+      "remoteBefore": "243591507721bf10990d4ca045f10c58d7626266",
+      "sourceCommit": "8863b36e60600682c65aa19dadb3ae13b773c168",
+      "sha": "533e66428705f1ff3428b1406daa7ec40f7c11f3",
+      "validatedTree": "37e208d2bab6680fda503a282979f84beecd9485",
+      "sourcePaths": [
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "permission-toolchain.lock.json",
+        "src/app/router.tsx",
+        "vite.config.ts"
+      ],
+      "ciPaths": [
+        ".gitlab-ci.yml"
+      ],
+      "statusAfter": [],
+      "gitlabProjectId": 23,
+      "pipeline": {
+        "id": 275,
+        "iid": 15,
+        "source": "push",
+        "status": "skipped",
+        "createdAt": "2026-12-03T00:17:49Z",
+        "viteBasePath": [],
+        "jobs": []
+      },
+      "artifact": {
+        "repo": "tianquan-jianshen-web",
+        "source": "533e66428705f1ff3428b1406daa7ec40f7c11f3",
+        "basePath": "/jianshen/",
+        "repository": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web",
+        "tag": "533e66428705-tenant-path-b1",
+        "buildMode": "external-locked-nexus",
+        "lockedBuildBase": "harbor.k8s.internal.egon.top/stage11-platform/nginx-unprivileged@sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+        "platform": "linux/amd64",
+        "node": "24.17.0",
+        "npm": "11.20.0",
+        "crane": "0.22.1",
+        "permissionToolSdkCommit": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+        "packageLockSha256": "b2722b297f7103a3eafca912339da3ade07dd26ae453efa87d8b4ff6c0bd29ae",
+        "permissionToolchainLockSha256": "637f52a3a166bc53d65e6b8802ef2f7dacfb95b01c810717f9df0e13c40084e2",
+        "distIndexReferences": [
+          "/jianshen/favicon.png",
+          "/jianshen/config.js",
+          "/jianshen/assets/index-BPaMvEon.js",
+          "/jianshen/assets/rolldown-runtime-Bh1tDfsg.js",
+          "/jianshen/assets/vendor-antd-core-DMkzXjjr.js",
+          "/jianshen/assets/vendor-antd-overlay-CUc5MdwP.js",
+          "/jianshen/assets/vendor-antd-data-B1NyEfj9.js",
+          "/jianshen/assets/vendor-query-CQ0zbCIC.js",
+          "/jianshen/assets/vendor-react-BUfE7u-0.js",
+          "/jianshen/assets/index-B5BXDqMa.css"
+        ],
+        "dockerfileSha256": "bd02b963bee202fec5cc971ca3d3c217ed0f4714e04c2d37de21f45edefe8869",
+        "nginxConfigSha256": "7ededb6ed134209bb8c52b5613f300b2d367af231ada9aa17657219abeb3c9a6",
+        "distArtifactDigest": "46212231ca36fe59b59cf76f3aed225a7c976c72d94e974604340dd92b2186fc",
+        "manifestDigest": "a1740a103812976a021e9379f4a5e8d880a5a0572aea34f776f893bea810f476",
+        "policyDigest": "3ee84b2cb5ae2f29e179e17fde84ecf839c4d3f914e2c1a800fd5582c35948e4",
+        "metadataDigest": "97274259db514630269915aca5bf7ca17be62ae8505c78efb6bf37006f8a7a04",
+        "permissionBuildId": "tenant-ingress-phase4b1-external-tianquan-jianshen-web",
+        "permissionProducer": {
+          "clearIntent": false,
+          "expectedModules": [
+            "console"
+          ],
+          "id": "tianquan-jianshen-web",
+          "kind": "REACT_TYPESCRIPT",
+          "ownedKeyPrefixes": [
+            "tianquan-jianshen.app.",
+            "tianquan-jianshen.button.",
+            "tianquan-jianshen.component.",
+            "tianquan-jianshen.menu.",
+            "tianquan-jianshen.page."
+          ],
+          "scannedModules": [
+            "console"
+          ],
+          "snapshotMode": "FULL"
+        },
+        "permissionContractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+        "labels": {
+          "org.opencontainers.image.revision": "533e66428705f1ff3428b1406daa7ec40f7c11f3",
+          "org.opencontainers.image.base.digest": "sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+          "io.stellar-enclosure.web.base-path": "/jianshen/",
+          "io.stellar-enclosure.artifact.digest": "sha256:46212231ca36fe59b59cf76f3aed225a7c976c72d94e974604340dd92b2186fc",
+          "io.stellar-enclosure.build.mode": "external-locked-nexus"
+        },
+        "expectedDistFileCount": 12,
+        "pushResult": "Uploaded once to a new source-specific tag. Independent verification reused the tag without another publication.",
+        "immutableImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+        "manifestSha256": "sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+        "configSha256": "sha256:b44cad6cd980ae2c93bf4df4cac2fe3609985bad0850085b61486d1da32ddbd9",
+        "appLayerDigest": "sha256:1baedc78b9f6f47a1171f333591ea756b492702289140178fbb15f10b5b33223",
+        "nginxLayerDigest": "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff",
+        "exactHarborAndScannerDistFiles": true,
+        "readBackRole": "dedicated pull-only Harbor robot",
+        "readBackStatus": "PASS",
+        "baseLayerBlobsAndDiffIdsMatch": true,
+        "publishedManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "permissionManifestRawSha256": "a3e78a392e249d0febb076846a8f2673b754ab4ac826de00df32cc505bceedfc",
+        "permissionArtifactRecordRawSha256": "9cd1d15f758901b31d801f1bf696ae4944fdb211dd4e95611db825edaafe3a9e",
+        "tagReadBackSha256": "sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+        "sameLockedBaseBlobDigestsSizesAndUncompressedDiffIds": true,
+        "verificationNote": "The push preserved the base layer blobs and uncompressed identities. The manifest uses Docker schema 2 descriptor media types through the crane tarball round trip."
+      }
+    },
+    "yuheng-web": {
+      "base": "/yuheng/",
+      "remoteBefore": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+      "sourceCommit": "ef0c8cf7d325d5e702e76effa658753f2473c7c5",
+      "sha": "484617ee4b1df4bfec89f0e867800ecd2670990a",
+      "validatedTree": "5dba901a134af04e9a3f07832efef52998f5373a",
+      "sourcePaths": [
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "permission-toolchain.lock.json",
+        "public/config.js",
+        "src/layouts/AdminLayout.tsx",
+        "vite.config.ts"
+      ],
+      "ciPaths": [
+        ".gitlab-ci.yml"
+      ],
+      "statusAfter": [],
+      "gitlabProjectId": 21,
+      "pipeline": {
+        "id": 276,
+        "iid": 12,
+        "source": "push",
+        "status": "skipped",
+        "createdAt": "2026-12-03T00:17:53Z",
+        "viteBasePath": [],
+        "jobs": []
+      },
+      "artifact": {
+        "repo": "yuheng-web",
+        "source": "484617ee4b1df4bfec89f0e867800ecd2670990a",
+        "basePath": "/yuheng/",
+        "repository": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web",
+        "tag": "484617ee4b1d-tenant-path-b1",
+        "buildMode": "external-locked-nexus",
+        "lockedBuildBase": "harbor.k8s.internal.egon.top/stage11-platform/nginx-unprivileged@sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+        "platform": "linux/amd64",
+        "node": "24.17.0",
+        "npm": "11.20.0",
+        "crane": "0.22.1",
+        "permissionToolSdkCommit": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+        "packageLockSha256": "04cecaa9ad67c9d27ac5baa56a34b8a826bf9e22ef64ec074a9abbbabf838a89",
+        "permissionToolchainLockSha256": "637f52a3a166bc53d65e6b8802ef2f7dacfb95b01c810717f9df0e13c40084e2",
+        "distIndexReferences": [
+          "/yuheng/favicon.png",
+          "/yuheng/config.js",
+          "/yuheng/assets/index-CBERpUJ-.js",
+          "/yuheng/assets/rolldown-runtime-Bh1tDfsg.js",
+          "/yuheng/assets/QueryState-wg8B7qtd.js",
+          "/yuheng/assets/index-B5BXDqMa.css"
+        ],
+        "dockerfileSha256": "bd02b963bee202fec5cc971ca3d3c217ed0f4714e04c2d37de21f45edefe8869",
+        "nginxConfigSha256": "7ededb6ed134209bb8c52b5613f300b2d367af231ada9aa17657219abeb3c9a6",
+        "distArtifactDigest": "1c6e2f8f464f3727eca8289a88a597ecb4f7b3d1fae00ff2b79b109c33178052",
+        "manifestDigest": "c204a34179ee26cda17ed951723fa22f1c651a70dc21aa3f46524ce78f73e0e0",
+        "policyDigest": "8a7e9a8119dc223920c6112a6247b48bfcef8445016bb814d7ed2b95716e55ed",
+        "metadataDigest": "96b8dc78c299b8351448e9bc946fafa06001f33a5f95edd17b02525cc7d4e682",
+        "permissionBuildId": "tenant-ingress-phase4b1-external-yuheng-web",
+        "permissionProducer": {
+          "clearIntent": false,
+          "expectedModules": [
+            "console"
+          ],
+          "id": "yuheng-web",
+          "kind": "REACT_TYPESCRIPT",
+          "ownedKeyPrefixes": [
+            "yuheng.app.",
+            "yuheng.button.",
+            "yuheng.menu.",
+            "yuheng.page."
+          ],
+          "scannedModules": [
+            "console"
+          ],
+          "snapshotMode": "FULL"
+        },
+        "permissionContractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+        "labels": {
+          "org.opencontainers.image.revision": "484617ee4b1df4bfec89f0e867800ecd2670990a",
+          "org.opencontainers.image.base.digest": "sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+          "io.stellar-enclosure.web.base-path": "/yuheng/",
+          "io.stellar-enclosure.artifact.digest": "sha256:1c6e2f8f464f3727eca8289a88a597ecb4f7b3d1fae00ff2b79b109c33178052",
+          "io.stellar-enclosure.build.mode": "external-locked-nexus"
+        },
+        "expectedDistFileCount": 43,
+        "pushResult": "Uploaded once to a new source-specific tag. Independent verification reused the tag without another publication.",
+        "immutableImage": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+        "manifestSha256": "sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+        "configSha256": "sha256:d7dd709e0f5c688365d9d64019dbcd86d5f9667aa48fa6d2238f8cd7dd8778ab",
+        "appLayerDigest": "sha256:991bfb85a01872b112c9612a892fdc6005e4637482106d03f15c6c9093be52b4",
+        "nginxLayerDigest": "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff",
+        "exactHarborAndScannerDistFiles": true,
+        "readBackRole": "dedicated pull-only Harbor robot",
+        "readBackStatus": "PASS",
+        "baseLayerBlobsAndDiffIdsMatch": true,
+        "publishedManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "permissionManifestRawSha256": "b4f7932d93124fa14b801174845702e656089713fcd1aab80adbef1afc8e886c",
+        "permissionArtifactRecordRawSha256": "658a656a5bafaa5664b3717614ad2f82a8ed9a8018f4aaa87ce316d159696948",
+        "tagReadBackSha256": "sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+        "sameLockedBaseBlobDigestsSizesAndUncompressedDiffIds": true,
+        "verificationNote": "The push preserved the base layer blobs and uncompressed identities. The manifest uses Docker schema 2 descriptor media types through the crane tarball round trip."
+      }
+    },
+    "tianshu-web": {
+      "base": "/tianshu/",
+      "remoteBefore": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+      "sourceCommit": "2ed3b0267d3acaaff3b2436a6929ec9f36eb4ece",
+      "sha": "0b6e6f004f1547365c60f74949c8ac068d661e8e",
+      "validatedTree": "0c3d5ae084ec36b3bf861c1f564c302c3ba38c71",
+      "sourcePaths": [
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "permission-toolchain.lock.json",
+        "src/layouts/AdminLayout.tsx",
+        "vite.config.ts"
+      ],
+      "ciPaths": [
+        ".gitlab-ci.yml"
+      ],
+      "statusAfter": [],
+      "gitlabProjectId": 19,
+      "pipeline": {
+        "id": 277,
+        "iid": 14,
+        "source": "push",
+        "status": "skipped",
+        "createdAt": "2026-12-03T00:17:57Z",
+        "viteBasePath": [],
+        "jobs": []
+      },
+      "artifact": {
+        "repo": "tianshu-web",
+        "source": "0b6e6f004f1547365c60f74949c8ac068d661e8e",
+        "basePath": "/tianshu/",
+        "repository": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web",
+        "tag": "0b6e6f004f15-tenant-path-b1",
+        "buildMode": "external-locked-nexus",
+        "lockedBuildBase": "harbor.k8s.internal.egon.top/stage11-platform/nginx-unprivileged@sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+        "platform": "linux/amd64",
+        "node": "24.17.0",
+        "npm": "11.20.0",
+        "crane": "0.22.1",
+        "permissionToolSdkCommit": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+        "packageLockSha256": "35e90e143cfaf107c33c56c709f578491147939407a13ce23e6f60154ea93f14",
+        "permissionToolchainLockSha256": "637f52a3a166bc53d65e6b8802ef2f7dacfb95b01c810717f9df0e13c40084e2",
+        "distIndexReferences": [
+          "/tianshu/favicon.png",
+          "/tianshu/config.js",
+          "/tianshu/assets/index-CmCVz7Yq.js",
+          "/tianshu/assets/index-B5h4HRUd.css"
+        ],
+        "dockerfileSha256": "bd02b963bee202fec5cc971ca3d3c217ed0f4714e04c2d37de21f45edefe8869",
+        "nginxConfigSha256": "7ededb6ed134209bb8c52b5613f300b2d367af231ada9aa17657219abeb3c9a6",
+        "distArtifactDigest": "f3b42ee55e35950e1b3c67be30956a6609f5e8c80bf46de969589380cd5287f5",
+        "manifestDigest": "1d2f00df0489d75bd94f9d82d39eeddaeb177ffcf9ba333b81f50ee09a7bea37",
+        "policyDigest": "a14a30735e04bcec3d1aef22182a76cc8fecb9d4b5729cb3723d52a913441a28",
+        "metadataDigest": "00753e1653b0a820c0d24c5b5ccee717cbd02453b11ebf1e3b583b60928d6812",
+        "permissionBuildId": "tenant-ingress-phase4b1-external-tianshu-web",
+        "permissionProducer": {
+          "clearIntent": false,
+          "expectedModules": [
+            "console"
+          ],
+          "id": "tianshu-web",
+          "kind": "REACT_TYPESCRIPT",
+          "ownedKeyPrefixes": [
+            "tianshu.app.",
+            "tianshu.button.",
+            "tianshu.component.",
+            "tianshu.menu.",
+            "tianshu.page."
+          ],
+          "scannedModules": [
+            "console"
+          ],
+          "snapshotMode": "FULL"
+        },
+        "permissionContractSha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+        "labels": {
+          "org.opencontainers.image.revision": "0b6e6f004f1547365c60f74949c8ac068d661e8e",
+          "org.opencontainers.image.base.digest": "sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+          "io.stellar-enclosure.web.base-path": "/tianshu/",
+          "io.stellar-enclosure.artifact.digest": "sha256:f3b42ee55e35950e1b3c67be30956a6609f5e8c80bf46de969589380cd5287f5",
+          "io.stellar-enclosure.build.mode": "external-locked-nexus"
+        },
+        "expectedDistFileCount": 6,
+        "pushResult": "Uploaded once to a new source-specific tag. Independent verification reused the tag without another publication.",
+        "immutableImage": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755",
+        "manifestSha256": "sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755",
+        "configSha256": "sha256:96cf204be1c6fb0e95924081a6be69b39e481a94cdf9b162b24cbc45cc17349b",
+        "appLayerDigest": "sha256:63cc6cffb11d435ea68959a5e3de7a0a7528c747880200f2f3f55f525ca5b815",
+        "nginxLayerDigest": "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff",
+        "exactHarborAndScannerDistFiles": true,
+        "readBackRole": "dedicated pull-only Harbor robot",
+        "readBackStatus": "PASS",
+        "baseLayerBlobsAndDiffIdsMatch": true,
+        "publishedManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "permissionManifestRawSha256": "1bb13a0e47c25b28cc2e27294b695dedb3d96a5a46e448f2570877fea0c916d0",
+        "permissionArtifactRecordRawSha256": "0a1fb6fe8d3600246a8464eb704b9fff1144293ab2e0b208c9a60fe61089ff86",
+        "tagReadBackSha256": "sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755",
+        "sameLockedBaseBlobDigestsSizesAndUncompressedDiffIds": true,
+        "verificationNote": "The push preserved the base layer blobs and uncompressed identities. The manifest uses Docker schema 2 descriptor media types through the crane tarball round trip."
+      }
+    }
+  },
+  "candidateImageInputs": {
+    "PORTAL_PATH_IMAGE": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+    "JIANSHEN_PATH_IMAGE": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+    "YUHENG_PATH_IMAGE": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+    "TIANSHU_PATH_IMAGE": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755"
+  },
+  "sdk": {
+    "checkedAtUtc": "2026-12-03T00:23:21.075115+00:00",
+    "npmPublicAndHostedTarballBytesAndIntegrityMatch": true,
+    "packages": {
+      "@stellar-enclosure/stellar-enclosure-web-shared": {
+        "version": "0.1.11",
+        "gitHead": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+        "nexus": {
+          "npm-hosted": {
+            "tarball": "https://nexus.svc.internal.egon.top/repository/npm-hosted/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.11.tgz",
+            "tarballBytes": 926179,
+            "integrity": "sha512-QJJJhlaiIjye9Jv2aRGP0CUlRK8fX6IdmjJS40w4RvNfYaOd6XtjmFANqI7VOhsvRe0EliraGM0Qh4wQG9w5qw=="
+          },
+          "npm-public": {
+            "tarball": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.11.tgz",
+            "tarballBytes": 926179,
+            "integrity": "sha512-QJJJhlaiIjye9Jv2aRGP0CUlRK8fX6IdmjJS40w4RvNfYaOd6XtjmFANqI7VOhsvRe0EliraGM0Qh4wQG9w5qw=="
+          }
+        }
+      },
+      "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk": {
+        "version": "0.1.5",
+        "gitHead": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+        "nexus": {
+          "npm-hosted": {
+            "tarball": "https://nexus.svc.internal.egon.top/repository/npm-hosted/@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk/-/stellar-enclosure-tianquan-jianshen-react-sdk-0.1.5.tgz",
+            "tarballBytes": 31334,
+            "integrity": "sha512-mWS2Ds09PFhDFOLHRtT3BmDhvFtNakvlHcrdAbMUeAyHoq7XYGyMfRvM3voSu1nB9auACyvm30LCC2xbQL/zSQ=="
+          },
+          "npm-public": {
+            "tarball": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk/-/stellar-enclosure-tianquan-jianshen-react-sdk-0.1.5.tgz",
+            "tarballBytes": 31334,
+            "integrity": "sha512-mWS2Ds09PFhDFOLHRtT3BmDhvFtNakvlHcrdAbMUeAyHoq7XYGyMfRvM3voSu1nB9auACyvm30LCC2xbQL/zSQ=="
+          }
+        },
+        "sharedDependency": "0.1.11"
+      }
+    }
+  },
+  "nexusInstalls": {
+    "web-sdk": {
+      "source": "6322918b6d8f633e963deafa42e1bb82f2827df3",
+      "packageCount": 312,
+      "freshSourceCheckout": true,
+      "freshPerCheckoutNpmCache": true,
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "registry": "https://nexus.svc.internal.egon.top/repository/npm-public/",
+      "node": "24.17.0",
+      "npm": "11.20.0"
+    },
+    "portal": {
+      "source": "73854bd3fa0146c9ec4d0e7204654b225e24d473",
+      "packageCount": 319,
+      "freshSourceCheckout": true,
+      "freshPerCheckoutNpmCache": true,
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "registry": "https://nexus.svc.internal.egon.top/repository/npm-public/",
+      "node": "24.17.0",
+      "npm": "11.20.0"
+    },
+    "tianquan-jianshen-web": {
+      "source": "533e66428705f1ff3428b1406daa7ec40f7c11f3",
+      "packageCount": 313,
+      "freshSourceCheckout": true,
+      "freshPerCheckoutNpmCache": true,
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "registry": "https://nexus.svc.internal.egon.top/repository/npm-public/",
+      "node": "24.17.0",
+      "npm": "11.20.0"
+    },
+    "yuheng-web": {
+      "source": "484617ee4b1df4bfec89f0e867800ecd2670990a",
+      "packageCount": 428,
+      "freshSourceCheckout": true,
+      "freshPerCheckoutNpmCache": true,
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "registry": "https://nexus.svc.internal.egon.top/repository/npm-public/",
+      "node": "24.17.0",
+      "npm": "11.20.0"
+    },
+    "tianshu-web": {
+      "source": "0b6e6f004f1547365c60f74949c8ac068d661e8e",
+      "packageCount": 312,
+      "freshSourceCheckout": true,
+      "freshPerCheckoutNpmCache": true,
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "registry": "https://nexus.svc.internal.egon.top/repository/npm-public/",
+      "node": "24.17.0",
+      "npm": "11.20.0"
+    }
+  },
+  "limits": [
+    "Portal Pipeline 274 was canceled after scheduler evidence. The other three pipelines were skipped without jobs.",
+    "Harbor images were assembled from the exact pushed GitLab source, fresh Nexus installs, and the pinned nginx base with crane 0.22.1. Each image was independently read back with pull-only credentials.",
+    "Chromium used local OAuth and API fixtures. Live Gateway, Pods, IdP, Wujie lifecycle and cutover were outside Phase 4B-1 A."
+  ],
+  "localUncommittedUserPaths": {
+    "portal": [
+      ".gitignore",
+      ".superdesign/",
+      "docs/prototypes/"
+    ]
+  }
+}

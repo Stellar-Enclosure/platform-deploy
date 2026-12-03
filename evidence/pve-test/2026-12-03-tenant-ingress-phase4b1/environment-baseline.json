@@ -1,0 +1,610 @@
+{
+  "collectedAt": "2026-12-03T00:17:58.062376+00:00",
+  "authorization": "Phase4B-1 A; read-only environment; internal source/artifact publication; server dry-run only",
+  "cluster": {
+    "context": "kubernetes-admin@pveprod-07-04",
+    "server": "https://api.k8s.internal.egon.top:6443",
+    "kubeSystemUID": "d0273516-a649-4372-8292-01e7b69f9b79",
+    "testOverlay": "pve-test"
+  },
+  "gateway": {
+    "namespace": "stellar-web-test",
+    "name": "stellar-test-gw",
+    "uid": "0ad14d04-48bb-4c60-9fa7-2d6940e189c2",
+    "resourceVersion": "1685867",
+    "generation": 1,
+    "class": "cnpl-internal",
+    "addressStatus": [
+      {
+        "type": "IPAddress",
+        "value": "172.22.92.202"
+      }
+    ],
+    "listenerHosts": [
+      "portal.test.stellar.k8s.internal.egon.top",
+      "tianshu.test.stellar.k8s.internal.egon.top",
+      "shoubing.test.stellar.k8s.internal.egon.top",
+      "jianshen.test.stellar.k8s.internal.egon.top",
+      "yuheng.test.stellar.k8s.internal.egon.top",
+      "yaoguang.test.stellar.k8s.internal.egon.top",
+      "tianji.test.stellar.k8s.internal.egon.top"
+    ],
+    "specFieldManager": "stellar-step4-entry",
+    "argocdTracking": null,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-27T03:51:21Z",
+        "message": "Gateway successfully scheduled",
+        "observedGeneration": 1,
+        "reason": "Accepted",
+        "status": "True",
+        "type": "Accepted"
+      },
+      {
+        "lastTransitionTime": "2026-11-27T15:27:47Z",
+        "message": "Gateway Programmed",
+        "observedGeneration": 1,
+        "reason": "Programmed",
+        "status": "True",
+        "type": "Programmed"
+      }
+    ],
+    "allSevenListenersAcceptedProgrammedResolvedForCurrentGeneration": true
+  },
+  "argocd": {
+    "apps": [
+      {
+        "name": "stellar-test-shared",
+        "source": "overlays/pve-test/shared",
+        "targetRevision": "dev",
+        "revision": "bf59ef191f7ff80d1c2bac38bef1cd5ee5a4d157",
+        "syncPolicy": {
+          "automated": {
+            "prune": false,
+            "selfHeal": true
+          },
+          "syncOptions": [
+            "RespectIgnoreDifferences=true",
+            "CreateNamespace=false",
+            "ServerSideApply=true",
+            "FailOnSharedResource=true"
+          ]
+        },
+        "ignoreDifferences": [
+          {
+            "group": "apps",
+            "jsonPointers": [
+              "/spec/replicas"
+            ],
+            "kind": "Deployment"
+          }
+        ],
+        "tracksGateway": false
+      },
+      {
+        "name": "stellar-test-wave-a",
+        "source": "overlays/pve-test/wave-a",
+        "targetRevision": "dev",
+        "revision": "bf59ef191f7ff80d1c2bac38bef1cd5ee5a4d157",
+        "syncPolicy": {
+          "automated": {
+            "prune": false,
+            "selfHeal": true
+          },
+          "syncOptions": [
+            "RespectIgnoreDifferences=true",
+            "CreateNamespace=false",
+            "ServerSideApply=true",
+            "FailOnSharedResource=true"
+          ]
+        },
+        "ignoreDifferences": [
+          {
+            "group": "apps",
+            "jsonPointers": [
+              "/spec/replicas"
+            ],
+            "kind": "Deployment"
+          },
+          {
+            "group": "apps",
+            "jqPathExpressions": [
+              ".spec.template.spec.volumes[] | select(.name == \"tianshu-baseline\") | .configMap.name",
+              ".spec.template.metadata.annotations[\"stellar.io/config-revision\"]",
+              ".spec.template.metadata.annotations[\"stellar.io/config-content-sha256\"]",
+              ".spec.template.metadata.annotations[\"stellar.io/config-restart-digest\"]"
+            ],
+            "kind": "Deployment",
+            "name": "tianquan-shoubing-stable",
+            "namespace": "stellar-permission-test"
+          },
+          {
+            "group": "apps",
+            "jqPathExpressions": [
+              ".spec.template.spec.volumes[] | select(.name == \"tianshu-baseline\") | .configMap.name",
+              ".spec.template.metadata.annotations[\"stellar.io/config-revision\"]",
+              ".spec.template.metadata.annotations[\"stellar.io/config-content-sha256\"]",
+              ".spec.template.metadata.annotations[\"stellar.io/config-restart-digest\"]"
+            ],
+            "kind": "Deployment",
+            "name": "tianquan-jianshen",
+            "namespace": "stellar-permission-test"
+          }
+        ],
+        "tracksGateway": false
+      },
+      {
+        "name": "stellar-test-wave-b",
+        "source": "overlays/pve-test/wave-b",
+        "targetRevision": "dev",
+        "revision": "bf59ef191f7ff80d1c2bac38bef1cd5ee5a4d157",
+        "syncPolicy": {
+          "automated": {
+            "prune": false,
+            "selfHeal": true
+          },
+          "syncOptions": [
+            "RespectIgnoreDifferences=true",
+            "CreateNamespace=false",
+            "ServerSideApply=true",
+            "FailOnSharedResource=true"
+          ]
+        },
+        "ignoreDifferences": [
+          {
+            "group": "apps",
+            "jsonPointers": [
+              "/spec/replicas"
+            ],
+            "kind": "Deployment"
+          }
+        ],
+        "tracksGateway": false
+      },
+      {
+        "name": "stellar-test-wave-c",
+        "source": "overlays/pve-test/wave-c",
+        "targetRevision": "dev",
+        "revision": "bf59ef191f7ff80d1c2bac38bef1cd5ee5a4d157",
+        "syncPolicy": {
+          "automated": {
+            "prune": false,
+            "selfHeal": true
+          },
+          "syncOptions": [
+            "RespectIgnoreDifferences=true",
+            "CreateNamespace=false",
+            "ServerSideApply=true",
+            "FailOnSharedResource=true"
+          ]
+        },
+        "ignoreDifferences": [
+          {
+            "group": "apps",
+            "jsonPointers": [
+              "/spec/replicas"
+            ],
+            "kind": "Deployment"
+          }
+        ],
+        "tracksGateway": false
+      }
+    ],
+    "applicationSets": 0,
+    "trackingMethod": "annotation",
+    "checkedProposedRevision": "c2b463925047813e2691a8b3808d096314bc6a91",
+    "allFourOverlayRendersIdentical": true,
+    "defaultRepositoryCiFiles": [],
+    "appProjectAllowsGateway": false
+  },
+  "gitlabProjectSafety": {
+    "id": 25,
+    "path": "stellar-enclosure/platform-deploy",
+    "default_branch": "main",
+    "ci_config_path": null,
+    "hooks": [
+      {
+        "id": 2,
+        "push_events": true,
+        "pipeline_events": false
+      }
+    ],
+    "active_integrations": [],
+    "protected_branches": [
+      {
+        "name": "main",
+        "allow_force_push": false
+      },
+      {
+        "name": "dev",
+        "allow_force_push": false
+      }
+    ],
+    "dev_sha": "bf59ef191f7ff80d1c2bac38bef1cd5ee5a4d157",
+    "latest_pipelines": [
+      {
+        "id": 51,
+        "sha": "e9e51041f286dfd40277454dcf912b3d4bb0e4c8",
+        "status": "skipped",
+        "ref": "main"
+      },
+      {
+        "id": 52,
+        "sha": "e9e51041f286dfd40277454dcf912b3d4bb0e4c8",
+        "status": "skipped",
+        "ref": "dev"
+      }
+    ]
+  },
+  "gitlabHook": [
+    {
+      "id": 2,
+      "scheme": "https",
+      "host": "admin.mgmt.internal.egon.top",
+      "port": 9443,
+      "path": "/api/webhook",
+      "has_query": false,
+      "has_userinfo": false,
+      "branch_filter": "dev",
+      "ssl_verify": true,
+      "push_events": true
+    }
+  ],
+  "capacity": {
+    "nodePool": {
+      "infra01": {
+        "requests": {
+          "cpu": 4960.0,
+          "memory": 8268.0,
+          "pods": 33.0
+        },
+        "availableForRequests": {
+          "cpu": 2540.0,
+          "memory": 23.121,
+          "pods": 77.0
+        },
+        "observedUsage": {
+          "cpu": 2651.139,
+          "memory": 5766.289,
+          "window": "10.078s",
+          "timestamp": "2026-12-03T00:12:08Z"
+        },
+        "taints": [],
+        "podCidrs": [
+          "10.244.3.0/24"
+        ],
+        "nodeInternalIp": [
+          "172.22.92.104"
+        ]
+      },
+      "infra02": {
+        "requests": {
+          "cpu": 2925.0,
+          "memory": 6672.0,
+          "pods": 39.0
+        },
+        "availableForRequests": {
+          "cpu": 4575.0,
+          "memory": 1619.105,
+          "pods": 71.0
+        },
+        "observedUsage": {
+          "cpu": 408.653,
+          "memory": 5888.891,
+          "window": "10.057s",
+          "timestamp": "2026-12-03T00:12:08Z"
+        },
+        "taints": [],
+        "podCidrs": [
+          "10.244.4.0/24"
+        ],
+        "nodeInternalIp": [
+          "172.22.92.105"
+        ]
+      },
+      "worker01": {
+        "requests": {
+          "cpu": 4185.0,
+          "memory": 10706.0,
+          "pods": 24.0
+        },
+        "availableForRequests": {
+          "cpu": 3315.0,
+          "memory": 1517.121,
+          "pods": 86.0
+        },
+        "observedUsage": {
+          "cpu": 527.128,
+          "memory": 8102.191,
+          "window": "20.068s",
+          "timestamp": "2026-12-03T00:12:12Z"
+        },
+        "taints": [],
+        "podCidrs": [
+          "10.244.8.0/24"
+        ],
+        "nodeInternalIp": [
+          "172.22.92.109"
+        ]
+      },
+      "worker02": {
+        "requests": {
+          "cpu": 2790.0,
+          "memory": 10484.0,
+          "pods": 32.0
+        },
+        "availableForRequests": {
+          "cpu": 4710.0,
+          "memory": 1739.109,
+          "pods": 78.0
+        },
+        "observedUsage": {
+          "cpu": 651.832,
+          "memory": 8375.309,
+          "window": "20.107s",
+          "timestamp": "2026-12-03T00:12:14Z"
+        },
+        "taints": [],
+        "podCidrs": [
+          "10.244.9.0/24"
+        ],
+        "nodeInternalIp": [
+          "172.22.92.110"
+        ]
+      }
+    },
+    "aggregate": {
+      "cpu": 15140.0,
+      "memory": 4898.457,
+      "pods": 312.0
+    },
+    "profiles": {
+      "asRenderedPublisherZero": {
+        "pods": 18.0,
+        "cpu": 5680.0,
+        "memory": 9792.0,
+        "aggregateFits": false
+      },
+      "asRenderedPublisherOne": {
+        "pods": 19.0,
+        "cpu": 5780.0,
+        "memory": 10048.0,
+        "aggregateFits": false
+      },
+      "hypotheticalOneReplicaPublisherZero": {
+        "pods": 9.0,
+        "cpu": 2840.0,
+        "memory": 4896.0,
+        "aggregateFits": true
+      },
+      "hypotheticalOneReplicaPublisherOne": {
+        "pods": 10.0,
+        "cpu": 2940.0,
+        "memory": 5152.0,
+        "aggregateFits": false
+      }
+    },
+    "tianshuStableHardAntiAffinityBlocksAllEligibleNodes": true,
+    "candidateOverlapsExistingServicePdbHpa": false
+  },
+  "dns": {
+    "resolver": "search svc.internal.egon.top mgmt.internal.egon.top k8s.internal.egon.top internal.egon.top\nnameserver 172.22.92.11",
+    "newNameQueryStatus": {
+      "test1": {
+        "A": "NXDOMAIN",
+        "AAAA": "NXDOMAIN"
+      },
+      "test2": {
+        "A": "NXDOMAIN",
+        "AAAA": "NXDOMAIN"
+      },
+      "auth-test1": {
+        "A": "NXDOMAIN",
+        "AAAA": "NXDOMAIN"
+      },
+      "auth-test2": {
+        "A": "NXDOMAIN",
+        "AAAA": "NXDOMAIN"
+      }
+    },
+    "allOldAResolveToObservedGatewayIPv4": true,
+    "allOldAaaaAreNoerrorNodata": true
+  },
+  "publicLeaf": {
+    "existingSecretMetadata": {
+      "type": "kubernetes.io/tls",
+      "metadata": {
+        "name": "stellar-test-tls",
+        "namespace": "stellar-web-test",
+        "uid": "2a8e1d21-f390-4c87-83ba-c655471d4985",
+        "resourceVersion": "1238748",
+        "creationTimestamp": "2026-11-27T03:51:21Z",
+        "labels": null,
+        "ownerReferences": null,
+        "managers": [
+          {
+            "manager": "stellar-step4-entry",
+            "operation": "Apply"
+          }
+        ]
+      },
+      "dataKeys": [
+        "tls.crt",
+        "tls.key"
+      ]
+    },
+    "notAfter": "Nov 27 03:51:21 2027 GMT",
+    "coversOnlyExistingExactNamesPlusVip": true,
+    "coversFourCandidateNames": false,
+    "webNamespaceTlsSecretCount": 1,
+    "certManagerCertificateResourceAvailable": false
+  },
+  "packetFlows": {
+    "agentsWithBothReads": 10,
+    "readWindowArgument": "15m, actually bounded to the live rotating 4095-record ring per agent",
+    "retainedRecordsForCandidatePorts": {
+      "18128": 0,
+      "18129": 0
+    },
+    "old18120PositiveComparisonFlows": 13,
+    "oldComparisonIpTranslationObserved": true,
+    "candidateReceiverSocketPeerVerified": false,
+    "candidateKubeletSocketPeerVerified": false,
+    "candidatePublisherSocketPeerVerified": false
+  },
+  "s3": {
+    "endpoint": "https://s3.svc.internal.egon.top",
+    "endpointIps": [
+      "172.22.92.107"
+    ],
+    "tls": {
+      "certificate": {
+        "issuer": [
+          [
+            [
+              "countryName",
+              "CN"
+            ]
+          ],
+          [
+            [
+              "organizationName",
+              "CNPL Homelab"
+            ]
+          ],
+          [
+            [
+              "commonName",
+              "CNPL ProdPVE92 Internal Root CA"
+            ]
+          ]
+        ],
+        "notAfter": "Feb 28 14:35:41 2029 GMT",
+        "notBefore": "Nov 26 14:35:41 2026 GMT",
+        "serialNumber": "955EB7A0C4D560E572AFA8B6BEF3E8324BAD984E",
+        "subject": [
+          [
+            [
+              "countryName",
+              "CN"
+            ]
+          ],
+          [
+            [
+              "organizationName",
+              "CNPL Homelab"
+            ]
+          ],
+          [
+            [
+              "commonName",
+              "s3.svc.internal.egon.top"
+            ]
+          ]
+        ],
+        "subjectAltName": [
+          [
+            "DNS",
+            "s3.svc.internal.egon.top"
+          ],
+          [
+            "IP Address",
+            "172.22.92.107"
+          ]
+        ],
+        "version": 3
+      },
+      "certificateSha256": "1b6f46a3592b6d317f862ff4e7fa426e0e22904581a17dcaaeb2ad080c62727b",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "version": "TLSv1.3"
+    },
+    "appSignedHeadBucket": {
+      "data": {},
+      "status": "success"
+    },
+    "anonymousHeadStatus": 403,
+    "bucket": {
+      "name": "business-files",
+      "versioning": "enabled",
+      "quotaBytes": 10737418240,
+      "usageBytes": 1730692,
+      "objects": 2,
+      "lifecycle": {
+        "code": "NoSuchLifecycleConfiguration",
+        "status": 404
+      },
+      "ownerPolicySha256": "61b24645e8f640da1ed701f76b273326e19faf7ce313579ebfa420cd21b493b3",
+      "versionList": {
+        "entries": [
+          {
+            "etag": "\"0a8a15cf86c1dfcc686b469f4ba0777b\"",
+            "isLatest": true,
+            "keySha256": "9fd37caae20cd4dcd88de68594964b739cd98ad2a7b8051575b5912fc5eaaf33",
+            "kind": "Versions",
+            "lastModified": "2026-11-30 03:46:16+00:00",
+            "size": 865346,
+            "versionIdSha256": "7fdf5e2c34927619fb9d92fc62eef6de535d80105cc63ce2565e5934cc845673"
+          },
+          {
+            "etag": "\"0a8a15cf86c1dfcc686b469f4ba0777b\"",
+            "isLatest": true,
+            "keySha256": "08aab0ee10478ec5894b76906ea57c742b82d0095446c9ebb36770c22489fc53",
+            "kind": "Versions",
+            "lastModified": "2026-11-30 03:17:52+00:00",
+            "size": 865346,
+            "versionIdSha256": "e6be48b4aec561d689ea4705af411f2e6d5b5ffd8531a88685981551ed5a9aef"
+          }
+        ],
+        "isTruncated": false
+      }
+    },
+    "ceph": {
+      "fsid": "15168de2-e8b0-11f1-ad19-bc2411da042e",
+      "health": "HEALTH_OK"
+    },
+    "host": {
+      "name": "storage02",
+      "httpsListener": "172.22.92.107:443, radosgw",
+      "activeFirewallZone": "public / ens18, existing 443/tcp open; unchanged"
+    },
+    "boundaries": [
+      "Live Cilium policy selects stable yaoguang only, toNodes storage02 TCP443. Candidate renderer creates a distinct candidate policy for same destination.",
+      "Application identity can HEAD bucket; owner metadata APIs return AccessDenied for app (expected least privilege). Owner identity was used only to read versioning/policy/lifecycle/version metadata.",
+      "Existing shared business-files app policy spans bucket/*; application-level tenant isolation must be proved by B2 T06.",
+      "No S3 object upload/delete, policy/versioning update, firewall or network-policy change was performed.",
+      "Fresh backup/readback/restore and candidate Pod source/TLS path remain B2 gates."
+    ]
+  },
+  "pending": {
+    "clusterStatus": "BLOCKED_B2_PRECHECK",
+    "gatewayTls": "Approved new gateway Secret, public chain, actual SAN coverage and CA trust for four new names.",
+    "dns": "Approved zone/change reference, intended address family, candidate publisher resolver and successful TLS from the source namespace.",
+    "receiverCidrs": {
+      "TIANSHU": {
+        "trustedPeerCidrs": null,
+        "startupPeerCidrs": null
+      },
+      "SHOUBING": {
+        "trustedPeerCidrs": null,
+        "startupPeerCidrs": null
+      },
+      "JIANSHEN": {
+        "trustedPeerCidrs": null,
+        "startupPeerCidrs": null
+      },
+      "YUHENG": {
+        "trustedPeerCidrs": null,
+        "startupPeerCidrs": null
+      },
+      "YAOGUANG": {
+        "trustedPeerCidrs": null,
+        "startupPeerCidrs": null
+      }
+    },
+    "receiverTransport": "Observe Cilium ingress/kubelet/publisher paths and actual receiver socket peers, allow/deny rules, TLS host/CA, and 18129 startup readiness. Pod/Node CIDRs in evidence are topology only.",
+    "gatewayLbPublisherPath": "Actual Gateway CiliumClass LoadBalancer source range allow-list does not list test Pod CIDRs. Verify policy/route path and source translation from the publisher before scaling; effect on cluster-internal VIP source is unmeasured.",
+    "servicePublisher": "Publisher-only stable Shoubing TCP 18120 token authorization and rejects, kube token audience/acquisition/API authorization, API/VAP/Secret/route dry-run, publisher startup status.",
+    "artifactsBusinessAndStorage": "Nine requested images sealed. Existing source/Secret metadata is confirmed; candidate-specific runtime/credential/CA values and connection budgets still gated. S3 endpoint and server CA/SAN measured in s3 section; candidate-source path and app isolation await B2.",
+    "externalGitLab": "RESOLVED: project25 default CI absent; exactly one dev push webhook to existing Argo /api/webhook, SSL verified; no active integrations. Four monitored overlay renders unchanged. Gateway has no Argo tracking."
+  }
+}

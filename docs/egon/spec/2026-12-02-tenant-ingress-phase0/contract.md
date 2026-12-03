@@ -4,11 +4,11 @@
 | --- | --- |
 | Document | tenant-ingress-phase0-v1 |
 | Created | 2026-12-01 21:52 America/Los_Angeles（附件目录日期采用 UTC） |
-| Updated | 2026-12-02 11:25 America/Puerto_Rico |
-| Status | Approved — Phase 1–3 交付已批准；当前仅授权 Phase 4A 源码、本机依赖与隔离验证，Phase 4B 未授权 |
+| Updated | 2026-12-03 UTC（Phase 4B-1 授权与停步状态；技术契约保持冻结） |
+| Status | Approved — Phase 1–4A 交付已批准；当前放行 Phase 4B-1（A：只读采集、内部源码/制品封存及 Server Dry-Run），Phase 4B-2 未授权 |
 | Amendment | phase2-compat-v1：2026-12-02，SDK origin-only issuer、两个精确 standalone 入口、天枢 SPA apps 与 Portal 头像新旧入口；实现澄清包含下述委派权限、内部 feed 传输和严格审计失败语义 |
 | 授权边界 | Phase 0 契约；不写业务实现、不构建发布应用、不改集群或数据库；每个 Phase 完成须用户确认后才能继续 |
-| 后继阶段 | Phase 1–3 已批准完成；当前仅授权 Phase 4A；真实集群/Gateway/多 Pod/S3、受控DDL与发布统一在未授权的 Phase 4B 闭环 |
+| 后继阶段 | Phase 4B-1 按[执行计划](../../plans/2026-12-03-00-09-tenant-ingress-phase4b1.md)采集并停步；真实备份、迁移、部署、Gateway/DNS 变更、双租户 T01–T09 留待 Phase 4B-2 单独放行 |
 | 关联设计 | 工作区 `docs/egon/spec/2026-11-18-07-18-cilium-mesh-gateway-oauth-platform.md`；本聊天已接受的单层租户 Host + 应用路径方案 |
 | 格式边界 | 按用户指定的精简 Phase 0 契约交付；不将其表述为完整业务实现 Spec/Plan，也不提前编写全库 DDL 或跨阶段代码 |
 

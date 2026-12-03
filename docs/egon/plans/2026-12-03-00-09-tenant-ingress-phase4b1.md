@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Executing |
+| Status | B1_STOP — authorized source/artifact sealing and possible checks delivered; B2 blocked by measured gates and unsigned inputs |
 | Authorization | 用户批准 Phase 4A；Phase 4B-1 选择 A，允许精确提交、内部 GitLab 推送及 Maven/Harbor 封存 |
 | Baseline Revision | platform-deploy c2b463925047813e2691a8b3808d096314bc6a91 |
 | Started | 2026-12-03 00:09 UTC（用户本地日期 2026-12-02） |
@@ -32,6 +32,8 @@
 - 2026-12-03 实测：现有测试 namespace 使用 restricted/v1.35 及 Stage13 business-workload opt-in。原候选 00 缺少四个安全标签，因此先增加测试，再补 renderer；不修改共享旧 namespace 或准入策略。
 - 实测容量与天枢必选反亲和使候选不可调度；原生 Runner 请求也可能不能调度。保留请求量/约束，B1 不以缩容、扩容或削弱约束排除阻塞。
 - 实测天枢 PRIMARY 历史早于前置手册的 13 项前任。B2 必须按真实 fresh baseline 和 CLI 精确前置验证补入 Phase 2 升级，不能直接执行 13→14→15 路径。
+- 最终九digest全部封存并用于结构预检：54对象48接受、6因新NS不存在；真正执行参数仍拒绝未填dnsZoneRef等项。结构夹具60只在私有目录，未提交业务API。
+- 追加只读依赖核对发现冻结auth Route复用的旧守柄Web资产未含已批准d31修复。保持四前端发布范围，不推第五仓；[额外AuthAssets待构建与行为证据](../../../evidence/pve-test/2026-12-03-tenant-ingress-phase4b1/auth-assets-gap.md)纳入B2门槛。
 
 ## 逐文件变更和验证
 
@@ -41,3 +43,7 @@
 4. B1 evidence 保存可复核的脱敏表格和机器回执，所有原始受保护文件只引用路径/摘要。核对无 Secret/subject 原件，精确 stage，检查 staged diff 后提交并仅推内部 remote。
 
 验证使用既有离线 PyYAML/jsonschema 环境和 candidate unittest；真实预检使用受保护参数，逐条显式 context 和 `--dry-run=server`。未安装的 Namespace/策略不造成持久依赖：关联失败如实记录，CEL 类型告警/status 和策略运行拒绝验收留待 B2 正式安装后执行。
+
+## 停步验收
+
+[B1停步报告与四项交付](../../../evidence/pve-test/2026-12-03-tenant-ingress-phase4b1/README.md)已记录九个完整源码SHA/digest、五件新Maven坐标、783库测试、五Admin测试执行边界、前端和本地5项候选回归、正式9digest服务器预检、真实参数拒绝、最终旧资源保护及B2精确检查单。没有执行任何B2写操作。

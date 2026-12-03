@@ -125,4 +125,4 @@ kubectl --context "$TENANT_ENTRY_CONTEXT" -n "$TENANT_ENTRY_NAMESPACE" rollout s
 - 如需清理 listener，确认两个租户已按上项撤销、没有受管 Route 引用它、旧 exact 验证通过。由 Gateway owner 用最新 UID、resourceVersion、class、完整 listeners 和目标索引值作为 JSON Patch test，只移除该精确 listener。重新读回并核验七个旧 listener。再按变更记录处理私有 DNS 和候选新增对象，保持外部引用和 shared Secret 所有权。
 - 数据库迁移后的应用回退优先保留匹配的新拓扑，关闭已停用新入口并用兼容候选前滚。必须恢复旧二进制时，从同停写点联合恢复三库、Outbox、业务与 S3 实际回执、拓扑配置和原制品。恢复后先验证 PRIMARY 历史/指纹、旧服务、任务幂等、外部回执和七个老入口，再放开写及 dispatch。数据库和外部服务有各自提交边界，仅凭某个 runner 超时不能断定其他目标状态。
 
-本地交付证据覆盖合成渲染、锁定 Gateway/Cilium 结构、Gateway CAS 追加/重跑/冲突和空/不安全参数失败。目标集群的 CEL、Cilium 节点/网关身份匹配、真实 TLS SAN、数据库升级、运行资源余量、两个真实租户和 S3 均待本手册的 Phase 4B 检查。
+本地交付证据覆盖合成渲染、锁定Gateway/Cilium结构、CAS重跑/冲突和空/不安全参数失败。B1已用九正式digest做真实API结构预检，54对象48接受、6因新NS缺失，Gateway CAS正反例通过；VAP异步类型检查/实际拒绝、Pod运行网络/TLS、数据库恢复迁移、容量、双租户T01–T09仍留B2。实际参数未填项继续被renderer拒绝。[B1停步报告](../../../evidence/pve-test/2026-12-03-tenant-ingress-phase4b1/README.md)列明资源/历史/额外AuthAssets依赖与精确维护门槛。

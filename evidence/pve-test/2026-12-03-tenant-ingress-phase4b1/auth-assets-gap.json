@@ -1,0 +1,303 @@
+{
+  "checkedAtUtc": "2026-12-03T00:46:03.901456+00:00",
+  "phase": "4B-1 A",
+  "status": "CONFIRMED_ENHANCED_LOGIN_ASSET_GAP",
+  "t04": "REMAINS_UNVERIFIED",
+  "routing": {
+    "repository": "platform-deploy",
+    "frozenTemplate": "docs/egon/spec/2026-12-02-tenant-ingress-phase0/httproute.template.yaml",
+    "canonicalLogin": {
+      "path": "/login",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "backend": "stellar-permission-test/tianquan-shoubing-tenant-entry:18128"
+    },
+    "loginAssets": {
+      "paths": [
+        "/auth-assets/stellar-login.css",
+        "/auth-assets/stellar-login.js"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "backend": "stellar-web-test/tianquan-shoubing-web:8080"
+    },
+    "serverFallbackSource": "tianquan-shoubing-service/stellar-enclosure-tianquan-shoubing-admin/src/main/java/top/egon/cola/platform/tianquan/shoubing/admin/oauth/controller/TenantLoginController.java"
+  },
+  "liveWorkload": {
+    "checkedAt": "2026-12-03T00:44:52Z",
+    "resources": [
+      {
+        "kind": "Service",
+        "name": "tianquan-shoubing-web",
+        "namespace": "stellar-web-test",
+        "selector": {
+          "app.kubernetes.io/name": "tianquan-shoubing-web"
+        },
+        "ports": [
+          {
+            "port": 8080,
+            "targetPort": "http",
+            "protocol": "TCP"
+          }
+        ]
+      },
+      {
+        "kind": "Deployment",
+        "name": "tianquan-shoubing-web",
+        "namespace": "stellar-web-test",
+        "selector": {
+          "app.kubernetes.io/name": "tianquan-shoubing-web"
+        },
+        "images": [
+          {
+            "name": "nginx",
+            "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac"
+          }
+        ],
+        "availableReplicas": 2
+      }
+    ]
+  },
+  "livePods": {
+    "checkedAt": "2026-12-03T00:44:58Z",
+    "pods": [
+      {
+        "active": true,
+        "phase": "Running",
+        "container": [
+          {
+            "ready": true,
+            "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac"
+          }
+        ]
+      },
+      {
+        "active": true,
+        "phase": "Running",
+        "container": [
+          {
+            "ready": true,
+            "imageID": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac"
+          }
+        ]
+      }
+    ]
+  },
+  "harborStableReadback": {
+    "checkedAtUtc": "2026-12-03T00:43:23.035960+00:00",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+    "platform": "linux/amd64",
+    "manifestSha256": "sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+    "configSha256": "sha256:4d8bb5e095c46bec7dcef99e9da3c22f1180096041a7638fdaa8857fc592f5ef",
+    "manifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+    "validatedLayerCount": 12,
+    "revisionLabel": "a7b20d4b8f93d75a4fe0db4d7fa689127d348ca2",
+    "embeddedSource": {
+      "buildId": "gitlab-268-625",
+      "commit": "a472546897541e1e0c0e539dffb63340c11bb25e",
+      "repository": "tianquan-shoubing-web",
+      "version": "0.0.1"
+    },
+    "permissionMode": "PINNED_COMMIT",
+    "assetAndSourceFiles": {
+      "etc/nginx/conf.d/default.conf": {
+        "layer": "sha256:7bf870596f30249b91fb90bfd7088be1f6685a471d5a58f75630cbcc31440c67",
+        "index": 11,
+        "diffId": "sha256:97d589f678c0c6d68f60bb2d0157c4161919e823b873c416d0ca4af10dc8af63",
+        "uid": 101,
+        "gid": 101,
+        "bytes": 1399,
+        "sha256": "386cc840c3b8ce48c1e2342224c0e264ba938907f27d45d1fcc2989231891866"
+      },
+      "srv/app/auth-assets/stellar-login.css": {
+        "layer": "sha256:943759a50319f1d5b93f863dcb0c61f249072c5fd50e7af864de05135312f3d6",
+        "index": 10,
+        "diffId": "sha256:30de12b8fc81df4ff0b371e4b777bfe8630c7cda8a92eb9c436a405225bbcb0b",
+        "uid": 101,
+        "gid": 101,
+        "bytes": 12984,
+        "sha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      },
+      "srv/app/auth-assets/stellar-login.js": {
+        "layer": "sha256:943759a50319f1d5b93f863dcb0c61f249072c5fd50e7af864de05135312f3d6",
+        "index": 10,
+        "diffId": "sha256:30de12b8fc81df4ff0b371e4b777bfe8630c7cda8a92eb9c436a405225bbcb0b",
+        "uid": 101,
+        "gid": 101,
+        "bytes": 662701,
+        "sha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3"
+      },
+      "srv/app/permission-build.json": {
+        "layer": "sha256:943759a50319f1d5b93f863dcb0c61f249072c5fd50e7af864de05135312f3d6",
+        "index": 10,
+        "diffId": "sha256:30de12b8fc81df4ff0b371e4b777bfe8630c7cda8a92eb9c436a405225bbcb0b",
+        "uid": 101,
+        "gid": 101,
+        "bytes": 1015,
+        "sha256": "f97a3aebafe06c58b06c70fd1b42977fa2dbd14e7e4d5626d616e15c7a6d90f7"
+      }
+    },
+    "readBackRole": "dedicated pull-only Harbor robot",
+    "revisionLabelExplanation": {
+      "base": "harbor.k8s.internal.egon.top/stage11-platform/nginx-unprivileged@sha256:1e31c2253d7f0ff6f02ebc801a2c9d9b7dc5ecb8046816d59e25dc822e9cf0f7",
+      "baseRevisionLabel": "a7b20d4b8f93d75a4fe0db4d7fa689127d348ca2",
+      "applicationSourceEvidence": "The image revision label matches the locked Nginx base label. The packaged permission-build.json in the login asset layer identifies the application commit and GitLab build."
+    }
+  },
+  "chromium": {
+    "browser": "Chromium",
+    "scope": "Loopback-equivalent browser fixture with all requests intercepted. Synthetic context and form fields. No live login or data writes.",
+    "matrix": [
+      {
+        "variant": "deployedStable",
+        "artifactSource": "a472546897541e1e0c0e539dffb63340c11bb25e",
+        "test": "canonical",
+        "pagePath": "/login",
+        "action": "/login",
+        "reactFormMounted": false,
+        "nativeFallbackVisible": true,
+        "interceptedNativePost": {
+          "path": "/login",
+          "method": "POST",
+          "nativeFormEncoding": true,
+          "fixtureFieldsMatch": true
+        },
+        "jsSha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3",
+        "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      },
+      {
+        "variant": "deployedStable",
+        "artifactSource": "a472546897541e1e0c0e539dffb63340c11bb25e",
+        "test": "legacy",
+        "pagePath": "/tenants/12/login",
+        "action": "/tenants/12/login",
+        "reactFormMounted": true,
+        "nativeFallbackVisible": false,
+        "interceptedNativePost": {
+          "path": "/tenants/12/login",
+          "method": "POST",
+          "nativeFormEncoding": true,
+          "fixtureFieldsMatch": true
+        },
+        "jsSha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3",
+        "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      },
+      {
+        "variant": "deployedStable",
+        "artifactSource": "a472546897541e1e0c0e539dffb63340c11bb25e",
+        "test": "mismatched-action",
+        "pagePath": "/login",
+        "action": "/tenants/12/login",
+        "reactFormMounted": false,
+        "nativeFallbackVisible": true,
+        "interceptedNativePost": null,
+        "jsSha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3",
+        "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      },
+      {
+        "variant": "deployedStable",
+        "artifactSource": "a472546897541e1e0c0e539dffb63340c11bb25e",
+        "test": "missing-csrf",
+        "pagePath": "/login",
+        "action": "/login",
+        "reactFormMounted": false,
+        "nativeFallbackVisible": true,
+        "interceptedNativePost": null,
+        "jsSha256": "52010a49f2a4fdd95a9027bc4ce3001ac70ac35dec908d0928f144aca0efeaa3",
+        "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      },
+      {
+        "variant": "phase2Local",
+        "artifactSource": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+        "test": "canonical",
+        "pagePath": "/login",
+        "action": "/login",
+        "reactFormMounted": true,
+        "nativeFallbackVisible": false,
+        "interceptedNativePost": {
+          "path": "/login",
+          "method": "POST",
+          "nativeFormEncoding": true,
+          "fixtureFieldsMatch": true
+        },
+        "jsSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+        "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      },
+      {
+        "variant": "phase2Local",
+        "artifactSource": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+        "test": "legacy",
+        "pagePath": "/tenants/12/login",
+        "action": "/tenants/12/login",
+        "reactFormMounted": true,
+        "nativeFallbackVisible": false,
+        "interceptedNativePost": {
+          "path": "/tenants/12/login",
+          "method": "POST",
+          "nativeFormEncoding": true,
+          "fixtureFieldsMatch": true
+        },
+        "jsSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+        "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      },
+      {
+        "variant": "phase2Local",
+        "artifactSource": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+        "test": "mismatched-action",
+        "pagePath": "/login",
+        "action": "/tenants/12/login",
+        "reactFormMounted": false,
+        "nativeFallbackVisible": true,
+        "interceptedNativePost": null,
+        "jsSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+        "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      },
+      {
+        "variant": "phase2Local",
+        "artifactSource": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+        "test": "missing-csrf",
+        "pagePath": "/login",
+        "action": "/login",
+        "reactFormMounted": false,
+        "nativeFallbackVisible": true,
+        "interceptedNativePost": null,
+        "jsSha256": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+        "cssSha256": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+      }
+    ]
+  },
+  "approvedUnpublishedBuild": {
+    "repository": "tianquan-shoubing-web",
+    "internalRemote": "git@gitlab.svc.internal.egon.top:stellar-enclosure/tianquan-shoubing-web.git",
+    "targetBranch": "dev",
+    "remoteDevSha": "a472546897541e1e0c0e539dffb63340c11bb25e",
+    "sourceSha": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+    "localCommitsAhead": 1,
+    "candidateParentSha": "a472546897541e1e0c0e539dffb63340c11bb25e",
+    "authorization": "Outside the four frontend artifact publications in Phase 4B-1 A. Requires explicit authorization for the fifth repository build and publication. The stable Deployment image change requires separate Phase 4B-2 authorization.",
+    "stableTarget": "stellar-web-test/deployment/tianquan-shoubing-web",
+    "expectedArtifact": "A digest-pinned root image produced with the repository build, exposing the exact existing two /auth-assets files while preserving legacy /tenants/{tenantId}/login compatibility.",
+    "phase2PrebuiltFixtureTrackedSourceFileMatches": 81,
+    "authAssetFixtureDigests": {
+      "stellar-login.js": "396deb998851a4cab62d4f90113126bcb079654e2d1c5bc025c05767b1cb0bd4",
+      "stellar-login.css": "27872788af6dcc82ec33fca0e2517ce18c53dcb42decbfbcfa6c42d028c2c45e"
+    },
+    "packageLockSha256": "61263d2439d2a9017e0721455911f040aa2ae76fe00b97517153ed35bdd1e702",
+    "publishedInPhase4B1": false
+  },
+  "finding": "The deployed JS falls back to the server-rendered native POST form at canonical /login, while its enhanced UI works at the legacy path. The approved Phase 2 bundle mounts the enhanced UI on both. Fixture POSTs exercise encoding and CSRF placement, with no live authentication or backend acceptance.",
+  "operations": {
+    "cluster": "GET-only workload and selected Pods",
+    "gitLab": "ls-remote only",
+    "harbor": "pull-only",
+    "sourceChange": false,
+    "newBuild": false,
+    "newPublication": false,
+    "deploymentChange": false
+  }
+}

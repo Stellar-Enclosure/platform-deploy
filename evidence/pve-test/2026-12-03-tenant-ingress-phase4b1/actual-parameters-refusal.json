@@ -1,0 +1,10 @@
+{
+  "expectedRefusal": true,
+  "exitCode": 2,
+  "reason": "Candidate refused: dnsZoneRef requires a nonempty reviewed value",
+  "outputDirectoryCreated": false,
+  "parametersSha256": "be17dfe98097e02f356ac892c49df64a026f58db10a0418114f88c9ed5ec9eb1",
+  "imagesAllNineFormallySealed": true,
+  "pendingInputStatusRef": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/parameter-status.json",
+  "notExecutionAuthorization": true
+}

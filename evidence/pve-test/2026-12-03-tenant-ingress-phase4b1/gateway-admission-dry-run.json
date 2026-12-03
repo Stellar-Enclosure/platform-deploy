@@ -1,0 +1,156 @@
+{
+  "completedAt": "2026-12-03T00:20:14.443898+00:00",
+  "scope": "Phase 4B-1 authorized target API server dry-run on precisely one Namespace, one ValidatingAdmissionPolicy, one ValidatingAdmissionPolicyBinding, and the fixed Gateway normal/negative CAS requests.",
+  "authorizationBoundary": "All create/patch requests carried --dry-run=server. GET used the independently verified identity guard. No candidates, tenant desired documents, or HTTPRoutes were sent.",
+  "input": "Real renderer and a synthetic offline assembler fixture. Only Namespace, complete VAP, Binding and fixed Gateway patch were sent to the API. No synthetic images, credential references other than the explicitly proposed gateway TLS Secret, or tenant identities were sent.",
+  "apiAccepted": {
+    "namespace": {
+      "name": "stellar-tenant-entry-test",
+      "labels": {
+        "kubernetes.io/metadata.name": "stellar-tenant-entry-test",
+        "pod-security.kubernetes.io/enforce": "restricted",
+        "pod-security.kubernetes.io/enforce-version": "v1.35",
+        "security.egon.top/business-workload": "true",
+        "workload.egon.top/environment": "test"
+      }
+    },
+    "validatingAdmissionPolicy": {
+      "name": "stellar-pve-test-tenant-entry-routes",
+      "matchConditions": [
+        {
+          "expression": "request.namespace == 'stellar-tenant-entry-test'",
+          "name": "dedicated-test-namespace"
+        }
+      ],
+      "validationCount": 11,
+      "frozenRouteValidationCount": 6,
+      "asyncStatusFromDryRun": {},
+      "serverWarnings": ""
+    },
+    "validatingAdmissionPolicyBinding": {
+      "name": "stellar-pve-test-tenant-entry-routes",
+      "validationActions": [
+        "Deny"
+      ]
+    },
+    "gateway": {
+      "uid": "0ad14d04-48bb-4c60-9fa7-2d6940e189c2",
+      "resourceVersion": "1685867",
+      "actualGeneration": 1,
+      "dryRunReturnedGeneration": 2,
+      "class": "cnpl-internal",
+      "originalListenersPreservedExactly": true,
+      "addedListener": {
+        "allowedRoutes": {
+          "kinds": [
+            {
+              "group": "gateway.networking.k8s.io",
+              "kind": "HTTPRoute"
+            }
+          ],
+          "namespaces": {
+            "from": "Selector",
+            "selector": {
+              "matchLabels": {
+                "kubernetes.io/metadata.name": "stellar-tenant-entry-test"
+              }
+            }
+          }
+        },
+        "hostname": "*.stellar.k8s.internal.egon.top",
+        "name": "tenant-entry-https",
+        "port": 443,
+        "protocol": "HTTPS",
+        "tls": {
+          "certificateRefs": [
+            {
+              "group": "",
+              "kind": "Secret",
+              "name": "stellar-test-tenant-entry-tls"
+            }
+          ],
+          "mode": "Terminate"
+        }
+      },
+      "observedVip": [
+        {
+          "type": "IPAddress",
+          "value": "172.22.92.202"
+        }
+      ]
+    }
+  },
+  "negativeGatewayTests": {
+    "wrongUidApiRejected": true,
+    "wrongResourceVersionApiRejected": true,
+    "alreadyPresentExactListenerResult": "Offline reassembly generated four tests and no mutation."
+  },
+  "persistedStateChecks": {
+    "gatewayAllFieldsIdenticalBeforeAndAfter": true,
+    "gatewayListenerCount": 7,
+    "candidateNamespaceNotFound": true,
+    "candidateValidatingAdmissionPolicyNotFound": true,
+    "candidateValidatingAdmissionPolicyBindingNotFound": true,
+    "proposedGatewayTlsSecretNotFound": true
+  },
+  "remainingGates": {
+    "cel": "API creation validation completed without warnings. Controller-observed status.typeChecking.expressionWarnings and actual scoped publisher allow/deny behavior need the persisted VAP/Binding and an authorized test stage.",
+    "namespace": "Candidate namespace is absent. New namespaced workloads, bindings, Secrets, policies and scoped publisher HTTPRoute checks were not run in this stage.",
+    "gatewayTls": "Accepted desired structure does not show Secret resolution, SAN or CA, controller programming, listener route attachment, DNS or traffic. The proposed TLS Secret is absent.",
+    "stage13": "The Namespace's security labels were accepted. Candidate Deployment/Pod enforcement was not exercised."
+  },
+  "evidence": [
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-gateway-before.json",
+      "sha256": "d6b31a230a80262fe8d013702db0814c7e2c1589acd9ae199b3cdadcb2fccfe1"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-namespace.json",
+      "sha256": "7d374180704ddf9623fcb050a2fee62127850125a9fc5a32eaaf411d959e5efa"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-vap.json",
+      "sha256": "69a3797c42216eef70d42658460ed62df55eec707110f48020c019de79693b27"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-binding.json",
+      "sha256": "c1419945ca61b93af3a94dbb7d329a88b6d3e5be92112468369fcbebb779a4ce"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-gateway-normal.json",
+      "sha256": "4d646256a4b2bc130de0cf3a753a84ba152d885af59e060dd06a78bc362495d7"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-gateway-bad-uid.json",
+      "sha256": "1694b3a57771377dbe3d6115836d8315ca20741a3fba24c8a5c8d77650d38b66"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-gateway-bad-rv.json",
+      "sha256": "53336524c5338ba589ffac1e28422c837661120bc5aadf6c933eaa2272d83952"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-gateway-repeat-offline.json",
+      "sha256": "b152cdc3807932a2d4c7d43bce7fd84ee9884eec97cadc1b3561b2fa511b8f33"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-namespace-readback.json",
+      "sha256": "a62fc406a33c2426537138aed38e740e2ceaf2753fbca608ee917b2bd95ff03b"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-vap-readback.json",
+      "sha256": "89d45a04eb98905e0b4f2fffd68f6ee1736e05613e1dae9fcb381051a71aafe2"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-binding-readback.json",
+      "sha256": "b8fd3f10f2be9fd1afc86bfde1fbc2ae6f9e544e9b2ebe30dfda019d7d1adb90"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-tls-secret-readback.json",
+      "sha256": "e6d5c007c7c99243e9786e5e169637d0f7f58a62b239b97e8a81004e0cd20180"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-dry-run-gateway-after.json",
+      "sha256": "1b0aeed27a0a49de5c75dc7979e8be3ab7b2b69665ebf970f1362c81c7c51e8f"
+    }
+  ]
+}

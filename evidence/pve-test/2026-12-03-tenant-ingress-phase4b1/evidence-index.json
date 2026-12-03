@@ -1,0 +1,209 @@
+{
+  "generatedAtUtc": "2026-12-03T00:53:21.798830+00:00",
+  "status": "B1_STOP_B2_NOT_READY",
+  "rendererSourceCommit": "b3ac1e20f2de3f045271fbb394a604673b4190cc",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "d45f7f275a71552d7607754425356b7ea611ea4543fc8b50fb430b2a73315803",
+      "bytes": 7386
+    },
+    {
+      "path": "actual-parameters-refusal.json",
+      "sha256": "3b4f36c93116ae163e25fc9152903c22a85ccf9418fc6ef0ee10f77d70941733",
+      "bytes": 449
+    },
+    {
+      "path": "artifacts.json",
+      "sha256": "3403f2f8ebcde9bfe2db858fe1bdbcd03431a9f14b7f7f703a5b817af3427b39",
+      "bytes": 19618
+    },
+    {
+      "path": "artifacts.md",
+      "sha256": "c1ea16cb8756117f7477069f2bacbfaa566c2512ab13d3d3de3b31ad67fbc836",
+      "bytes": 4990
+    },
+    {
+      "path": "auth-assets-gap.json",
+      "sha256": "e6d8aeb3fa3a8f7666bc9b1d4ea258143787442e1087a2e1a6aba7c9e378f591",
+      "bytes": 12517
+    },
+    {
+      "path": "auth-assets-gap.md",
+      "sha256": "dd3cd00d7caf9b1b96d2dc4e5ffbc620e079827802dea75bcda021a6452d8b8a",
+      "bytes": 1523
+    },
+    {
+      "path": "backend-artifacts.json",
+      "sha256": "d6c05150d42205bafef5c46047ed9996aedeb6844b661c1ecb7049774e4a5d1d",
+      "bytes": 11105
+    },
+    {
+      "path": "backend-dependency-digests.json",
+      "sha256": "2b8a16327f83acf74f6e6d0cfa1ec15b11495ef42f38480427a26ed67f3103fd",
+      "bytes": 437867
+    },
+    {
+      "path": "capacity-and-risk.md",
+      "sha256": "894bf2a9ff6dfcdf5255ba0282ab4e661d0f59c624c62a729e17bbd0a0573c50",
+      "bytes": 6280
+    },
+    {
+      "path": "database-assessment.json",
+      "sha256": "61b860c64c989316c01ebcea20fc114c61a49b367c290e8c9e046a648bd5f694",
+      "bytes": 38674
+    },
+    {
+      "path": "database-assessment.md",
+      "sha256": "6e1f49eeb7ea04926be1e182067b19699cdb4498b606bc610708d8ddecdc0ec4",
+      "bytes": 11824
+    },
+    {
+      "path": "database-maintenance-checklist.md",
+      "sha256": "654806140c43ca2e8fd98e172e8373403766ae423b8d1abb5d0bf8a506e06826",
+      "bytes": 20333
+    },
+    {
+      "path": "environment-baseline.json",
+      "sha256": "af1e86ee2404115b2e75a855e8ab47084356cc98279d32fac9df776ed2c438e9",
+      "bytes": 18509
+    },
+    {
+      "path": "final-preservation.json",
+      "sha256": "36bfcce7b04e1b0482d49b18f6922bf997551f98355340a90e4c3124eb736779",
+      "bytes": 6731
+    },
+    {
+      "path": "frontend-artifacts.json",
+      "sha256": "3294d4292830953f900cea50a80c09cd9c913914ec7e688f3a5074423bde284e",
+      "bytes": 29684
+    },
+    {
+      "path": "gateway-admission-dry-run.json",
+      "sha256": "86880b3a02b7d2283e79f5db5672f23b9c398653c5a83c9d884bf5d5a8e46c89",
+      "bytes": 7062
+    },
+    {
+      "path": "local-validation.json",
+      "sha256": "ded7c2fdd4ed625569a79a78401919f48ea41f5487e712ab24c27a067210146c",
+      "bytes": 481
+    },
+    {
+      "path": "maintenance-checklist.md",
+      "sha256": "7b59ecf01bbe1e24027c5f785d4301f3ce447ed6f8252386c0ae9c055e981e50",
+      "bytes": 9657
+    },
+    {
+      "path": "parameter-confirmation.md",
+      "sha256": "f1ac7db784c3a11446b0396e5ebffc314289011f5a01932baeefeb34906b8612",
+      "bytes": 6983
+    },
+    {
+      "path": "redaction-check.json",
+      "sha256": "aebae096354fd32f63de000117df0a4cdc8f0c57d5e4ecf9736b8b2b9bd6c1fc",
+      "bytes": 330
+    },
+    {
+      "path": "sealed-images-dry-run.json",
+      "sha256": "72cfb3ad266f562b856113dcda75264641640d6a1dd72881dd9df5ae430a5afb",
+      "bytes": 40703
+    },
+    {
+      "path": "source-remote-verification.json",
+      "sha256": "33f4836c755094937635247da5d682267047dc029512394b2ba3bb119fee185d",
+      "bytes": 2875
+    },
+    {
+      "path": "structural-dry-run.json",
+      "sha256": "cb6089c9b371baa5b69b0a162f8fbe2d9d3c1c813f7a760436897cdde2bc4f61",
+      "bytes": 34146
+    },
+    {
+      "path": "validation.md",
+      "sha256": "ae347607f9c082bb524783c1ac3b5f438464eda10cb4437a1839c8404aba5086",
+      "bytes": 3622
+    }
+  ],
+  "protectedOriginals": [
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/parameters.json",
+      "sha256": "be17dfe98097e02f356ac892c49df64a026f58db10a0418114f88c9ed5ec9eb1",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/parameter-status.json",
+      "sha256": "2174e5ca73f16aabb2ceee981c376c0bcd75c0fd2eeca819c7b7422699d789ab",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-gateway.json",
+      "sha256": "d6b31a230a80262fe8d013702db0814c7e2c1589acd9ae199b3cdadcb2fccfe1",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-summary.json",
+      "sha256": "09e30cf4dbe30040cc075012f3e74c1c7215291459ae8424f597fdcfb0efda0b",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/cluster-sealed-structural-dry-run-summary.json",
+      "sha256": "12a172c8efcea07175159432430a86494050409ffd704fb208d4ef3ebfe3cf13",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/database-history-comparison.json",
+      "sha256": "45ccb1f78b19c5a1d581c1b8ba070a28426b20ebac7b1cee45dd83cf41fc47bf",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/database-summary.json",
+      "sha256": "24fabc26ebc716b54df7b9d860ee2e7a69ddb06ce4700ed249b9eb52d069b890",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/root-s3-runtime.json",
+      "sha256": "f22e6049298934461d7d0a944343e186bcfc9c68aee9263da27eba238b4a67be",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/root-s3-owner-read.json",
+      "sha256": "92c5ad0512b88f525a1dfbb4d72349e883157a9cc9b13b5cc992290677b925c0",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/root-s3-admin-state.json",
+      "sha256": "7c7e6245f18e5740c5e4de2bdb8b13b7ad1b36d00f6381bae992ddaa8e6f26f7",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/root-storage-boundary.json",
+      "sha256": "e3ce15b54226d9571696bf8fb5e53823f8e95b276dbc74e36245ec681dc4e783",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/backend-release-summary.json",
+      "sha256": "55714f189226b8a090528c7bb34de941cc88e9346c7b929dfadebc1f6b6b9784",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/frontend-seal-for-git.json",
+      "sha256": "3294d4292830953f900cea50a80c09cd9c913914ec7e688f3a5074423bde284e",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/root-final-readback.json",
+      "sha256": "7566797ae7d8cc43a3406d73022c3d2c8cb887910112f184aa8edd21a7e29bc4",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/root-namespace-red.log",
+      "sha256": "f7623ae53c6b9db81051180150c8ae08a5a37d19da82bc613dec961552dbdb45",
+      "mode": "0o600"
+    },
+    {
+      "path": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/root-render-green.log",
+      "sha256": "9f1ce33fcf59ba4e171e2ec7c9b0cc721a0c63344ba140975459b025296cd13f",
+      "mode": "0o600"
+    }
+  ]
+}
