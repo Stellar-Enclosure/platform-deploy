@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-04T02:45:17.244483+00:00",
+  "readOnly": true,
+  "expectedPrimaryTlsVerifyFull": true,
+  "clients": 12,
+  "ordinarySlots": 191,
+  "approvedMaximum": 122,
+  "roles": [
+    {
+      "role": "app_migrate",
+      "limit": 10,
+      "clients": 0
+    },
+    {
+      "role": "app_ops",
+      "limit": 6,
+      "clients": 2
+    },
+    {
+      "role": "jianshen_migrate",
+      "limit": 6,
+      "clients": 0
+    },
+    {
+      "role": "jianshen_runtime",
+      "limit": 32,
+      "clients": 0
+    },
+    {
+      "role": "shoubing_migrate",
+      "limit": 6,
+      "clients": 0
+    },
+    {
+      "role": "shoubing_runtime",
+      "limit": 32,
+      "clients": 1
+    },
+    {
+      "role": "tianji_migrate",
+      "limit": 6,
+      "clients": 0
+    },
+    {
+      "role": "tianji_runtime",
+      "limit": 32,
+      "clients": 3
+    },
+    {
+      "role": "tianshu_migrate",
+      "limit": 6,
+      "clients": 0
+    },
+    {
+      "role": "tianshu_runtime",
+      "limit": 32,
+      "clients": 0
+    },
+    {
+      "role": "yaoguang_migrate",
+      "limit": 6,
+      "clients": 0
+    },
+    {
+      "role": "yaoguang_runtime",
+      "limit": 32,
+      "clients": 0
+    },
+    {
+      "role": "yuheng_migrate",
+      "limit": 6,
+      "clients": 0
+    },
+    {
+      "role": "yuheng_runtime",
+      "limit": 32,
+      "clients": 6
+    }
+  ],
+  "sourceEvidenceSha256": "e25c627d18a288339fddbff986283ab0552bc457932fd0a412b9572989bef311"
+}

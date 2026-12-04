@@ -1,0 +1,32 @@
+{
+  "atUtc": "2026-12-04T02:47:02.359681+00:00",
+  "T04SubjectsCreated": 0,
+  "ADOPTSamplesCreated": 0,
+  "HUMANLoginsThisWindow": 0,
+  "E2ESecretSourceReadForStep6": false,
+  "originalCredentialsAndSubjectsModified": false,
+  "oldServiceTransientTickets": "Two pre-freeze smoke probes cleaned plaintext and token files through original trap; receipts retained",
+  "deletedLocalSecretProjections": [
+    {
+      "projection": "database-preflight/auth/pgpass",
+      "wasOwned0600": true,
+      "deletedAndAbsent": true
+    },
+    {
+      "projection": "database-preflight/migration/shoubing-db-password",
+      "wasOwned0600": true,
+      "deletedAndAbsent": true
+    },
+    {
+      "projection": "database-preflight/migration/shoubing-kek",
+      "wasOwned0600": true,
+      "deletedAndAbsent": true
+    }
+  ],
+  "sevenTlsPrivateLeafStaging": "TemporaryDirectory cleanup after exact TLS Secret readback; Secrets retained as approved resources",
+  "databaseBackupsAndIndependentReadbacksRetained": true,
+  "protectedEvidenceRetainedOutsideGit": true,
+  "localRelayClosed": true,
+  "sshMasterClosed": true,
+  "transportClosedAtUtc": "2026-12-04T02:47:26.116041+00:00"
+}

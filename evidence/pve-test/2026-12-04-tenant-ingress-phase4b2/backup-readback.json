@@ -1,0 +1,51 @@
+{
+  "T0": "2026-12-04T01:35:27.305846+00:00",
+  "checkedAt": "2026-12-04T02:14:49.365433+00:00",
+  "uploadAt": "2026-12-04T02:11:10.442560+00:00",
+  "readbackAt": "2026-12-04T02:11:13.025420+00:00",
+  "independentIdentities": true,
+  "allNineFilesMatched": true,
+  "manifestSha256": "ddc9c16ce44c5d1ca68d6272a761d51867c655e1e51309a50e5c53d5c0fc909c",
+  "items": [
+    {
+      "file": "common-freeze.json",
+      "sha256": "283cc6703223b7edf8afcb1f6f5744d33b138c484631f03c23832d8690517bc4"
+    },
+    {
+      "file": "export-receipt.json",
+      "sha256": "d300d7718474b536aef7aa1a888268bd8be967efda178481089e45529777b43e"
+    },
+    {
+      "file": "roles.review-before-restore.sql",
+      "sha256": "ffb25b51498287912fe3d7fac2d3129ee0869ed95130eb8c8685f036d12e089a"
+    },
+    {
+      "file": "tianquan_jianshen_test.dump",
+      "sha256": "c92dc9e43d499e5a43e16d2a1d7d0d884470d4a00a67b92edacdd600eb85f1a2"
+    },
+    {
+      "file": "tianquan_jianshen_test.toc",
+      "sha256": "9fff2f735792d6f6d0b2d3cc7b6a94a18c306e6d718f614c67566abe3e71fc72"
+    },
+    {
+      "file": "tianquan_shoubing_test.dump",
+      "sha256": "c5a2440043fc9af0706768f813db8f5e12ae8b25da99acd6a77596d55f48a86d"
+    },
+    {
+      "file": "tianquan_shoubing_test.toc",
+      "sha256": "21b6325798c5284e4fedd775f2e5d911f7d1f9761d76d079d397cd8d5f9651ee"
+    },
+    {
+      "file": "tianshu_test.dump",
+      "sha256": "94b389402e404720fdd5cd1bb07d6ec4380aee8ff9e791641bfc87c7c13f07f8"
+    },
+    {
+      "file": "tianshu_test.toc",
+      "sha256": "6945481b3ff122c5e538cb12dc227a041016db04552fbe5eabb96b8a1b7c8840"
+    }
+  ],
+  "dockerOrRestoreRequired": false,
+  "storageBucket": "cnpl-10-pg-test",
+  "storagePrefix": "tenant-ingress-b2/phase4b2-rerun-20261204T013527Z/",
+  "backupPrecondition": "Three fresh backups with independent full-byte SHA-256 readback; no Docker restore gate"
+}

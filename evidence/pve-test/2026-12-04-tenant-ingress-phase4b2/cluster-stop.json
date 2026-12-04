@@ -1,0 +1,156 @@
+{
+  "apps": [
+    {
+      "autoSyncPaused": true,
+      "conditions": [],
+      "health": {
+        "lastTransitionTime": "2026-11-28T06:14:25Z",
+        "status": "Healthy"
+      },
+      "name": "stellar-test-shared",
+      "operationPresent": false,
+      "revision": "dev",
+      "sourcePath": "overlays/pve-test/shared"
+    },
+    {
+      "autoSyncPaused": true,
+      "conditions": [],
+      "health": {
+        "lastTransitionTime": "2026-12-04T02:40:40Z",
+        "message": "Caused by autoscaling/HorizontalPodAutoscaler:stellar-permission-test/tianquan-shoubing-stable",
+        "status": "Degraded"
+      },
+      "name": "stellar-test-wave-a",
+      "operationPresent": false,
+      "revision": "55e6747f7ab97a761ab199f7a6186945bc9c6781",
+      "sourcePath": "overlays/pve-test/promotions/b2-20261204-013527z-legacy-only/wave-a"
+    },
+    {
+      "autoSyncPaused": true,
+      "conditions": [],
+      "health": {
+        "lastTransitionTime": "2026-12-03T04:14:23Z",
+        "status": "Healthy"
+      },
+      "name": "stellar-test-wave-b",
+      "operationPresent": false,
+      "revision": "55e6747f7ab97a761ab199f7a6186945bc9c6781",
+      "sourcePath": "overlays/pve-test/promotions/b2-20261204-013527z-legacy-only/wave-b"
+    },
+    {
+      "autoSyncPaused": true,
+      "conditions": [],
+      "health": {
+        "lastTransitionTime": "2026-12-03T04:15:07Z",
+        "status": "Healthy"
+      },
+      "name": "stellar-test-wave-c",
+      "operationPresent": false,
+      "revision": "55e6747f7ab97a761ab199f7a6186945bc9c6781",
+      "sourcePath": "overlays/pve-test/promotions/b2-20261204-013527z-legacy-only/wave-c"
+    }
+  ],
+  "atUtc": "2026-12-04T02:41:16.052665+00:00",
+  "deploymentState": [
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+      "name": "tianshu-admin-canary",
+      "namespace": "stellar-platform-test",
+      "ready": 0,
+      "replicas": 0
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+      "name": "tianshu-admin-stable",
+      "namespace": "stellar-platform-test",
+      "ready": 0,
+      "replicas": 0
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9f13cb24312c3327ec507dd26ca3d6009a818741316ed5f762477c788d965781",
+      "name": "tianquan-jianshen",
+      "namespace": "stellar-permission-test",
+      "ready": 0,
+      "replicas": 0
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:5ee77be5377c5eddb2e7aa94002ab3a9ab3ba921ec5c3a0d06dc1b7ac73586a3",
+      "name": "tianquan-shoubing-stable",
+      "namespace": "stellar-permission-test",
+      "ready": 0,
+      "replicas": 2
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+      "name": "tianshu-config",
+      "namespace": "stellar-system-test",
+      "ready": 0,
+      "replicas": 0
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+      "name": "tianshu-config-publisher",
+      "namespace": "stellar-system-test",
+      "ready": 0,
+      "replicas": 0
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+      "name": "tianshu-observer",
+      "namespace": "stellar-system-test",
+      "ready": 0,
+      "replicas": 0
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+      "name": "yuheng-publisher",
+      "namespace": "stellar-system-test",
+      "ready": 0,
+      "replicas": 0
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "name": "yaoguang-worker",
+      "namespace": "stellar-apps-test",
+      "ready": 0,
+      "replicas": 0
+    }
+  ],
+  "deployments.apps": {
+    "count": 25,
+    "specChanged": [
+      "stellar-platform-test/tianshu-admin-canary",
+      "stellar-platform-test/tianshu-admin-stable",
+      "stellar-permission-test/tianquan-jianshen",
+      "stellar-permission-test/tianquan-shoubing-stable",
+      "stellar-system-test/tianshu-config",
+      "stellar-system-test/tianshu-config-publisher",
+      "stellar-system-test/tianshu-observer",
+      "stellar-system-test/yuheng-publisher",
+      "stellar-apps-test/yaoguang-worker"
+    ],
+    "uidsPreserved": true
+  },
+  "gateway": {
+    "listenerCount": 7,
+    "resourceVersion": "1685867",
+    "specUnchanged": true,
+    "uid": "0ad14d04-48bb-4c60-9fa7-2d6940e189c2"
+  },
+  "horizontalpodautoscalers.autoscaling": {
+    "count": 17,
+    "specChanged": [],
+    "uidsPreserved": true
+  },
+  "hpasFrozen": true,
+  "httproutes.gateway.networking.k8s.io": {
+    "count": 8,
+    "specChanged": [],
+    "uidsPreserved": true
+  },
+  "services": {
+    "count": 25,
+    "specChanged": [],
+    "uidsPreserved": true
+  }
+}

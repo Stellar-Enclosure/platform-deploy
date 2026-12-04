@@ -1,0 +1,328 @@
+{
+  "tls": {
+    "events": [
+      {
+        "event": "ABSENCE_GATE_PASS",
+        "atUtc": "2026-12-04T02:32:09.008405+00:00",
+        "count": 7,
+        "caSha256": "c0997260f2731d09179341c63e3e86bf875d9881ae3f2aa1cf7e54f62fcb7843",
+        "mode": "execute"
+      },
+      {
+        "event": "LEAF_SIGNED",
+        "atUtc": "2026-12-04T02:32:09.201366+00:00",
+        "target": "stellar-web-test/stellar-test-tenant-entry-tls",
+        "leafSha256": "0363a885f94893498ddd5f43cb0ed82d2d7bfba10957038dd4a59a1ed8dd8aff",
+        "rootSerialBefore": "25D38FA5D43F7E54A17871B99E13DF86B937D762",
+        "rootSerialAfter": "25D38FA5D43F7E54A17871B99E13DF86B937D763"
+      },
+      {
+        "event": "SECRET_SERVER_DRY_RUN_PASS",
+        "atUtc": "2026-12-04T02:32:09.369055+00:00",
+        "target": "stellar-web-test/stellar-test-tenant-entry-tls",
+        "fixture": false,
+        "leafSha256": "0363a885f94893498ddd5f43cb0ed82d2d7bfba10957038dd4a59a1ed8dd8aff"
+      },
+      {
+        "event": "SECRET_CREATE_BEGIN",
+        "atUtc": "2026-12-04T02:32:09.435243+00:00",
+        "target": "stellar-web-test/stellar-test-tenant-entry-tls",
+        "leafSha256": "0363a885f94893498ddd5f43cb0ed82d2d7bfba10957038dd4a59a1ed8dd8aff"
+      },
+      {
+        "event": "SECRET_CREATED",
+        "atUtc": "2026-12-04T02:32:09.551134+00:00",
+        "target": "stellar-web-test/stellar-test-tenant-entry-tls",
+        "uid": "af8803f6-b4b4-48d6-b2ba-90c6714a5a52",
+        "resourceVersion": "7735892",
+        "leafSha256": "0363a885f94893498ddd5f43cb0ed82d2d7bfba10957038dd4a59a1ed8dd8aff"
+      },
+      {
+        "event": "SECRET_READBACK_PASS",
+        "atUtc": "2026-12-04T02:32:09.626679+00:00",
+        "target": "stellar-web-test/stellar-test-tenant-entry-tls",
+        "uid": "af8803f6-b4b4-48d6-b2ba-90c6714a5a52",
+        "resourceVersion": "7735892",
+        "leafSha256": "0363a885f94893498ddd5f43cb0ed82d2d7bfba10957038dd4a59a1ed8dd8aff"
+      },
+      {
+        "event": "LEAF_SIGNED",
+        "atUtc": "2026-12-04T02:32:09.800127+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-entry-control-tls",
+        "leafSha256": "2096f3e65b294400184f140f8dae4c80cd02526232eea9e649263cfae16e2135",
+        "rootSerialBefore": "25D38FA5D43F7E54A17871B99E13DF86B937D763",
+        "rootSerialAfter": "25D38FA5D43F7E54A17871B99E13DF86B937D764"
+      },
+      {
+        "event": "SECRET_SERVER_DRY_RUN_PASS",
+        "atUtc": "2026-12-04T02:32:09.949381+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-entry-control-tls",
+        "fixture": false,
+        "leafSha256": "2096f3e65b294400184f140f8dae4c80cd02526232eea9e649263cfae16e2135"
+      },
+      {
+        "event": "SECRET_CREATE_BEGIN",
+        "atUtc": "2026-12-04T02:32:10.014078+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-entry-control-tls",
+        "leafSha256": "2096f3e65b294400184f140f8dae4c80cd02526232eea9e649263cfae16e2135"
+      },
+      {
+        "event": "SECRET_CREATED",
+        "atUtc": "2026-12-04T02:32:10.130812+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-entry-control-tls",
+        "uid": "eb332e53-c6db-491c-8838-eec56f051887",
+        "resourceVersion": "7735898",
+        "leafSha256": "2096f3e65b294400184f140f8dae4c80cd02526232eea9e649263cfae16e2135"
+      },
+      {
+        "event": "SECRET_READBACK_PASS",
+        "atUtc": "2026-12-04T02:32:10.204944+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-entry-control-tls",
+        "uid": "eb332e53-c6db-491c-8838-eec56f051887",
+        "resourceVersion": "7735898",
+        "leafSha256": "2096f3e65b294400184f140f8dae4c80cd02526232eea9e649263cfae16e2135"
+      },
+      {
+        "event": "LEAF_SIGNED",
+        "atUtc": "2026-12-04T02:32:10.380140+00:00",
+        "target": "stellar-permission-test/shoubing-tenant-entry-control-tls",
+        "leafSha256": "3f5ab8768535e5e25e8faa78c1748f2ec93e4d7077c938b1186e061e7e67219d",
+        "rootSerialBefore": "25D38FA5D43F7E54A17871B99E13DF86B937D764",
+        "rootSerialAfter": "25D38FA5D43F7E54A17871B99E13DF86B937D765"
+      },
+      {
+        "event": "SECRET_SERVER_DRY_RUN_PASS",
+        "atUtc": "2026-12-04T02:32:10.533182+00:00",
+        "target": "stellar-permission-test/shoubing-tenant-entry-control-tls",
+        "fixture": false,
+        "leafSha256": "3f5ab8768535e5e25e8faa78c1748f2ec93e4d7077c938b1186e061e7e67219d"
+      },
+      {
+        "event": "SECRET_CREATE_BEGIN",
+        "atUtc": "2026-12-04T02:32:10.594536+00:00",
+        "target": "stellar-permission-test/shoubing-tenant-entry-control-tls",
+        "leafSha256": "3f5ab8768535e5e25e8faa78c1748f2ec93e4d7077c938b1186e061e7e67219d"
+      },
+      {
+        "event": "SECRET_CREATED",
+        "atUtc": "2026-12-04T02:32:10.720599+00:00",
+        "target": "stellar-permission-test/shoubing-tenant-entry-control-tls",
+        "uid": "4b0d41c3-ec6c-437d-b22e-7d7c0eb9b3a0",
+        "resourceVersion": "7735909",
+        "leafSha256": "3f5ab8768535e5e25e8faa78c1748f2ec93e4d7077c938b1186e061e7e67219d"
+      },
+      {
+        "event": "SECRET_READBACK_PASS",
+        "atUtc": "2026-12-04T02:32:10.802661+00:00",
+        "target": "stellar-permission-test/shoubing-tenant-entry-control-tls",
+        "uid": "4b0d41c3-ec6c-437d-b22e-7d7c0eb9b3a0",
+        "resourceVersion": "7735909",
+        "leafSha256": "3f5ab8768535e5e25e8faa78c1748f2ec93e4d7077c938b1186e061e7e67219d"
+      },
+      {
+        "event": "LEAF_SIGNED",
+        "atUtc": "2026-12-04T02:32:10.983209+00:00",
+        "target": "stellar-permission-test/jianshen-tenant-entry-control-tls",
+        "leafSha256": "e6245ca7939b9b30f3dce20df7147d3d869ea65ee0795f7788a6e19713ba3efc",
+        "rootSerialBefore": "25D38FA5D43F7E54A17871B99E13DF86B937D765",
+        "rootSerialAfter": "25D38FA5D43F7E54A17871B99E13DF86B937D766"
+      },
+      {
+        "event": "SECRET_SERVER_DRY_RUN_PASS",
+        "atUtc": "2026-12-04T02:32:11.147235+00:00",
+        "target": "stellar-permission-test/jianshen-tenant-entry-control-tls",
+        "fixture": false,
+        "leafSha256": "e6245ca7939b9b30f3dce20df7147d3d869ea65ee0795f7788a6e19713ba3efc"
+      },
+      {
+        "event": "SECRET_CREATE_BEGIN",
+        "atUtc": "2026-12-04T02:32:11.222426+00:00",
+        "target": "stellar-permission-test/jianshen-tenant-entry-control-tls",
+        "leafSha256": "e6245ca7939b9b30f3dce20df7147d3d869ea65ee0795f7788a6e19713ba3efc"
+      },
+      {
+        "event": "SECRET_CREATED",
+        "atUtc": "2026-12-04T02:32:11.340699+00:00",
+        "target": "stellar-permission-test/jianshen-tenant-entry-control-tls",
+        "uid": "9483bfc2-4be9-4bdd-a25a-1582b1b8400c",
+        "resourceVersion": "7735917",
+        "leafSha256": "e6245ca7939b9b30f3dce20df7147d3d869ea65ee0795f7788a6e19713ba3efc"
+      },
+      {
+        "event": "SECRET_READBACK_PASS",
+        "atUtc": "2026-12-04T02:32:11.422397+00:00",
+        "target": "stellar-permission-test/jianshen-tenant-entry-control-tls",
+        "uid": "9483bfc2-4be9-4bdd-a25a-1582b1b8400c",
+        "resourceVersion": "7735917",
+        "leafSha256": "e6245ca7939b9b30f3dce20df7147d3d869ea65ee0795f7788a6e19713ba3efc"
+      },
+      {
+        "event": "LEAF_SIGNED",
+        "atUtc": "2026-12-04T02:32:11.620074+00:00",
+        "target": "stellar-platform-test/yuheng-tenant-entry-control-tls",
+        "leafSha256": "2504f3b809931309aac67af900677e1011f222ffb29683bad0af5d9f6116edf9",
+        "rootSerialBefore": "25D38FA5D43F7E54A17871B99E13DF86B937D766",
+        "rootSerialAfter": "25D38FA5D43F7E54A17871B99E13DF86B937D767"
+      },
+      {
+        "event": "SECRET_SERVER_DRY_RUN_PASS",
+        "atUtc": "2026-12-04T02:32:11.777992+00:00",
+        "target": "stellar-platform-test/yuheng-tenant-entry-control-tls",
+        "fixture": false,
+        "leafSha256": "2504f3b809931309aac67af900677e1011f222ffb29683bad0af5d9f6116edf9"
+      },
+      {
+        "event": "SECRET_CREATE_BEGIN",
+        "atUtc": "2026-12-04T02:32:11.845471+00:00",
+        "target": "stellar-platform-test/yuheng-tenant-entry-control-tls",
+        "leafSha256": "2504f3b809931309aac67af900677e1011f222ffb29683bad0af5d9f6116edf9"
+      },
+      {
+        "event": "SECRET_CREATED",
+        "atUtc": "2026-12-04T02:32:11.957048+00:00",
+        "target": "stellar-platform-test/yuheng-tenant-entry-control-tls",
+        "uid": "9471f37c-10b4-45d7-975e-d3d7c2315a51",
+        "resourceVersion": "7735922",
+        "leafSha256": "2504f3b809931309aac67af900677e1011f222ffb29683bad0af5d9f6116edf9"
+      },
+      {
+        "event": "SECRET_READBACK_PASS",
+        "atUtc": "2026-12-04T02:32:12.039240+00:00",
+        "target": "stellar-platform-test/yuheng-tenant-entry-control-tls",
+        "uid": "9471f37c-10b4-45d7-975e-d3d7c2315a51",
+        "resourceVersion": "7735922",
+        "leafSha256": "2504f3b809931309aac67af900677e1011f222ffb29683bad0af5d9f6116edf9"
+      },
+      {
+        "event": "LEAF_SIGNED",
+        "atUtc": "2026-12-04T02:32:12.237934+00:00",
+        "target": "stellar-apps-test/yaoguang-tenant-entry-control-tls",
+        "leafSha256": "0a33930024ce7efebd6c41b28abf15ded858bec5b0548220ba9fab0445364864",
+        "rootSerialBefore": "25D38FA5D43F7E54A17871B99E13DF86B937D767",
+        "rootSerialAfter": "25D38FA5D43F7E54A17871B99E13DF86B937D768"
+      },
+      {
+        "event": "SECRET_SERVER_DRY_RUN_PASS",
+        "atUtc": "2026-12-04T02:32:12.402166+00:00",
+        "target": "stellar-apps-test/yaoguang-tenant-entry-control-tls",
+        "fixture": false,
+        "leafSha256": "0a33930024ce7efebd6c41b28abf15ded858bec5b0548220ba9fab0445364864"
+      },
+      {
+        "event": "SECRET_CREATE_BEGIN",
+        "atUtc": "2026-12-04T02:32:12.470970+00:00",
+        "target": "stellar-apps-test/yaoguang-tenant-entry-control-tls",
+        "leafSha256": "0a33930024ce7efebd6c41b28abf15ded858bec5b0548220ba9fab0445364864"
+      },
+      {
+        "event": "SECRET_CREATED",
+        "atUtc": "2026-12-04T02:32:12.592108+00:00",
+        "target": "stellar-apps-test/yaoguang-tenant-entry-control-tls",
+        "uid": "da602d63-6a53-4963-9063-639c1aab1f98",
+        "resourceVersion": "7735928",
+        "leafSha256": "0a33930024ce7efebd6c41b28abf15ded858bec5b0548220ba9fab0445364864"
+      },
+      {
+        "event": "SECRET_READBACK_PASS",
+        "atUtc": "2026-12-04T02:32:12.670731+00:00",
+        "target": "stellar-apps-test/yaoguang-tenant-entry-control-tls",
+        "uid": "da602d63-6a53-4963-9063-639c1aab1f98",
+        "resourceVersion": "7735928",
+        "leafSha256": "0a33930024ce7efebd6c41b28abf15ded858bec5b0548220ba9fab0445364864"
+      },
+      {
+        "event": "LEAF_SIGNED",
+        "atUtc": "2026-12-04T02:32:12.826309+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-route-authority-tls",
+        "leafSha256": "dbf321be8f10b007c6af1657fc837d0b367e6f0ccbac280ae03e60fbb1b2ed03",
+        "rootSerialBefore": "25D38FA5D43F7E54A17871B99E13DF86B937D768",
+        "rootSerialAfter": "25D38FA5D43F7E54A17871B99E13DF86B937D769"
+      },
+      {
+        "event": "SECRET_SERVER_DRY_RUN_PASS",
+        "atUtc": "2026-12-04T02:32:12.980417+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-route-authority-tls",
+        "fixture": false,
+        "leafSha256": "dbf321be8f10b007c6af1657fc837d0b367e6f0ccbac280ae03e60fbb1b2ed03"
+      },
+      {
+        "event": "SECRET_CREATE_BEGIN",
+        "atUtc": "2026-12-04T02:32:13.044583+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-route-authority-tls",
+        "leafSha256": "dbf321be8f10b007c6af1657fc837d0b367e6f0ccbac280ae03e60fbb1b2ed03"
+      },
+      {
+        "event": "SECRET_CREATED",
+        "atUtc": "2026-12-04T02:32:13.155580+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-route-authority-tls",
+        "uid": "ebb0dcfe-a882-4464-ab80-72d66eb8919d",
+        "resourceVersion": "7735934",
+        "leafSha256": "dbf321be8f10b007c6af1657fc837d0b367e6f0ccbac280ae03e60fbb1b2ed03"
+      },
+      {
+        "event": "SECRET_READBACK_PASS",
+        "atUtc": "2026-12-04T02:32:13.236817+00:00",
+        "target": "stellar-platform-test/tianshu-tenant-route-authority-tls",
+        "uid": "ebb0dcfe-a882-4464-ab80-72d66eb8919d",
+        "resourceVersion": "7735934",
+        "leafSha256": "dbf321be8f10b007c6af1657fc837d0b367e6f0ccbac280ae03e60fbb1b2ed03"
+      },
+      {
+        "event": "COMPLETE",
+        "atUtc": "2026-12-04T02:32:13.248406+00:00",
+        "mode": "execute",
+        "count": 7,
+        "rootCertificateUnchanged": true
+      }
+    ],
+    "sourceSha256": "d0c33a35fff12860f0cc6320bab8dff3a837a9e3fafda558de8e5690ea4e57e9"
+  },
+  "dns": {
+    "events": [
+      {
+        "event": "ZONE_CANDIDATE_PASS",
+        "atUtc": "2026-12-04T02:32:30.156038+00:00",
+        "action": "append",
+        "fromSerial": 2026112502,
+        "toSerial": 2026112503,
+        "sourceSha256": "6f550b1035da8052b4d6b5d510f5659c41aac68d60bf9826dc7e9a47aa684be3",
+        "candidateSha256": "4526011829c80440579977f07b1e8adc334ca7e9cd6b99bb39c9e1abed62a7d8",
+        "newRecords": [
+          "test1.stellar.k8s.internal.egon.top.",
+          "test2.stellar.k8s.internal.egon.top.",
+          "auth-test1.stellar.k8s.internal.egon.top.",
+          "auth-test2.stellar.k8s.internal.egon.top."
+        ],
+        "ownerStagePath": "/var/named/.stellar-b2-20261204-dns.bcd0wij3"
+      },
+      {
+        "event": "DNS_ATOMIC_REPLACE_BEGIN",
+        "atUtc": "2026-12-04T02:32:30.553152+00:00",
+        "ownerStagePath": "/var/named/.stellar-b2-20261204-dns.bcd0wij3",
+        "candidateSha256": "4526011829c80440579977f07b1e8adc334ca7e9cd6b99bb39c9e1abed62a7d8"
+      },
+      {
+        "event": "DNS_ATOMIC_REPLACED",
+        "atUtc": "2026-12-04T02:32:30.573203+00:00",
+        "ownerStagePath": "/var/named/.stellar-b2-20261204-dns.bcd0wij3",
+        "installedSha256": "4526011829c80440579977f07b1e8adc334ca7e9cd6b99bb39c9e1abed62a7d8"
+      },
+      {
+        "event": "AUTHORITATIVE_READBACK_PASS",
+        "atUtc": "2026-12-04T02:32:31.003671+00:00",
+        "serial": 2026112503,
+        "checkedNewNames": 4,
+        "presentNewA": 4,
+        "oldRecords": 7
+      },
+      {
+        "event": "COMPLETE",
+        "atUtc": "2026-12-04T02:32:31.003761+00:00",
+        "action": "append",
+        "mode": "execute",
+        "serial": 2026112503
+      }
+    ],
+    "sourceSha256": "9152635083b7f2cb1c679cd5d1d67872e6559613c2a6a30f81f27b97e0f49b96"
+  }
+}

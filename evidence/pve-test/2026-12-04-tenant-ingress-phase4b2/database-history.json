@@ -1,0 +1,408 @@
+{
+  "mode": "READ_ONLY_AFTER_REAL_STOP",
+  "histories": [
+    {
+      "stage": "shoubing-3",
+      "at": "2026-12-04T02:41:49.020347+00:00",
+      "counts": {
+        "egon_outbox": 3,
+        "tianquan_oauth": 3
+      },
+      "topology": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+      "raw": "final-stop-readonly-shoubing-3.json"
+    },
+    {
+      "stage": "jianshen-2",
+      "at": "2026-12-04T02:41:50.109788+00:00",
+      "counts": {
+        "egon_outbox": 3,
+        "jianshen_iam": 2
+      },
+      "topology": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+      "raw": "final-stop-readonly-jianshen-2.json"
+    },
+    {
+      "stage": "tianshu-15",
+      "at": "2026-12-04T02:41:51.090315+00:00",
+      "counts": {
+        "egon_outbox": 3,
+        "public": 12
+      },
+      "topology": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+      "raw": "final-stop-readonly-tianshu-15.json"
+    }
+  ],
+  "exactHistoryManifests": {
+    "shoubing-3": {
+      "historyRows": [
+        {
+          "section": "flyway-history",
+          "version": "1",
+          "type": "SQL",
+          "script": "V1__create_idp_schema.sql",
+          "checksum": 1498547992,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "2",
+          "type": "SQL",
+          "script": "V2__add_oauth_resource_servers.sql",
+          "checksum": -496491453,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "3",
+          "type": "SQL",
+          "script": "V3__create_transactional_outbox_schema.sql",
+          "checksum": 875269567,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "4",
+          "type": "SQL",
+          "script": "V4__remove_user_token_version.sql",
+          "checksum": 671428607,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "5",
+          "type": "SQL",
+          "script": "V5__adopt_client_secrets_and_tenant_authority.sql",
+          "checksum": -1191022336,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "6",
+          "type": "SQL",
+          "script": "V6__backfill_confidential_client_app_ids.sql",
+          "checksum": 1785182185,
+          "success": true
+        },
+        {
+          "section": "managed-history",
+          "schema": "tianquan_oauth",
+          "version": "20261122_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261122_001__fresh_oauth_baseline.sql",
+          "checksum": "2d806d64c37e6ee4abebc9430eb434556baec0028145a0c52f43c6344b5fbc2f",
+          "route_fingerprint": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "tianquan_oauth",
+          "version": "20261129_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261129_001__identity_user_profile.sql",
+          "checksum": "1e40c500e767b63f9613dd0f814397e03315197ef3e05d959f1071279153d7af",
+          "route_fingerprint": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "tianquan_oauth",
+          "version": "20261202_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261202_001__tenant_ingress_identity_provision.sql",
+          "checksum": "882478eb5c012362b9502cf321239413cfce5f75a623ed2eb641cb954197cc87",
+          "route_fingerprint": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20260924_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20260924_001__initialize_outbox_mp_schema.sql",
+          "checksum": "2bae1d8a90cdc7bd5a2c0889ff73625593de2d5b5261f60e23c3b8d76e708902",
+          "route_fingerprint": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20261027_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20261027_001__add_outbox_shard_slot.sql",
+          "checksum": "e05b26eca0b5d91f672441da2eaeaa7071787d3d5e910237e1832c3004706450",
+          "route_fingerprint": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20261122_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20261122_001__add_outbox_queue_coordination.sql",
+          "checksum": "8ec593f61c04aa115c007c3389424e5fba8cb4131020f7e70589d46578812883",
+          "route_fingerprint": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+          "tenant_id": 0
+        }
+      ],
+      "historyCanonicalSha256": "b20b2f1ad763440183d291e618f8a77728e44e67c45a4b8c9c0253cf3ce79300"
+    },
+    "jianshen-2": {
+      "historyRows": [
+        {
+          "section": "flyway-history",
+          "version": "14",
+          "type": "SQL_BASELINE",
+          "script": "B14__create_current_rbac3_schema.sql",
+          "checksum": -1358603870,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "15",
+          "type": "SQL",
+          "script": "V15__encapsulate_skip_locked_worker_claims.sql",
+          "checksum": 1380793910,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "16",
+          "type": "SQL",
+          "script": "V16__permission_catalog_and_runtime.sql",
+          "checksum": 1747914026,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "17",
+          "type": "SQL",
+          "script": "V17__coordinate_catalog_scope_writes.sql",
+          "checksum": 936460244,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "18",
+          "type": "SQL",
+          "script": "V18__claim_authorization_mutations.sql",
+          "checksum": -951547904,
+          "success": true
+        },
+        {
+          "section": "flyway-history",
+          "version": "19",
+          "type": "SQL",
+          "script": "V19__coordinate_tenant_projection_membership.sql",
+          "checksum": 2105077886,
+          "success": true
+        },
+        {
+          "section": "managed-history",
+          "schema": "jianshen_iam",
+          "version": "20261129_001",
+          "type": "SQL",
+          "script": "db/egon-jianshen-iam/V20261129_001__add_iam_user_directory.sql",
+          "checksum": "1d323c9141c976b5161878f650c35c49ec58a26e3a00adb9060ec1fdf0a7b2b5",
+          "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "jianshen_iam",
+          "version": "20261202_001",
+          "type": "SQL",
+          "script": "db/egon-jianshen-iam/V20261202_001__index_tenant_ingress_authorization_receipts.sql",
+          "checksum": "34dd189af1fb9fd3de07229ac6e15ce05016102e3636da3d62688aa956528a91",
+          "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20260924_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20260924_001__initialize_outbox_mp_schema.sql",
+          "checksum": "2bae1d8a90cdc7bd5a2c0889ff73625593de2d5b5261f60e23c3b8d76e708902",
+          "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20261027_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20261027_001__add_outbox_shard_slot.sql",
+          "checksum": "e05b26eca0b5d91f672441da2eaeaa7071787d3d5e910237e1832c3004706450",
+          "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20261122_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20261122_001__add_outbox_queue_coordination.sql",
+          "checksum": "8ec593f61c04aa115c007c3389424e5fba8cb4131020f7e70589d46578812883",
+          "route_fingerprint": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+          "tenant_id": 0
+        }
+      ],
+      "historyCanonicalSha256": "c81f01b42d8e0f213e7bb921a594eeda80575c76df244ed13746b8cc03bfe7b2"
+    },
+    "tianshu-15": {
+      "historyRows": [
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261018_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261018_001__tianshu_fresh_baseline_and_constraints.sql",
+          "checksum": "acdf95ef39c35ce673558b6027b4641bbc7f0cad674e7e902c7c695f81b3a6b1",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261022_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261022_001__tianshu_page_i18n.sql",
+          "checksum": "7fa986be12478e6c5df90ad17328409b969616f5f9ff5d7897a858d4ba3421c9",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261023_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261023_001__tianshu_permission_metadata.sql",
+          "checksum": "5772a82da5f28e3e2a188737fce57aa4d8ade2c9c8a53f205fad6dde6690280a",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261028_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261028_001__tianshu_list_templates.sql",
+          "checksum": "5d8dae6b95cd51b22407802c80583e788819300079942e7726d2798cffdde04e",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261116_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261116_001__tianshu_si_resource_governance.sql",
+          "checksum": "06a0b00da3064d97c85f88be37377a742d03c8203791129ed04906b6dcae2df1",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261117_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261117_001__tianshu_cloud_delivery_manifests.sql",
+          "checksum": "ec2deb49cfa03eaf3258818f79af9c9f7bba8e14dbb21c34231ca31763fa61c0",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261118_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261118_001__tianshu_native_config_rollout.sql",
+          "checksum": "0e2711e9aa749579ff3e0685f93aa031a00514c01bff2bfc78f3cde4b487ada8",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261119_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261119_001__tianshu_service_observation.sql",
+          "checksum": "637634475e14ced4476be91b148bb091fd85c25446144d9be5f76be74668e19c",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261123_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261123_001__tianshu_metadata_bootstrap_receipt.sql",
+          "checksum": "80b9c5626e0d7a2d8379651d798f5e6c0a978b3843deee50a64afe99491ddd23",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261202_001",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261202_001__tianshu_tenant_ingress.sql",
+          "checksum": "983eab7204211f46d352b9cdefafad5ebc3b813d75a105abde58b9fbd3637cb6",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261202_002",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261202_002__tianshu_tenant_ingress_management.sql",
+          "checksum": "6e4d1f839edbe64a65a6a1d543fe7147f09a8b0eabf8b05407d6af6f25d15d34",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "public",
+          "version": "20261202_003",
+          "type": "SQL",
+          "script": "db/egon-mp/V20261202_003__tianshu_tenant_ingress_route_publication.sql",
+          "checksum": "89ba7a4b183c7fd3d1c8230a73db1a3f2866eaae9a27be8a8d9fd67803a45188",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20260924_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20260924_001__initialize_outbox_mp_schema.sql",
+          "checksum": "2bae1d8a90cdc7bd5a2c0889ff73625593de2d5b5261f60e23c3b8d76e708902",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20261027_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20261027_001__add_outbox_shard_slot.sql",
+          "checksum": "e05b26eca0b5d91f672441da2eaeaa7071787d3d5e910237e1832c3004706450",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        },
+        {
+          "section": "managed-history",
+          "schema": "egon_outbox",
+          "version": "20261122_001",
+          "type": "SQL",
+          "script": "db/egon-outbox-mp/V20261122_001__add_outbox_queue_coordination.sql",
+          "checksum": "8ec593f61c04aa115c007c3389424e5fba8cb4131020f7e70589d46578812883",
+          "route_fingerprint": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+          "tenant_id": 0
+        }
+      ],
+      "historyCanonicalSha256": "808f52617fc38613a4adb109e77870192e921fcdded58d46a88c3256ed776d23"
+    }
+  }
+}

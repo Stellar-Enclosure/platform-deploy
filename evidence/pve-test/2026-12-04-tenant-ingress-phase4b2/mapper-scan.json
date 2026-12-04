@@ -1,0 +1,70 @@
+{
+  "shoubing": {
+    "execJarSha256": "cf0bdff167ea6b96cefba8511e22640ca2cbb84d8dcd79a291da080e8d285f78",
+    "sealedPath": "{PROTECTED_ARTIFACT}/stellar-enclosure-tianquan-shoubing-admin-exec.jar",
+    "status": 0,
+    "sourceMapperLocations": "DEFAULT",
+    "candidateClasses": 31,
+    "runtimeContractStarterSha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+    "checks": [
+      "ABSENT top.egon.cola.platform.tianquan.shoubing.admin.oauth.dao.TenantIngressIdentityOperationDAO.selectActiveById",
+      "ABSENT top.egon.cola.platform.tianquan.shoubing.admin.oauth.dao.TenantIngressIdentityOperationDAO.selectActiveByIds",
+      "ABSENT top.egon.cola.platform.tianquan.shoubing.admin.oauth.dao.TenantIngressIdentityOperationDAO.deleteVersionedById",
+      "ABSENT top.egon.cola.platform.tianquan.shoubing.admin.oauth.dao.TenantIngressIdentityProvisionDAO.selectActiveById",
+      "ABSENT top.egon.cola.platform.tianquan.shoubing.admin.oauth.dao.TenantIngressIdentityProvisionDAO.selectActiveByIds",
+      "ABSENT top.egon.cola.platform.tianquan.shoubing.admin.oauth.dao.TenantIngressIdentityProvisionDAO.deleteVersionedById",
+      "PACKAGED_XML=28 TOTAL_CONFIGURED_XML=33 APP_BASE_MAPPERS=23 DEPENDENCY_BASE_MAPPERS=3 MISSING_CONTRACT_STATEMENTS=6"
+    ],
+    "failure": null
+  },
+  "jianshen": {
+    "execJarSha256": "3a20562f43db45afc92e9901134de5837996c399d058a68ba7f60e037d06912e",
+    "sealedPath": "{PROTECTED_ARTIFACT}/stellar-enclosure-tianquan-jianshen-admin-exec.jar",
+    "status": 0,
+    "sourceMapperLocations": "DEFAULT",
+    "candidateClasses": 0,
+    "runtimeContractStarterSha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+    "checks": [
+      "PACKAGED_XML=0 TOTAL_CONFIGURED_XML=5 APP_BASE_MAPPERS=0 DEPENDENCY_BASE_MAPPERS=3 MISSING_CONTRACT_STATEMENTS=0"
+    ],
+    "failure": null
+  },
+  "tianshu": {
+    "execJarSha256": "d8b00ba125634efe1f45ade1de89af77fc5653b0b508566c5e31b772aeff0829",
+    "sealedPath": "{PROTECTED_ARTIFACT}/stellar-enclosure-tianshu-admin-exec.jar",
+    "status": 0,
+    "sourceMapperLocations": "classpath*:mybatis/mapper/tianshu/**/*.xml,classpath*:mapper/outbox/**/*.xml",
+    "candidateClasses": 45,
+    "runtimeContractStarterSha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+    "checks": [
+      "11:46:14.492 [main] WARN com.baomidou.mybatisplus.core.injector.methods.SelectList -- [top.egon.cola.component.tianshu.admin.dao.DdcBizMapper.selectList] Has been loaded by XML or SqlProvider or Mybatis's Annotation, so ignoring this injection for [class com.baomidou.mybatisplus.core.injector.methods.SelectList]",
+      "11:46:15.418 [main] WARN com.baomidou.mybatisplus.core.injector.methods.SelectList -- [top.egon.cola.component.tianshu.admin.dao.DdcNamespaceMapper.selectList] Has been loaded by XML or SqlProvider or Mybatis's Annotation, so ignoring this injection for [class com.baomidou.mybatisplus.core.injector.methods.SelectList]",
+      "PACKAGED_XML=42 TOTAL_CONFIGURED_XML=45 APP_BASE_MAPPERS=39 DEPENDENCY_BASE_MAPPERS=1 MISSING_CONTRACT_STATEMENTS=0"
+    ],
+    "failure": null
+  },
+  "yuheng": {
+    "execJarSha256": "9cc67f2668b7837acc9639dce98f600ecf0020894ec2fc02b9dea9ad77639826",
+    "sealedPath": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/backend-remote/yuheng/stellar-enclosure-yuheng-admin/target/stellar-enclosure-yuheng-admin-exec.jar",
+    "status": 0,
+    "sourceMapperLocations": "classpath*:/mybatis/mapper/**/*.xml,classpath*:mapper/outbox/OutboxMessageMapper.xml",
+    "candidateClasses": 44,
+    "runtimeContractStarterSha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+    "checks": [
+      "PACKAGED_XML=41 TOTAL_CONFIGURED_XML=42 APP_BASE_MAPPERS=41 DEPENDENCY_BASE_MAPPERS=1 MISSING_CONTRACT_STATEMENTS=0"
+    ],
+    "failure": null
+  },
+  "yaoguang": {
+    "execJarSha256": "ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d",
+    "sealedPath": "/Users/mario/.codex/private/tenant-ingress-phase4b1-20261203T000909Z/backend-remote/yaoguang/stellar-enclosure-yaoguang-admin/target/stellar-enclosure-yaoguang-admin-exec.jar",
+    "status": 0,
+    "sourceMapperLocations": "classpath*:mybatis/mapper/**/*.xml,classpath*:mapper/**/*.xml",
+    "candidateClasses": 12,
+    "runtimeContractStarterSha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+    "checks": [
+      "PACKAGED_XML=10 TOTAL_CONFIGURED_XML=15 APP_BASE_MAPPERS=10 DEPENDENCY_BASE_MAPPERS=3 MISSING_CONTRACT_STATEMENTS=0"
+    ],
+    "failure": null
+  }
+}

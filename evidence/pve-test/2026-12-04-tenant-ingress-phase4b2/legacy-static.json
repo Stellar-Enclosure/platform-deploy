@@ -1,0 +1,147 @@
+{
+  "atUtc": "2026-12-04T02:43:24.524558+00:00",
+  "observations": [
+    {
+      "application": "portal",
+      "probe": "homepage",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "edce14c4b18155e0a817297f6400c7a36e310a2ee84cb1b99039006ad152fb67",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "portal",
+      "probe": "static-health",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "tianshu",
+      "probe": "homepage",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "97ea60285d6e32f7ceb510eb270601a4e67d8769d063362d3ae97118129d5368",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "tianshu",
+      "probe": "static-health",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "shoubing",
+      "probe": "homepage",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "48d6d52b97ad422f419221c88cf3ed63c48ce89e08ef0f34acda2e015160ed31",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "shoubing",
+      "probe": "static-health",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "jianshen",
+      "probe": "homepage",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "0e7b290252ae0d4f221b2132659925bf9b9547927a1481300ee5cb1d888075c3",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "jianshen",
+      "probe": "static-health",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "yuheng",
+      "probe": "homepage",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "ac192e48423e5200ab63ed377235e6e4991292eccd743a1aa63c11bed8200262",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "yuheng",
+      "probe": "static-health",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "yaoguang",
+      "probe": "homepage",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "bbd77d7d84b8d9e4fdef52d6ad0177401c664526c2c9474cd34a7c77e7647139",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "yaoguang",
+      "probe": "static-health",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "tianji",
+      "probe": "homepage",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "71915886c8a97ca9cb271a13b86e59f503200ec46db22d63f35037beca258831",
+      "caAndHostnameVerified": true
+    },
+    {
+      "application": "tianji",
+      "probe": "static-health",
+      "method": "GET",
+      "tlsVersion": "TLSv1.3",
+      "leafSha256": "1c66a7336d847b65a68e27fc76cce7d2ea05ce753e4c1d338dd71b3806649bb1",
+      "status": 200,
+      "bodySha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "caAndHostnameVerified": true
+    }
+  ],
+  "passed14of14": true,
+  "scope": "Only legacy static/TLS; dynamic API/SERVICE remain under planned maintenance stop"
+}

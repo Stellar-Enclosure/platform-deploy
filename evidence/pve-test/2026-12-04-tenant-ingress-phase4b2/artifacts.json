@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": 1,
+  "status": "SEALED_TWO_REUSED_EIGHT",
+  "imageCount": 10,
+  "freshAdminCount": 2,
+  "retainedImageCount": 8,
+  "images": [
+    {
+      "repository": "portal",
+      "sourceSha": "73854bd3fa0146c9ec4d0e7204654b225e24d473",
+      "source": "reused",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+      "ociManifestDigest": "sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+      "ociConfigDigest": "sha256:4dde7d213808e2842bc58632a418126f4c2ae5f85514e567318edb97a7e180c7",
+      "ociLayers": [
+        "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+        "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+        "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+        "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+        "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+        "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+        "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+        "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+        "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+        "sha256:0aba4fa78477338a3c62e701ae40e68985ffbd89adf6ffaca7af4ecd69b37a2c",
+        "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff"
+      ],
+      "basePath": "/portal/",
+      "distArtifactDigest": "99994fc26c7cad4bca6e781541149d578a825e273275c83f8544f00d1cc69a9f",
+      "permissionManifestDigest": "e7a495b7d0d7acc596c0e0dc0347762dd9fd5895444e2c0ca3391057835beb3a",
+      "permissionManifestRawSha256": "979cf02d8067c6da9ef4e6a2781188592e6bfbb2ee7426fb118c9126e7e2df14"
+    },
+    {
+      "repository": "tianquan-jianshen-web",
+      "sourceSha": "533e66428705f1ff3428b1406daa7ec40f7c11f3",
+      "source": "reused",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+      "ociManifestDigest": "sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+      "ociConfigDigest": "sha256:b44cad6cd980ae2c93bf4df4cac2fe3609985bad0850085b61486d1da32ddbd9",
+      "ociLayers": [
+        "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+        "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+        "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+        "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+        "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+        "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+        "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+        "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+        "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+        "sha256:1baedc78b9f6f47a1171f333591ea756b492702289140178fbb15f10b5b33223",
+        "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff"
+      ],
+      "basePath": "/jianshen/",
+      "distArtifactDigest": "46212231ca36fe59b59cf76f3aed225a7c976c72d94e974604340dd92b2186fc",
+      "permissionManifestDigest": "a1740a103812976a021e9379f4a5e8d880a5a0572aea34f776f893bea810f476",
+      "permissionManifestRawSha256": "a3e78a392e249d0febb076846a8f2673b754ab4ac826de00df32cc505bceedfc"
+    },
+    {
+      "repository": "yuheng-web",
+      "sourceSha": "484617ee4b1df4bfec89f0e867800ecd2670990a",
+      "source": "reused",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+      "ociManifestDigest": "sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+      "ociConfigDigest": "sha256:d7dd709e0f5c688365d9d64019dbcd86d5f9667aa48fa6d2238f8cd7dd8778ab",
+      "ociLayers": [
+        "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+        "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+        "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+        "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+        "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+        "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+        "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+        "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+        "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+        "sha256:991bfb85a01872b112c9612a892fdc6005e4637482106d03f15c6c9093be52b4",
+        "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff"
+      ],
+      "basePath": "/yuheng/",
+      "distArtifactDigest": "1c6e2f8f464f3727eca8289a88a597ecb4f7b3d1fae00ff2b79b109c33178052",
+      "permissionManifestDigest": "c204a34179ee26cda17ed951723fa22f1c651a70dc21aa3f46524ce78f73e0e0",
+      "permissionManifestRawSha256": "b4f7932d93124fa14b801174845702e656089713fcd1aab80adbef1afc8e886c"
+    },
+    {
+      "repository": "tianshu-web",
+      "sourceSha": "0b6e6f004f1547365c60f74949c8ac068d661e8e",
+      "source": "reused",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755",
+      "ociManifestDigest": "sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755",
+      "ociConfigDigest": "sha256:96cf204be1c6fb0e95924081a6be69b39e481a94cdf9b162b24cbc45cc17349b",
+      "ociLayers": [
+        "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+        "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+        "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+        "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+        "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+        "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+        "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+        "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+        "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+        "sha256:63cc6cffb11d435ea68959a5e3de7a0a7528c747880200f2f3f55f525ca5b815",
+        "sha256:ba778f55e80b1f3a79c3e46bc47e75aded807482c069c2418246fdd64eae5cff"
+      ],
+      "basePath": "/tianshu/",
+      "distArtifactDigest": "f3b42ee55e35950e1b3c67be30956a6609f5e8c80bf46de969589380cd5287f5",
+      "permissionManifestDigest": "1d2f00df0489d75bd94f9d82d39eeddaeb177ffcf9ba333b81f50ee09a7bea37",
+      "permissionManifestRawSha256": "1bb13a0e47c25b28cc2e27294b695dedb3d96a5a46e448f2570877fea0c916d0"
+    },
+    {
+      "repository": "tianquan-shoubing-service",
+      "sourceSha": "fb5a397b71b214c89c5722457aad06395eaf22f2",
+      "source": "reused",
+      "buildId": "phase4bfix-20261203T054401Z-shoubing-fb5a397b",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:5ee77be5377c5eddb2e7aa94002ab3a9ab3ba921ec5c3a0d06dc1b7ac73586a3",
+      "ociManifestDigest": "sha256:5ee77be5377c5eddb2e7aa94002ab3a9ab3ba921ec5c3a0d06dc1b7ac73586a3",
+      "ociConfigDigest": "sha256:7af8c2fb520ecce6ff06b397c45ae7e82fa0e470b6b7c3fa6043d7e24d0256ac",
+      "ociBaseDigest": "sha256:334f294a3edd3fc7c2a7b12ed0f4b3f43c2e9bd39de2867996b4ae6a652721bf",
+      "ociRuntimeLayerDigest": "sha256:fe2e2a0c769f759ec44682961464abb615ae0367dba2567d164671b44941306e",
+      "ociLayers": [
+        "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+        "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+        "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+        "sha256:fe2e2a0c769f759ec44682961464abb615ae0367dba2567d164671b44941306e"
+      ],
+      "jarSha256": "cf0bdff167ea6b96cefba8511e22640ca2cbb84d8dcd79a291da080e8d285f78",
+      "permissionManifestDigest": "bbaef47508db01ac867ce4baf0b1c0cd7c23aa6055ffb2ecaa5f723e20bb2420",
+      "permissionManifestRawSha256": "bbaef47508db01ac867ce4baf0b1c0cd7c23aa6055ffb2ecaa5f723e20bb2420",
+      "permissionReceiptSha256": "82c2d5aceedc2f033a6434aa4160e56a226898d8090c7b1a00b6b3fbdf9c98e9",
+      "firstPartyDependencyDigests": {
+        "stellar-enclosure-component-access-guard-starter": {
+          "file": "stellar-enclosure-component-access-guard-starter-0.0.1.jar",
+          "sha256": "4da4ddb939df2d5db8af71322d04af3e7f1c3991355d79876255840fae1f952c",
+          "mavenPath": "top/egon/stellar-enclosure-component-access-guard-starter/0.0.1/stellar-enclosure-component-access-guard-starter-0.0.1.jar",
+          "pomSha256": "ce211cb84b3fc89b9162a5ae9a474e4a4582881a9849aecbb555486f4b4ddfb9"
+        },
+        "stellar-enclosure-component-common-cache-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-cache-spring-boot-starter-0.0.1.jar",
+          "sha256": "d9426106e6941cec67e6001145227dd454692cca919b712c0bcad8bae5cac2f1",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-cache-spring-boot-starter/0.0.1/stellar-enclosure-component-common-cache-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "40dde89d2678cab8c895b5e7cb230000b62b1b27847f49cf3543538183149c71"
+        },
+        "stellar-enclosure-component-common-core": {
+          "file": "stellar-enclosure-component-common-core-0.0.1.jar",
+          "sha256": "7fa8790f42c9032eb465ff207fc0a35ac51ee29a35990f2023f1cc418710545f",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-core/0.0.1/stellar-enclosure-component-common-core-0.0.1.jar",
+          "pomSha256": "d2f01cce90ac68236b49908785a40288f30f33a3d61d978744c2d50fcca57c07"
+        },
+        "stellar-enclosure-component-common-crypto": {
+          "file": "stellar-enclosure-component-common-crypto-0.0.1.jar",
+          "sha256": "143224f5424d3aeea4b4695143bc813dc56baeb61fcbacd73e5ef38be42da958",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-crypto/0.0.1/stellar-enclosure-component-common-crypto-0.0.1.jar",
+          "pomSha256": "eec51ac11bffdf3753c594bd538d536e8671aee700dc74ae35a50769b7fb5fac"
+        },
+        "stellar-enclosure-component-common-data-desensitize-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-data-desensitize-spring-boot-starter-0.0.1.jar",
+          "sha256": "931eeb2c7b0b734c03a8836e6e37627698a2fde6d4fb3142e3315d4918e826bc",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-data-desensitize-spring-boot-starter/0.0.1/stellar-enclosure-component-common-data-desensitize-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "f3c791d1ead82d77ab4f147c719c8236a10cba9e2c73b9d6c115225d0dbffe2e"
+        },
+        "stellar-enclosure-component-common-id-starter": {
+          "file": "stellar-enclosure-component-common-id-starter-0.0.1.jar",
+          "sha256": "182e872ecb9f19815d68985990fcd3b05c5cdbd35c6047988b8d5fc027094160",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-id-starter/0.0.1/stellar-enclosure-component-common-id-starter-0.0.1.jar",
+          "pomSha256": "63ac7e0d3579049ebb0db114c617000f14d11268263b58e211ec0bcdf65b5290"
+        },
+        "stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter-0.0.1.jar",
+          "sha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter/0.0.1/stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "9f5a2356936e4889d9bffa32249fdb79b5f691260db60751ba4d40b9b91beb78"
+        },
+        "stellar-enclosure-component-common-trace": {
+          "file": "stellar-enclosure-component-common-trace-0.0.1.jar",
+          "sha256": "734bfbde303bef9a46810a1dd6710c3f66146ce76d8dfa3ad3657525faa27bad",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-trace/0.0.1/stellar-enclosure-component-common-trace-0.0.1.jar",
+          "pomSha256": "843e398da872e3a036a8becc631a09a9d2415017adf27b023835b21b24241bee"
+        },
+        "stellar-enclosure-component-rpc-starter": {
+          "file": "stellar-enclosure-component-rpc-starter-0.0.1.jar",
+          "sha256": "c4461cd4f96b8e70789f825a9d93ed11f507296f51a05c019e4a32dbd71e8044",
+          "mavenPath": "top/egon/stellar-enclosure-component-rpc-starter/0.0.1/stellar-enclosure-component-rpc-starter-0.0.1.jar",
+          "pomSha256": "5927a736063b1983f0f99d24efa9d72f401eebd7c1fba45b426c5e412bfe89e6"
+        },
+        "stellar-enclosure-component-transactional-outbox-starter": {
+          "file": "stellar-enclosure-component-transactional-outbox-starter-0.0.2-SNAPSHOT.jar",
+          "sha256": "6c02259238a4e8a17deed1c514a3b0bb5e72450f8a440cce7c5758ab66dbfbc3",
+          "mavenPath": "top/egon/stellar-enclosure-component-transactional-outbox-starter/0.0.2-SNAPSHOT/stellar-enclosure-component-transactional-outbox-starter-0.0.2-SNAPSHOT.jar",
+          "pomSha256": "85c447b02524a1e201c408f4ac7cae6597239ca70e4e62bb8b8cadce9326e40d"
+        },
+        "stellar-enclosure-tianquan-jianshen-contract": {
+          "file": "stellar-enclosure-tianquan-jianshen-contract-0.0.1.jar",
+          "sha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-contract/0.0.1/stellar-enclosure-tianquan-jianshen-contract-0.0.1.jar",
+          "pomSha256": "3d5c3012b19d7abf91c28b62a19a5ba0caca2820adf4dab2dd782e2b09010595"
+        },
+        "stellar-enclosure-tianquan-jianshen-core": {
+          "file": "stellar-enclosure-tianquan-jianshen-core-0.0.1.jar",
+          "sha256": "9f145f8c4782b9d498d36f2960043412662b091bf5c7357fe3da65e7fbd6dcca",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-core/0.0.1/stellar-enclosure-tianquan-jianshen-core-0.0.1.jar",
+          "pomSha256": "03407b3cbc276a0de27ffc809504da0729b5360c6227f03456b301b3ccc89180"
+        },
+        "stellar-enclosure-tianquan-jianshen-starter": {
+          "file": "stellar-enclosure-tianquan-jianshen-starter-0.0.3.jar",
+          "sha256": "0cc77bd5c150bd81954c3257428a48dfde37f60bc1958481ca907fb93af195fd",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-starter/0.0.3/stellar-enclosure-tianquan-jianshen-starter-0.0.3.jar",
+          "pomSha256": "7101fa790c1b36aac1463548cbd8416216aa7e9f2b751a3ff2129154ada3b659"
+        },
+        "stellar-enclosure-tianquan-shoubing-core": {
+          "file": "stellar-enclosure-tianquan-shoubing-core-0.0.1.jar",
+          "sha256": "a5ff1f5c0adea8a2f77a07f16aa7f1a84dd12ef9eb33cb11cadec330afcea041",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-shoubing-core/0.0.1/stellar-enclosure-tianquan-shoubing-core-0.0.1.jar",
+          "pomSha256": "bffca708a380226e616563bdfe322e14038041ca6d2b2f1b335bea82433cc1a2"
+        },
+        "stellar-enclosure-tianquan-shoubing-rpc-contract": {
+          "file": "stellar-enclosure-tianquan-shoubing-rpc-contract-0.0.2.jar",
+          "sha256": "665177e89db894630ea2a380a2c13820474f2620398ee4f85c901f449068f3c5",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-shoubing-rpc-contract/0.0.2/stellar-enclosure-tianquan-shoubing-rpc-contract-0.0.2.jar",
+          "pomSha256": "8c84eb611c9f7e375e6750bea1218d298b0a3aafed06a228b3775fa610e6367b"
+        },
+        "stellar-enclosure-tianquan-shoubing-starter": {
+          "file": "stellar-enclosure-tianquan-shoubing-starter-0.0.2.jar",
+          "sha256": "9d00aad51e1bf1ffa4f53b53e76d203e30071a7f84faaa5075cee3b14f3f8c63",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-shoubing-starter/0.0.2/stellar-enclosure-tianquan-shoubing-starter-0.0.2.jar",
+          "pomSha256": "7bf6deff42bcd391485ecae6d2cdb0104afe85e34ba9cf6fc891a70814da09ef"
+        },
+        "stellar-enclosure-tianshu-starter": {
+          "file": "stellar-enclosure-tianshu-starter-0.0.2.jar",
+          "sha256": "1280f79d1605f24d79782b84b21bbb46a67bcf50d8321b9da8e2d99492733a86",
+          "mavenPath": "top/egon/stellar-enclosure-tianshu-starter/0.0.2/stellar-enclosure-tianshu-starter-0.0.2.jar",
+          "pomSha256": "77b65688325bf0408938d7181cd94b2075d80c93809dcf8babae2eab74d51d70"
+        },
+        "stellar-enclosure-yuheng-contract": {
+          "file": "stellar-enclosure-yuheng-contract-0.0.1.jar",
+          "sha256": "4bce1962a961516e26c591e9f3a6397c4980b3069ac698c6072ec012ce4f496d",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-contract/0.0.1/stellar-enclosure-yuheng-contract-0.0.1.jar",
+          "pomSha256": "a558cf36a0a7c41d7921ecfb7cd3b31de93582f957be3f9744ea5fdfe132b652"
+        },
+        "stellar-enclosure-yuheng-starter-openapi": {
+          "file": "stellar-enclosure-yuheng-starter-openapi-0.0.1.jar",
+          "sha256": "e7dcddfa732cafbea0d162757f0055684ba2af5c2427cf7610202fbab856a556",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-starter-openapi/0.0.1/stellar-enclosure-yuheng-starter-openapi-0.0.1.jar",
+          "pomSha256": "5832bee1b089d7ed440e4be7b3e0aea4c4cdfc4367722b3d0744562ecd77f520"
+        },
+        "stellar-enclosure-yuheng-starter-openapi-webmvc": {
+          "file": "stellar-enclosure-yuheng-starter-openapi-webmvc-0.0.2.jar",
+          "sha256": "db8e2ef4268cda43456461ff577c8c9dc8b8190bfb310ca117d0ff667ec67761",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-starter-openapi-webmvc/0.0.2/stellar-enclosure-yuheng-starter-openapi-webmvc-0.0.2.jar",
+          "pomSha256": "99a1b239424185a20d51a452815ca0fc907943534a0b0afe7c66d9c6f2db2a28"
+        }
+      },
+      "schemaDependencyDigests": {},
+      "mavenReadback": {
+        "artifactId": "stellar-enclosure-tianquan-shoubing-admin",
+        "version": "0.0.2",
+        "sourceSha": "fb5a397b71b214c89c5722457aad06395eaf22f2",
+        "sources": {
+          "maven-public.pom": {
+            "http": 200,
+            "sha256": "3751102b352a07b7395168b8c3558585f13264b9c526b0cf232f71ed5b26563b",
+            "size": 18424
+          },
+          "maven-public.jar": {
+            "http": 200,
+            "sha256": "d925f285500130a847b7a8024648c735fa532bf5591010449af320beba8aab35",
+            "size": 2059192
+          },
+          "maven-public-exec.jar": {
+            "http": 200,
+            "sha256": "cf0bdff167ea6b96cefba8511e22640ca2cbb84d8dcd79a291da080e8d285f78",
+            "size": 163769497
+          },
+          "maven-releases.pom": {
+            "http": 200,
+            "sha256": "3751102b352a07b7395168b8c3558585f13264b9c526b0cf232f71ed5b26563b",
+            "size": 18424
+          },
+          "maven-releases.jar": {
+            "http": 200,
+            "sha256": "d925f285500130a847b7a8024648c735fa532bf5591010449af320beba8aab35",
+            "size": 2059192
+          },
+          "maven-releases-exec.jar": {
+            "http": 200,
+            "sha256": "cf0bdff167ea6b96cefba8511e22640ca2cbb84d8dcd79a291da080e8d285f78",
+            "size": 163769497
+          }
+        }
+      },
+      "mavenReadbackSha256": "e4d91332f321d72d124ee3be6f86eef937b5c7d33134af7731144ee82161efbc",
+      "mavenReadbackIdentity": "cnpl-reader",
+      "mavenReadbackHttpsOrigin": "https://nexus.svc.internal.egon.top",
+      "mavenReadbackRecordedAtUtc": "2026-12-03T06:15:51.915610+00:00",
+      "ociLayerReadback": {
+        "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:5ee77be5377c5eddb2e7aa94002ab3a9ab3ba921ec5c3a0d06dc1b7ac73586a3",
+        "independentPullIdentity": true,
+        "readerRole": "k8s-pull",
+        "registryHttpsOrigin": "https://harbor.k8s.internal.egon.top",
+        "verifiedLayers": [
+          {
+            "digest": "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+            "size": 29793297,
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+            "size": 17554476,
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+            "size": 63107457,
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "size": 32,
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+            "size": 2463,
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:fe2e2a0c769f759ec44682961464abb615ae0367dba2567d164671b44941306e",
+            "size": 153811728,
+            "readback": "independentPullForPackagedJarVerification"
+          }
+        ],
+        "readbackCompletedAtUtc": "2026-12-03T06:24:09.448829+00:00"
+      },
+      "executableJarSha256": "cf0bdff167ea6b96cefba8511e22640ca2cbb84d8dcd79a291da080e8d285f78"
+    },
+    {
+      "repository": "tianquan-jianshen-service",
+      "source": "newAdmin",
+      "sourceSha": "7320e6b35418a8b9886f39d29721ba7ffb8877b9",
+      "buildId": "permissionfix-20261203T113508Z-jianshen-7320e6b3",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9f13cb24312c3327ec507dd26ca3d6009a818741316ed5f762477c788d965781",
+      "ociManifestDigest": "sha256:9f13cb24312c3327ec507dd26ca3d6009a818741316ed5f762477c788d965781",
+      "ociConfigDigest": "sha256:599f5fbe64a818a8130c1b051d87bb87b14caa03fa0ec557c8f74b40c19c8616",
+      "ociBaseDigest": "sha256:334f294a3edd3fc7c2a7b12ed0f4b3f43c2e9bd39de2867996b4ae6a652721bf",
+      "ociRuntimeLayerDigest": "sha256:55c31b0dc4c1a0478c2ffa9ec5f0a0e1fc80fccf51e976b4c2902dfabc3d45eb",
+      "ociLayers": [
+        "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+        "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+        "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+        "sha256:55c31b0dc4c1a0478c2ffa9ec5f0a0e1fc80fccf51e976b4c2902dfabc3d45eb"
+      ],
+      "jarSha256": "3a20562f43db45afc92e9901134de5837996c399d058a68ba7f60e037d06912e",
+      "executableJarSha256": "3a20562f43db45afc92e9901134de5837996c399d058a68ba7f60e037d06912e",
+      "permissionManifestDigest": "24c73370485f56f410ba37513e2dc949b56679b7c8da03ffea2841202f5cdb85",
+      "permissionManifestRawSha256": "24c73370485f56f410ba37513e2dc949b56679b7c8da03ffea2841202f5cdb85",
+      "permissionReceiptSha256": "39d7ec600083e284530405e9e5ef082d75cbe8a53f77c227682805ec86e5526c",
+      "permissionPolicyDigest": "76c344352fb5f350e034ad1020fdb774721397bc87eeeffe5fe66345448aa9f1",
+      "permissionMetadataDigest": "7815ea68fb8cc7a165e0d301656694a7a1a429679d9db90f321aa55f5d4b0c77",
+      "firstPartyDependencyDigests": {
+        "stellar-enclosure-component-common-cache-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-cache-spring-boot-starter-0.0.1.jar",
+          "sha256": "d9426106e6941cec67e6001145227dd454692cca919b712c0bcad8bae5cac2f1",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-cache-spring-boot-starter/0.0.1/stellar-enclosure-component-common-cache-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "40dde89d2678cab8c895b5e7cb230000b62b1b27847f49cf3543538183149c71"
+        },
+        "stellar-enclosure-component-common-core": {
+          "file": "stellar-enclosure-component-common-core-0.0.1.jar",
+          "sha256": "7fa8790f42c9032eb465ff207fc0a35ac51ee29a35990f2023f1cc418710545f",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-core/0.0.1/stellar-enclosure-component-common-core-0.0.1.jar",
+          "pomSha256": "d2f01cce90ac68236b49908785a40288f30f33a3d61d978744c2d50fcca57c07"
+        },
+        "stellar-enclosure-component-common-crypto": {
+          "file": "stellar-enclosure-component-common-crypto-0.0.1.jar",
+          "sha256": "143224f5424d3aeea4b4695143bc813dc56baeb61fcbacd73e5ef38be42da958",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-crypto/0.0.1/stellar-enclosure-component-common-crypto-0.0.1.jar",
+          "pomSha256": "eec51ac11bffdf3753c594bd538d536e8671aee700dc74ae35a50769b7fb5fac"
+        },
+        "stellar-enclosure-component-common-data-desensitize-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-data-desensitize-spring-boot-starter-0.0.1.jar",
+          "sha256": "931eeb2c7b0b734c03a8836e6e37627698a2fde6d4fb3142e3315d4918e826bc",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-data-desensitize-spring-boot-starter/0.0.1/stellar-enclosure-component-common-data-desensitize-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "f3c791d1ead82d77ab4f147c719c8236a10cba9e2c73b9d6c115225d0dbffe2e"
+        },
+        "stellar-enclosure-component-common-id-starter": {
+          "file": "stellar-enclosure-component-common-id-starter-0.0.1.jar",
+          "sha256": "182e872ecb9f19815d68985990fcd3b05c5cdbd35c6047988b8d5fc027094160",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-id-starter/0.0.1/stellar-enclosure-component-common-id-starter-0.0.1.jar",
+          "pomSha256": "63ac7e0d3579049ebb0db114c617000f14d11268263b58e211ec0bcdf65b5290"
+        },
+        "stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter-0.0.1.jar",
+          "sha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter/0.0.1/stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "9f5a2356936e4889d9bffa32249fdb79b5f691260db60751ba4d40b9b91beb78"
+        },
+        "stellar-enclosure-component-common-trace": {
+          "file": "stellar-enclosure-component-common-trace-0.0.1.jar",
+          "sha256": "734bfbde303bef9a46810a1dd6710c3f66146ce76d8dfa3ad3657525faa27bad",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-trace/0.0.1/stellar-enclosure-component-common-trace-0.0.1.jar",
+          "pomSha256": "843e398da872e3a036a8becc631a09a9d2415017adf27b023835b21b24241bee"
+        },
+        "stellar-enclosure-component-rpc-starter": {
+          "file": "stellar-enclosure-component-rpc-starter-0.0.1.jar",
+          "sha256": "c4461cd4f96b8e70789f825a9d93ed11f507296f51a05c019e4a32dbd71e8044",
+          "mavenPath": "top/egon/stellar-enclosure-component-rpc-starter/0.0.1/stellar-enclosure-component-rpc-starter-0.0.1.jar",
+          "pomSha256": "5927a736063b1983f0f99d24efa9d72f401eebd7c1fba45b426c5e412bfe89e6"
+        },
+        "stellar-enclosure-component-transactional-outbox-starter": {
+          "file": "stellar-enclosure-component-transactional-outbox-starter-0.0.2-SNAPSHOT.jar",
+          "sha256": "6c02259238a4e8a17deed1c514a3b0bb5e72450f8a440cce7c5758ab66dbfbc3",
+          "mavenPath": "top/egon/stellar-enclosure-component-transactional-outbox-starter/0.0.2-SNAPSHOT/stellar-enclosure-component-transactional-outbox-starter-0.0.2-SNAPSHOT.jar",
+          "pomSha256": "85c447b02524a1e201c408f4ac7cae6597239ca70e4e62bb8b8cadce9326e40d"
+        },
+        "stellar-enclosure-tianquan-jianshen-contract": {
+          "file": "stellar-enclosure-tianquan-jianshen-contract-0.0.1.jar",
+          "sha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-contract/0.0.1/stellar-enclosure-tianquan-jianshen-contract-0.0.1.jar",
+          "pomSha256": "3d5c3012b19d7abf91c28b62a19a5ba0caca2820adf4dab2dd782e2b09010595"
+        },
+        "stellar-enclosure-tianquan-jianshen-core": {
+          "file": "stellar-enclosure-tianquan-jianshen-core-0.0.1.jar",
+          "sha256": "9f145f8c4782b9d498d36f2960043412662b091bf5c7357fe3da65e7fbd6dcca",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-core/0.0.1/stellar-enclosure-tianquan-jianshen-core-0.0.1.jar",
+          "pomSha256": "03407b3cbc276a0de27ffc809504da0729b5360c6227f03456b301b3ccc89180"
+        },
+        "stellar-enclosure-tianquan-jianshen-starter": {
+          "file": "stellar-enclosure-tianquan-jianshen-starter-0.0.4.jar",
+          "sha256": "1a796a6da6d13059d3fe9b9b69b3489dfae0253f6f820281ba7466f5d4ae0657",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-starter/0.0.4/stellar-enclosure-tianquan-jianshen-starter-0.0.4.jar",
+          "pomSha256": "6174de4b74fedda45c2a6ec31745c82645fc15d51c60419e307873926e88c020"
+        },
+        "stellar-enclosure-tianquan-shoubing-core": {
+          "file": "stellar-enclosure-tianquan-shoubing-core-0.0.1.jar",
+          "sha256": "a5ff1f5c0adea8a2f77a07f16aa7f1a84dd12ef9eb33cb11cadec330afcea041",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-shoubing-core/0.0.1/stellar-enclosure-tianquan-shoubing-core-0.0.1.jar",
+          "pomSha256": "bffca708a380226e616563bdfe322e14038041ca6d2b2f1b335bea82433cc1a2"
+        },
+        "stellar-enclosure-tianquan-shoubing-rpc-contract": {
+          "file": "stellar-enclosure-tianquan-shoubing-rpc-contract-0.0.2.jar",
+          "sha256": "665177e89db894630ea2a380a2c13820474f2620398ee4f85c901f449068f3c5",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-shoubing-rpc-contract/0.0.2/stellar-enclosure-tianquan-shoubing-rpc-contract-0.0.2.jar",
+          "pomSha256": "8c84eb611c9f7e375e6750bea1218d298b0a3aafed06a228b3775fa610e6367b"
+        },
+        "stellar-enclosure-tianquan-shoubing-starter": {
+          "file": "stellar-enclosure-tianquan-shoubing-starter-0.0.2.jar",
+          "sha256": "9d00aad51e1bf1ffa4f53b53e76d203e30071a7f84faaa5075cee3b14f3f8c63",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-shoubing-starter/0.0.2/stellar-enclosure-tianquan-shoubing-starter-0.0.2.jar",
+          "pomSha256": "7bf6deff42bcd391485ecae6d2cdb0104afe85e34ba9cf6fc891a70814da09ef"
+        },
+        "stellar-enclosure-tianshu-starter": {
+          "file": "stellar-enclosure-tianshu-starter-0.0.2.jar",
+          "sha256": "1280f79d1605f24d79782b84b21bbb46a67bcf50d8321b9da8e2d99492733a86",
+          "mavenPath": "top/egon/stellar-enclosure-tianshu-starter/0.0.2/stellar-enclosure-tianshu-starter-0.0.2.jar",
+          "pomSha256": "77b65688325bf0408938d7181cd94b2075d80c93809dcf8babae2eab74d51d70"
+        },
+        "stellar-enclosure-yuheng-contract": {
+          "file": "stellar-enclosure-yuheng-contract-0.0.1.jar",
+          "sha256": "4bce1962a961516e26c591e9f3a6397c4980b3069ac698c6072ec012ce4f496d",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-contract/0.0.1/stellar-enclosure-yuheng-contract-0.0.1.jar",
+          "pomSha256": "a558cf36a0a7c41d7921ecfb7cd3b31de93582f957be3f9744ea5fdfe132b652"
+        },
+        "stellar-enclosure-yuheng-starter": {
+          "file": "stellar-enclosure-yuheng-starter-0.0.1.jar",
+          "sha256": "6b1aab3d17032656ccf6bbf08e03e213df14b8617b9823d4de6efb77169a7388",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-starter/0.0.1/stellar-enclosure-yuheng-starter-0.0.1.jar",
+          "pomSha256": "024525f1bc01a928913b80a5610886e1b610d03d22a597c50b29187d06ef67e8"
+        },
+        "stellar-enclosure-yuheng-starter-openapi": {
+          "file": "stellar-enclosure-yuheng-starter-openapi-0.0.1.jar",
+          "sha256": "e7dcddfa732cafbea0d162757f0055684ba2af5c2427cf7610202fbab856a556",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-starter-openapi/0.0.1/stellar-enclosure-yuheng-starter-openapi-0.0.1.jar",
+          "pomSha256": "5832bee1b089d7ed440e4be7b3e0aea4c4cdfc4367722b3d0744562ecd77f520"
+        },
+        "stellar-enclosure-yuheng-starter-openapi-webmvc": {
+          "file": "stellar-enclosure-yuheng-starter-openapi-webmvc-0.0.2.jar",
+          "sha256": "db8e2ef4268cda43456461ff577c8c9dc8b8190bfb310ca117d0ff667ec67761",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-starter-openapi-webmvc/0.0.2/stellar-enclosure-yuheng-starter-openapi-webmvc-0.0.2.jar",
+          "pomSha256": "99a1b239424185a20d51a452815ca0fc907943534a0b0afe7c66d9c6f2db2a28"
+        }
+      },
+      "schemaDependencyDigests": {},
+      "mavenVersion": "0.0.3",
+      "mavenReadback": {
+        "artifactId": "stellar-enclosure-tianquan-jianshen-admin",
+        "version": "0.0.3",
+        "sourceSha": "7320e6b35418a8b9886f39d29721ba7ffb8877b9",
+        "readbackCompletedAtUtc": "2026-12-03T13:33:31.690811+00:00",
+        "readerIdentity": "cnpl-reader",
+        "repositoryHttpsOrigin": "https://nexus.svc.internal.egon.top",
+        "readbackExecution": "pve-admin direct verified HTTPS; full response bytes hashed",
+        "sources": {
+          "maven-public.pom": {
+            "http": 200,
+            "sha256": "795434c71ed2131e11dee493e00d0f14057987fb7bcbb58189e4ed819f7112bc",
+            "size": 20595
+          },
+          "maven-public.jar": {
+            "http": 200,
+            "sha256": "8755885e85a54702010c7ebe8c7d93f718a8bcc98b6338550f43e69d6513e3a3",
+            "size": 1984027
+          },
+          "maven-public-exec.jar": {
+            "http": 200,
+            "sha256": "3a20562f43db45afc92e9901134de5837996c399d058a68ba7f60e037d06912e",
+            "size": 172820986
+          },
+          "maven-releases.pom": {
+            "http": 200,
+            "sha256": "795434c71ed2131e11dee493e00d0f14057987fb7bcbb58189e4ed819f7112bc",
+            "size": 20595
+          },
+          "maven-releases.jar": {
+            "http": 200,
+            "sha256": "8755885e85a54702010c7ebe8c7d93f718a8bcc98b6338550f43e69d6513e3a3",
+            "size": 1984027
+          },
+          "maven-releases-exec.jar": {
+            "http": 200,
+            "sha256": "3a20562f43db45afc92e9901134de5837996c399d058a68ba7f60e037d06912e",
+            "size": 172820986
+          }
+        }
+      },
+      "mavenReadbackSha256": "f47411f7923726b50a4bab708ced6570c491208a793e16b6acc72c4d9628272c",
+      "mavenReadbackIdentity": "cnpl-reader",
+      "mavenReadbackHttpsOrigin": "https://nexus.svc.internal.egon.top",
+      "mavenReadbackRecordedAtUtc": "2026-12-03T13:33:31.690811+00:00",
+      "ociLayerReadback": {
+        "status": "PASS",
+        "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9f13cb24312c3327ec507dd26ca3d6009a818741316ed5f762477c788d965781",
+        "manifestDigest": "sha256:9f13cb24312c3327ec507dd26ca3d6009a818741316ed5f762477c788d965781",
+        "configDigest": "sha256:599f5fbe64a818a8130c1b051d87bb87b14caa03fa0ec557c8f74b40c19c8616",
+        "manifestSize": 1834,
+        "configSize": 6624,
+        "verifiedLayers": [
+          {
+            "digest": "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+            "size": 29793297,
+            "actualDigest": "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+            "actualSize": 29793297,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+            "size": 17554476,
+            "actualDigest": "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+            "actualSize": 17554476,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+            "size": 63107457,
+            "actualDigest": "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+            "actualSize": 63107457,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "size": 32,
+            "actualDigest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "actualSize": 32,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+            "size": 2463,
+            "actualDigest": "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+            "actualSize": 2463,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:55c31b0dc4c1a0478c2ffa9ec5f0a0e1fc80fccf51e976b4c2902dfabc3d45eb",
+            "size": 162553466,
+            "actualDigest": "sha256:55c31b0dc4c1a0478c2ffa9ec5f0a0e1fc80fccf51e976b4c2902dfabc3d45eb",
+            "actualSize": 162553466,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullCompressedAndUncompressedRuntime"
+          }
+        ],
+        "runtimeTarSha256": "457b2b8b22d707dc108797bd6bcffafdcf9c41ecadd3b940c69ae7b0a36c7f2b",
+        "runtimeTarSize": 172830720,
+        "runtimeDiffId": "sha256:457b2b8b22d707dc108797bd6bcffafdcf9c41ecadd3b940c69ae7b0a36c7f2b",
+        "readerRole": "k8s-pull",
+        "independentPullIdentity": true,
+        "registryHttpsOrigin": "https://harbor.k8s.internal.egon.top",
+        "readbackCompletedAtUtc": "2026-12-03T13:41:56Z",
+        "readbackExecution": "pve-admin LAN HTTPS streaming full-byte readback"
+      },
+      "runtimeDependencyDiff": {
+        "status": "PASS",
+        "consumer": "jianshen",
+        "oldRuntimeLibraryCount": 365,
+        "newRuntimeLibraryCount": 365,
+        "unchangedRuntimeLibraryCount": 364,
+        "onlyChangedArtifact": "stellar-enclosure-tianquan-jianshen-starter-0.0.3 -> 0.0.4",
+        "newStarterSha256": "1a796a6da6d13059d3fe9b9b69b3489dfae0253f6f820281ba7466f5d4ae0657",
+        "allOtherLibraryBytesIdentical": true
+      },
+      "producerVersion": null,
+      "qualificationStatus": "PENDING_B2_LIVE_REGISTRATION_AND_CAS"
+    },
+    {
+      "repository": "tianshu-service",
+      "source": "newAdmin",
+      "sourceSha": "fee78522f1582b5f36c499795f9007af15835c32",
+      "buildId": "permissionfix-20261203T113508Z-tianshu-fee78522",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+      "ociManifestDigest": "sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+      "ociConfigDigest": "sha256:2ad181b2b99c8705c46851cabb5b6ef55aec0983575c2843defc4b3e3394afe4",
+      "ociBaseDigest": "sha256:334f294a3edd3fc7c2a7b12ed0f4b3f43c2e9bd39de2867996b4ae6a652721bf",
+      "ociRuntimeLayerDigest": "sha256:10e1df326cabfdee61b10dc9c14aff4053b11ba65c2753bbcf69d472813d0e8e",
+      "ociLayers": [
+        "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+        "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+        "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+        "sha256:10e1df326cabfdee61b10dc9c14aff4053b11ba65c2753bbcf69d472813d0e8e"
+      ],
+      "jarSha256": "d8b00ba125634efe1f45ade1de89af77fc5653b0b508566c5e31b772aeff0829",
+      "executableJarSha256": "d8b00ba125634efe1f45ade1de89af77fc5653b0b508566c5e31b772aeff0829",
+      "permissionManifestDigest": "f2e18d7e3b6a935104e97f1629b36b5780fb8e27a00b897bb17966d5d21ccea6",
+      "permissionManifestRawSha256": "f2e18d7e3b6a935104e97f1629b36b5780fb8e27a00b897bb17966d5d21ccea6",
+      "permissionReceiptSha256": "76d2e8944684595ae91aa97e348500f8f06a4f4a2c165a63cd58f4b7f363fe63",
+      "permissionPolicyDigest": "ee7d51082685f611e6f95b622cb9a55c516a5a070f657f37563b43b7eda09791",
+      "permissionMetadataDigest": "ab17795d0f23139ded2a27274e722de06e43303cbf63520083456af3c54a24c5",
+      "firstPartyDependencyDigests": {
+        "stellar-enclosure-component-common-cache-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-cache-spring-boot-starter-0.0.1.jar",
+          "sha256": "d9426106e6941cec67e6001145227dd454692cca919b712c0bcad8bae5cac2f1",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-cache-spring-boot-starter/0.0.1/stellar-enclosure-component-common-cache-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "40dde89d2678cab8c895b5e7cb230000b62b1b27847f49cf3543538183149c71"
+        },
+        "stellar-enclosure-component-common-core": {
+          "file": "stellar-enclosure-component-common-core-0.0.1.jar",
+          "sha256": "7fa8790f42c9032eb465ff207fc0a35ac51ee29a35990f2023f1cc418710545f",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-core/0.0.1/stellar-enclosure-component-common-core-0.0.1.jar",
+          "pomSha256": "d2f01cce90ac68236b49908785a40288f30f33a3d61d978744c2d50fcca57c07"
+        },
+        "stellar-enclosure-component-common-crypto": {
+          "file": "stellar-enclosure-component-common-crypto-0.0.1.jar",
+          "sha256": "143224f5424d3aeea4b4695143bc813dc56baeb61fcbacd73e5ef38be42da958",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-crypto/0.0.1/stellar-enclosure-component-common-crypto-0.0.1.jar",
+          "pomSha256": "eec51ac11bffdf3753c594bd538d536e8671aee700dc74ae35a50769b7fb5fac"
+        },
+        "stellar-enclosure-component-common-data-desensitize-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-data-desensitize-spring-boot-starter-0.0.1.jar",
+          "sha256": "931eeb2c7b0b734c03a8836e6e37627698a2fde6d4fb3142e3315d4918e826bc",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-data-desensitize-spring-boot-starter/0.0.1/stellar-enclosure-component-common-data-desensitize-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "f3c791d1ead82d77ab4f147c719c8236a10cba9e2c73b9d6c115225d0dbffe2e"
+        },
+        "stellar-enclosure-component-common-id-starter": {
+          "file": "stellar-enclosure-component-common-id-starter-0.0.1.jar",
+          "sha256": "182e872ecb9f19815d68985990fcd3b05c5cdbd35c6047988b8d5fc027094160",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-id-starter/0.0.1/stellar-enclosure-component-common-id-starter-0.0.1.jar",
+          "pomSha256": "63ac7e0d3579049ebb0db114c617000f14d11268263b58e211ec0bcdf65b5290"
+        },
+        "stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter-0.0.1.jar",
+          "sha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter/0.0.1/stellar-enclosure-component-common-mybatis-plus-sharding-jdbc-ext-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "9f5a2356936e4889d9bffa32249fdb79b5f691260db60751ba4d40b9b91beb78"
+        },
+        "stellar-enclosure-component-common-trace": {
+          "file": "stellar-enclosure-component-common-trace-0.0.1.jar",
+          "sha256": "734bfbde303bef9a46810a1dd6710c3f66146ce76d8dfa3ad3657525faa27bad",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-trace/0.0.1/stellar-enclosure-component-common-trace-0.0.1.jar",
+          "pomSha256": "843e398da872e3a036a8becc631a09a9d2415017adf27b023835b21b24241bee"
+        },
+        "stellar-enclosure-component-common-trace-spring-boot-starter": {
+          "file": "stellar-enclosure-component-common-trace-spring-boot-starter-0.0.1.jar",
+          "sha256": "72ba2e8c0fc1ea50547472ed1483db18a11940f32adc2b6ccef550388123f921",
+          "mavenPath": "top/egon/stellar-enclosure-component-common-trace-spring-boot-starter/0.0.1/stellar-enclosure-component-common-trace-spring-boot-starter-0.0.1.jar",
+          "pomSha256": "1096279c8250134c5c5459702c9e5b4deb9830dcf9281b109c5f85fe3f0c4a99"
+        },
+        "stellar-enclosure-component-rag-starter": {
+          "file": "stellar-enclosure-component-rag-starter-0.0.1.jar",
+          "sha256": "1790c271badea707f23438d6396fd378c4347a5a2ee9a5fe8207999ffcddfe0f",
+          "mavenPath": "top/egon/stellar-enclosure-component-rag-starter/0.0.1/stellar-enclosure-component-rag-starter-0.0.1.jar",
+          "pomSha256": "a4be7de5cf225700038a8c8a1398986ff45d5a89344f01b40c96a8d14dc7820d"
+        },
+        "stellar-enclosure-component-rpc-starter": {
+          "file": "stellar-enclosure-component-rpc-starter-0.0.1.jar",
+          "sha256": "c4461cd4f96b8e70789f825a9d93ed11f507296f51a05c019e4a32dbd71e8044",
+          "mavenPath": "top/egon/stellar-enclosure-component-rpc-starter/0.0.1/stellar-enclosure-component-rpc-starter-0.0.1.jar",
+          "pomSha256": "5927a736063b1983f0f99d24efa9d72f401eebd7c1fba45b426c5e412bfe89e6"
+        },
+        "stellar-enclosure-component-rpc-tianshu-adapter": {
+          "file": "stellar-enclosure-component-rpc-tianshu-adapter-0.0.2.jar",
+          "sha256": "39ebd5bb7793c0f51f3361d8e054fcd7bb4dfbaf92841373edf25515aa0167f2",
+          "mavenPath": "top/egon/stellar-enclosure-component-rpc-tianshu-adapter/0.0.2/stellar-enclosure-component-rpc-tianshu-adapter-0.0.2.jar",
+          "pomSha256": "72473ea7280a78a7cbe94f77a39318008aec6b7d82988e261a53fafeb5299df5"
+        },
+        "stellar-enclosure-component-transactional-outbox-starter": {
+          "file": "stellar-enclosure-component-transactional-outbox-starter-0.0.2-SNAPSHOT.jar",
+          "sha256": "6c02259238a4e8a17deed1c514a3b0bb5e72450f8a440cce7c5758ab66dbfbc3",
+          "mavenPath": "top/egon/stellar-enclosure-component-transactional-outbox-starter/0.0.2-SNAPSHOT/stellar-enclosure-component-transactional-outbox-starter-0.0.2-SNAPSHOT.jar",
+          "pomSha256": "85c447b02524a1e201c408f4ac7cae6597239ca70e4e62bb8b8cadce9326e40d"
+        },
+        "stellar-enclosure-tianquan-jianshen-contract": {
+          "file": "stellar-enclosure-tianquan-jianshen-contract-0.0.1.jar",
+          "sha256": "57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-contract/0.0.1/stellar-enclosure-tianquan-jianshen-contract-0.0.1.jar",
+          "pomSha256": "3d5c3012b19d7abf91c28b62a19a5ba0caca2820adf4dab2dd782e2b09010595"
+        },
+        "stellar-enclosure-tianquan-jianshen-core": {
+          "file": "stellar-enclosure-tianquan-jianshen-core-0.0.1.jar",
+          "sha256": "9f145f8c4782b9d498d36f2960043412662b091bf5c7357fe3da65e7fbd6dcca",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-core/0.0.1/stellar-enclosure-tianquan-jianshen-core-0.0.1.jar",
+          "pomSha256": "03407b3cbc276a0de27ffc809504da0729b5360c6227f03456b301b3ccc89180"
+        },
+        "stellar-enclosure-tianquan-jianshen-starter": {
+          "file": "stellar-enclosure-tianquan-jianshen-starter-0.0.4.jar",
+          "sha256": "1a796a6da6d13059d3fe9b9b69b3489dfae0253f6f820281ba7466f5d4ae0657",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-jianshen-starter/0.0.4/stellar-enclosure-tianquan-jianshen-starter-0.0.4.jar",
+          "pomSha256": "6174de4b74fedda45c2a6ec31745c82645fc15d51c60419e307873926e88c020"
+        },
+        "stellar-enclosure-tianquan-shoubing-core": {
+          "file": "stellar-enclosure-tianquan-shoubing-core-0.0.1.jar",
+          "sha256": "a5ff1f5c0adea8a2f77a07f16aa7f1a84dd12ef9eb33cb11cadec330afcea041",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-shoubing-core/0.0.1/stellar-enclosure-tianquan-shoubing-core-0.0.1.jar",
+          "pomSha256": "bffca708a380226e616563bdfe322e14038041ca6d2b2f1b335bea82433cc1a2"
+        },
+        "stellar-enclosure-tianquan-shoubing-starter": {
+          "file": "stellar-enclosure-tianquan-shoubing-starter-0.0.2.jar",
+          "sha256": "9d00aad51e1bf1ffa4f53b53e76d203e30071a7f84faaa5075cee3b14f3f8c63",
+          "mavenPath": "top/egon/stellar-enclosure-tianquan-shoubing-starter/0.0.2/stellar-enclosure-tianquan-shoubing-starter-0.0.2.jar",
+          "pomSha256": "7bf6deff42bcd391485ecae6d2cdb0104afe85e34ba9cf6fc891a70814da09ef"
+        },
+        "stellar-enclosure-tianshu-starter": {
+          "file": "stellar-enclosure-tianshu-starter-0.0.2.jar",
+          "sha256": "1280f79d1605f24d79782b84b21bbb46a67bcf50d8321b9da8e2d99492733a86",
+          "mavenPath": "top/egon/stellar-enclosure-tianshu-starter/0.0.2/stellar-enclosure-tianshu-starter-0.0.2.jar",
+          "pomSha256": "77b65688325bf0408938d7181cd94b2075d80c93809dcf8babae2eab74d51d70"
+        },
+        "stellar-enclosure-yuheng-contract": {
+          "file": "stellar-enclosure-yuheng-contract-0.0.1.jar",
+          "sha256": "4bce1962a961516e26c591e9f3a6397c4980b3069ac698c6072ec012ce4f496d",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-contract/0.0.1/stellar-enclosure-yuheng-contract-0.0.1.jar",
+          "pomSha256": "a558cf36a0a7c41d7921ecfb7cd3b31de93582f957be3f9744ea5fdfe132b652"
+        },
+        "stellar-enclosure-yuheng-starter": {
+          "file": "stellar-enclosure-yuheng-starter-0.0.1.jar",
+          "sha256": "6b1aab3d17032656ccf6bbf08e03e213df14b8617b9823d4de6efb77169a7388",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-starter/0.0.1/stellar-enclosure-yuheng-starter-0.0.1.jar",
+          "pomSha256": "024525f1bc01a928913b80a5610886e1b610d03d22a597c50b29187d06ef67e8"
+        },
+        "stellar-enclosure-yuheng-starter-openapi": {
+          "file": "stellar-enclosure-yuheng-starter-openapi-0.0.1.jar",
+          "sha256": "e7dcddfa732cafbea0d162757f0055684ba2af5c2427cf7610202fbab856a556",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-starter-openapi/0.0.1/stellar-enclosure-yuheng-starter-openapi-0.0.1.jar",
+          "pomSha256": "5832bee1b089d7ed440e4be7b3e0aea4c4cdfc4367722b3d0744562ecd77f520"
+        },
+        "stellar-enclosure-yuheng-starter-openapi-webmvc": {
+          "file": "stellar-enclosure-yuheng-starter-openapi-webmvc-0.0.2.jar",
+          "sha256": "db8e2ef4268cda43456461ff577c8c9dc8b8190bfb310ca117d0ff667ec67761",
+          "mavenPath": "top/egon/stellar-enclosure-yuheng-starter-openapi-webmvc/0.0.2/stellar-enclosure-yuheng-starter-openapi-webmvc-0.0.2.jar",
+          "pomSha256": "99a1b239424185a20d51a452815ca0fc907943534a0b0afe7c66d9c6f2db2a28"
+        }
+      },
+      "schemaDependencyDigests": {
+        "itu": {
+          "filename": "itu-1.14.0.jar",
+          "sha256": "5cf40ab0cc77828ab2b875b1f3ecd71c8295d7721933476abc2e08fddcea164a"
+        },
+        "jackson-annotations": {
+          "filename": "jackson-annotations-2.21.jar",
+          "sha256": "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b"
+        },
+        "jackson-core": {
+          "filename": "jackson-core-2.21.7.jar",
+          "sha256": "8c5623b98f32d5f7e1287ff61ed50e08ab7b11381e991fff89327faabba42261"
+        },
+        "jackson-core-parallel-jackson3": {
+          "filename": "jackson-core-3.1.7.jar",
+          "sha256": "7608c367fd8a92666d28711519599543c180298259963184ce04d2947a8f71e7",
+          "group": "tools.jackson.core"
+        },
+        "jackson-databind": {
+          "filename": "jackson-databind-2.21.7.jar",
+          "sha256": "1290c2795e93e8a6861a6c4d9ff0d844d32f5ea178362cb2721edf5561e828b1"
+        },
+        "jackson-databind-parallel-jackson3": {
+          "filename": "jackson-databind-3.1.7.jar",
+          "sha256": "48c781de87e2016e1f0d973748a27130f11643e7ac080173f40e2d9669d84be3",
+          "group": "tools.jackson.core"
+        },
+        "jackson-dataformat-yaml": {
+          "filename": "jackson-dataformat-yaml-2.21.7.jar",
+          "sha256": "df2b3e6a194181dc067b7211d750926b4ae9e4f3c892a0005b8219a9b59be681"
+        },
+        "json-schema-validator": {
+          "filename": "json-schema-validator-2.0.5.jar",
+          "sha256": "621ed2af1597fb357da49c6e131db53c5070991041b9ea4536c245125c2ff522"
+        },
+        "snakeyaml": {
+          "filename": "snakeyaml-2.6.jar",
+          "sha256": "c8f7a98e7394adda02f6317249710e4d1b4c7a25aa8c7eace0c2eea52eb8bf85"
+        }
+      },
+      "mavenVersion": "0.0.3",
+      "mavenReadback": {
+        "artifactId": "stellar-enclosure-tianshu-admin",
+        "version": "0.0.3",
+        "sourceSha": "fee78522f1582b5f36c499795f9007af15835c32",
+        "readbackCompletedAtUtc": "2026-12-03T12:48:45.556952+00:00",
+        "readerIdentity": "cnpl-reader",
+        "repositoryHttpsOrigin": "https://nexus.svc.internal.egon.top",
+        "readbackExecution": "pve-admin direct verified HTTPS; full response bytes hashed",
+        "sources": {
+          "maven-public.pom": {
+            "http": 200,
+            "sha256": "7ee8c35a88e4e2ed06ae0be490c700b800d0bfd4c0c943821fb8702bddbf212a",
+            "size": 23871
+          },
+          "maven-public.jar": {
+            "http": 200,
+            "sha256": "7b1e341dc114b1edfae4080d8d48dc183763a838437459b83761cd5340afb1b8",
+            "size": 3406486
+          },
+          "maven-public-exec.jar": {
+            "http": 200,
+            "sha256": "d8b00ba125634efe1f45ade1de89af77fc5653b0b508566c5e31b772aeff0829",
+            "size": 175900372
+          },
+          "maven-releases.pom": {
+            "http": 200,
+            "sha256": "7ee8c35a88e4e2ed06ae0be490c700b800d0bfd4c0c943821fb8702bddbf212a",
+            "size": 23871
+          },
+          "maven-releases.jar": {
+            "http": 200,
+            "sha256": "7b1e341dc114b1edfae4080d8d48dc183763a838437459b83761cd5340afb1b8",
+            "size": 3406486
+          },
+          "maven-releases-exec.jar": {
+            "http": 200,
+            "sha256": "d8b00ba125634efe1f45ade1de89af77fc5653b0b508566c5e31b772aeff0829",
+            "size": 175900372
+          }
+        }
+      },
+      "mavenReadbackSha256": "013e210f62257ad6045464aab6eaad8dea691cb21d7863373c5672397f32cede",
+      "mavenReadbackIdentity": "cnpl-reader",
+      "mavenReadbackHttpsOrigin": "https://nexus.svc.internal.egon.top",
+      "mavenReadbackRecordedAtUtc": "2026-12-03T12:48:45.556952+00:00",
+      "ociLayerReadback": {
+        "status": "PASS",
+        "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+        "manifestDigest": "sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+        "configDigest": "sha256:2ad181b2b99c8705c46851cabb5b6ef55aec0983575c2843defc4b3e3394afe4",
+        "manifestSize": 1834,
+        "configSize": 6628,
+        "verifiedLayers": [
+          {
+            "digest": "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+            "size": 29793297,
+            "actualDigest": "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+            "actualSize": 29793297,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+            "size": 17554476,
+            "actualDigest": "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+            "actualSize": 17554476,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+            "size": 63107457,
+            "actualDigest": "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+            "actualSize": 63107457,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "size": 32,
+            "actualDigest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "actualSize": 32,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+            "size": 2463,
+            "actualDigest": "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+            "actualSize": 2463,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullFromPublishedRepository"
+          },
+          {
+            "digest": "sha256:10e1df326cabfdee61b10dc9c14aff4053b11ba65c2753bbcf69d472813d0e8e",
+            "size": 165671573,
+            "actualDigest": "sha256:10e1df326cabfdee61b10dc9c14aff4053b11ba65c2753bbcf69d472813d0e8e",
+            "actualSize": 165671573,
+            "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+            "readback": "independentPullCompressedAndUncompressedRuntime"
+          }
+        ],
+        "runtimeTarSha256": "1e86ba71c84cc5f00e9bc3a9378b21348b569baef8b491e832e2e77703d334e7",
+        "runtimeTarSize": 175912960,
+        "runtimeDiffId": "sha256:1e86ba71c84cc5f00e9bc3a9378b21348b569baef8b491e832e2e77703d334e7",
+        "readerRole": "k8s-pull",
+        "independentPullIdentity": true,
+        "registryHttpsOrigin": "https://harbor.k8s.internal.egon.top",
+        "readbackCompletedAtUtc": "2026-12-03T13:30:27Z",
+        "readbackExecution": "pve-admin LAN HTTPS streaming full-byte readback"
+      },
+      "runtimeDependencyDiff": {
+        "status": "PASS",
+        "consumer": "tianshu",
+        "oldRuntimeLibraryCount": 369,
+        "newRuntimeLibraryCount": 369,
+        "unchangedRuntimeLibraryCount": 368,
+        "onlyChangedArtifact": "stellar-enclosure-tianquan-jianshen-starter-0.0.3 -> 0.0.4",
+        "newStarterSha256": "1a796a6da6d13059d3fe9b9b69b3489dfae0253f6f820281ba7466f5d4ae0657",
+        "allOtherLibraryBytesIdentical": true
+      },
+      "starterPermissionInputWitness": {
+        "schemaVersion": 1,
+        "sourceSha": "fee78522f1582b5f36c499795f9007af15835c32",
+        "unchangedStarterSourceTree": "1cbdab574345cb618df628fc8fa20f12fff6b2d5",
+        "sourceStarterPomSha256": "3cddae32b28d21c6a89ac6bff0bb63d06226a2c98b3e1bd0e83239e81a4094bb",
+        "recipeSha256": {
+          "prepare-tianshu-fixed.sh": "59b69355d1866389f69c2304a553902465d3443d0e4ccc17c47185cc6e9df927",
+          "compile-tianshu-member.sh": "9ddbe1698d8083dd0f413fc1795ae5260f1c86e825873f95fa039e65e4e29996",
+          "check-tianshu-member.py": "7cf68606a8dda412892d7e2bc3a0d55c72ca21f66cdcf8711df48ed2047a364b",
+          "backend-build-admin.sh": "92064e16f8515ebead11045c75811afb623209f453d50839d1d3d710deed57b9",
+          "backend-candidate.py": "ea1b82e9455290099d4f4d42985749fa8dd7a79718eb9008f5db9ffae659c901"
+        },
+        "configuredProducerArtifactVersion": "0.0.3",
+        "runtimeStarterJarSha256": "1280f79d1605f24d79782b84b21bbb46a67bcf50d8321b9da8e2d99492733a86",
+        "recompiledStarterMemberDigest": "b7f6917ddd13e5e974b9e0311473280a378012ee51aa486c5d51fe067a631a45",
+        "runtimeStarterPayloadSha256": "c68eb748f22ce141e40e90fcd64df37e479cd2e64148ec0d940e61d00c9afdfa",
+        "compiledStarterPayloadSha256": "c68eb748f22ce141e40e90fcd64df37e479cd2e64148ec0d940e61d00c9afdfa",
+        "runtimePayloadByteEquality": "PASS",
+        "matchingPayloadFiles": 324,
+        "excludedJarPackagingFiles": [
+          "META-INF/MANIFEST.MF",
+          "META-INF/maven/top.egon/stellar-enclosure-tianshu-starter/pom.properties",
+          "META-INF/maven/top.egon/stellar-enclosure-tianshu-starter/pom.xml"
+        ],
+        "matchingClassCount": 320,
+        "identicalFragmentPolicyAndMetadata": true,
+        "canonicalFragmentSha256": {
+          "previous": "beb721152b1024e57d3c258a98b27c580f84de70472a0cd205fa3dfae22b1edb",
+          "compiled": "085a45498da04106ec1b1b1eadd4159498dfbf05b74efd2df9be9e20c07418fb"
+        },
+        "rawFragmentSha256": {
+          "previous": "beb721152b1024e57d3c258a98b27c580f84de70472a0cd205fa3dfae22b1edb",
+          "compiled": "085a45498da04106ec1b1b1eadd4159498dfbf05b74efd2df9be9e20c07418fb"
+        },
+        "sharedFragmentPolicyAndMetadataSha256": "5d41cc93f4f768436a00e92dba1028c40befa67c8517fa8e1eace9ca5ada6c97",
+        "declaredProducer": {
+          "clearIntent": false,
+          "expectedModules": [
+            "stellar-enclosure-tianshu-admin",
+            "stellar-enclosure-tianshu-starter"
+          ],
+          "id": "tianshu-java",
+          "kind": "JAVA",
+          "ownedKeyPrefixes": [
+            "tianshu.api.",
+            "tianshu.field."
+          ],
+          "scannedModules": [
+            "stellar-enclosure-tianshu-starter"
+          ],
+          "snapshotMode": "PARTIAL"
+        },
+        "aggregateExpectedMemberCount": 2,
+        "oldFragmentArtifact": {
+          "buildId": "phase4b1-20261203T000909Z-tianshu",
+          "commit": "8f53b229b4dbb3412740bd82ae84369025bd384b",
+          "repository": "tianshu-service",
+          "version": "0.0.1"
+        },
+        "newFragmentArtifact": {
+          "buildId": "permissionfix-20261203T113508Z-tianshu-fee78522",
+          "commit": "fee78522f1582b5f36c499795f9007af15835c32",
+          "repository": "tianshu-service",
+          "version": "0.0.3"
+        }
+      },
+      "starterPermissionInputWitnessSha256": "66307b14f8c5bd0c7af228fe4b54b50f553ed52dca3efd5077dc7f46866d6b20",
+      "producerVersion": null,
+      "qualificationStatus": "PENDING_B2_LIVE_REGISTRATION_AND_CAS"
+    },
+    {
+      "repository": "yuheng-service",
+      "sourceSha": "433e38b19b8b56059c44f6ca6c11506ca0b15050",
+      "source": "reused",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:080000d75fdca761bd2196775938af11c7e6433f497aaaaf302c95fb70423a0a",
+      "ociManifestDigest": "sha256:080000d75fdca761bd2196775938af11c7e6433f497aaaaf302c95fb70423a0a",
+      "ociConfigDigest": "sha256:77805577914db4a6d0017d670d7ebb49a582526eb31f2b33e91c0a83de319a41",
+      "ociLayers": [
+        "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+        "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+        "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+        "sha256:0112d4105e4274551281f50132fe5fcf192104bcf4a3d4ec0c229714a24f9ba3"
+      ],
+      "jarSha256": "9cc67f2668b7837acc9639dce98f600ecf0020894ec2fc02b9dea9ad77639826",
+      "permissionReceiptSha256": "7d895f6a845e0fd640bb36530328293136770104d14fc3a6fad4056fcdd8aac6",
+      "permissionManifestDigest": "6bbc4f0e8b1a7aa4b9a7972e2834201cd8d0d7df1f1d786dc6e2b5939498c253",
+      "executableJarSha256": "9cc67f2668b7837acc9639dce98f600ecf0020894ec2fc02b9dea9ad77639826"
+    },
+    {
+      "repository": "yaoguang-service",
+      "sourceSha": "b825b6e0a4aa68a629df35d320cf46c6961ee58d",
+      "source": "reused",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "ociManifestDigest": "sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "ociConfigDigest": "sha256:38fae6a9015df37539e8fe79206fa241ae8fc231668a9148239c1c1d917f7a17",
+      "ociLayers": [
+        "sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050",
+        "sha256:82182f91b69ec608cd3c609eceb864dfc74a4dd08d321ea82967029423b40d33",
+        "sha256:142ba19a8f6f32a05831ca10b5489b5cc0e4c20b1ebde54b98c893b0f4980678",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:9a146d923caefba6248a257d258f6ca6764b03c5654cd03e00ca6872f2b252a9",
+        "sha256:8f771a355e593903ed01724d45fb269a72b205f03646415e8d05ad623d247712"
+      ],
+      "jarSha256": "ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d",
+      "permissionReceiptSha256": "9db05d636196d6ab669ce5231a119608e0360f65f5cff64b3c332cf41393a8e6",
+      "permissionManifestDigest": "a2c292836c2ca6da3b9b9476ebdab93c93dfe0eb923ac30636db7f9714d77ae4",
+      "executableJarSha256": "ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d"
+    },
+    {
+      "repository": "tianquan-shoubing-web",
+      "sourceSha": "d31f62a3b6cac838bba8b47f35d751f1145853ce",
+      "source": "reused",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af",
+      "ociManifestDigest": "sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af",
+      "ociConfigDigest": "sha256:90ef78ee74c083c25beeddf5f1a79919cacce1ebdaaca1e0b34480da606282e6",
+      "ociLayers": [
+        "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+        "sha256:34e10cf0493c443bdf343a258c3dbb331cd2ff52ec37a536f13941194cd33fb3",
+        "sha256:eb9d72c847ddc4ed35ec1382957fd35f0f27acd5e3fc2c7ebc6abb71f2958d98",
+        "sha256:870fe628a984403491022ea90781a297479189bd9c3ed449b7ef79e587c24d2c",
+        "sha256:b12efe13f0085cf643e721953f52a5fb7b1d488ffea7485122870e7473658ed9",
+        "sha256:274256bc582415c18778b1df24487de68c58b550268a22d60864cb5f6a686659",
+        "sha256:fb8cd9861c3e536b54e79c23ba9aba35d1b778ce68a12b8d73cbd04d84e4187c",
+        "sha256:dcb6835755d6a6d481c4d78cb93b52a1597d032341c2c65d1ea3b37e50b52b27",
+        "sha256:9240f0331af296804737e14f84423c3fed5ce7993627e5e3e3d583cb992fdd2e",
+        "sha256:d51359398fd0e9744114e941d8b22733e2ec5c8daca5b064fca51bd5cf526907",
+        "sha256:9cca026840053d3d340907de263d621b4899b9bbeec4fde957141c1c0a70b23a"
+      ],
+      "basePath": "/",
+      "evidence": "auth-assets-seal.json"
+    }
+  ]
+}

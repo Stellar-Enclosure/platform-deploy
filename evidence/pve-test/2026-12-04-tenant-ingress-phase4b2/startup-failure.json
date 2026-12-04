@@ -1,0 +1,58 @@
+{
+  "runtimeStatus": "REAL_STARTUP_FAILURE",
+  "image": "sha256:5ee77be5377c5eddb2e7aa94002ab3a9ab3ba921ec5c3a0d06dc1b7ac73586a3",
+  "executableSha256": "cf0bdff167ea6b96cefba8511e22640ca2cbb84d8dcd79a291da080e8d285f78",
+  "failureRecords": [
+    {
+      "pod": "tianquan-shoubing-stable-6685bc8bb5-lhdhz",
+      "at": "2026-12-04T02:39:03.142910914Z",
+      "level": "WARN",
+      "logger": "org.springframework.boot.web.server.servlet.context.AnnotationConfigServletWebServerApplicationContext",
+      "code": "MAPPER_XML_CONTRACT_MISSING",
+      "exception": "EgonColaMybatisPlusConfigurationException",
+      "topFrames": [],
+      "rawLogSha256": "1b4f4f9013b35e6b493bbbad737c44b5cc1f6cb52e00fe924103eda9bf87a0ae"
+    },
+    {
+      "pod": "tianquan-shoubing-stable-6685bc8bb5-lhdhz",
+      "at": "2026-12-04T02:39:03.405754255Z",
+      "level": "ERROR",
+      "logger": "org.springframework.boot.SpringApplication",
+      "code": "MAPPER_XML_CONTRACT_MISSING",
+      "exception": "EgonColaMybatisPlusConfigurationException",
+      "topFrames": [
+        "top.egon.cola.component.common.mybatis.exception.EgonColaMybatisPlusConfigurationException: MAPPER_XML_CONTRACT_MISSING",
+        "\tat top.egon.cola.component.common.mybatis.autoconfigure.EgonColaMybatisPlusContractValidator.failure(EgonColaMybatisPlusContractValidator.java:528)",
+        "\tat top.egon.cola.component.common.mybatis.autoconfigure.EgonColaMybatisPlusContractValidator.afterSingletonsInstantiated(EgonColaMybatisPlusContractValidator.java:176)",
+        "\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1147)"
+      ],
+      "rawLogSha256": "1b4f4f9013b35e6b493bbbad737c44b5cc1f6cb52e00fe924103eda9bf87a0ae"
+    },
+    {
+      "pod": "tianquan-shoubing-stable-6685bc8bb5-bfmlw",
+      "at": "2026-12-04T02:38:58.500675199Z",
+      "level": "WARN",
+      "logger": "org.springframework.boot.web.server.servlet.context.AnnotationConfigServletWebServerApplicationContext",
+      "code": "MAPPER_XML_CONTRACT_MISSING",
+      "exception": "EgonColaMybatisPlusConfigurationException",
+      "topFrames": [],
+      "rawLogSha256": "4ed67fd730c6ec938e1c29885de33f2fb40774813a29de341310bfe6dde0dcc6"
+    },
+    {
+      "pod": "tianquan-shoubing-stable-6685bc8bb5-bfmlw",
+      "at": "2026-12-04T02:38:58.874928535Z",
+      "level": "ERROR",
+      "logger": "org.springframework.boot.SpringApplication",
+      "code": "MAPPER_XML_CONTRACT_MISSING",
+      "exception": "EgonColaMybatisPlusConfigurationException",
+      "topFrames": [
+        "top.egon.cola.component.common.mybatis.exception.EgonColaMybatisPlusConfigurationException: MAPPER_XML_CONTRACT_MISSING",
+        "\tat top.egon.cola.component.common.mybatis.autoconfigure.EgonColaMybatisPlusContractValidator.failure(EgonColaMybatisPlusContractValidator.java:528)",
+        "\tat top.egon.cola.component.common.mybatis.autoconfigure.EgonColaMybatisPlusContractValidator.afterSingletonsInstantiated(EgonColaMybatisPlusContractValidator.java:176)",
+        "\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1147)"
+      ],
+      "rawLogSha256": "4ed67fd730c6ec938e1c29885de33f2fb40774813a29de341310bfe6dde0dcc6"
+    }
+  ],
+  "rawSensitiveLogsRetainedOutsideGit": true
+}
