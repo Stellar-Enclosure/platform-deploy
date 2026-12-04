@@ -8,18 +8,20 @@ from pathlib import Path
 import runpy
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 BASE_TEST = runpy.run_path(str(HERE.parent / "tenant-ingress-phase4b15/test_render.py"))
 NOW = datetime(2026, 12, 3, 5, tzinfo=timezone.utc)
 FIXTURE_SHA = "b7a9fb1978b0e44ff424a879c69cfb596dc726b41b54259532bcb0d0f800eadd"
+RELEASE_REF = "platform-deploy/evidence/pve-test/2026-12-04-shoubing-mapper-bootfix/artifacts.json"
 
 
 def fixture():
     parameters = BASE_TEST["fixture"]()
     parameters["receivers"]["SHOUBING"]["controlHost"] = "shoubing-tenant-entry-control.stellar-permission-test.svc.cluster.local"
     parameters["receivers"]["JIANSHEN"]["controlHost"] = "jianshen-tenant-entry-control.stellar-permission-test.svc.cluster.local"
-    release = HERE.parents[2] / "evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
+    release = HERE.parents[2] / Path(RELEASE_REF).relative_to("platform-deploy")
     rows = {row["image"].rsplit("/", 1)[1].split("@")[0]: row
             for row in json.loads(release.read_text())["images"]}
     for role, previous in parameters["images"].items():
@@ -27,7 +29,7 @@ def fixture():
         parameters["images"][role] = rows[repo]["image"]
         if role in parameters["artifactDigests"]:
             parameters["artifactDigests"][role] = rows[repo]["jarSha256"]
-    parameters["maintenance"]["artifactsRef"] = "platform-deploy/evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
+    parameters["maintenance"]["artifactsRef"] = RELEASE_REF
     parameters["fix"] = {
         "legacyPermissionReadTimeout": "12s",
         "provisioningPhase": "STRUCTURAL_ONLY",
@@ -284,13 +286,16 @@ class FixRenderTest(unittest.TestCase):
                 self.assertEqual(configured, expected, filename)
 
             bindings = json.loads(result["62-fix-review.json"])["sealedLegacyPermissionBindings"]
-            self.assertEqual(set(bindings), {"tianshu", "jianshen"})
+            self.assertEqual(set(bindings), {"shoubing", "tianshu", "jianshen"})
             release = self.fix["image_records"](self.fix["SEALED_ARTIFACTS"])
             for role, binding in bindings.items():
                 record = release[self.fix["B15"]["REPOSITORIES"][role]]
                 self.assertEqual(binding["artifactDigest"], record["jarSha256"])
                 self.assertEqual(binding["manifestDigest"], record["permissionManifestDigest"])
                 self.assertEqual(binding["policyDigest"], record["permissionPolicyDigest"])
+                self.assertEqual(binding["metadataDigest"], record["permissionMetadataDigest"])
+                self.assertEqual(binding["fullManifestRawSha256"], record["permissionManifestRawSha256"])
+                self.assertEqual(binding["aggregationReceiptSha256"], record["permissionReceiptSha256"])
                 self.assertEqual(binding["sourceSha"], record["sourceSha"])
                 self.assertIsNone(binding["producerVersion"])
                 self.assertIsNone(binding["qualificationId"])
@@ -313,15 +318,52 @@ class FixRenderTest(unittest.TestCase):
         altered["maintenance"]["artifactsRef"] = "platform-deploy/evidence/pve-test/prior-release/artifacts.json"
         with self.assertRaisesRegex(self.fix["Refusal"], "protected release reference"):
             self.fix["validate_parameters"](altered, now=NOW)
-        baseline = self.fix["image_records"](self.fix["BASELINE_ARTIFACTS"])["tianshu-admin"]
+        baseline = self.fix["image_records"](self.fix["BASELINE_ARTIFACTS"])["tianquan-shoubing-admin"]
         altered = fixture()
-        altered["artifactDigests"]["tianshu"] = baseline["jarSha256"]
+        altered["artifactDigests"]["shoubing"] = baseline["jarSha256"]
         with self.assertRaisesRegex(self.fix["Refusal"], "sealed executable JAR"):
             self.fix["validate_parameters"](altered, now=NOW)
         altered = fixture()
         altered["artifactDigests"]["tianshu"] = altered["images"]["tianshu"].rsplit(":", 1)[1]
         with self.assertRaisesRegex(self.fix["Refusal"], "independent of the OCI digest"):
             self.fix["validate_parameters"](altered, now=NOW)
+
+    def test_one_shoubing_reseal_preserves_nine_records_and_requires_unassigned_full_bindings(self):
+        old_path, new_path = self.fix["BASELINE_ARTIFACTS"], self.fix["SEALED_ARTIFACTS"]
+        baseline = self.fix["image_records"](old_path)
+        sealed = self.fix["image_records"](new_path)
+        shoubing = "tianquan-shoubing-admin"
+        self.assertEqual({repo for repo, row in sealed.items() if row["source"] == "newAdmin"}, {shoubing})
+        for repo, row in sealed.items():
+            if repo != shoubing:
+                self.assertEqual(row, baseline[repo] | {"source": "reused"})
+
+        validator = self.fix["validate_sealed_release"]
+        previous = copy.deepcopy(baseline)
+        previous[shoubing].pop("permissionPolicyDigest", None)
+        previous[shoubing].pop("permissionMetadataDigest", None)
+        records = {old_path: previous, new_path: sealed}
+        parameters = fixture()
+        with patch.dict(validator.__globals__, image_records=records.__getitem__):
+            self.assertEqual(set(validator(parameters)), {"shoubing", "tianshu", "jianshen"})
+
+        for repo, field, value, error in (
+            ("tianshu-admin", "buildId", "altered-readback", "preserve nine full receipts"),
+            (shoubing, "sourceSha", baseline[shoubing]["sourceSha"], "only the Shou Admin image"),
+            (shoubing, "permissionPolicyDigest", None, "requires complete sealed FULL"),
+            (shoubing, "producerVersion", 3, "unassigned live producerVersion/qualification"),
+            (shoubing, "qualificationId", "unverified", "unassigned live producerVersion/qualification"),
+        ):
+            with self.subTest(repo=repo, field=field):
+                changed = copy.deepcopy(sealed)
+                if value is None:
+                    changed[repo].pop(field)
+                else:
+                    changed[repo][field] = value
+                records[new_path] = changed
+                with patch.dict(validator.__globals__, image_records=records.__getitem__), self.assertRaisesRegex(
+                        self.fix["Refusal"], error):
+                    validator(parameters)
 
     def test_server_preview_request_scope_and_missing_namespace_are_exact(self):
         preview = runpy.run_path(str(HERE / "preview.py"))

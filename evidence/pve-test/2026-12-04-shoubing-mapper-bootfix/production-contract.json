@@ -1,0 +1,29 @@
+{
+  "result": "PASS_SAME_EXECUTABLE_AS_INDEPENDENT_OCI_READBACK",
+  "sourceSha": "d06ddbc9922fc32b793bfad94b7da012386167b7",
+  "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:5237da42b2ca41c4ca35dddcd7ed520b2cc282e88683151f4d5f0470a717e6b4",
+  "executableJarSha256": "f4237e7054267ce880b658a26607dbb994ec95f273d0a55dec99cc4dc163e2a5",
+  "profile": "cloud-native",
+  "runtimeInputSource": "overlays/pve-test/wave-a/shoubing-runtime.yml",
+  "runtimeInputSha256": "e68e5e52c2805cbabd3ea6f91af249d897eb66031590246024966bad9939e5b3",
+  "starterSha256": "46ec513c328fce01dc7450c6470e4a94d8fa5c4fd2f59e407f63e2cd95366550",
+  "nativeRouteCount": 44,
+  "nativeRouteFingerprint": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+  "factories": 1,
+  "jdbcAttempts": 0,
+  "automaticAndExplicit": true,
+  "prePublicationCallbackReceiptSha256": "ebc9421a3ee888dd61841c196f5493be40969df5bc2fe8f2e31c1865d2e28430",
+  "prePublicationCallbackLogSha256": "c890a0392b7190143b4d7db28825ea624c506fe26c951369439dad06e323a7bf",
+  "formalBinaryEquivalenceReceiptSha256": "4711e3d645e4bbbcb8393750b2ab3c790008744b947c33835e5fd24c40b3d361",
+  "database": {
+    "count": 19,
+    "allPayloadBytesMatch": true,
+    "canonicalPathHashSha256": "641b7df23b0cbedc810f04f7f82bee02e15145841475533fc4f70fa724f55e49"
+  },
+  "libraries": {
+    "count": 356,
+    "allPayloadBytesMatch": true,
+    "canonicalPathHashSha256": "1b728a6eacc9f190730d0d01eca5593c8a54d8f280272f196f5459c50e8d16c2"
+  },
+  "samePermissionSemanticsAndMetadata": true
+}

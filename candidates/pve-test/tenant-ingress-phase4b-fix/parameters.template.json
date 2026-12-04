@@ -81,7 +81,7 @@
     "s3WindowRef": null,
     "s3Endpoints": [],
     "identityGrantRef": null,
-    "artifactsRef": "platform-deploy/evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
+    "artifactsRef": "platform-deploy/evidence/pve-test/2026-12-04-shoubing-mapper-bootfix/artifacts.json"
   },
   "peerMode": "BOOTSTRAP_DENY",
   "peerEvidenceRef": null,

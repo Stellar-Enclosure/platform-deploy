@@ -1,0 +1,83 @@
+{
+  "baselineReportSha256": "026ac472e58f9635106ed72e6191f352c00023849716973de77d46135c513335",
+  "freshReusedOciReadbackSha256": "14ef7b54cfe7e7b13752afe862e455682d06c88987edcf7390bd5536689f7196",
+  "reusedImageCount": 9,
+  "freshAdminCount": 1,
+  "reusedOciReadbackAtUtc": "2026-12-04T05:52:40.149062+00:00",
+  "reusedManifestAndConfigVerified": [
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:a6a705b4edf2f534955bd2add96a5348138e8d344566a6c0c701dcccae48a0db",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:4dde7d213808e2842bc58632a418126f4c2ae5f85514e567318edb97a7e180c7",
+      "platform": "linux/amd64",
+      "layers": 11
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:2cab53eb4bd2b8d53572e1da5969245529c9f972ff741c4aad07f6bb9dea8ca3",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:b44cad6cd980ae2c93bf4df4cac2fe3609985bad0850085b61486d1da32ddbd9",
+      "platform": "linux/amd64",
+      "layers": 11
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:c5f414c7e99dde66239d5653d1191ad1c253600f54b67813de6b3bda6ca074e8",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:d7dd709e0f5c688365d9d64019dbcd86d5f9667aa48fa6d2238f8cd7dd8778ab",
+      "platform": "linux/amd64",
+      "layers": 11
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:0ec4f9b06cf9e30fb36ba36ed1c149241c511cbfd5e66fd24afd39340b587755",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:96cf204be1c6fb0e95924081a6be69b39e481a94cdf9b162b24cbc45cc17349b",
+      "platform": "linux/amd64",
+      "layers": 11
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:9f13cb24312c3327ec507dd26ca3d6009a818741316ed5f762477c788d965781",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:599f5fbe64a818a8130c1b051d87bb87b14caa03fa0ec557c8f74b40c19c8616",
+      "platform": "linux/amd64",
+      "layers": 6
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:2ad181b2b99c8705c46851cabb5b6ef55aec0983575c2843defc4b3e3394afe4",
+      "platform": "linux/amd64",
+      "layers": 6
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:080000d75fdca761bd2196775938af11c7e6433f497aaaaf302c95fb70423a0a",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:77805577914db4a6d0017d670d7ebb49a582526eb31f2b33e91c0a83de319a41",
+      "platform": "linux/amd64",
+      "layers": 6
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:38fae6a9015df37539e8fe79206fa241ae8fc231668a9148239c1c1d917f7a17",
+      "platform": "linux/amd64",
+      "layers": 6
+    },
+    {
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:adfe4a5b31955d188acf4590fd9f4a440b2bc7248478931690b753a2f7cb51af",
+      "manifestDigestVerified": true,
+      "configDigest": "sha256:90ef78ee74c083c25beeddf5f1a79919cacce1ebdaaca1e0b34480da606282e6",
+      "platform": "linux/amd64",
+      "layers": 11
+    }
+  ],
+  "newAdmin": {
+    "sourceSha": "d06ddbc9922fc32b793bfad94b7da012386167b7",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:5237da42b2ca41c4ca35dddcd7ed520b2cc282e88683151f4d5f0470a717e6b4",
+    "executableJarSha256": "f4237e7054267ce880b658a26607dbb994ec95f273d0a55dec99cc4dc163e2a5",
+    "mavenReadbackSha256": "25d1e9d2052281e1f1f44ffef4e72b2b1d9d50dd7a45aa9dea9db3ad3fd2f246",
+    "formalBuildInputsSha256": "5657346455b4bac3ca3510a1a0d62b84551282a10f1124fe7eca7dc07a24de7c",
+    "ociReadbackSha256": "e1313bf2a0eeffce4df1fd8009d1185c9f78aa0050993a310e9493420a4555c1",
+    "allLayersReceiptSha256": "baa9840288b660b532f5ee0d1136ba2223a7d60967f17a02b25c47d9c4e2f61c",
+    "independentMavenReader": "cnpl-reader",
+    "independentOciReader": "k8s-pull"
+  }
+}

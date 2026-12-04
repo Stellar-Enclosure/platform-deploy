@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SHOUBING_TARGET_ONLY",
+  "atUtc": "2026-12-04T06:33:19.917189+00:00",
+  "target": "stellar-permission-test/tianquan-shoubing-stable",
+  "releaseSha256": "05b102c8b67799bd3efbae3b27d3c799d4cdbb6328323a73e15860f2a2626029",
+  "casTests": [
+    "metadata.uid",
+    "metadata.resourceVersion",
+    "complete spec"
+  ],
+  "onlyChangedValues": [
+    "application.image",
+    "prepare-runtime-inputs.image",
+    "TIANQUAN_SHOUBING_ARTIFACT_DIGEST"
+  ],
+  "preservedReplicas": 2,
+  "actualClusterMutations": 0,
+  "liveProtectedProjectionUnchanged": true,
+  "protectedObjectCounts": {
+    "Service": 25,
+    "HTTPRoute": 8,
+    "ArgoApplication": 4,
+    "HPA": 17,
+    "legacyHttpsListener": 7
+  },
+  "privateEvidenceSha256": "c4adba4c1dcf22499a07c5a855f8af6c35275878cc66f9d4800b556a4dbad8bc",
+  "fullPreview": "declined before submission by expected maintained zero replicas; no full-bundle PASS claimed",
+  "publisherPostNamespaceDryRun": "pending six objects after actual namespace creation"
+}

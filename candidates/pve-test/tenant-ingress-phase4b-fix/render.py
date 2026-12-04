@@ -36,10 +36,11 @@ MARKER_KEY = f"k8s:{MARKER}"
 PROVISIONING = "egon.cola.component.tianshu.tenant-ingress.provisioning"
 LEGACY_PERMISSION_TIMEOUT = "egon.cola.platform.tianquan.jianshen.authorization.current-permission-read-timeout"
 RELEASE_EVIDENCE = HERE.parents[2] / "evidence/pve-test"
-BASELINE_ARTIFACTS = RELEASE_EVIDENCE / "2026-12-03-tenant-ingress-phase4b-fix/artifacts.json"
-SEALED_ARTIFACTS = RELEASE_EVIDENCE / "2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
-RESEALED = {"jianshen", "tianshu"}
-ARTIFACTS_REF = "platform-deploy/evidence/pve-test/2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
+BASELINE_ARTIFACTS = RELEASE_EVIDENCE / "2026-12-03-legacy-permission-snapshot-fix/artifacts.json"
+SEALED_ARTIFACTS = RELEASE_EVIDENCE / "2026-12-04-shoubing-mapper-bootfix/artifacts.json"
+RESEALED = {"shoubing"}
+FULL_ADMINS = {"shoubing", "jianshen", "tianshu"}
+ARTIFACTS_REF = "platform-deploy/evidence/pve-test/2026-12-04-shoubing-mapper-bootfix/artifacts.json"
 
 
 def owner_host(receiver):
@@ -145,8 +146,10 @@ def validate_sealed_release(parameters):
         resealed = role in RESEALED
         reject(current["source"] != ("newAdmin" if resealed else "reused")
                or (previous["image"] == current["image"]) == resealed
-               or not resealed and previous["sourceSha"] != current["sourceSha"],
-               "Sealed release must replace only Jian and Tian Admin images")
+               or resealed and previous["sourceSha"] == current["sourceSha"]
+               or not resealed and {key: value for key, value in previous.items() if key != "source"}
+               != {key: value for key, value in current.items() if key != "source"},
+               "Sealed release must replace only the Shou Admin image and preserve nine full receipts")
         reject(parameters["images"][role] != current["image"], f"images.{role} does not match the sealed OCI receipt")
         if role in parameters["artifactDigests"]:
             jar = current["jarSha256"]
@@ -154,16 +157,17 @@ def validate_sealed_release(parameters):
                    or (previous["jarSha256"] == jar) == resealed
                    or parameters["artifactDigests"][role] != jar,
                    f"artifactDigests.{role} does not match the sealed executable JAR receipt")
-        if resealed:
+        if role in FULL_ADMINS:
             digests = {
-                "manifestDigest": current["permissionManifestDigest"],
-                "policyDigest": current["permissionPolicyDigest"],
-                "metadataDigest": current["permissionMetadataDigest"],
-                "fullManifestRawSha256": current["permissionManifestRawSha256"],
-                "aggregationReceiptSha256": current["permissionReceiptSha256"],
+                "manifestDigest": current.get("permissionManifestDigest"),
+                "policyDigest": current.get("permissionPolicyDigest"),
+                "metadataDigest": current.get("permissionMetadataDigest"),
+                "fullManifestRawSha256": current.get("permissionManifestRawSha256"),
+                "aggregationReceiptSha256": current.get("permissionReceiptSha256"),
             }
-            reject(not re.fullmatch(r"[0-9a-f]{40}", current["sourceSha"]) or not all(map(sha, digests.values())),
-                   f"{role} requires the sealed source, FULL permission manifest and aggregation receipt")
+            reject(not re.fullmatch(r"[0-9a-f]{40}", current["sourceSha"]) or not all(map(sha, digests.values()))
+                   or current.get("producerVersion") is not None or current.get("qualificationId") is not None,
+                   f"{role} requires complete sealed FULL and unassigned live producerVersion/qualification")
             bindings[role] = {
                 "image": current["image"], "artifactDigest": current["jarSha256"], "sourceSha": current["sourceSha"],
                 **digests, "producerVersion": None, "qualificationId": None,
