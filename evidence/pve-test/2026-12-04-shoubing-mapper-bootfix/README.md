@@ -1,6 +1,6 @@
 # 守柄 Mapper 启动修复与 B2 续接
 
-状态：源码、隔离验证、正式单镜封存及守柄定向 Server Dry-Run 通过；现场恢复与 T01–T09 尚待本窗执行。
+状态：源码、隔离验证、正式单镜封存及守柄定向 Server Dry-Run 通过。本次B2续接因首库备份API传输重置停步，现场恢复与T01–T09未执行，最终Spec不是PASS。见[B2停步报告](b2-stop.md)。
 
 守柄源码 `d06ddbc9922fc32b793bfad94b7da012386167b7`，Admin Maven `0.0.3`，唯一新镜像 `sha256:5237da42b2ca41c4ca35dddcd7ed520b2cc282e88683151f4d5f0470a717e6b4`。其余九镜及共享依赖保持原封存。
 

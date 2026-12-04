@@ -1,0 +1,103 @@
+{
+  "status": "STOPPED_BACKUP_API_EXEC_STREAM_RESET",
+  "T0": "2026-12-04T06:38:06.969370+00:00",
+  "stoppedAtUtc": "2026-12-04T06:42:58.146649+00:00",
+  "elapsedMinutes": 4.853,
+  "databaseBaseline": {
+    "shoubing": 3,
+    "jianshen": 2,
+    "tianshu": 15
+  },
+  "nativeHistoryChecksumTopologyReconciliation": {
+    "status": "PASS",
+    "rows": [
+      {
+        "stage": "shoubing-3",
+        "counts": {
+          "egon_outbox": 3,
+          "tianquan_oauth": 3
+        },
+        "topology": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+        "identity": {
+          "database": "tianquan_shoubing_test",
+          "owner": "shoubing_owner",
+          "oid": "17153"
+        },
+        "timeline": "00000004"
+      },
+      {
+        "stage": "jianshen-2",
+        "counts": {
+          "egon_outbox": 3,
+          "jianshen_iam": 2
+        },
+        "topology": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+        "identity": {
+          "database": "tianquan_jianshen_test",
+          "owner": "jianshen_owner",
+          "oid": "17164"
+        },
+        "timeline": "00000004"
+      },
+      {
+        "stage": "tianshu-15",
+        "counts": {
+          "egon_outbox": 3,
+          "public": 12
+        },
+        "topology": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+        "identity": {
+          "database": "tianshu_test",
+          "owner": "tianshu_owner",
+          "oid": "16814"
+        },
+        "timeline": "00000004"
+      }
+    ]
+  },
+  "backup": {
+    "status": "FAILED_FIRST_DATABASE_EXPORT",
+    "independentReadbackPassed": false,
+    "shaManifestCreated": false,
+    "s3UploadStepInvoked": false,
+    "shoubingPartialArchiveBytes": 154243072,
+    "error": "kubectl exec stream read tcp pve-admin -> API VIP:6443: connection reset by peer",
+    "errorUtc": "2026-12-04T06:42:14Z",
+    "errorEvidenceSha256": "89e78f526e6faf08789901e7889263a4dacccf0904a375c306cfb7e242315a57",
+    "partialArchiveDoNotReuse": true,
+    "responsibleResettingComponent": "NOT_DETERMINED"
+  },
+  "cliValidateExecuted": false,
+  "ddlExecutedThisWindow": false,
+  "clusterMutationThisWindow": [
+    "Shoubing stable replicas 2 -> 0 with UID/RV/full-spec CAS after server dry-run"
+  ],
+  "stableShouNewImageDeployed": false,
+  "argoApplicationSourceChangedThisWindow": false,
+  "argoAutomaticSyncEnabled": false,
+  "hpaUnfrozen": false,
+  "legacyStaticTlsProbes": {
+    "passed": 14,
+    "expected": 14
+  },
+  "oldDynamicApiService": "PLANNED_MAINTENANCE_PAUSE_NOT_RESTORED",
+  "legacyHuman5Of5": "NOT_EXECUTED",
+  "tenantT01T09": "NOT_EXECUTED",
+  "newNamespaceCreated": false,
+  "gatewayNewListenerAdded": false,
+  "tenantPorts18128And18129": "DISABLED_UNMEASURED_BOOTSTRAP_DENY",
+  "temporaryT04SubjectsCreated": 0,
+  "temporaryAdoptSamplesCreated": 0,
+  "specAudit": "NOT_PASS_RUNTIME_GATES_INCOMPLETE",
+  "sourceCommits": {
+    "shoubing": "d06ddbc9922fc32b793bfad94b7da012386167b7",
+    "platformRelease": "1b32f7f847b7c64f14070a79dd0bda94343f03b4"
+  },
+  "protectedEvidenceHashes": {
+    "window-open.json": "5ae1f18a38e365fdf155d278b605262753c6d3aaf56f4c09f75cb3de06399880",
+    "stop-platform-reconciliation.json": "8517b932e89d7de71c1a5b2d12848f32a0a05aa5da8f1d7c2cd06a8893c2d2b0",
+    "stop-database-history.json": "b82e8172dbe22a17cddef6c2577962b8a3810e1e57935e32526c648d1a718f04",
+    "stop-pg-activity/receipt.json": "8c747fca0ee7d46eb79fb0ff9643988b8b3581c7c1952490decd92ca2ee137ac",
+    "stop-remote-credential-inventory.json": "d8efb2ba9d21dd82afd2b9141f97d746bcd1a0301eb7bc36f2b3e90cab355184"
+  }
+}

@@ -1,5 +1,7 @@
 # Phase 4B-2 续接维护窗执行步骤
 
+> 本次已批准续接窗于2026-12-04 06:42:58 UTC按非预期异常停步纪律终止，未重试。后续不得自动重放本次操作；见[停步与当前落点](../2026-12-04-shoubing-mapper-bootfix/b2-stop.md)。
+
 [续接放行单](b2-confirmation.md)记录本次用户授权。按本文件顺序和时闸执行。新 T0 在本次只读预检确认为 READY 时记账，上次窗口的 T0、停步和所有回执保留。B1.5 文件用于核对已有持久化合同和基础设施断言，本轮备份、只读验证、制品和容量门槛按本文件执行。 [B1.5 三库维护合同](../2026-12-03-tenant-ingress-phase4b15/database-maintenance.md) [B1.5 基础设施细项](../2026-12-03-tenant-ingress-phase4b15/infrastructure-preflight.md) [本次续接依据的停步回执](../2026-12-04-tenant-ingress-phase4b2/README.md)
 
 本轮仅重封存 `tianquan-shoubing-admin` Maven `0.0.3`，源码 `d06ddbc9922fc32b793bfad94b7da012386167b7`。新的 OCI digest 为 `sha256:5237da42b2ca41c4ca35dddcd7ed520b2cc282e88683151f4d5f0470a717e6b4`，已完成独立完整读回，另外九个 OCI digest 沿用上一窗签收值。真实生产 Mapper 启动校验器已复现旧守柄失败，同时验证修复后的守柄、复用的剑身和天枢通过。正式制品必须绑定该验证证据，实际 Pod 冷启动另在第 4 步验收。 [上一窗镜像清单](../2026-12-04-tenant-ingress-phase4b2/artifacts.json) [新制品正式回执（待落账）](../2026-12-04-shoubing-mapper-bootfix/artifacts.json)

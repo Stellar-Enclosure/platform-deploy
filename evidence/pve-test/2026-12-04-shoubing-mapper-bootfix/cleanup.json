@@ -1,0 +1,15 @@
+{
+  "atUtc": "2026-12-04T06:48:52.506734+00:00",
+  "status": "COMPLETE",
+  "temporaryT04SubjectsCreated": 0,
+  "temporaryAdoptSamplesCreated": 0,
+  "temporaryHumanBusinessPermissionChangesExecuted": false,
+  "humanTokensCreated": 0,
+  "originalCredentialSourcesTouched": false,
+  "remoteEphemeralCredentialDirectoriesAfterExit": 0,
+  "protectedBackupEvidenceRetained": true,
+  "completedAtUtc": "2026-12-04T06:52:24.377837+00:00",
+  "ownedTcpListenersClosed": true,
+  "ownedSshSocketsRemoved": true,
+  "deletedCredentialProjectionCount": 6
+}

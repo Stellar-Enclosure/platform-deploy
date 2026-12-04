@@ -1,5 +1,7 @@
 # Phase 4B-2 续接维护窗放行单
 
+> 本次已批准续接窗于2026-12-04 06:42:58 UTC按非预期异常停步纪律终止，未重试。后续不得自动重放本次操作；见[停步与当前落点](../2026-12-04-shoubing-mapper-bootfix/b2-stop.md)。
+
 **续接已获用户批准。** 以本单和[续接执行步骤](b2-runbook.md)为签收件。新 T0 取本次预检实际通过并记为 READY 的时间。上次窗口的 T0、停步时间和实际回执保持原记录。 [上次停步报告](../2026-12-04-tenant-ingress-phase4b2/README.md)
 
 **制品与启动校验**　仅重封存守柄 `tianquan-shoubing-admin` Maven `0.0.3`，源码 `d06ddbc9922fc32b793bfad94b7da012386167b7`，OCI digest `sha256:5237da42b2ca41c4ca35dddcd7ed520b2cc282e88683151f4d5f0470a717e6b4`，Maven 双入口六件及 OCI 全层独立读回均已匹配。其余 9 个镜像按上一窗已签 digest 复用。真实生产 Mapper 启动校验器已复现旧守柄失败并验证修复后的守柄、复用的剑身与天枢通过。正式字节核验和现场冷启动仍分别为闸门。 [正式封存回执](../2026-12-04-shoubing-mapper-bootfix/artifacts.json)
