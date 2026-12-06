@@ -2219,7 +2219,7 @@ spec:
               key: password
               name: yaoguang-pg-runtime-auth
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d
+          value: af168b1b4748aa38721b4b3bf8b1f5736643b3970f27fde962c7959346d9e5dd
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
@@ -2575,7 +2575,7 @@ spec:
               key: password
               name: yaoguang-pg-runtime-auth
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
-          value: ec2678975e607a350cf11778ba3698f6094d09b09e29c90ae6c5d74c12ca9e2d
+          value: af168b1b4748aa38721b4b3bf8b1f5736643b3970f27fde962c7959346d9e5dd
         - name: SPRING_PROFILES_ACTIVE
           value: cloud-native
         - name: YAOGUANG_CONFIG_TARGET_BINDING_ID
