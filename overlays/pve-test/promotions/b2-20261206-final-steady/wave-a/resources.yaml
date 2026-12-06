@@ -367,7 +367,7 @@ data:
     \ tianquan-jianshen\n        source-environment: test\n        receiver-resource:\
     \ https://jianshen.test.stellar.k8s.internal.egon.top/api\n        producer-id:\
     \ tianquan-jianshen-java\n        producer-version: '10'\n        artifact-digest:\
-    \ 7b26f795bdddcddf620171a9e3dfd5ac8d5dd4702a0cc2e0d0c8a6111fdfbd13\n        manifest-digest:\
+    \ cfe0b306b4930609b4086561945efb1e3116c15153dc4ba007534ff8e727e79a\n        manifest-digest:\
     \ 66a78e01c46358ac76923243912cb29846c8514059fe3980a5ad23b93f6d29d4\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/jianshen/api\n          client-id: stellar-test-control-jianshen\n        policy-digest:\
     \ 76c344352fb5f350e034ad1020fdb774721397bc87eeeffe5fe66345448aa9f1\n        local:\
     \ true\n      - scope:\n          catalog-scope-id: '81000001'\n          tenant-id:\
@@ -2229,7 +2229,7 @@ spec:
         - name: TIANQUAN_JIANSHEN_YUHENG_REPORTING_ENABLED
           value: 'false'
         - name: TIANQUAN_JIANSHEN_ARTIFACT_DIGEST
-          value: 7b26f795bdddcddf620171a9e3dfd5ac8d5dd4702a0cc2e0d0c8a6111fdfbd13
+          value: cfe0b306b4930609b4086561945efb1e3116c15153dc4ba007534ff8e727e79a
         - name: TENANT_ENTRY_POD_UID
           valueFrom:
             fieldRef:
@@ -2237,7 +2237,7 @@ spec:
               fieldPath: metadata.uid
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
           value: file:/etc/stellar/tenant-receiver/application.yml
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:d7a7ee34371e3f16a258b8dea6346105b698265dd152a136a5155a1e33507671
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:7543c7816a029b71a55e29705d6972c0f8679e9c27624673f31e2c2b37ba1a9a
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2364,7 +2364,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:d7a7ee34371e3f16a258b8dea6346105b698265dd152a136a5155a1e33507671
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:7543c7816a029b71a55e29705d6972c0f8679e9c27624673f31e2c2b37ba1a9a
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
