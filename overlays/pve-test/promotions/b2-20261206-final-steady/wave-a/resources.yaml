@@ -368,7 +368,7 @@ data:
     \ https://jianshen.test.stellar.k8s.internal.egon.top/api\n        producer-id:\
     \ tianquan-jianshen-java\n        producer-version: '10'\n        artifact-digest:\
     \ 7b26f795bdddcddf620171a9e3dfd5ac8d5dd4702a0cc2e0d0c8a6111fdfbd13\n        manifest-digest:\
-    \ 66a78e01c46358ac76923243912cb29846c8514059fe3980a5ad23b93f6d29d4\n        policy-digest:\
+    \ 66a78e01c46358ac76923243912cb29846c8514059fe3980a5ad23b93f6d29d4\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/jianshen/api\n        policy-digest:\
     \ 76c344352fb5f350e034ad1020fdb774721397bc87eeeffe5fe66345448aa9f1\n        local:\
     \ true\n      - scope:\n          catalog-scope-id: '81000001'\n          tenant-id:\
     \ '119667689788309504'\n          business-code: xingyuan\n          application-code:\
@@ -380,7 +380,7 @@ data:
     \ tianshu\n        source-environment: test\n        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
     \        producer-id: tianshu-java\n        producer-version: '6'\n        artifact-digest:\
     \ 8f8a0a33083f87755c4932675eeb950f46f631fe0877200716989e5be07f50fb\n        manifest-digest:\
-    \ 9c283ff494b5a83946213cdd0fa9760d06c2ef42e98560e942e0a59eabd0eaca\n        policy-digest:\
+    \ 9c283ff494b5a83946213cdd0fa9760d06c2ef42e98560e942e0a59eabd0eaca\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/tianshu/api\n        policy-digest:\
     \ ee7d51082685f611e6f95b622cb9a55c516a5a070f657f37563b43b7eda09791\n        local:\
     \ false\n      - scope:\n          catalog-scope-id: '81000002'\n          tenant-id:\
     \ '119667689788309504'\n          business-code: xingyuan\n          application-code:\
@@ -406,7 +406,7 @@ data:
     \        producer-id: yuheng-admin-java\n        producer-version: '4'\n     \
     \   artifact-digest: 368bc1c8a2210d7cb56610d307251c1b1fb6cddad6856325f14746d8f70e0b42\n\
     \        policy-digest: cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4\n\
-    \        manifest-digest: 62d5d13034caec8b9ac697cffd818fc4f2e668cfa4ccf0f830c7b9fd11aa4785\n\
+    \        manifest-digest: 62d5d13034caec8b9ac697cffd818fc4f2e668cfa4ccf0f830c7b9fd11aa4785\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/yuheng/api\n\
     \        local: false\n      - scope:\n          catalog-scope-id: '81000004'\n\
     \          tenant-id: '119667689788309504'\n          business-code: xingyuan\n\
     \          application-code: yuheng\n          namespace-code: default\n     \
@@ -431,7 +431,7 @@ data:
     \        producer-id: yaoguang-java\n        producer-version: '9'\n        artifact-digest:\
     \ af168b1b4748aa38721b4b3bf8b1f5736643b3970f27fde962c7959346d9e5dd\n        policy-digest:\
     \ 92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b\n        manifest-digest:\
-    \ 5f1ba0d38f496c3daae922931acea8b681430dcf14064bb76d1803f316e5a313\n        local:\
+    \ 5f1ba0d38f496c3daae922931acea8b681430dcf14064bb76d1803f316e5a313\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/portal/api\n        local:\
     \ false\n      - scope:\n          application-code: tianji\n          business-code:\
     \ xingyuan\n          catalog-scope-id: '81000006'\n          environment: test\n\
     \          namespace-code: default\n          tenant-id: '119667689788309504'\n\
