@@ -1940,7 +1940,7 @@ spec:
         - name: YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_SCOPES
           value: service:authorization:snapshot,service:authorization:policy
         - name: SERVER_ADDRESS
-          value: 127.0.0.1
+          value: 0.0.0.0
         - name: SERVER_SSL_CLIENT_AUTH
           value: need
         - name: SERVER_SSL_BUNDLE

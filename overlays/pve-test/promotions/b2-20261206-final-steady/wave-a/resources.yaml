@@ -366,9 +366,9 @@ data:
     \ tianquan-jianshen\n        source-business-code: permission\n        source-application-code:\
     \ tianquan-jianshen\n        source-environment: test\n        receiver-resource:\
     \ https://jianshen.test.stellar.k8s.internal.egon.top/api\n        producer-id:\
-    \ tianquan-jianshen-java\n        producer-version: '10'\n        artifact-digest:\
+    \ tianquan-jianshen-java\n        producer-version: '11'\n        artifact-digest:\
     \ cfe0b306b4930609b4086561945efb1e3116c15153dc4ba007534ff8e727e79a\n        manifest-digest:\
-    \ 66a78e01c46358ac76923243912cb29846c8514059fe3980a5ad23b93f6d29d4\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/jianshen/api\n          client-id: stellar-test-control-jianshen\n        policy-digest:\
+    \ c3ebbf0cfd2435521d2617ad581d15ec9e64064e88e63f65510ab4feb5eeeaf0\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/jianshen/api\n          client-id: stellar-test-control-jianshen\n        policy-digest:\
     \ 76c344352fb5f350e034ad1020fdb774721397bc87eeeffe5fe66345448aa9f1\n        local:\
     \ true\n      - scope:\n          catalog-scope-id: '81000001'\n          tenant-id:\
     \ '119667689788309504'\n          business-code: xingyuan\n          application-code:\
