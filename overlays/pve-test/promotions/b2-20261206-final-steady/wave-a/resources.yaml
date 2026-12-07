@@ -7477,7 +7477,7 @@ spec:
 
           install -m0600 /kek-input/key /kek-output/kek
 
-          cp /identity-shoubing/jwks.json /identity-output/jwks.json
+          cp /identity-jianshen/jwks.json /identity-output/jwks.json
 
           S1=$(tr -d ''\n'' < /identity-shoubing/service-credentials.json | sed ''s/^[^{]*{[^{]*\[//;
           s/\][^]]*}[[:space:]]*$//'')
