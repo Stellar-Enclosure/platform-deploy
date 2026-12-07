@@ -368,24 +368,28 @@ data:
     \ https://jianshen.test.stellar.k8s.internal.egon.top/api\n        producer-id:\
     \ tianquan-jianshen-java\n        producer-version: '11'\n        artifact-digest:\
     \ cfe0b306b4930609b4086561945efb1e3116c15153dc4ba007534ff8e727e79a\n        manifest-digest:\
-    \ c3ebbf0cfd2435521d2617ad581d15ec9e64064e88e63f65510ab4feb5eeeaf0\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/jianshen/api\n          client-id: stellar-test-control-jianshen\n        policy-digest:\
-    \ 76c344352fb5f350e034ad1020fdb774721397bc87eeeffe5fe66345448aa9f1\n        local:\
-    \ true\n      - scope:\n          catalog-scope-id: '81000001'\n          tenant-id:\
-    \ '119667689788309504'\n          business-code: xingyuan\n          application-code:\
-    \ tianshu\n          namespace-code: default\n          environment: test\n  \
-    \      expected-resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \ c3ebbf0cfd2435521d2617ad581d15ec9e64064e88e63f65510ab4feb5eeeaf0\n        delegated-users:\n\
+    \        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n      \
+    \    resource: https://control.stellar.k8s.internal.egon.top/jianshen/api\n  \
+    \        client-id: stellar-test-control-jianshen\n        policy-digest: 76c344352fb5f350e034ad1020fdb774721397bc87eeeffe5fe66345448aa9f1\n\
+    \        local: true\n      - scope:\n          catalog-scope-id: '81000001'\n\
+    \          tenant-id: '119667689788309504'\n          business-code: xingyuan\n\
+    \          application-code: tianshu\n          namespace-code: default\n    \
+    \      environment: test\n        expected-resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
     \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
     \        service-client-id: stellar-test-tianshu-service-tenant-a\n        service-app-id:\
     \ tianshu\n        source-business-code: xingyuan\n        source-application-code:\
     \ tianshu\n        source-environment: test\n        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
     \        producer-id: tianshu-java\n        producer-version: '6'\n        artifact-digest:\
     \ 8f8a0a33083f87755c4932675eeb950f46f631fe0877200716989e5be07f50fb\n        manifest-digest:\
-    \ 9c283ff494b5a83946213cdd0fa9760d06c2ef42e98560e942e0a59eabd0eaca\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/tianshu/api\n          client-id: stellar-test-control-tianshu\n        policy-digest:\
-    \ ee7d51082685f611e6f95b622cb9a55c516a5a070f657f37563b43b7eda09791\n        local:\
-    \ false\n      - scope:\n          catalog-scope-id: '81000002'\n          tenant-id:\
-    \ '119667689788309504'\n          business-code: xingyuan\n          application-code:\
-    \ tianquan-shoubing\n          namespace-code: default\n          environment:\
-    \ test\n        expected-resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \ 9c283ff494b5a83946213cdd0fa9760d06c2ef42e98560e942e0a59eabd0eaca\n        delegated-users:\n\
+    \        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n      \
+    \    resource: https://control.stellar.k8s.internal.egon.top/tianshu/api\n   \
+    \       client-id: stellar-test-control-tianshu\n        policy-digest: ee7d51082685f611e6f95b622cb9a55c516a5a070f657f37563b43b7eda09791\n\
+    \        local: false\n      - scope:\n          catalog-scope-id: '81000002'\n\
+    \          tenant-id: '119667689788309504'\n          business-code: xingyuan\n\
+    \          application-code: tianquan-shoubing\n          namespace-code: default\n\
+    \          environment: test\n        expected-resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
     \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
     \        service-client-id: stellar-test-shoubing-service-tenant-a\n        service-app-id:\
     \ tianquan-shoubing\n        source-business-code: permission\n        source-application-code:\
@@ -406,12 +410,15 @@ data:
     \        producer-id: yuheng-admin-java\n        producer-version: '4'\n     \
     \   artifact-digest: 368bc1c8a2210d7cb56610d307251c1b1fb6cddad6856325f14746d8f70e0b42\n\
     \        policy-digest: cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4\n\
-    \        manifest-digest: 62d5d13034caec8b9ac697cffd818fc4f2e668cfa4ccf0f830c7b9fd11aa4785\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/yuheng/api\n          client-id: stellar-test-control-yuheng\n\
-    \        local: false\n      - scope:\n          catalog-scope-id: '81000004'\n\
-    \          tenant-id: '119667689788309504'\n          business-code: xingyuan\n\
-    \          application-code: yuheng\n          namespace-code: default\n     \
-    \     environment: test\n        expected-resource: https://yuheng.test.stellar.k8s.internal.egon.top/mcp\n\
-    \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        manifest-digest: 62d5d13034caec8b9ac697cffd818fc4f2e668cfa4ccf0f830c7b9fd11aa4785\n\
+    \        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n\
+    \          resource: https://control.stellar.k8s.internal.egon.top/yuheng/api\n\
+    \          client-id: stellar-test-control-yuheng\n        local: false\n    \
+    \  - scope:\n          catalog-scope-id: '81000004'\n          tenant-id: '119667689788309504'\n\
+    \          business-code: xingyuan\n          application-code: yuheng\n     \
+    \     namespace-code: default\n          environment: test\n        expected-resource:\
+    \ https://yuheng.test.stellar.k8s.internal.egon.top/mcp\n        service-issuer:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
     \        service-client-id: stellar-test-yuheng-mcp-service-tenant-a\n       \
     \ service-app-id: yuheng-mcp\n        source-business-code: xingyuan\n       \
     \ source-application-code: yuheng-mcp\n        source-environment: test\n    \
@@ -431,12 +438,15 @@ data:
     \        producer-id: yaoguang-java\n        producer-version: '9'\n        artifact-digest:\
     \ af168b1b4748aa38721b4b3bf8b1f5736643b3970f27fde962c7959346d9e5dd\n        policy-digest:\
     \ 92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b\n        manifest-digest:\
-    \ 5f1ba0d38f496c3daae922931acea8b681430dcf14064bb76d1803f316e5a313\n        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n          resource: https://control.stellar.k8s.internal.egon.top/portal/api\n          client-id: stellar-test-control-portal\n        local:\
-    \ false\n      - scope:\n          application-code: tianji\n          business-code:\
-    \ xingyuan\n          catalog-scope-id: '81000006'\n          environment: test\n\
-    \          namespace-code: default\n          tenant-id: '119667689788309504'\n\
-    \        expected-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n\
-    \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \ 5f1ba0d38f496c3daae922931acea8b681430dcf14064bb76d1803f316e5a313\n        delegated-users:\n\
+    \        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n      \
+    \    resource: https://control.stellar.k8s.internal.egon.top/portal/api\n    \
+    \      client-id: stellar-test-control-portal\n        local: false\n      - scope:\n\
+    \          application-code: tianji\n          business-code: xingyuan\n     \
+    \     catalog-scope-id: '81000006'\n          environment: test\n          namespace-code:\
+    \ default\n          tenant-id: '119667689788309504'\n        expected-resource:\
+    \ https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n       \
+    \ service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
     \        service-client-id: stellar-test-tianji-process-service-tenant-a\n   \
     \     service-app-id: tianji-process\n        source-business-code: xingyuan\n\
     \        source-application-code: tianji-process\n        source-environment:\
@@ -910,19 +920,37 @@ metadata:
 ---
 apiVersion: v1
 data:
-  pool-2.properties: 'maximumPoolSize=2
+  pool-2.properties: 'maximumPoolSize=4
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-3.properties: 'maximumPoolSize=3
+  pool-3.properties: 'maximumPoolSize=6
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-4.properties: 'maximumPoolSize=4
+  pool-4.properties: 'maximumPoolSize=10
 
-    minimumIdle=0
+    minimumIdle=2
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
 kind: ConfigMap
@@ -1398,19 +1426,37 @@ metadata:
 ---
 apiVersion: v1
 data:
-  pool-2.properties: 'maximumPoolSize=2
+  pool-2.properties: 'maximumPoolSize=4
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-3.properties: 'maximumPoolSize=3
+  pool-3.properties: 'maximumPoolSize=6
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-4.properties: 'maximumPoolSize=4
+  pool-4.properties: 'maximumPoolSize=10
 
-    minimumIdle=0
+    minimumIdle=2
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
 kind: ConfigMap
@@ -1886,19 +1932,37 @@ metadata:
 ---
 apiVersion: v1
 data:
-  pool-2.properties: 'maximumPoolSize=2
+  pool-2.properties: 'maximumPoolSize=4
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-3.properties: 'maximumPoolSize=3
+  pool-3.properties: 'maximumPoolSize=6
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-4.properties: 'maximumPoolSize=4
+  pool-4.properties: 'maximumPoolSize=10
 
-    minimumIdle=0
+    minimumIdle=2
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
 kind: ConfigMap
@@ -1971,7 +2035,7 @@ metadata:
   namespace: stellar-permission-test
 spec:
   progressDeadlineSeconds: 600
-  replicas: 3
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -2108,9 +2172,9 @@ spec:
         - name: SPRING_FLYWAY_ENABLED
           value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: /etc/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
@@ -2574,9 +2638,9 @@ spec:
         - name: SPRING_FLYWAY_ENABLED
           value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: /etc/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
@@ -2941,7 +3005,7 @@ metadata:
   namespace: stellar-permission-test
 spec:
   progressDeadlineSeconds: 600
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -3067,9 +3131,9 @@ spec:
         - name: SPRING_FLYWAY_ENABLED
           value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: /etc/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
@@ -3588,9 +3652,9 @@ spec:
         - name: SPRING_FLYWAY_ENABLED
           value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: /etc/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
@@ -3856,7 +3920,7 @@ metadata:
   namespace: stellar-platform-test
 spec:
   progressDeadlineSeconds: 600
-  replicas: 4
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -3928,7 +3992,7 @@ spec:
         - stellar-java
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: -Xms128m -Xmx512m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts
             -Djavax.net.ssl.trustStorePassword=changeit
         - name: TIANSHU_CONFIG_DELIVERY_ENABLED
@@ -3962,9 +4026,9 @@ spec:
         - name: SPRING_FLYWAY_ENABLED
           value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: /etc/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
@@ -4344,7 +4408,7 @@ metadata:
   namespace: stellar-system-test
 spec:
   progressDeadlineSeconds: 600
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -4454,9 +4518,9 @@ spec:
         - name: SPRING_FLYWAY_ENABLED
           value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: /etc/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
@@ -4869,9 +4933,9 @@ spec:
         - name: SPRING_FLYWAY_ENABLED
           value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '2'
+          value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: /etc/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
@@ -5288,9 +5352,9 @@ spec:
         - name: SPRING_FLYWAY_ENABLED
           value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '2'
+          value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
           value: /etc/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
@@ -5571,7 +5635,7 @@ metadata:
   name: tianquan-shoubing-web
   namespace: stellar-web-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-shoubing-web
@@ -5695,11 +5759,11 @@ metadata:
   name: tianquan-jianshen
   namespace: stellar-permission-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-jianshen
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5707,11 +5771,11 @@ metadata:
   name: tianquan-shoubing-stable
   namespace: stellar-permission-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-shoubing
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5719,11 +5783,11 @@ metadata:
   name: tianshu-admin-stable
   namespace: stellar-platform-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-admin
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5731,11 +5795,11 @@ metadata:
   name: tianshu-config
   namespace: stellar-system-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-config
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5743,11 +5807,11 @@ metadata:
   name: tianshu-config-publisher
   namespace: stellar-system-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-config-publisher
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5755,11 +5819,11 @@ metadata:
   name: tianshu-observer
   namespace: stellar-system-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-observer
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5767,10 +5831,10 @@ metadata:
   name: portal-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: portal-web
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5778,10 +5842,10 @@ metadata:
   name: tianquan-jianshen-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-jianshen-web
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5789,10 +5853,10 @@ metadata:
   name: tianquan-shoubing-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-shoubing-web
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -5800,10 +5864,10 @@ metadata:
   name: tianshu-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-web
+  maxUnavailable: 1
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -5814,7 +5878,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 3
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -5828,7 +5892,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
@@ -5843,7 +5907,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -5857,7 +5921,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
@@ -5872,7 +5936,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 4
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -5886,7 +5950,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
@@ -5901,7 +5965,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -5915,7 +5979,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
@@ -5927,7 +5991,7 @@ metadata:
   name: tianquan-shoubing-web
   namespace: stellar-web-test
 spec:
-  maxReplicas: 4
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -5941,8 +6005,1633 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
     name: tianquan-shoubing-web
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tianquan-runtime-2dcce3b
+  namespace: stellar-permission-test
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+data:
+  application.yaml: "spring:\n  http:\n    converters:\n      preferred-json-mapper:\
+    \ jackson2\n    codecs:\n      preferred-json-mapper: jackson2\n  application:\n\
+    \    name: tianquan\n  profiles:\n    default: cloud-native\n  autoconfigure:\n\
+    \    exclude:\n    - org.redisson.spring.starter.RedissonAutoConfigurationV4\n\
+    \    - top.egon.cola.component.yuheng.openapi.config.GatewayOpenApiAutoConfiguration\n\
+    \  datasource:\n    url: ${TIANQUAN_SHOUBING_POSTGRES_URL}\n    username: ${TIANQUAN_SHOUBING_POSTGRES_USER}\n\
+    \    password: ${TIANQUAN_SHOUBING_POSTGRES_PASSWORD}\n    driver-class-name:\
+    \ org.postgresql.Driver\n  flyway:\n    enabled: false\n    locations: classpath:db/migration\n\
+    \  jpa:\n    open-in-view: false\n    hibernate:\n      ddl-auto: validate\n \
+    \   properties:\n      hibernate:\n        jdbc:\n          time_zone: UTC\n \
+    \ lifecycle:\n    timeout-per-shutdown-phase: 30s\n  data:\n    redis:\n     \
+    \ host: ${TIANQUAN_SHOUBING_REDIS_HOST}\n      port: ${TIANQUAN_SHOUBING_REDIS_PORT:6379}\n\
+    \      password: ${TIANQUAN_SHOUBING_REDIS_PASSWORD:}\n      database: ${TIANQUAN_SHOUBING_REDIS_DATABASE:0}\n\
+    \      timeout: ${TIANQUAN_SHOUBING_REDIS_TIMEOUT:2s}\nserver:\n  port: ${TIANQUAN_PORT:18120}\n\
+    \  shutdown: graceful\n  address: ${TIANQUAN_SHOUBING_BIND_ADDRESS:0.0.0.0}\n\
+    \  ssl:\n    enabled: false\n  forward-headers-strategy: NONE\nspringdoc:\n  api-docs:\n\
+    \    enabled: ${TIANQUAN_SHOUBING_HTTP_OPENAPI_ENABLED:false}\n    version: OPENAPI_3_1\n\
+    \  group-configs:\n  - group: tianquan-shoubing-identity\n    paths-to-match:\n\
+    \    - /api/v1/tianquan-shoubing/clients/**\n    - /api/v1/tianquan-shoubing/resource-servers/**\n\
+    \    - /api/v1/tianquan-shoubing/signing-keys/**\n    - /api/v1/tianquan-shoubing/tenants/**\n\
+    \    - /api/v1/tianquan-shoubing/users/**\n  - group: tianquan-shoubing-audit\n\
+    \    paths-to-match:\n    - /api/v1/tianquan-shoubing/audits/**\n  - group: tianquan-shoubing-auth\n\
+    \    paths-to-match:\n    - /api/v1/tianquan-shoubing/auth/**\n    - /api/v1/authorization/effective-permissions\n\
+    \    - /api/v1/authorization/field-catalog\n  - group: tianquan-shoubing-profile\n\
+    \    paths-to-match:\n    - /api/v1/tianquan-shoubing/me\n    - /api/v1/tianquan-shoubing/me/sessions/**\n\
+    \    - /oauth2/userinfo\n  - group: tianquan-shoubing-oauth\n    paths-to-match:\n\
+    \    - /oauth2/**\n    - /.well-known/**\n    paths-to-exclude:\n    - /oauth2/userinfo\n\
+    \  - group: iam\n    paths-to-match:\n    - /api/tianquan-jianshen/v1/**\n   \
+    \ - /api/v1/auth/about\n    paths-to-exclude:\n    - /api/tianquan-jianshen/v1/registration/**\n\
+    \    - /api/tianquan-jianshen/v1/internal/business-participations/**\nmanagement:\n\
+    \  tracing:\n    sampling:\n      probability: ${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:0.1}\n\
+    \    export:\n      otlp:\n        enabled: ${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}\n\
+    \  opentelemetry:\n    tracing:\n      export:\n        otlp:\n          endpoint:\
+    \ ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318}/v1/traces}\n\
+    \  server:\n    port: ${MANAGEMENT_SERVER_PORT:9090}\n    ssl:\n      enabled:\
+    \ false\n  endpoints:\n    web:\n      exposure:\n        include: health,info,metrics,prometheus\n\
+    \  endpoint:\n    health:\n      probes:\n        enabled: true\n      group:\n\
+    \        liveness:\n          include: livenessState,ping\n        readiness:\n\
+    \          include: readinessState,ping,idpRuntime,rbac3Readiness,tianquanAuditReadiness\n\
+    egon.cola.platform:\n  tianquan:\n    shoubing:\n      usage-observation:\n  \
+    \      receiver: SHOUBING\n        enabled: true\n        fallback-issuer: ${TIANQUAN_SHOUBING_OAUTH_ISSUER}\n\
+    \        allow-local-plaintext: false\n      trusted-issuers:\n        tenant-a:\n\
+    \          issuer: ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n          jwks-uri: ${TIANQUAN_SHOUBING_TENANT_A_JWKS_URI}\n\
+    \          realm-key: ${TIANQUAN_SHOUBING_TENANT_A_REALM_KEY}\n          realm-type:\
+    \ TENANT\n          tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n          status:\
+    \ ACTIVE\n          trust-version: ${TIANQUAN_SHOUBING_TENANT_A_TRUST_VERSION}\n\
+    \        platform:\n          issuer: ${TIANQUAN_SHOUBING_PLATFORM_ISSUER}\n \
+    \         jwks-uri: ${TIANQUAN_SHOUBING_PLATFORM_JWKS_URI}\n          realm-key:\
+    \ platform\n          realm-type: PLATFORM\n          status: ACTIVE\n       \
+    \   trust-version: ${TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION}\n      authority:\n\
+    \        base-uri: ${TIANQUAN_SHOUBING_AUTHORITY_BASE_URI}\n        timeout: PT5S\n\
+    \        bindings:\n          tenant-a:\n            issuer: ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n\
+    \            registration-id: ${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}\n\
+    \            source-resource: ${TIANQUAN_JIANSHEN_RESOURCE_URI}\n            audience:\
+    \ ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n            context: TENANT\n  \
+    \          tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n            scopes:\n\
+    \            - tianquan-shoubing:security-state:resolve\n            - tianquan-shoubing:audit:append\n\
+    \          tenant-a-portal:\n            issuer: ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n\
+    \            registration-id: ${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}\n\
+    \            source-resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
+    \            audience: ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n          \
+    \  context: TENANT\n            tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n\
+    \            scopes:\n            - tianquan-shoubing:security-state:resolve\n\
+    \            - tianquan-shoubing:audit:append\n            transport-bindings:\n\
+    \              AUTHORITY_RESOLVE:\n                binding-id: tenant-a-authority-resolve\n\
+    \                version: 1\n              AUTHORITY_AUDIT:\n                binding-id:\
+    \ tenant-a-authority-audit\n                version: 1\n          tenant-a-tianji-agent:\n\
+    \            issuer: ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n            registration-id:\
+    \ ${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}\n            source-resource:\
+    \ https://tianji.test.stellar.k8s.internal.egon.top/api\n            audience:\
+    \ ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n            context: TENANT\n  \
+    \          tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n            scopes:\n\
+    \            - tianquan-shoubing:security-state:resolve\n            - tianquan-shoubing:audit:append\n\
+    \            transport-bindings:\n              AUTHORITY_RESOLVE:\n         \
+    \       binding-id: tenant-a-authority-resolve\n                version: 1\n \
+    \             AUTHORITY_AUDIT:\n                binding-id: tenant-a-authority-audit\n\
+    \                version: 1\n          tenant-a-tianji-process:\n            issuer:\
+    \ ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n            registration-id: ${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}\n\
+    \            source-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n\
+    \            audience: ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n          \
+    \  context: TENANT\n            tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n\
+    \            scopes:\n            - tianquan-shoubing:security-state:resolve\n\
+    \            - tianquan-shoubing:audit:append\n            transport-bindings:\n\
+    \              AUTHORITY_RESOLVE:\n                binding-id: tenant-a-authority-resolve\n\
+    \                version: 1\n              AUTHORITY_AUDIT:\n                binding-id:\
+    \ tenant-a-authority-audit\n                version: 1\n          tenant-a-tianshu:\n\
+    \            issuer: ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n            registration-id:\
+    \ ${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}\n            source-resource:\
+    \ https://tianshu.test.stellar.k8s.internal.egon.top/api\n            audience:\
+    \ ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n            context: TENANT\n  \
+    \          tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n            scopes:\n\
+    \            - tianquan-shoubing:security-state:resolve\n            - tianquan-shoubing:audit:append\n\
+    \            transport-bindings:\n              AUTHORITY_RESOLVE:\n         \
+    \       binding-id: tenant-a-authority-resolve\n                version: 1\n \
+    \             AUTHORITY_AUDIT:\n                binding-id: tenant-a-authority-audit\n\
+    \                version: 1\n          tenant-a-shoubing:\n            issuer:\
+    \ ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n            registration-id: ${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}\n\
+    \            source-resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            audience: ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n          \
+    \  context: TENANT\n            tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n\
+    \            scopes:\n            - tianquan-shoubing:security-state:resolve\n\
+    \            - tianquan-shoubing:audit:append\n            transport-bindings:\n\
+    \              AUTHORITY_RESOLVE:\n                binding-id: tenant-a-authority-resolve\n\
+    \                version: 1\n              AUTHORITY_AUDIT:\n                binding-id:\
+    \ tenant-a-authority-audit\n                version: 1\n          tenant-a-yuheng:\n\
+    \            issuer: ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n            registration-id:\
+    \ ${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}\n            source-resource:\
+    \ https://yuheng.test.stellar.k8s.internal.egon.top/api\n            audience:\
+    \ ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n            context: TENANT\n  \
+    \          tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n            scopes:\n\
+    \            - tianquan-shoubing:security-state:resolve\n            - tianquan-shoubing:audit:append\n\
+    \            transport-bindings:\n              AUTHORITY_RESOLVE:\n         \
+    \       binding-id: tenant-a-authority-resolve\n                version: 1\n \
+    \             AUTHORITY_AUDIT:\n                binding-id: tenant-a-authority-audit\n\
+    \                version: 1\n          tenant-a-yaoguang:\n            issuer:\
+    \ ${TIANQUAN_SHOUBING_TENANT_A_ISSUER}\n            registration-id: ${TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID}\n\
+    \            source-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api\n\
+    \            audience: ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n          \
+    \  context: TENANT\n            tenant-id: ${TIANQUAN_SHOUBING_TENANT_A_ID}\n\
+    \            scopes:\n            - tianquan-shoubing:security-state:resolve\n\
+    \            - tianquan-shoubing:audit:append\n            transport-bindings:\n\
+    \              AUTHORITY_RESOLVE:\n                binding-id: tenant-a-authority-resolve\n\
+    \                version: 1\n              AUTHORITY_AUDIT:\n                binding-id:\
+    \ tenant-a-authority-audit\n                version: 1\n          platform:\n\
+    \            issuer: ${TIANQUAN_SHOUBING_PLATFORM_ISSUER}\n            registration-id:\
+    \ ${TIANQUAN_JIANSHEN_IDENTITY_PLATFORM_REGISTRATION_ID}\n            source-resource:\
+    \ ${TIANQUAN_JIANSHEN_RESOURCE_URI}\n            audience: ${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}\n\
+    \            context: PLATFORM\n            scopes:\n            - tianquan-shoubing:security-state:resolve\n\
+    \            - tianquan-shoubing:audit:append\n      enabled: ${UNIFIED_IDENTITY_ENABLED:true}\n\
+    \      register-filter: false\n      issuer: ${TIANQUAN_SHOUBING_OAUTH_ISSUER}\n\
+    \      jwk-set-uri: ${TIANQUAN_SHOUBING_JWK_SET_URI}\n      service-client:\n\
+    \        app-id: ${TIANQUAN_SHOUBING_RBAC_APP_ID}\n        registration-id: ${TIANQUAN_JIANSHEN_SERVICE_REGISTRATION_ID}\n\
+    \        tenant-registration-ids:\n          '[119667689788309504]': shoubing-tenant-a\n\
+    \        credential-versions:\n          shoubing-tenant-a: 1\n          shoubing-platform:\
+    \ 1\n          jianshen-tenant-a: 1\n          jianshen-platform: 1\n      rpc:\n\
+    \        enabled: ${TIANQUAN_SHOUBING_RPC_ENABLED:true}\n        consumer:\n \
+    \         enabled: ${TIANQUAN_JIANSHEN_RPC_CONSUMER_ENABLED:true}\n          bindings:\n\
+    \            tenant-membership:\n              service-name: egon.tianquan.shoubing.v1.IdentityDirectoryService\n\
+    \              group: tianquan-shoubing\n              version: 1.0.0\n      \
+    \        full-method-name: egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership\n\
+    \              process-identity:\n                '[applicationName]': tianquan-jianshen-admin\n\
+    \                env: ${egon.cola.component.rpc.identity.env}\n              mode:\
+    \ SERVICE\n              app-id: ${TIANQUAN_JIANSHEN_SERVICE_APP_ID}\n       \
+    \       resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n              scope-context:\
+    \ TENANT\n              scopes:\n              - identity:read\n             \
+    \ transport-binding-id: shoubing-identity-directory\n              transport-binding-version:\
+    \ 1\n              tenant-registration-ids:\n                '[119667689788309504]':\
+    \ jianshen-tenant-a\n            identity-profiles:\n              service-name:\
+    \ egon.tianquan.shoubing.v1.IdentityDirectoryService\n              group: tianquan-shoubing\n\
+    \              version: 1.0.0\n              full-method-name: egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles\n\
+    \              process-identity:\n                '[applicationName]': tianquan-jianshen-admin\n\
+    \                env: ${egon.cola.component.rpc.identity.env}\n              mode:\
+    \ SERVICE\n              app-id: ${TIANQUAN_JIANSHEN_SERVICE_APP_ID}\n       \
+    \       resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n              scope-context:\
+    \ TENANT\n              scopes:\n              - identity:read\n             \
+    \ transport-binding-id: shoubing-identity-directory\n              transport-binding-version:\
+    \ 1\n              tenant-registration-ids:\n                '[119667689788309504]':\
+    \ jianshen-tenant-a\n            identity-mobile:\n              service-name:\
+    \ egon.tianquan.shoubing.v1.IdentityDirectoryService\n              group: tianquan-shoubing\n\
+    \              version: 1.0.0\n              full-method-name: egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile\n\
+    \              process-identity:\n                '[applicationName]': tianquan-jianshen-admin\n\
+    \                env: ${egon.cola.component.rpc.identity.env}\n              mode:\
+    \ SERVICE\n              app-id: ${TIANQUAN_JIANSHEN_SERVICE_APP_ID}\n       \
+    \       resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n              scope-context:\
+    \ TENANT\n              scopes:\n              - identity:read\n             \
+    \ transport-binding-id: shoubing-identity-directory\n              transport-binding-version:\
+    \ 1\n              tenant-registration-ids:\n                '[119667689788309504]':\
+    \ jianshen-tenant-a\n            identity-tenant-profiles:\n              service-name:\
+    \ egon.tianquan.shoubing.v1.IdentityDirectoryService\n              group: tianquan-shoubing\n\
+    \              version: 1.0.0\n              full-method-name: egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles\n\
+    \              process-identity:\n                '[applicationName]': tianquan-jianshen-admin\n\
+    \                env: ${egon.cola.component.rpc.identity.env}\n              mode:\
+    \ SERVICE\n              app-id: ${TIANQUAN_JIANSHEN_SERVICE_APP_ID}\n       \
+    \       resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n              scope-context:\
+    \ TENANT\n              scopes:\n              - identity:read\n             \
+    \ transport-binding-id: shoubing-identity-directory\n              transport-binding-version:\
+    \ 1\n              tenant-registration-ids:\n                '[119667689788309504]':\
+    \ jianshen-tenant-a\n            identity-profile-search:\n              service-name:\
+    \ egon.tianquan.shoubing.v1.IdentityDirectoryService\n              group: tianquan-shoubing\n\
+    \              version: 1.0.0\n              full-method-name: egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects\n\
+    \              process-identity:\n                '[applicationName]': tianquan-jianshen-admin\n\
+    \                env: ${egon.cola.component.rpc.identity.env}\n              mode:\
+    \ SERVICE\n              app-id: ${TIANQUAN_JIANSHEN_SERVICE_APP_ID}\n       \
+    \       resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n              scope-context:\
+    \ TENANT\n              scopes:\n              - identity:read\n             \
+    \ transport-binding-id: shoubing-identity-directory\n              transport-binding-version:\
+    \ 1\n              tenant-registration-ids:\n                '[119667689788309504]':\
+    \ jianshen-tenant-a\n        provider:\n          enabled: ${TIANQUAN_SHOUBING_RPC_PROVIDER_ENABLED:true}\n\
+    \          methods:\n            '[egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles]':\n\
+    \              principal-kind: SERVICE\n              scope-context: TENANT\n\
+    \              expected-resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n    \
+    \          required-scopes:\n              - identity:read\n            '[egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile]':\n\
+    \              principal-kind: SERVICE\n              scope-context: TENANT\n\
+    \              expected-resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n    \
+    \          required-scopes:\n              - identity:read\n            '[egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles]':\n\
+    \              principal-kind: SERVICE\n              scope-context: TENANT\n\
+    \              expected-resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n    \
+    \          required-scopes:\n              - identity:read\n            '[egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects]':\n\
+    \              principal-kind: SERVICE\n              scope-context: TENANT\n\
+    \              expected-resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n    \
+    \          required-scopes:\n              - identity:read\n            '[egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership]':\n\
+    \              principal-kind: SERVICE\n              scope-context: TENANT\n\
+    \              expected-resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n    \
+    \          required-scopes:\n              - identity:read\n      resource-server-id:\
+    \ ${TIANQUAN_SHOUBING_RESOURCE_SERVER_ID}\n      resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI}\n\
+    \      projection:\n        required: true\n        jwks-file: /var/run/tianquan/identity/jwks.json\n\
+    \        service-credentials-file: /var/run/tianquan/identity/service-credentials.json\n\
+    \      transport:\n        bindings:\n          tenant-a-shoubing-token:\n   \
+    \         version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: TOKEN\n\
+    \            method: POST\n            path: /tenants/119667689788309504/oauth2/token\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-tianshu-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \            resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: TOKEN\n\
+    \            method: POST\n            path: /tenants/119667689788309504/oauth2/token\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-jianshen-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \            resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: TOKEN\n\
+    \            method: POST\n            path: /tenants/119667689788309504/oauth2/token\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-authority-resolve:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: AUTHORITY_RESOLVE\n\
+    \            method: POST\n            path: /internal/v1/identity/security-state:resolve\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-authority-audit:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: AUTHORITY_AUDIT\n\
+    \            method: POST\n            path: /internal/v1/identity/audit-events\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-shoubing-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: TOKEN\n\
+    \            method: POST\n            path: /platform/oauth2/token\n        \
+    \    namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-tianshu-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \            resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: TOKEN\n\
+    \            method: POST\n            path: /platform/oauth2/token\n        \
+    \    namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-jianshen-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \            resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: TOKEN\n\
+    \            method: POST\n            path: /platform/oauth2/token\n        \
+    \    namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-authority-resolve:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: AUTHORITY_RESOLVE\n\
+    \            method: POST\n            path: /internal/v1/identity/security-state:resolve\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-authority-audit:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: AUTHORITY_AUDIT\n\
+    \            method: POST\n            path: /internal/v1/identity/audit-events\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-tenant-membership-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n          tenant-a-identity-profiles-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n          tenant-a-identity-mobile-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n          tenant-a-identity-tenant-profiles-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n          tenant-a-identity-profile-search-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n      audit:\n        consumer-delay:\
+    \ ${EGON_TIANQUAN_SHOUBING_OAUTH_AUDIT_CONSUMER_DELAY:1000}\n        delivery-mode:\
+    \ ASYNC\n        async-queue-capacity: 4096\n    jianshen:\n      user-scope-policy:\n\
+    \        enabled: true\n        permission-scopes:\n          '[system:role-permission:read]':\n\
+    \          - system:role-permission:read\n          '[system:role-permission:manage]':\n\
+    \          - system:role-permission:manage\n          '[system:permission-catalog:read]':\n\
+    \          - system:permission-catalog:read\n          '[system:permission-catalog:manage]':\n\
+    \          - system:permission-catalog:manage\n          '[system:permission-catalog:activate]':\n\
+    \          - system:permission-catalog:activate\n          '[system:about:read]':\n\
+    \          - system:about:read\n          '[system:application:manage]':\n   \
+    \       - system:application:manage\n          '[system:application:read]':\n\
+    \          - system:application:read\n          '[system:audit:read]':\n     \
+    \     - system:audit:read\n          '[system:authorization-constraint:manage]':\n\
+    \          - system:authorization-constraint:manage\n          '[system:authorization-constraint:read]':\n\
+    \          - system:authorization-constraint:read\n          '[system:authorization-runtime:operate]':\n\
+    \          - system:authorization-runtime:operate\n          '[system:authorization-runtime:read]':\n\
+    \          - system:authorization-runtime:read\n          '[system:authorization-simulation:execute]':\n\
+    \          - system:authorization-simulation:execute\n          '[system:business:read]':\n\
+    \          - system:business:read\n          '[system:data-rule:manage]':\n  \
+    \        - system:data-rule:manage\n          '[system:data-rule:read]':\n   \
+    \       - system:data-rule:read\n          '[system:directory-snapshot:read]':\n\
+    \          - system:directory-snapshot:read\n          '[system:directory:read]':\n\
+    \          - system:directory:read\n          '[system:directory:sync]':\n   \
+    \       - system:directory:sync\n          '[system:field-definition:manage]':\n\
+    \          - system:field-definition:manage\n          '[system:field-definition:read]':\n\
+    \          - system:field-definition:read\n          '[system:field-rule:manage]':\n\
+    \          - system:field-rule:manage\n          '[system:field-rule:read]':\n\
+    \          - system:field-rule:read\n          '[system:management-policy:manage]':\n\
+    \          - system:management-policy:manage\n          '[system:management-policy:read]':\n\
+    \          - system:management-policy:read\n          '[system:operation-sod:manage]':\n\
+    \          - system:operation-sod:manage\n          '[system:operation-sod:read]':\n\
+    \          - system:operation-sod:read\n          '[system:organization:manage]':\n\
+    \          - system:organization:manage\n          '[system:organization:read]':\n\
+    \          - system:organization:read\n          '[system:permission:manage]':\n\
+    \          - system:permission:manage\n          '[system:permission:read]':\n\
+    \          - system:permission:read\n          '[system:position:manage]':\n \
+    \         - system:position:manage\n          '[system:position:read]':\n    \
+    \      - system:position:read\n          '[system:resource-permission:manage]':\n\
+    \          - system:resource-permission:manage\n          '[system:resource-permission:read]':\n\
+    \          - system:resource-permission:read\n          '[system:resource:archive]':\n\
+    \          - system:resource:archive\n          '[system:resource:read]':\n  \
+    \        - system:resource:read\n          '[system:role-activation:read]':\n\
+    \          - system:role-activation:read\n          '[system:role-activation:use]':\n\
+    \          - system:role-activation:use\n          '[system:role-assignment:manage]':\n\
+    \          - system:role-assignment:manage\n          '[system:role-inheritance:manage]':\n\
+    \          - system:role-inheritance:manage\n          '[system:role-resource:manage]':\n\
+    \          - system:role-resource:manage\n          '[system:role-resource:read]':\n\
+    \          - system:role-resource:read\n          '[system:role:create]':\n  \
+    \        - system:role:create\n          '[system:role:read]':\n          - system:role:read\n\
+    \          '[system:role:update]':\n          - system:role:update\n         \
+    \ '[system:user-application-access:read]':\n          - system:user-application-access:read\n\
+    \          '[system:user-business-access:manage]':\n          - system:user-business-access:manage\n\
+    \          '[system:user-business-access:read]':\n          - system:user-business-access:read\n\
+    \          '[system:user-organization:manage]':\n          - system:user-organization:manage\n\
+    \          '[system:user-organization:read]':\n          - system:user-organization:read\n\
+    \          '[system:user-position:manage]':\n          - system:user-position:manage\n\
+    \          '[system:user-position:read]':\n          - system:user-position:read\n\
+    \          '[system:user-status:manage]':\n          - system:user-status:manage\n\
+    \          '[system:user:manage]':\n          - system:user:manage\n         \
+    \ '[system:user:read]':\n          - system:user:read\n          '[tianquan-shoubing:audit:read]':\n\
+    \          - tianquan-shoubing:audit:read\n          '[tianquan-shoubing:bootstrap:read]':\n\
+    \          - tianquan-shoubing:bootstrap:read\n          '[tianquan-shoubing:identity-user:create]':\n\
+    \          - tianquan-shoubing:identity-user:create\n          '[tianquan-shoubing:identity-user:password-reset]':\n\
+    \          - tianquan-shoubing:identity-user:password-reset\n          '[tianquan-shoubing:identity-user:read]':\n\
+    \          - tianquan-shoubing:identity-user:read\n          '[tianquan-shoubing:identity-user:revoke-all]':\n\
+    \          - tianquan-shoubing:identity-user:revoke-all\n          '[tianquan-shoubing:identity-user:update]':\n\
+    \          - tianquan-shoubing:identity-user:update\n          '[tianquan-shoubing:identity:self:read]':\n\
+    \          - tianquan-shoubing:identity:self:read\n          '[tianquan-shoubing:identity:self:session-revoke]':\n\
+    \          - tianquan-shoubing:identity:self:session-revoke\n          '[tianquan-shoubing:oauth-client:create]':\n\
+    \          - tianquan-shoubing:oauth-client:create\n          '[tianquan-shoubing:oauth-client:read]':\n\
+    \          - tianquan-shoubing:oauth-client:read\n          '[tianquan-shoubing:oauth-client:update]':\n\
+    \          - tianquan-shoubing:oauth-client:update\n          '[tianquan-shoubing:resource-server:create]':\n\
+    \          - tianquan-shoubing:resource-server:create\n          '[tianquan-shoubing:resource-server:grant]':\n\
+    \          - tianquan-shoubing:resource-server:grant\n          '[tianquan-shoubing:resource-server:read]':\n\
+    \          - tianquan-shoubing:resource-server:read\n          '[tianquan-shoubing:resource-server:status]':\n\
+    \          - tianquan-shoubing:resource-server:status\n          '[tianquan-shoubing:signing-key:activate]':\n\
+    \          - tianquan-shoubing:signing-key:activate\n          '[tianquan-shoubing:signing-key:publish]':\n\
+    \          - tianquan-shoubing:signing-key:publish\n          '[tianquan-shoubing:signing-key:read]':\n\
+    \          - tianquan-shoubing:signing-key:read\n          '[tianquan-shoubing:signing-key:retire]':\n\
+    \          - tianquan-shoubing:signing-key:retire\n          '[tianquan-shoubing:tenant:manage]':\n\
+    \          - tianquan-shoubing:tenant:manage\n          '[tianquan-shoubing:tenant:read]':\n\
+    \          - tianquan-shoubing:tenant:read\n      enabled: ${UNIFIED_IDENTITY_ENABLED:true}\n\
+    \      register-filter: false\n      system-code: tianquan-shoubing\n      runtime:\n\
+    \        artifact-digest: ${TIANQUAN_SHOUBING_ARTIFACT_DIGEST:}\n        bootstrap-service-resource-keys:\n\
+    \        - tianquan-jianshen.api.manifest.plan\n        - tianquan-jianshen.api.manifest.register\n\
+    \        - tianquan-jianshen.api.manifest.status\n        - tianquan-jianshen.api.catalog.qualify\n\
+    \        - tianquan-jianshen.api.catalog.activate\n        - tianquan-jianshen.api.catalog.descriptor\n\
+    \        - tianquan-jianshen.api.catalog.versions\n        - tianquan-jianshen.api.runtime.userSnapshot\n\
+    \        - tianquan-jianshen.api.runtime.servicePolicy\n        catalog-scopes:\n\
+    \        - catalog-scope-id: ${TIANQUAN_SHOUBING_CATALOG_SCOPE_ID}\n         \
+    \ tenant-id: ${TIANQUAN_SHOUBING_CATALOG_TENANT_ID}\n          business-code:\
+    \ xingyuan\n          application-code: tianquan-shoubing\n          namespace-code:\
+    \ ${TIANQUAN_SHOUBING_CATALOG_NAMESPACE}\n          environment: ${DEPLOYMENT_ENV}\n\
+    \        - catalog-scope-id: '81000003'\n          tenant-id: '119667689788309504'\n\
+    \          business-code: xingyuan\n          application-code: tianquan-jianshen\n\
+    \          namespace-code: default\n          environment: test\n        verify-deployment-binding:\
+    \ false\n      authorization:\n        endpoint: ${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT}\n\
+    \        service-token:\n          enabled: ${TIANQUAN_SHOUBING_RBAC_SERVICE_TOKEN_ENABLED:true}\n\
+    \          resource-uri: ${TIANQUAN_SHOUBING_RBAC_RESOURCE_URI}\n          scopes:\
+    \ service:authorization:snapshot,service:authorization:policy\n          renewal-skew:\
+    \ ${TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_RENEWAL_SKEW:30s}\n        fetch-timeout:\
+    \ 5s\n        require-managed-transport: true\n      field-enforcement:\n    \
+    \    mode: SENSITIVE_ONLY\negon:\n  tianquan-jianshen:\n    portal-directory:\n\
+    \      enabled: true\n      issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \      tenant-id: '119667689788309504'\n      resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
+    \      application-codes:\n      - tianquan-shoubing\n      - tianquan-jianshen\n\
+    \      - yuheng\n      - tianshu\n      - yaoguang\n      - tianji\n    catalog-runtime:\n\
+    \      snapshot-ttl: PT2M\n      bindings:\n      - scope:\n          catalog-scope-id:\
+    \ '81000003'\n          tenant-id: '119667689788309504'\n          business-code:\
+    \ xingyuan\n          application-code: tianquan-jianshen\n          namespace-code:\
+    \ default\n          environment: test\n        expected-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        service-client-id: stellar-test-jianshen-service-tenant-a\n        service-app-id:\
+    \ tianquan-jianshen\n        source-business-code: permission\n        source-application-code:\
+    \ tianquan-jianshen\n        source-environment: test\n        receiver-resource:\
+    \ https://jianshen.test.stellar.k8s.internal.egon.top/api\n        producer-id:\
+    \ tianquan-jianshen-java\n        producer-version: '11'\n        artifact-digest:\
+    \ cfe0b306b4930609b4086561945efb1e3116c15153dc4ba007534ff8e727e79a\n        manifest-digest:\
+    \ c3ebbf0cfd2435521d2617ad581d15ec9e64064e88e63f65510ab4feb5eeeaf0\n        delegated-users:\n\
+    \        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n      \
+    \    resource: https://control.stellar.k8s.internal.egon.top/jianshen/api\n  \
+    \        client-id: stellar-test-control-jianshen\n        policy-digest: 76c344352fb5f350e034ad1020fdb774721397bc87eeeffe5fe66345448aa9f1\n\
+    \        local: true\n      - scope:\n          catalog-scope-id: '81000001'\n\
+    \          tenant-id: '119667689788309504'\n          business-code: xingyuan\n\
+    \          application-code: tianshu\n          namespace-code: default\n    \
+    \      environment: test\n        expected-resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        service-client-id: stellar-test-tianshu-service-tenant-a\n        service-app-id:\
+    \ tianshu\n        source-business-code: xingyuan\n        source-application-code:\
+    \ tianshu\n        source-environment: test\n        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        producer-id: tianshu-java\n        producer-version: '6'\n        artifact-digest:\
+    \ 8f8a0a33083f87755c4932675eeb950f46f631fe0877200716989e5be07f50fb\n        manifest-digest:\
+    \ 9c283ff494b5a83946213cdd0fa9760d06c2ef42e98560e942e0a59eabd0eaca\n        delegated-users:\n\
+    \        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n      \
+    \    resource: https://control.stellar.k8s.internal.egon.top/tianshu/api\n   \
+    \       client-id: stellar-test-control-tianshu\n        policy-digest: ee7d51082685f611e6f95b622cb9a55c516a5a070f657f37563b43b7eda09791\n\
+    \        local: false\n      - scope:\n          catalog-scope-id: '81000002'\n\
+    \          tenant-id: '119667689788309504'\n          business-code: xingyuan\n\
+    \          application-code: tianquan-shoubing\n          namespace-code: default\n\
+    \          environment: test\n        expected-resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        service-client-id: stellar-test-shoubing-service-tenant-a\n        service-app-id:\
+    \ tianquan-shoubing\n        source-business-code: permission\n        source-application-code:\
+    \ tianquan-shoubing\n        source-environment: test\n        receiver-resource:\
+    \ https://jianshen.test.stellar.k8s.internal.egon.top/api\n        producer-id:\
+    \ tianquan-shoubing-java\n        producer-version: '10'\n        artifact-digest:\
+    \ a1a8034ba75af31868d97cf1865f3a08b614e35c92c06c75c2928da528f741bf\n        manifest-digest:\
+    \ 8df72cfebc34a4c35fbee2549993361d1a05a0240e5e4f83a1a2336e6aede683\n        policy-digest:\
+    \ 35993a88b20a036390490d22b38a3f6bf61f186b367af3510b499ce8a33ebabd\n        local:\
+    \ false\n      - scope:\n          catalog-scope-id: '81000004'\n          tenant-id:\
+    \ '119667689788309504'\n          business-code: xingyuan\n          application-code:\
+    \ yuheng\n          namespace-code: default\n          environment: test\n   \
+    \     expected-resource: https://yuheng.test.stellar.k8s.internal.egon.top/api\n\
+    \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        service-client-id: stellar-test-yuheng-service-tenant-a\n        service-app-id:\
+    \ yuheng\n        source-business-code: xingyuan\n        source-application-code:\
+    \ yuheng\n        source-environment: test\n        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        producer-id: yuheng-admin-java\n        producer-version: '4'\n     \
+    \   artifact-digest: 368bc1c8a2210d7cb56610d307251c1b1fb6cddad6856325f14746d8f70e0b42\n\
+    \        policy-digest: cfdc8f05d4f1130108880158098bff85fac8cebc47ee595eac71f94148b94ab4\n\
+    \        manifest-digest: 62d5d13034caec8b9ac697cffd818fc4f2e668cfa4ccf0f830c7b9fd11aa4785\n\
+    \        delegated-users:\n        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n\
+    \          resource: https://control.stellar.k8s.internal.egon.top/yuheng/api\n\
+    \          client-id: stellar-test-control-yuheng\n        local: false\n    \
+    \  - scope:\n          catalog-scope-id: '81000004'\n          tenant-id: '119667689788309504'\n\
+    \          business-code: xingyuan\n          application-code: yuheng\n     \
+    \     namespace-code: default\n          environment: test\n        expected-resource:\
+    \ https://yuheng.test.stellar.k8s.internal.egon.top/mcp\n        service-issuer:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        service-client-id: stellar-test-yuheng-mcp-service-tenant-a\n       \
+    \ service-app-id: yuheng-mcp\n        source-business-code: xingyuan\n       \
+    \ source-application-code: yuheng-mcp\n        source-environment: test\n    \
+    \    receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        producer-id: yuheng-mcp-java\n        producer-version: '1'\n       \
+    \ artifact-digest: 747a1f4cc689766d0b47cb423fdca44517793a13c392198861f7416304048548\n\
+    \        policy-digest: 9676ab8710861882ad29355a8185de7753544a991daa8581a231015c0abe2c21\n\
+    \        manifest-digest: a333c3e567dbd6b414ba75f0f4248bee79ee99d76a801df19e0111f30b8d9478\n\
+    \        local: false\n      - scope:\n          application-code: yaoguang\n\
+    \          business-code: xingyuan\n          catalog-scope-id: '81000005'\n \
+    \         environment: test\n          namespace-code: default\n          tenant-id:\
+    \ '119667689788309504'\n        expected-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api\n\
+    \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        service-client-id: stellar-test-yaoguang-service-tenant-a\n        service-app-id:\
+    \ yaoguang\n        source-business-code: xingyuan\n        source-application-code:\
+    \ yaoguang\n        source-environment: test\n        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        producer-id: yaoguang-java\n        producer-version: '9'\n        artifact-digest:\
+    \ af168b1b4748aa38721b4b3bf8b1f5736643b3970f27fde962c7959346d9e5dd\n        policy-digest:\
+    \ 92f2c296f2883b8ac9fc9b2e7c6aaa0232986d743e6b2d3eb7801d4b9581a99b\n        manifest-digest:\
+    \ 5f1ba0d38f496c3daae922931acea8b681430dcf14064bb76d1803f316e5a313\n        delegated-users:\n\
+    \        - issuer: https://auth-control.stellar.k8s.internal.egon.top\n      \
+    \    resource: https://control.stellar.k8s.internal.egon.top/portal/api\n    \
+    \      client-id: stellar-test-control-portal\n        local: false\n      - scope:\n\
+    \          application-code: tianji\n          business-code: xingyuan\n     \
+    \     catalog-scope-id: '81000006'\n          environment: test\n          namespace-code:\
+    \ default\n          tenant-id: '119667689788309504'\n        expected-resource:\
+    \ https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n       \
+    \ service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        service-client-id: stellar-test-tianji-process-service-tenant-a\n   \
+    \     service-app-id: tianji-process\n        source-business-code: xingyuan\n\
+    \        source-application-code: tianji-process\n        source-environment:\
+    \ test\n        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        producer-id: tianji-process-java\n        producer-version: '2'\n   \
+    \     artifact-digest: 5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836\n\
+    \        policy-digest: fe35e5bd06e91a8ca91cda8fa452cc78c90c797bd60bfe698523c5985241bc5d\n\
+    \        manifest-digest: 15adc2e27b15f4ba41b2fdc8908583c1c725da4d3e3e57d19a4f0838e82a2e0b\n\
+    \        local: false\n      - scope:\n          application-code: tianji\n  \
+    \        business-code: xingyuan\n          catalog-scope-id: '81000006'\n   \
+    \       environment: test\n          namespace-code: default\n          tenant-id:\
+    \ '119667689788309504'\n        expected-resource: https://tianji.test.stellar.k8s.internal.egon.top/api\n\
+    \        service-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        service-client-id: stellar-test-tianji-agent-service-tenant-a\n     \
+    \   service-app-id: tianji-agent\n        source-business-code: xingyuan\n   \
+    \     source-application-code: tianji-agent\n        source-environment: test\n\
+    \        receiver-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        producer-id: tianji-agent-java\n        producer-version: '2'\n     \
+    \   artifact-digest: 766f63a0bb78c04ec713bce04c49212ac5531ac0c24c6d0db5b6e976d45853fc\n\
+    \        policy-digest: 5cee428ae9188ff85656c4e4797a9ae3afe97798e2502654bbb4a774f0cf92a2\n\
+    \        manifest-digest: 2154e9a75718546cc8727f5c07412b61113b4eb2cad68b65ccd9106d8f6a3d81\n\
+    \        local: false\n    permission-catalog:\n      metadata:\n        bindings:\n\
+    \          '[81000001]':\n            target:\n              catalog-scope-id:\
+    \ '81000001'\n              tenant-id: '119667689788309504'\n              business-code:\
+    \ xingyuan\n              application-code: tianshu\n              namespace-code:\
+    \ default\n              environment: test\n            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/\n\
+    \            registration-id: jianshen-tenant-a\n            app-id: tianquan-jianshen\n\
+    \            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \          '[81000002]':\n            target:\n              catalog-scope-id:\
+    \ '81000002'\n              tenant-id: '119667689788309504'\n              business-code:\
+    \ xingyuan\n              application-code: tianquan-shoubing\n              namespace-code:\
+    \ default\n              environment: test\n            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/\n\
+    \            registration-id: jianshen-tenant-a\n            app-id: tianquan-jianshen\n\
+    \            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \          '[81000003]':\n            target:\n              catalog-scope-id:\
+    \ '81000003'\n              tenant-id: '119667689788309504'\n              business-code:\
+    \ xingyuan\n              application-code: tianquan-jianshen\n              namespace-code:\
+    \ default\n              environment: test\n            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/\n\
+    \            registration-id: jianshen-tenant-a\n            app-id: tianquan-jianshen\n\
+    \            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \          '[81000004]':\n            target:\n              catalog-scope-id:\
+    \ '81000004'\n              tenant-id: '119667689788309504'\n              business-code:\
+    \ xingyuan\n              application-code: yuheng\n              namespace-code:\
+    \ default\n              environment: test\n            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/\n\
+    \            registration-id: jianshen-tenant-a\n            app-id: tianquan-jianshen\n\
+    \            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \          '[81000005]':\n            target:\n              catalog-scope-id:\
+    \ '81000005'\n              tenant-id: '119667689788309504'\n              business-code:\
+    \ xingyuan\n              application-code: yaoguang\n              namespace-code:\
+    \ default\n              environment: test\n            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/\n\
+    \            registration-id: jianshen-tenant-a\n            app-id: tianquan-jianshen\n\
+    \            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \          '[81000006]':\n            target:\n              catalog-scope-id:\
+    \ '81000006'\n              tenant-id: '119667689788309504'\n              business-code:\
+    \ xingyuan\n              application-code: tianji\n              namespace-code:\
+    \ default\n              environment: test\n            base-uri: https://tianshu.test.stellar.k8s.internal.egon.top/\n\
+    \            registration-id: jianshen-tenant-a\n            app-id: tianquan-jianshen\n\
+    \            resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \    logical-catalog:\n      enabled: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ENABLED:true}\n\
+    \      origin: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ORIGIN:http://tianshu-admin-http.platform-prod.svc.cluster.local:18080}\n\
+    \      audience: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_AUDIENCE:}\n      timeout:\
+    \ ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_TIMEOUT:PT2S}\n      command-tenant: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_COMMAND_TENANT:}\n\
+    \    maximum-active-roots: 16\n    component-keys: ${TIANQUAN_JIANSHEN_COMPONENT_KEYS}\n\
+    \    security:\n      audit-cursor-secret-file: /etc/stellar/jianshen-audit/cursor-key\n\
+    \  cola:\n    component:\n      cache:\n        enabled: false\n      id:\n  \
+    \      enabled: true\n        redis:\n          enabled: true\n          env:\
+    \ ${STELLAR_SHARED_ID_ENV:${DEPLOYMENT_ENV}}\n          app: ${STELLAR_SHARED_ID_DOMAIN}\n\
+    \          lease-duration: ${STELLAR_SHARED_ID_LEASE_DURATION:5m}\n          renew-interval:\
+    \ ${STELLAR_SHARED_ID_RENEW_INTERVAL:1m}\n      rpc:\n        transport: h2c\n\
+    \        enabled: ${TIANQUAN_SHOUBING_RPC_ENABLED:true}\n        identity:\n \
+    \         env: ${DEPLOYMENT_ENV:local}\n          host: ${TIANQUAN_SHOUBING_ADVERTISED_HOST:127.0.0.1}\n\
+    \          instance-id: ${TIANQUAN_SHOUBING_INSTANCE_ID:tianquan-shoubing-local-1}\n\
+    \        provider:\n          enabled: true\n          bind-address: ${TIANQUAN_SHOUBING_RPC_BIND_ADDRESS:0.0.0.0}\n\
+    \          port: ${TIANQUAN_SHOUBING_RPC_PORT:18122}\n          admission:\n \
+    \           enabled: ${TIANQUAN_SHOUBING_RPC_PROVIDER_ADMISSION_ENABLED:true}\n\
+    \            max-concurrent: ${TIANQUAN_SHOUBING_RPC_MAX_CONCURRENT:64}\n    \
+    \        methods:\n              '[egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership]':\n\
+    \                quota: identity-directory:membership-read\n                quota-capacity:\
+    \ ${TIANQUAN_SHOUBING_MEMBERSHIP_QUOTA_CAPACITY}\n                quota-cost:\
+    \ 1\n                max-attempts: 2\n                replay-window: 5s\n    \
+    \            physical-capacity: ${TIANQUAN_SHOUBING_MEMBERSHIP_PHYSICAL_CAPACITY}\n\
+    \                physical-window: 1s\n              '[egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles]':\n\
+    \                quota: identity-directory:profiles-read\n                quota-capacity:\
+    \ ${TIANQUAN_SHOUBING_PROFILES_QUOTA_CAPACITY}\n                quota-cost: 1\n\
+    \                max-attempts: 1\n                replay-window: 5s\n        \
+    \        physical-capacity: ${TIANQUAN_SHOUBING_PROFILES_PHYSICAL_CAPACITY}\n\
+    \                physical-window: 1s\n              '[egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile]':\n\
+    \                quota: identity-directory:profiles-read\n                quota-capacity:\
+    \ ${TIANQUAN_SHOUBING_PROFILES_QUOTA_CAPACITY}\n                quota-cost: 1\n\
+    \                max-attempts: 1\n                replay-window: 5s\n        \
+    \        physical-capacity: ${TIANQUAN_SHOUBING_PROFILES_PHYSICAL_CAPACITY}\n\
+    \                physical-window: 1s\n              '[egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles]':\n\
+    \                quota: identity-directory:profiles-read\n                quota-capacity:\
+    \ ${TIANQUAN_SHOUBING_PROFILES_QUOTA_CAPACITY}\n                quota-cost: 1\n\
+    \                max-attempts: 1\n                replay-window: 5s\n        \
+    \        physical-capacity: ${TIANQUAN_SHOUBING_PROFILES_PHYSICAL_CAPACITY}\n\
+    \                physical-window: 1s\n              '[egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects]':\n\
+    \                quota: identity-directory:profiles-read\n                quota-capacity:\
+    \ ${TIANQUAN_SHOUBING_PROFILES_QUOTA_CAPACITY}\n                quota-cost: 1\n\
+    \                max-attempts: 1\n                replay-window: 5s\n        \
+    \        physical-capacity: ${TIANQUAN_SHOUBING_PROFILES_PHYSICAL_CAPACITY}\n\
+    \                physical-window: 1s\n        consumer:\n          enabled: true\n\
+    \          default-timeout-ms: 5000\n          bindings:\n            shoubing-identity-directory:\n\
+    \              version: 1\n              namespace: ${TIANQUAN_SHOUBING_RPC_SERVICE_NAMESPACE:permission-prod}\n\
+    \              service: ${TIANQUAN_SHOUBING_RPC_SERVICE_NAME:tianquan-shoubing-rpc}\n\
+    \              port: ${TIANQUAN_SHOUBING_RPC_SERVICE_PORT:18122}\n           \
+    \   methods:\n              - egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership\n\
+    \              - egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles\n\
+    \              - egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile\n\
+    \              - egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles\n\
+    \              - egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects\n\
+    \          retry-approvals:\n            '[egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership]':\n\
+    \              retries: 1\n              attempt-timeout-ms: 600\n           \
+    \   total-timeout-ms: 1500\n      tianshu:\n        enabled: false\n        delivery:\n\
+    \          enabled: false\n      yuheng:\n        openapi:\n          enabled:\
+    \ ${TIANQUAN_SHOUBING_HTTP_OPENAPI_ENABLED:false}\n          published-groups:\n\
+    \          - tianquan-shoubing-identity\n          - tianquan-shoubing-audit\n\
+    \          - tianquan-shoubing-auth\n          - tianquan-shoubing-profile\n \
+    \         - tianquan-shoubing-oauth\n          biz-code: ${TIANQUAN_SHOUBING_RESOURCE_BIZ_CODE:permission}\n\
+    \          application-code: ${TIANQUAN_SHOUBING_RESOURCE_APP_CODE:tianquan-shoubing}\n\
+    \          resource-uri: ${TIANQUAN_SHOUBING_RESOURCE_URI:}\n          artifact-version:\
+    \ ${TIANQUAN_SHOUBING_ARTIFACT_VERSION:local}\n          build-id: ${TIANQUAN_SHOUBING_BUILD_ID:local}\n\
+    \          publish-to-ddc: false\n        reporting:\n          enabled: ${TIANQUAN_JIANSHEN_YUHENG_REPORTING_ENABLED:true}\n\
+    \          admin-base-url: ${YUHENG_ADMIN_BASE_URL}\n          biz-code: ${TIANQUAN_JIANSHEN_RESOURCE_BIZ_CODE:permission}\n\
+    \          application-code: ${TIANQUAN_JIANSHEN_RESOURCE_APP_CODE:tianquan-jianshen}\n\
+    \          application-name: Tianquan-Jianshen Permission Admin\n          env:\
+    \ ${DEPLOYMENT_ENV}\n          namespace: ${DEPLOYMENT_NAMESPACE}\n          artifact-version:\
+    \ ${TIANQUAN_JIANSHEN_ARTIFACT_VERSION}\n          build-id: ${TIANQUAN_JIANSHEN_BUILD_ID}\n\
+    \          declared-hosts: ${TIANQUAN_JIANSHEN_DECLARED_HOSTS}\n          fail-fast:\
+    \ true\n          access-key: ${YUHENG_REPORT_ACCESS_KEY}\n          secret-key:\
+    \ ${YUHENG_REPORT_SECRET_KEY}\n          state-file: ${YUHENG_REPORT_STATE_FILE}\n\
+    \      mybatis-plus:\n        ddl:\n          enabled: true\n          lock-timeout:\
+    \ 30s\n          statement-timeout: 300s\n          topology-ready-timeout: 60s\n\
+    \        sharding:\n          enabled: true\n          mode: SHARDING\n      \
+    \    config-style: NATIVE\n          native-rules-resource: classpath:tianquan-sharding-native.yml\n\
+    \          transaction-default-type: LOCAL\n          data-sources:\n        \
+    \  - name: oauth_primary\n            logical-name: oauth_primary\n          \
+    \  role: PRIMARY\n            driver-class-name: org.postgresql.Driver\n     \
+    \       jdbc-url: ${TIANQUAN_SHOUBING_POSTGRES_URL}\n            username: ${TIANQUAN_SHOUBING_POSTGRES_USER}\n\
+    \            password: ${TIANQUAN_SHOUBING_POSTGRES_PASSWORD}\n          - name:\
+    \ rbac_primary\n            logical-name: rbac_primary\n            role: PRIMARY\n\
+    \            driver-class-name: org.postgresql.Driver\n            jdbc-url: ${TIANQUAN_JIANSHEN_POSTGRES_URL}\n\
+    \            username: ${TIANQUAN_JIANSHEN_POSTGRES_USER}\n            password:\
+    \ ${TIANQUAN_JIANSHEN_POSTGRES_PASSWORD}\n          tables: {}\n        tenant-id:\n\
+    \          ignored-tables:\n          - egon_cola_outbox_message\n      transactional-outbox:\n\
+    \        enabled: true\n        node-id: ${TIANQUAN_SHOUBING_INSTANCE_ID:tianquan-shoubing-local-1}\n\
+    \        storage:\n          data-source-bean-name: dataSource\n          transaction-manager-bean-name:\
+    \ transactionManager\n          mp:\n            sql-session-factory-bean-name:\
+    \ sqlSessionFactory\n            migration-mode: false\n            auto-initialize-ddl:\
+    \ true\n            migration-lock-timeout: 30s\n            manifest-resource:\
+    \ db/egon-outbox-mp/manifest.json\n        polling:\n          enabled: true\n\
+    \          fixed-delay: 5s\n          batch-size: 100\n          concurrency:\
+    \ 1\n        retry:\n          recover-exhausted: true\n          exhausted-retry-delay:\
+    \ ${TIANQUAN_SHOUBING_OUTBOX_EXHAUSTED_RETRY_DELAY:PT5M}\n        state-machine:\n\
+    \          business:\n            enabled: false\n      access-guard:\n      \
+    \  enabled: true\n        storage: REDISSON\n        redisson:\n          client-bean-name:\
+    \ redissonClient\n          application: tianquan-shoubing-identity-directory\n\
+    \          key-prefix: shoubing:access-guard\n  tianquan-shoubing:\n    foreign-user-authority:\n\
+    \      bindings:\n      - id: pve-test-yaoguang-portal-avatar\n        issuer:\
+    \ https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        tenant-id: 119667689788309504\n        caller-client-id: stellar-test-yaoguang-service-tenant-a\n\
+    \        caller-app-id: yaoguang\n        caller-source-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api\n\
+    \        target-resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
+    \        public-client-id: stellar-test-portal\n      - id: pve-test-jianshen-portal\n\
+    \        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        tenant-id: 119667689788309504\n        caller-client-id: stellar-test-jianshen-service-tenant-a\n\
+    \        caller-app-id: tianquan-jianshen\n        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        target-resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
+    \        public-client-id: stellar-test-portal\n      - id: pve-test-jianshen-tianji-agent\n\
+    \        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        tenant-id: 119667689788309504\n        caller-client-id: stellar-test-jianshen-service-tenant-a\n\
+    \        caller-app-id: tianquan-jianshen\n        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        target-resource: https://tianji.test.stellar.k8s.internal.egon.top/api\n\
+    \        public-client-id: stellar-test-tianji\n      - id: pve-test-jianshen-tianji-process\n\
+    \        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        tenant-id: 119667689788309504\n        caller-client-id: stellar-test-jianshen-service-tenant-a\n\
+    \        caller-app-id: tianquan-jianshen\n        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        target-resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n\
+    \        public-client-id: stellar-test-tianji\n      - id: pve-test-jianshen-tianshu\n\
+    \        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        tenant-id: 119667689788309504\n        caller-client-id: stellar-test-jianshen-service-tenant-a\n\
+    \        caller-app-id: tianquan-jianshen\n        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        target-resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \        public-client-id: stellar-test-tianshu\n      - id: pve-test-jianshen-shoubing\n\
+    \        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        tenant-id: 119667689788309504\n        caller-client-id: stellar-test-jianshen-service-tenant-a\n\
+    \        caller-app-id: tianquan-jianshen\n        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        target-resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \        public-client-id: stellar-test-shoubing\n      - id: pve-test-jianshen-yuheng\n\
+    \        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        tenant-id: 119667689788309504\n        caller-client-id: stellar-test-jianshen-service-tenant-a\n\
+    \        caller-app-id: tianquan-jianshen\n        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        target-resource: https://yuheng.test.stellar.k8s.internal.egon.top/api\n\
+    \        public-client-id: stellar-test-yuheng\n      - id: pve-test-jianshen-yaoguang\n\
+    \        issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \        tenant-id: 119667689788309504\n        caller-client-id: stellar-test-jianshen-service-tenant-a\n\
+    \        caller-app-id: tianquan-jianshen\n        caller-source-resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \        target-resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api\n\
+    \        public-client-id: stellar-test-yaoguang\n    shared-redis:\n      use-seed-tls-identities:\
+    \ true\n      endpoints: ${STELLAR_SHOUBING_REDIS_SEEDS}\n      username: ${STELLAR_SHARED_ID_REDIS_USERNAME:}\n\
+    \      password: ${STELLAR_SHARED_ID_REDIS_PASSWORD:}\n      timeout: ${STELLAR_SHARED_ID_REDIS_TIMEOUT:2s}\n\
+    \    clock-skew: ${EGON_TIANQUAN_SHOUBING_CLOCK_SKEW:30s}\n    identity-directory:\n\
+    \      platform-storage-partition-id: ${EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID}\n\
+    \    oauth:\n      portal-sessions:\n      - tenant-id: 119667689788309504\n \
+    \       client-id: stellar-test-portal\n        resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
+    \        redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a\n\
+    \        embedded-clients:\n        - client-id: stellar-test-tianshu\n      \
+    \    resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n      \
+    \    redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianshu/tenant-a\n\
+    \        - client-id: stellar-test-shoubing\n          resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-shoubing/tenant-a\n\
+    \        - client-id: stellar-test-jianshen\n          resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-jianshen/tenant-a\n\
+    \        - client-id: stellar-test-yuheng\n          resource: https://yuheng.test.stellar.k8s.internal.egon.top/api\n\
+    \          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/yuheng/tenant-a\n\
+    \        - client-id: stellar-test-yaoguang\n          resource: https://yaoguang.test.stellar.k8s.internal.egon.top/api\n\
+    \          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/yaoguang/tenant-a\n\
+    \        - client-id: stellar-test-tianji\n          resource: https://tianji.test.stellar.k8s.internal.egon.top/api\n\
+    \          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianji/tenant-a\n\
+    \        - client-id: stellar-test-tianji\n          resource: https://tianji.test.stellar.k8s.internal.egon.top/process-identity\n\
+    \          redirect-uri: https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianji/tenant-a-process\n\
+    \      public-origin: ${EGON_TIANQUAN_SHOUBING_OAUTH_PUBLIC_ORIGIN}\n      authentication-ttl:\
+    \ ${EGON_TIANQUAN_SHOUBING_OAUTH_AUTHENTICATION_TTL:PT8H}\n      platform-management-tenant-id:\
+    \ ${EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID}\n      allowed-origins:\
+    \ ${TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS:}\n      key-encryption:\n       \
+    \ key-id: ${EGON_TIANQUAN_SHOUBING_OAUTH_KEK_ID}\n        key-file: ${EGON_TIANQUAN_SHOUBING_OAUTH_KEK_FILE}\n\
+    \      key-rotation:\n        period: ${EGON_TIANQUAN_SHOUBING_OAUTH_KEY_ROTATION_PERIOD:90d}\n\
+    \        prepublish: ${EGON_TIANQUAN_SHOUBING_OAUTH_KEY_PREPUBLISH:24h}\n    \
+    \    verification-overlap: ${EGON_TIANQUAN_SHOUBING_OAUTH_KEY_VERIFICATION_OVERLAP:}\n\
+    \        schedule: ${EGON_TIANQUAN_SHOUBING_OAUTH_KEY_ROTATION_SCHEDULE:0 0 2\
+    \ * * *}\ntianquan-jianshen:\n  maximum-active-roots: ${egon.tianquan-jianshen.maximum-active-roots}\n\
+    logging:\n  structured:\n    format:\n      console: ${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}\n\
+    ---\nspring:\n  config:\n    activate:\n      on-profile: cloud-native\n    import:\n\
+    \    - tianshu-baseline:${TIANQUAN_SHOUBING_TIANSHU_BASELINE_FILE:/var/run/tianshu/config/baseline.json}\n\
+    management:\n  endpoint:\n    health:\n      group:\n        readiness:\n    \
+    \      include: readinessState,ping,idpRuntime,rbac3Readiness,tianquanAuditReadiness\n\
+    \        configDelivery:\n          include: readinessState\negon.cola.platform:\n\
+    \  tianquan:\n    shoubing:\n      projection:\n        required: true\n     \
+    \   jwks-file: ${TIANQUAN_SHOUBING_PROJECTED_JWKS_FILE:/var/run/tianquan/identity/jwks.json}\n\
+    \        service-credentials-file: ${TIANQUAN_SHOUBING_PROJECTED_SERVICE_CREDENTIALS_FILE:/var/run/tianquan/identity/service-credentials.json}\n\
+    \      service-client:\n        registration-id: ${TIANQUAN_SHOUBING_CONFIG_REGISTRATION_ID}\n\
+    \      transport:\n        bindings:\n          shoubing-config-token:\n     \
+    \       version: ${TIANQUAN_SHOUBING_CONFIG_TOKEN_BINDING_VERSION}\n         \
+    \   canonical-issuer: ${TIANQUAN_SHOUBING_CONFIG_ISSUER}\n            canonical-endpoint:\
+    \ ${TIANQUAN_SHOUBING_CONFIG_ISSUER}/oauth2/token\n            resource: ${TIANQUAN_SHOUBING_CONFIG_RESOURCE_URI}\n\
+    \            registration-id: ${TIANQUAN_SHOUBING_CONFIG_REGISTRATION_ID}\n  \
+    \          operation: TOKEN\n            method: POST\n            path: ${TIANQUAN_SHOUBING_CONFIG_TOKEN_PATH}\n\
+    \            namespace: ${TIANQUAN_SHOUBING_TOKEN_SERVICE_NAMESPACE}\n       \
+    \     service: ${TIANQUAN_SHOUBING_TOKEN_SERVICE}\n            port: ${TIANQUAN_SHOUBING_TOKEN_SERVICE_PORT:18120}\n\
+    \            transport: HTTP\n          shoubing-rbac-token:\n            version:\
+    \ ${TIANQUAN_SHOUBING_RBAC_TOKEN_BINDING_VERSION}\n            canonical-issuer:\
+    \ ${TIANQUAN_SHOUBING_OAUTH_ISSUER}\n            canonical-endpoint: ${TIANQUAN_SHOUBING_OAUTH_ISSUER}/oauth2/token\n\
+    \            resource: ${TIANQUAN_SHOUBING_RBAC_RESOURCE_URI}\n            registration-id:\
+    \ ${TIANQUAN_SHOUBING_RBAC_REGISTRATION_ID}\n            operation: TOKEN\n  \
+    \          method: POST\n            path: ${TIANQUAN_SHOUBING_RBAC_TOKEN_PATH}\n\
+    \            namespace: ${TIANQUAN_SHOUBING_TOKEN_SERVICE_NAMESPACE}\n       \
+    \     service: ${TIANQUAN_SHOUBING_TOKEN_SERVICE}\n            port: ${TIANQUAN_SHOUBING_TOKEN_SERVICE_PORT:18120}\n\
+    \            transport: HTTP\n          tenant-a-jianshen-snapshots:\n       \
+    \     version: 1\n            canonical-issuer: ${TIANQUAN_SHOUBING_OAUTH_ISSUER}\n\
+    \            canonical-endpoint: ${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT}/internal/v1/authorization/snapshots/current\n\
+    \            resource: ${TIANQUAN_SHOUBING_RBAC_RESOURCE_URI}\n            registration-id:\
+    \ ${TIANQUAN_SHOUBING_RBAC_REGISTRATION_ID}\n            operation: RESOURCE\n\
+    \            method: GET\n            path: /internal/v1/authorization/snapshots/current\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-jianshen\n\
+    \            port: 18124\n            transport: HTTP\n          tenant-a-jianshen-policies:\n\
+    \            version: 1\n            canonical-issuer: ${TIANQUAN_SHOUBING_OAUTH_ISSUER}\n\
+    \            canonical-endpoint: ${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT}/internal/v1/authorization/policies/current\n\
+    \            resource: ${TIANQUAN_SHOUBING_RBAC_RESOURCE_URI}\n            registration-id:\
+    \ ${TIANQUAN_SHOUBING_RBAC_REGISTRATION_ID}\n            operation: RESOURCE\n\
+    \            method: GET\n            path: /internal/v1/authorization/policies/current\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-jianshen\n\
+    \            port: 18124\n            transport: HTTP\n          tenant-a-shoubing-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: TOKEN\n\
+    \            method: POST\n            path: /tenants/119667689788309504/oauth2/token\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-tianshu-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \            resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: TOKEN\n\
+    \            method: POST\n            path: /tenants/119667689788309504/oauth2/token\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-jianshen-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token\n\
+    \            resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: TOKEN\n\
+    \            method: POST\n            path: /tenants/119667689788309504/oauth2/token\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-authority-resolve:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: AUTHORITY_RESOLVE\n\
+    \            method: POST\n            path: /internal/v1/identity/security-state:resolve\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-authority-audit:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: AUTHORITY_AUDIT\n\
+    \            method: POST\n            path: /internal/v1/identity/audit-events\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-shoubing-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: TOKEN\n\
+    \            method: POST\n            path: /platform/oauth2/token\n        \
+    \    namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-tianshu-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \            resource: https://tianshu.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: TOKEN\n\
+    \            method: POST\n            path: /platform/oauth2/token\n        \
+    \    namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-jianshen-token:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token\n\
+    \            resource: https://jianshen.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: TOKEN\n\
+    \            method: POST\n            path: /platform/oauth2/token\n        \
+    \    namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-authority-resolve:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: AUTHORITY_RESOLVE\n\
+    \            method: POST\n            path: /internal/v1/identity/security-state:resolve\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          platform-authority-audit:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-platform\n            operation: AUTHORITY_AUDIT\n\
+    \            method: POST\n            path: /internal/v1/identity/audit-events\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-token\n\
+    \            port: 18120\n            transport: HTTP\n          tenant-a-tenant-membership-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n          tenant-a-identity-profiles-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n          tenant-a-identity-mobile-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n          tenant-a-identity-tenant-profiles-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\n          tenant-a-identity-profile-search-rpc:\n\
+    \            version: 1\n            canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
+    \            canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects\n\
+    \            resource: https://shoubing.test.stellar.k8s.internal.egon.top/api\n\
+    \            registration-id: jianshen-tenant-a\n            operation: RPC\n\
+    \            method: POST\n            path: /egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects\n\
+    \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
+    \            port: 18122\n            transport: H2C\negon:\n  cola:\n    component:\n\
+    \      rpc:\n        identity:\n          env: ${DEPLOYMENT_ENV}\n          host:\
+    \ ${POD_IP}\n          instance-id: ${POD_UID}\n      transactional-outbox:\n\
+    \        node-id: ${POD_UID}\n      tianshu:\n        enabled: true\n        baseline:\n\
+    \          file: ${TIANQUAN_SHOUBING_TIANSHU_BASELINE_FILE:/var/run/tianshu/config/baseline.json}\n\
+    \          scope:\n            tenant-id: ${TIANSHU_TENANT_ID}\n            biz-code:\
+    \ ${TIANQUAN_SHOUBING_RESOURCE_BIZ_CODE:permission}\n            env: ${DEPLOYMENT_ENV}\n\
+    \            app-code: ${TIANQUAN_SHOUBING_RESOURCE_APP_CODE:tianquan-shoubing}\n\
+    \            resource-name: application.yml\n          target:\n            binding-id:\
+    \ ${TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_ID}\n            binding-revision:\
+    \ ${TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_REVISION}\n            cluster-id:\
+    \ ${CLUSTER_ID}\n            kubernetes-namespace: ${POD_NAMESPACE}\n        \
+    \    workload-uid: ${WORKLOAD_UID}\n            container-name: ${TIANQUAN_SHOUBING_CONTAINER_NAME:application}\n\
+    \        delivery:\n          enabled: true\n          service-origin: ${TIANSHU_CONFIG_SERVICE_ORIGIN:http://tianshu-config.platform-system.svc.cluster.local}\n\
+    \          workload-token-file: ${TIANQUAN_SHOUBING_WORKLOAD_TOKEN_FILE:/var/run/tianshu/identity/workload-token}\n\
+    \          state-directory: ${TIANQUAN_SHOUBING_CONFIG_STATE_DIRECTORY:/var/run/tianshu/state/lkg}\n\
+    \          pod-uid: ${POD_UID}\n          registration-id: ${TIANQUAN_SHOUBING_CONFIG_REGISTRATION_ID}\n\
+    \          app-id: ${TIANQUAN_SHOUBING_RBAC_APP_ID}\n          identity-tenant-id:\
+    \ ${TIANQUAN_SHOUBING_CONFIG_IDENTITY_TENANT_ID}\n          expected-issuer: ${TIANQUAN_SHOUBING_CONFIG_ISSUER}\n\
+    \          canonical-audience: ${TIANQUAN_SHOUBING_CONFIG_RESOURCE_URI}\n    \
+    \      request-timeout: ${TIANQUAN_SHOUBING_CONFIG_REQUEST_TIMEOUT:15s}\n    \
+    \      poll-interval: ${TIANQUAN_SHOUBING_CONFIG_POLL_INTERVAL:30s}\n        \
+    \  max-stale: ${TIANQUAN_SHOUBING_CONFIG_MAX_STALE:5m}\n          allow-offline-start:\
+    \ true\n          baseline-valid-until: ${TIANQUAN_SHOUBING_BASELINE_VALID_UNTIL}\n"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    stellar.io/config-delivery: tianquan
+    stellar.io/id-lease: required
+    stellar.io/probe-mode: http
+    stellar.io/readiness-members: readinessState,ping,idpRuntime,rbac3Readiness,tianquanAuditReadiness
+  name: tianquan
+  namespace: stellar-permission-test
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianquan
+      release: stable
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        stellar.io/config-content-sha256: f7815cd40bf89200ff415931185e0e77c5b1d04e3d70a2be9be10d60584c3481
+        stellar.io/config-restart-digest: 41f611b436d3c7bea45dfd0f531a0b2d2dfed1cb1c826b5cee361fc9c3781ccd
+        stellar.io/config-revision: '2'
+        stellar.io/id-authority-revision: '2026-11-27T07:38:23Z'
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: tianquan
+        release: stable
+        stellar.io/entry-variant: tenant-ingress
+        stellar.io/management-port: '9090'
+        stellar.io/network-access: gamma
+        stellar.io/security-domain: identity-test
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - infra02
+                - worker01
+                - worker02
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - infra02
+                - worker01
+                - worker02
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: tianquan
+                  release: stable
+              topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/sh
+        - -ec
+        - exec java -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStoreType=PKCS12
+          "-Djavax.net.ssl.trustStorePassword=$(cat /etc/stellar/jdk-trust/store-pass)"
+          -jar /app/app.jar "$@"
+        - stellar-java
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Duser.name=10001 -Xms256m -Xmx768m -XX:MaxMetaspaceSize=320m -XX:+UseG1GC
+            -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
+        - name: SPRING_PROFILES_ACTIVE
+          value: cloud-native
+        - name: TIANQUAN_SHOUBING_ADVERTISED_PORT
+          value: '18120'
+        - name: TIANQUAN_SHOUBING_RPC_PORT
+          value: '18122'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: STELLAR_RPC_OBSERVABILITY_ENABLED
+          value: 'true'
+        - name: STELLAR_OBSERVABILITY_POOL_METRICS_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+          value: health,info,metrics,prometheus
+        - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+          value: 'true'
+        - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+          value: http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces
+        - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+          value: '1.0'
+        - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+          value: logstash
+        - name: DEPLOYMENT_ENV
+          value: test
+        - name: DEPLOYMENT_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: TIANQUAN_SHOUBING_INSTANCE_ID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: SPRING_FLYWAY_ENABLED
+          value: 'false'
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '10'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '2'
+        - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
+          value: /etc/stellar/id/client.yml
+        - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+          value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        - name: STELLAR_SHOUBING_REDIS_SEEDS
+          value: rediss://redis-test-leader-0.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-1.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-leader-2.redis-test-leader-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-0.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-1.redis-test-follower-headless.data-test.svc.cluster.local:6379,rediss://redis-test-follower-2.redis-test-follower-headless.data-test.svc.cluster.local:6379
+        - name: TIANQUAN_SHOUBING_POSTGRES_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shoubing_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: TIANQUAN_SHOUBING_POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: shoubing-pg-runtime-auth
+        - name: TIANQUAN_SHOUBING_POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: shoubing-pg-runtime-auth
+        - name: SPRING_APPLICATION_JSON
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"shoubing","management.metrics.distribution.percentiles-histogram.http.server.requests":true,"server.forward-headers-strategy":"NONE","spring.ssl.bundle.pem.tenant-entry-control.keystore.certificate":"file:/etc/stellar/tenant-control-tls/tls.crt","spring.ssl.bundle.pem.tenant-entry-control.keystore.private-key":"file:/etc/stellar/tenant-control-tls/tls.key","egon.cola.platform.tianquan.shoubing.tenant-ingress.enabled":true,"egon.cola.platform.tianquan.shoubing.tenant-ingress.receiver":"SHOUBING","egon.cola.platform.tianquan.shoubing.tenant-ingress.instance-id":"${TENANT_ENTRY_POD_UID}","egon.cola.platform.tianquan.shoubing.tenant-ingress.trusted-peer-cidrs":["10.244.3.77/32","10.244.4.107/32","10.244.8.215/32","10.244.9.137/32","10.244.3.84/32","10.244.4.204/32","10.244.8.40/32","10.244.9.37/32","172.22.92.104/32","172.22.92.105/32","172.22.92.109/32","172.22.92.110/32"],"egon.cola.platform.tianquan.shoubing.tenant-ingress.control.enabled":true,"egon.cola.platform.tianquan.shoubing.tenant-ingress.control.bind-address":"0.0.0.0","egon.cola.platform.tianquan.shoubing.tenant-ingress.control.host":"shoubing-tenant-entry-control.stellar-permission-test.svc.cluster.local","egon.cola.platform.tianquan.shoubing.tenant-ingress.control.ssl-bundle":"tenant-entry-control","egon.tianquan-shoubing.tenant-ingress-owner-connector.enabled":true,"egon.tianquan-shoubing.tenant-ingress-owner-connector.host":"shoubing-tenant-entry-control.stellar-permission-test.svc.cluster.local","egon.tianquan-shoubing.tenant-ingress-owner-connector.ssl-bundle":"tenant-entry-control"}'
+        - name: STELLAR_TIANQUAN_SHOUBING_DDL_MIGRATE_ON_STARTUP
+          value: 'false'
+        - name: SPRING_CONFIG_LOCATION
+          value: file:/etc/stellar/runtime/application.yaml
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.uid
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: SPRING_DATA_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: stellar-redis-test-auth
+        - name: TIANQUAN_SHOUBING_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: stellar-redis-test-auth
+        - name: STELLAR_SHARED_ID_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: stellar-redis-test-auth
+        - name: STELLAR_SHARED_ID_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: stellar-redis-test-auth
+        - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_JWK_SET_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_TENANT_A_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_TENANT_A_JWKS_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_TENANT_A_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_TENANT_A_REALM_KEY
+          value: tenant:119667689788309504
+        - name: TIANQUAN_SHOUBING_TENANT_A_TRUST_VERSION
+          value: '0'
+        - name: TIANQUAN_SHOUBING_PLATFORM_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+        - name: TIANQUAN_SHOUBING_PLATFORM_JWKS_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json
+        - name: TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION
+          value: '0'
+        - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_RESOURCE_URI
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_CONFIG_SERVICE_ORIGIN
+          value: http://tianshu-config.stellar-system-test.svc.cluster.local
+        - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
+          value: https://jianshen.test.stellar.k8s.internal.egon.top
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_EXECUTION_TIMEOUT
+          value: 3s
+        - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_CLAIM_EVALUATION_TIMEOUT
+          value: 5s
+        - name: CLUSTER_ID
+          value: pveprod
+        - name: WORKLOAD_UID
+          value: 990aac93-61fb-482d-86d1-4f7d263b0eec
+        - name: STELLAR_SHARED_ID_DOMAIN
+          value: shoubing
+        - name: TIANSHU_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_BASELINE_VALID_UNTIL
+          value: '2026-11-28T05:55:23Z'
+        - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_ID
+          value: pve-test-tianquan-shoubing
+        - name: TIANQUAN_SHOUBING_CONFIG_TARGET_BINDING_REVISION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_CONFIG_IDENTITY_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_CONFIG_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANQUAN_SHOUBING_CONFIG_REGISTRATION_ID
+          value: shoubing-tenant-a
+        - name: TIANQUAN_SHOUBING_CONFIG_RESOURCE_URI
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_CONFIG_TOKEN_BINDING_VERSION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_CONFIG_TOKEN_PATH
+          value: /tenants/119667689788309504/oauth2/token
+        - name: TIANQUAN_SHOUBING_RBAC_APP_ID
+          value: tianquan-shoubing
+        - name: TIANQUAN_SHOUBING_RBAC_REGISTRATION_ID
+          value: shoubing-tenant-a
+        - name: TIANQUAN_SHOUBING_RBAC_RESOURCE_URI
+          value: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_SHOUBING_RBAC_TOKEN_BINDING_VERSION
+          value: '1'
+        - name: TIANQUAN_SHOUBING_RBAC_TOKEN_PATH
+          value: /tenants/119667689788309504/oauth2/token
+        - name: TIANQUAN_SHOUBING_TOKEN_SERVICE
+          value: tianquan-shoubing-token
+        - name: TIANQUAN_SHOUBING_TOKEN_SERVICE_NAMESPACE
+          value: stellar-permission-test
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_ID
+          value: stellar-test-v1
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_FILE
+          value: /etc/stellar/identity/kek
+        - name: EGON_TIANQUAN_SHOUBING_OAUTH_PUBLIC_ORIGIN
+          value: https://shoubing.test.stellar.k8s.internal.egon.top
+        - name: EGON_TIANQUAN_SHOUBING_PLATFORM_STORAGE_PARTITION_ID
+          value: '1'
+        - name: EGON_TIANQUAN_SHOUBING_PLATFORM_MANAGEMENT_TENANT_ID
+          valueFrom:
+            secretKeyRef:
+              key: management-tenant-id
+              name: stellar-test-platform-tenant
+        - name: TIANQUAN_SHOUBING_OAUTH_ALLOWED_ORIGINS
+          value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top,https://yuheng.test.stellar.k8s.internal.egon.top,https://yaoguang.test.stellar.k8s.internal.egon.top,https://tianji.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_SHOUBING_CATALOG_NAMESPACE
+          value: default
+        - name: TIANQUAN_SHOUBING_CATALOG_SCOPE_ID
+          value: '81000002'
+        - name: TIANQUAN_SHOUBING_CATALOG_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANQUAN_SHOUBING_RESOURCE_SERVER_ID
+          value: stellar-test-shoubing
+        - name: TIANQUAN_SHOUBING_MEMBERSHIP_PHYSICAL_CAPACITY
+          value: '100'
+        - name: TIANQUAN_SHOUBING_MEMBERSHIP_QUOTA_CAPACITY
+          value: '50'
+        - name: TIANQUAN_SHOUBING_PROFILES_PHYSICAL_CAPACITY
+          value: '100'
+        - name: TIANQUAN_SHOUBING_PROFILES_QUOTA_CAPACITY
+          value: '50'
+        - name: TIANQUAN_SHOUBING_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: SPRING_DATA_REDIS_SSL_ENABLED
+          value: 'true'
+        - name: SPRING_DATA_REDIS_CLUSTER_NODES
+          value: redis-test-leader.data-test.svc.cluster.local:6379
+        - name: TIANQUAN_SHOUBING_ARTIFACT_DIGEST
+          value: a1a8034ba75af31868d97cf1865f3a08b614e35c92c06c75c2928da528f741bf
+        - name: TENANT_ENTRY_POD_UID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.uid
+        - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+          value: file:/etc/stellar/tenant-receiver/application.yml
+        - name: TIANQUAN_JIANSHEN_ADVERTISED_PORT
+          value: '18124'
+        - name: TIANQUAN_SHOUBING_RPC_SERVICE_NAME
+          value: tianquan-shoubing-rpc
+        - name: TIANQUAN_SHOUBING_RPC_SERVICE_PORT
+          value: '18122'
+        - name: TIANQUAN_JIANSHEN_INSTANCE_ID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: TIANQUAN_JIANSHEN_POSTGRES_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_jianshen_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: TIANQUAN_JIANSHEN_POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: jianshen-pg-runtime-auth
+        - name: TIANQUAN_JIANSHEN_POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: jianshen-pg-runtime-auth
+        - name: STELLAR_TIANQUAN_JIANSHEN_FLYWAY_MIGRATE_ON_STARTUP
+          value: 'false'
+        - name: KUBERNETES_POD_UID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.uid
+        - name: KUBERNETES_CLUSTER_ID
+          value: pveprod
+        - name: KUBERNETES_CONTAINER_NAME
+          value: application
+        - name: KUBERNETES_WORKLOAD_UID
+          value: b9481d8b-e8c5-4c68-b39d-7e43d31b9bd0
+        - name: TIANSHU_CONFIG_BINDING_ID
+          value: pve-test-tianquan-jianshen
+        - name: TIANSHU_CONFIG_BINDING_REVISION
+          value: '1'
+        - name: TIANSHU_CONFIG_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANSHU_CONFIG_IDENTITY_TENANT_ID
+          value: '119667689788309504'
+        - name: TIANSHU_CONFIG_EXPECTED_ISSUER
+          value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+        - name: TIANSHU_CONFIG_CANONICAL_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANSHU_CONFIG_REGISTRATION_ID
+          value: jianshen-tenant-a
+        - name: TIANQUAN_JIANSHEN_IDENTITY_PLATFORM_REGISTRATION_ID
+          value: jianshen-platform
+        - name: TIANQUAN_JIANSHEN_IDENTITY_TENANT_A_REGISTRATION_ID
+          value: jianshen-tenant-a
+        - name: TIANQUAN_JIANSHEN_SERVICE_APP_ID
+          value: tianquan-jianshen
+        - name: TIANQUAN_JIANSHEN_SERVICE_REGISTRATION_ID
+          value: jianshen-tenant-a
+        - name: TIANQUAN_JIANSHEN_RESOURCE_SERVER_ID
+          value: stellar-test-jianshen
+        - name: TIANQUAN_JIANSHEN_RESOURCE_URI
+          value: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_JIANSHEN_ADVERTISED_HOST
+          value: tianquan-jianshen.stellar-permission-test.svc.cluster.local
+        - name: TIANQUAN_JIANSHEN_DECLARED_HOSTS
+          value: jianshen.test.stellar.k8s.internal.egon.top
+        - name: TIANQUAN_JIANSHEN_ARTIFACT_VERSION
+          value: 0.0.1
+        - name: TIANQUAN_JIANSHEN_BUILD_ID
+          value: gitlab-207
+        - name: TIANQUAN_JIANSHEN_COMPONENT_KEYS
+          value: tianquan-jianshen-page
+        - name: TIANQUAN_SHOUBING_RPC_SERVICE_NAMESPACE
+          value: stellar-permission-test
+        - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ORIGIN
+          value: http://tianshu-admin-http-stable.stellar-platform-test.svc.cluster.local:18080
+        - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_AUDIENCE
+          value: https://tianshu.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_TIMEOUT
+          value: PT15S
+        - name: TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_RESOURCE_URI
+          value: https://jianshen.test.stellar.k8s.internal.egon.top/api
+        - name: TIANQUAN_JIANSHEN_AUTHORIZATION_SERVICE_TOKEN_SCOPES
+          value: service:authorization:snapshot,service:authorization:policy
+        - name: TIANQUAN_JIANSHEN_YUHENG_REPORTING_ENABLED
+          value: 'false'
+        - name: TIANQUAN_JIANSHEN_ARTIFACT_DIGEST
+          value: cfe0b306b4930609b4086561945efb1e3116c15153dc4ba007534ff8e727e79a
+        - name: TIANQUAN_PORT
+          value: '18120'
+        - name: TIANQUAN_INSTANCE_ID
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0a3a980862d1c71766cb21f2443d9fb03ed834ce98162d502187ebf677a904c1
+        imagePullPolicy: IfNotPresent
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 3
+        name: application
+        ports:
+        - containerPort: 18120
+          name: http
+          protocol: TCP
+        - containerPort: 18122
+          name: grpc
+          protocol: TCP
+        - containerPort: 9090
+          name: management
+          protocol: TCP
+        - containerPort: 18128
+          name: tenant-entry
+          protocol: TCP
+        - containerPort: 18129
+          name: tenant-control
+          protocol: TCP
+        - containerPort: 18443
+          name: https-owner
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 3
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1024Mi
+          limits:
+            cpu: '2'
+            memory: 1536Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 42
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 3
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /etc/stellar/id
+          name: id-authority
+          readOnly: true
+        - mountPath: /tmp
+          name: temp
+        - mountPath: /etc/stellar/runtime
+          name: runtime
+          readOnly: true
+        - mountPath: /etc/stellar/hikari
+          name: hikari
+          readOnly: true
+        - mountPath: /var/run/tianshu/config
+          name: tianshu-baseline
+          readOnly: true
+        - mountPath: /var/run/tianquan/identity
+          name: identity
+          readOnly: true
+        - mountPath: /var/run/tianshu/identity
+          name: tianshu-workload-token
+          readOnly: true
+        - mountPath: /var/run/tianshu/state
+          name: tianshu-state
+        - mountPath: /etc/stellar/jdk-trust
+          name: jdk-trust
+          readOnly: true
+        - mountPath: /etc/stellar/identity
+          name: identity-kek
+          readOnly: true
+        - mountPath: /etc/stellar/tenant-receiver
+          name: tenant-receiver-runtime
+          readOnly: true
+        - mountPath: /etc/stellar/tenant-control-tls
+          name: tenant-control-tls
+          readOnly: true
+        - mountPath: /etc/stellar/jianshen-audit
+          name: jianshen-audit
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      initContainers:
+      - args:
+        - 'umask 077
+
+          head -c 24 /dev/urandom | base64 > /output/store-pass
+
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
+          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+
+          install -m0600 /kek-input/key /kek-output/kek
+
+          cp /identity-shoubing/jwks.json /identity-output/jwks.json
+
+          S1=$(tr -d ''\n'' < /identity-shoubing/service-credentials.json | sed ''s/^[^{]*{[^{]*\[//;
+          s/\][^]]*}[[:space:]]*$//'')
+
+          S2=$(tr -d ''\n'' < /identity-jianshen/service-credentials.json | sed ''s/^[^{]*{[^{]*\[//;
+          s/\][^]]*}[[:space:]]*$//'')
+
+          printf ''{"registrations":[%s,%s]}\n'' "$S1" "$S2" > /identity-output/service-credentials.json
+
+          chmod 0600 /identity-output/service-credentials.json /identity-output/jwks.json'
+        command:
+        - /bin/sh
+        - -ec
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0a3a980862d1c71766cb21f2443d9fb03ed834ce98162d502187ebf677a904c1
+        imagePullPolicy: IfNotPresent
+        name: prepare-runtime-inputs
+        resources:
+          limits:
+            cpu: 100m
+            memory: 96Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /etc/stellar/trust
+          name: trust
+          readOnly: true
+        - mountPath: /output
+          name: jdk-trust
+        - mountPath: /kek-input
+          name: projected-kek
+          readOnly: true
+        - mountPath: /kek-output
+          name: identity-kek
+        - mountPath: /identity-shoubing
+          name: identity-shoubing
+          readOnly: true
+        - mountPath: /identity-jianshen
+          name: identity-jianshen
+          readOnly: true
+        - mountPath: /identity-output
+          name: identity
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: tianquan-shoubing
+      serviceAccountName: tianquan-shoubing
+      terminationGracePeriodSeconds: 35
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+        name: trust
+      - name: id-authority
+        secret:
+          defaultMode: 420
+          secretName: shoubing-id-authority
+      - emptyDir:
+          sizeLimit: 128Mi
+        name: temp
+      - name: runtime
+        configMap:
+          defaultMode: 420
+          name: tianquan-runtime-2dcce3b
+      - configMap:
+          defaultMode: 420
+          name: wave-a-hikari
+        name: hikari
+      - configMap:
+          defaultMode: 420
+          name: tianshu-baseline-4bab712c22a9fb4f3a08e7d7ab00ef48efca03192228589b13bb42c65742b30c
+        name: tianshu-baseline
+      - name: identity
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+      - name: tianshu-workload-token
+        projected:
+          defaultMode: 420
+          sources:
+          - serviceAccountToken:
+              audience: tianshu-config
+              expirationSeconds: 3600
+              path: workload-token
+      - emptyDir:
+          sizeLimit: 96Mi
+        name: tianshu-state
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 2Mi
+        name: jdk-trust
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
+        name: identity-kek
+      - name: projected-kek
+        secret:
+          defaultMode: 420
+          secretName: stellar-test-shoubing-kek
+      - name: tenant-receiver-runtime
+        secret:
+          defaultMode: 420
+          secretName: shoubing-tenant-entry-runtime
+      - name: tenant-control-tls
+        secret:
+          defaultMode: 420
+          secretName: shoubing-tenant-entry-control-tls
+      - name: identity-shoubing
+        secret:
+          defaultMode: 420
+          secretName: stellar-test-shoubing-identity
+      - name: identity-jianshen
+        secret:
+          defaultMode: 420
+          secretName: stellar-test-jianshen-identity
+      - name: jianshen-audit
+        secret:
+          defaultMode: 420
+          secretName: stellar-test-jianshen-audit-cursor
+      hostAliases:
+      - hostnames:
+        - tianshu.test.stellar.k8s.internal.egon.top
+        ip: 192.168.20.108
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan
+  namespace: stellar-permission-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan
+    release: stable
+  ports:
+  - name: http
+    port: 18120
+    targetPort: 18120
+    appProtocol: http
+  - name: grpc
+    port: 18122
+    targetPort: 18122
+    appProtocol: kubernetes.io/h2c

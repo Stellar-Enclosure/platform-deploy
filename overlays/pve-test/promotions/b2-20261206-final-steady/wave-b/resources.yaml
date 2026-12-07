@@ -215,19 +215,37 @@ metadata:
 ---
 apiVersion: v1
 data:
-  pool-2.properties: 'maximumPoolSize=2
+  pool-2.properties: 'maximumPoolSize=4
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-3.properties: 'maximumPoolSize=3
+  pool-3.properties: 'maximumPoolSize=6
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-4.properties: 'maximumPoolSize=4
+  pool-4.properties: 'maximumPoolSize=10
 
-    minimumIdle=0
+    minimumIdle=2
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
 kind: ConfigMap
@@ -530,19 +548,37 @@ metadata:
 ---
 apiVersion: v1
 data:
-  pool-2.properties: 'maximumPoolSize=2
+  pool-2.properties: 'maximumPoolSize=4
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-3.properties: 'maximumPoolSize=3
+  pool-3.properties: 'maximumPoolSize=6
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-4.properties: 'maximumPoolSize=4
+  pool-4.properties: 'maximumPoolSize=10
 
-    minimumIdle=0
+    minimumIdle=2
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
 kind: ConfigMap
@@ -969,19 +1005,37 @@ metadata:
 ---
 apiVersion: v1
 data:
-  pool-2.properties: 'maximumPoolSize=2
+  pool-2.properties: 'maximumPoolSize=4
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-3.properties: 'maximumPoolSize=3
+  pool-3.properties: 'maximumPoolSize=6
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-4.properties: 'maximumPoolSize=4
+  pool-4.properties: 'maximumPoolSize=10
 
-    minimumIdle=0
+    minimumIdle=2
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
 kind: ConfigMap
@@ -1058,7 +1112,7 @@ metadata:
   name: mcp-access-service
   namespace: stellar-apps-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: mcp-access-service
@@ -1160,9 +1214,9 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
           value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
@@ -1444,7 +1498,7 @@ metadata:
   name: model-access-service
   namespace: stellar-apps-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: model-access-service
@@ -1542,9 +1596,9 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
           value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
@@ -1761,7 +1815,7 @@ metadata:
   namespace: stellar-platform-test
 spec:
   progressDeadlineSeconds: 600
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -1831,7 +1885,7 @@ spec:
         - stellar-java
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: -Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
@@ -1868,9 +1922,9 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
           value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
@@ -2412,9 +2466,9 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
           value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '2'
+          value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
@@ -2694,11 +2748,11 @@ metadata:
   name: mcp-access-service
   namespace: stellar-apps-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: mcp-access-service
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -2706,11 +2760,11 @@ metadata:
   name: model-access-service
   namespace: stellar-apps-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: model-access-service
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -2718,11 +2772,11 @@ metadata:
   name: yuheng-admin
   namespace: stellar-platform-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yuheng-admin
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -2730,10 +2784,10 @@ metadata:
   name: yuheng-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yuheng-web
+  maxUnavailable: 1
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -2744,7 +2798,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -2758,7 +2812,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
@@ -2773,7 +2827,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -2787,7 +2841,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
@@ -2802,7 +2856,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -2816,7 +2870,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment

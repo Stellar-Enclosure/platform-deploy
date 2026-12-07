@@ -520,14 +520,37 @@ metadata:
 ---
 apiVersion: v1
 data:
-  pool-3.properties: 'maximumPoolSize=3
+  pool-2.properties: 'maximumPoolSize=4
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
-  pool-4.properties: 'maximumPoolSize=4
+  pool-3.properties: 'maximumPoolSize=6
 
-    minimumIdle=0
+    minimumIdle=1
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
+
+    '
+  pool-4.properties: 'maximumPoolSize=10
+
+    minimumIdle=2
+
+    connectionTimeout=5000
+
+    idleTimeout=300000
+
+    maxLifetime=1800000
 
     '
 kind: ConfigMap
@@ -961,7 +984,7 @@ metadata:
   name: tianji-agent-api
   namespace: stellar-apps-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianji-agent-api
@@ -1020,7 +1043,7 @@ spec:
       containers:
       - env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: -Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
         - name: SPRING_MAIN_WEBAPPLICATIONTYPE
@@ -1058,9 +1081,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_agent
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -1234,7 +1257,7 @@ metadata:
   name: tianji-flowable-worker
   namespace: stellar-apps-test
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: tianji-flowable-worker
@@ -1331,9 +1354,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -1507,7 +1530,7 @@ metadata:
   name: tianji-process-api
   namespace: stellar-apps-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianji-process-api
@@ -1566,7 +1589,7 @@ spec:
       containers:
       - env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: -Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
         - name: SPRING_MAIN_WEBAPPLICATIONTYPE
@@ -1604,9 +1627,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -1885,9 +1908,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -2088,7 +2111,7 @@ metadata:
   namespace: stellar-apps-test
 spec:
   progressDeadlineSeconds: 600
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -2151,7 +2174,7 @@ spec:
       containers:
       - env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: -Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
         - name: YAOGUANG_ADMIN_PORT
@@ -2205,9 +2228,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -2561,9 +2584,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -2759,11 +2782,11 @@ metadata:
   name: tianji-agent-api
   namespace: stellar-apps-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianji-agent-api
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -2773,11 +2796,11 @@ metadata:
   name: tianji-process-api
   namespace: stellar-apps-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianji-process-api
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -2787,11 +2810,11 @@ metadata:
   name: yaoguang-stable
   namespace: stellar-apps-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yaoguang
       release: stable
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -2801,10 +2824,10 @@ metadata:
   name: tianji-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianji-web
+  maxUnavailable: 1
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -2814,10 +2837,10 @@ metadata:
   name: yaoguang-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yaoguang-web
+  maxUnavailable: 1
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -2830,7 +2853,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -2844,7 +2867,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
@@ -2861,7 +2884,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -2875,7 +2898,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
@@ -2892,7 +2915,7 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
   - resource:
       name: cpu
@@ -2906,7 +2929,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 2
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
