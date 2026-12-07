@@ -6014,7 +6014,7 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: tianquan-runtime-2dcce3b
+  name: tianquan-runtime-0ac96d9
   namespace: stellar-permission-test
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
@@ -6667,24 +6667,21 @@ data:
     \  - name: oauth_primary\n            logical-name: oauth_primary\n          \
     \  role: PRIMARY\n            driver-class-name: org.postgresql.Driver\n     \
     \       jdbc-url: ${TIANQUAN_SHOUBING_POSTGRES_URL}\n            username: ${TIANQUAN_SHOUBING_POSTGRES_USER}\n\
-    \            password: ${TIANQUAN_SHOUBING_POSTGRES_PASSWORD}\n          - name:\
-    \ rbac_primary\n            logical-name: rbac_primary\n            role: PRIMARY\n\
-    \            driver-class-name: org.postgresql.Driver\n            jdbc-url: ${TIANQUAN_JIANSHEN_POSTGRES_URL}\n\
-    \            username: ${TIANQUAN_JIANSHEN_POSTGRES_USER}\n            password:\
-    \ ${TIANQUAN_JIANSHEN_POSTGRES_PASSWORD}\n          tables: {}\n        tenant-id:\n\
-    \          ignored-tables:\n          - egon_cola_outbox_message\n      transactional-outbox:\n\
-    \        enabled: true\n        node-id: ${TIANQUAN_SHOUBING_INSTANCE_ID:tianquan-shoubing-local-1}\n\
+    \            password: ${TIANQUAN_SHOUBING_POSTGRES_PASSWORD}\n          tables:\
+    \ {}\n        tenant-id:\n          ignored-tables:\n          - egon_cola_outbox_message\n\
+    \      transactional-outbox:\n        enabled: true\n        node-id: ${TIANQUAN_SHOUBING_INSTANCE_ID:tianquan-shoubing-local-1}\n\
     \        storage:\n          data-source-bean-name: dataSource\n          transaction-manager-bean-name:\
     \ transactionManager\n          mp:\n            sql-session-factory-bean-name:\
     \ sqlSessionFactory\n            migration-mode: false\n            auto-initialize-ddl:\
     \ true\n            migration-lock-timeout: 30s\n            manifest-resource:\
-    \ db/egon-outbox-mp/manifest.json\n        polling:\n          enabled: true\n\
-    \          fixed-delay: 5s\n          batch-size: 100\n          concurrency:\
-    \ 1\n        retry:\n          recover-exhausted: true\n          exhausted-retry-delay:\
-    \ ${TIANQUAN_SHOUBING_OUTBOX_EXHAUSTED_RETRY_DELAY:PT5M}\n        state-machine:\n\
-    \          business:\n            enabled: false\n      access-guard:\n      \
-    \  enabled: true\n        storage: REDISSON\n        redisson:\n          client-bean-name:\
-    \ redissonClient\n          application: tianquan-shoubing-identity-directory\n\
+    \ db/egon-outbox-mp/manifest.json\n            previous-route-fingerprints:\n\
+    \            - 08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6\n\
+    \        polling:\n          enabled: true\n          fixed-delay: 5s\n      \
+    \    batch-size: 100\n          concurrency: 1\n        retry:\n          recover-exhausted:\
+    \ true\n          exhausted-retry-delay: ${TIANQUAN_SHOUBING_OUTBOX_EXHAUSTED_RETRY_DELAY:PT5M}\n\
+    \        state-machine:\n          business:\n            enabled: false\n   \
+    \   access-guard:\n        enabled: true\n        storage: REDISSON\n        redisson:\n\
+    \          client-bean-name: redissonClient\n          application: tianquan-shoubing-identity-directory\n\
     \          key-prefix: shoubing:access-guard\n  tianquan-shoubing:\n    foreign-user-authority:\n\
     \      bindings:\n      - id: pve-test-yaoguang-portal-avatar\n        issuer:\
     \ https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
@@ -7348,7 +7345,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:213aa5e3e3a6792eeb8f79a03cd62fb8a2a2d9156c19368dfc90a42480551af1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:9649c12288da933de2e5dceb9e575b56cdc4ab52730ca8cfff101fc94f47945f
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -7491,7 +7488,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:213aa5e3e3a6792eeb8f79a03cd62fb8a2a2d9156c19368dfc90a42480551af1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:9649c12288da933de2e5dceb9e575b56cdc4ab52730ca8cfff101fc94f47945f
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
@@ -7555,7 +7552,7 @@ spec:
       - name: runtime
         configMap:
           defaultMode: 420
-          name: tianquan-runtime-2dcce3b
+          name: tianquan-runtime-0ac96d9
       - configMap:
           defaultMode: 420
           name: wave-a-hikari

@@ -3622,7 +3622,7 @@ spec:
           mountPath: "/etc/stellar/jianshen-audit"
           readOnly: true
         # Pin to immutable @sha256 digest in images.lock.json after unified tianquan image CI build.
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:213aa5e3e3a6792eeb8f79a03cd62fb8a2a2d9156c19368dfc90a42480551af1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:9649c12288da933de2e5dceb9e575b56cdc4ab52730ca8cfff101fc94f47945f
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -3732,7 +3732,7 @@ spec:
           secretName: stellar-test-jianshen-audit-cursor
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:213aa5e3e3a6792eeb8f79a03cd62fb8a2a2d9156c19368dfc90a42480551af1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:9649c12288da933de2e5dceb9e575b56cdc4ab52730ca8cfff101fc94f47945f
         command:
         - "/bin/sh"
         - "-ec"
