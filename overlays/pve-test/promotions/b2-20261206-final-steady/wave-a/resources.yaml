@@ -6014,7 +6014,7 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: tianquan-runtime-0ac96d9
+  name: tianquan-runtime-1a2b3c4
   namespace: stellar-permission-test
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
@@ -6760,10 +6760,10 @@ data:
     ---\nspring:\n  config:\n    activate:\n      on-profile: cloud-native\n    import:\n\
     \    - tianshu-baseline:${TIANQUAN_SHOUBING_TIANSHU_BASELINE_FILE:/var/run/tianshu/config/baseline.json}\n\
     management:\n  endpoint:\n    health:\n      group:\n        readiness:\n    \
-    \      include: readinessState,ping,idpRuntime,rbac3Readiness,tianquanAuditReadiness\n\
-    \        configDelivery:\n          include: readinessState\negon.cola.platform:\n\
-    \  tianquan:\n    shoubing:\n      projection:\n        required: true\n     \
-    \   jwks-file: ${TIANQUAN_SHOUBING_PROJECTED_JWKS_FILE:/var/run/tianquan/identity/jwks.json}\n\
+    \      include: ping,idpRuntime,rbac3Readiness,tianquanAuditReadiness\n      \
+    \  configDelivery:\n          include: readinessState\negon.cola.platform:\n \
+    \ tianquan:\n    shoubing:\n      projection:\n        required: true\n      \
+    \  jwks-file: ${TIANQUAN_SHOUBING_PROJECTED_JWKS_FILE:/var/run/tianquan/identity/jwks.json}\n\
     \        service-credentials-file: ${TIANQUAN_SHOUBING_PROJECTED_SERVICE_CREDENTIALS_FILE:/var/run/tianquan/identity/service-credentials.json}\n\
     \      service-client:\n        registration-id: ${TIANQUAN_SHOUBING_CONFIG_REGISTRATION_ID}\n\
     \      transport:\n        bindings:\n          shoubing-config-token:\n     \
@@ -6933,7 +6933,7 @@ metadata:
     stellar.io/config-delivery: tianquan
     stellar.io/id-lease: required
     stellar.io/probe-mode: http
-    stellar.io/readiness-members: readinessState,ping,idpRuntime,rbac3Readiness,tianquanAuditReadiness
+    stellar.io/readiness-members: ping,idpRuntime,rbac3Readiness,tianquanAuditReadiness
   name: tianquan
   namespace: stellar-permission-test
 spec:
@@ -7555,7 +7555,7 @@ spec:
       - name: runtime
         configMap:
           defaultMode: 420
-          name: tianquan-runtime-0ac96d9
+          name: tianquan-runtime-1a2b3c4
       - configMap:
           defaultMode: 420
           name: wave-a-hikari
