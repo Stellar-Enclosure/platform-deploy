@@ -5956,7 +5956,7 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: tianquan-runtime-1a2b3c4
+  name: tianquan-runtime-002da18
   namespace: stellar-permission-test
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
@@ -6275,8 +6275,10 @@ data:
     \            namespace: stellar-permission-test\n            service: tianquan-shoubing-rpc\n\
     \            port: 18122\n            transport: H2C\n      audit:\n        consumer-delay:\
     \ ${EGON_TIANQUAN_SHOUBING_OAUTH_AUDIT_CONSUMER_DELAY:1000}\n        delivery-mode:\
-    \ ASYNC\n        async-queue-capacity: 4096\n    jianshen:\n      user-scope-policy:\n\
-    \        enabled: true\n        permission-scopes:\n          '[system:role-permission:read]':\n\
+    \ ASYNC\n        async-queue-capacity: 4096\n      additional-resource-uris:\n\
+    \      - ${TIANQUAN_JIANSHEN_RESOURCE_URI}\n      tenant-ingress:\n        additional-receivers:\n\
+    \        - JIANSHEN\n    jianshen:\n      user-scope-policy:\n        enabled:\
+    \ true\n        permission-scopes:\n          '[system:role-permission:read]':\n\
     \          - system:role-permission:read\n          '[system:role-permission:manage]':\n\
     \          - system:role-permission:manage\n          '[system:permission-catalog:read]':\n\
     \          - system:permission-catalog:read\n          '[system:permission-catalog:manage]':\n\
@@ -7287,7 +7289,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0365f6004331c7e94c3ba4689b9ec6c695b4766ed9f740147b2e7bf3eb63b62e
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:c6c0ba86c147d65b3d7b4c225874dc4953673d3bb1a772322f3b096de5235e15
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -7433,7 +7435,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0365f6004331c7e94c3ba4689b9ec6c695b4766ed9f740147b2e7bf3eb63b62e
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:c6c0ba86c147d65b3d7b4c225874dc4953673d3bb1a772322f3b096de5235e15
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
@@ -7497,7 +7499,7 @@ spec:
       - name: runtime
         configMap:
           defaultMode: 420
-          name: tianquan-runtime-1a2b3c4
+          name: tianquan-runtime-002da18
       - configMap:
           defaultMode: 420
           name: wave-a-hikari
