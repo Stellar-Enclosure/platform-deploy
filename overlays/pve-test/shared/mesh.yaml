@@ -146,7 +146,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: tianquan-shoubing
+    app.kubernetes.io/name: tianquan
     release: stable
   ports:
   - name: grpc
@@ -162,7 +162,7 @@ metadata:
   namespace: stellar-permission-test
 spec:
   selector:
-    app.kubernetes.io/name: tianquan-shoubing
+    app.kubernetes.io/name: tianquan
     release: stable
   ports:
   - name: grpc

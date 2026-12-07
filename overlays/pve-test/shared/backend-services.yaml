@@ -39,7 +39,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: tianquan-shoubing
+    app.kubernetes.io/name: tianquan
     release: stable
   ports:
   - name: http
@@ -55,12 +55,12 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: tianquan-jianshen
+    app.kubernetes.io/name: tianquan
     release: stable
   ports:
   - name: http
     port: 18124
-    targetPort: 18124
+    targetPort: 18120
     appProtocol: http
 ---
 apiVersion: v1
@@ -91,7 +91,7 @@ metadata:
   namespace: stellar-permission-test
 spec:
   selector:
-    app.kubernetes.io/name: tianquan-shoubing
+    app.kubernetes.io/name: tianquan
     release: stable
   ports:
   - name: http

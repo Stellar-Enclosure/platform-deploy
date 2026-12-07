@@ -80,8 +80,12 @@ metadata:
   namespace: stellar-permission-test
 spec:
   endpointSelector:
-    matchLabels:
-      k8s:app.kubernetes.io/name: tianquan-jianshen
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - tianquan-jianshen
+      - tianquan
   egress:
   - toCIDR: [192.168.20.108/32]
     toPorts:
