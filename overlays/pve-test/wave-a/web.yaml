@@ -5,7 +5,7 @@ metadata:
   name: portal-web
   namespace: stellar-web-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: portal-web
@@ -196,7 +196,7 @@ metadata:
   name: portal-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: portal-web
@@ -212,7 +212,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: portal-web
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 4
   metrics:
   - type: Resource
@@ -235,7 +235,7 @@ metadata:
   name: tianshu-web
   namespace: stellar-web-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-web
@@ -505,7 +505,7 @@ metadata:
   name: tianshu-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-web
@@ -521,7 +521,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: tianshu-web
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 4
   metrics:
   - type: Resource
@@ -544,7 +544,7 @@ metadata:
   name: tianquan-shoubing-web
   namespace: stellar-web-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-shoubing-web
@@ -786,7 +786,7 @@ metadata:
   name: tianquan-shoubing-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-shoubing-web
@@ -802,7 +802,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: tianquan-shoubing-web
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 4
   metrics:
   - type: Resource
@@ -825,7 +825,7 @@ metadata:
   name: tianquan-jianshen-web
   namespace: stellar-web-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-jianshen-web
@@ -1050,7 +1050,7 @@ metadata:
   name: tianquan-jianshen-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-jianshen-web
@@ -1066,7 +1066,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: tianquan-jianshen-web
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 4
   metrics:
   - type: Resource

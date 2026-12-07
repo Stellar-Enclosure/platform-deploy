@@ -54,6 +54,9 @@ subjects:
 - kind: ServiceAccount
   name: tianshu-observer
   namespace: stellar-system-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: stellar-platform-test
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -99,6 +102,9 @@ subjects:
 - kind: ServiceAccount
   name: tianshu-config-publisher
   namespace: stellar-system-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: stellar-platform-test
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -131,6 +137,9 @@ subjects:
 - kind: ServiceAccount
   name: tianshu-config-verifier
   namespace: stellar-system-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: stellar-platform-test
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -166,6 +175,9 @@ subjects:
 - kind: ServiceAccount
   name: tianshu-config-verifier
   namespace: stellar-system-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: stellar-platform-test
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -214,6 +226,9 @@ subjects:
 - kind: ServiceAccount
   name: tianshu-observer
   namespace: stellar-system-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: stellar-platform-test
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -238,6 +253,7 @@ rules:
   resourceNames:
   - tianquan-shoubing-stable
   - tianquan-jianshen
+  - tianquan
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -252,6 +268,9 @@ subjects:
 - kind: ServiceAccount
   name: tianshu-config-publisher
   namespace: stellar-system-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: stellar-platform-test
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -287,3 +306,6 @@ subjects:
 - kind: ServiceAccount
   name: tianshu-config-verifier
   namespace: stellar-system-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: stellar-platform-test

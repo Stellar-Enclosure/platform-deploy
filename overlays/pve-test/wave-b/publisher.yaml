@@ -76,9 +76,9 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
           value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '2'
+          value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI

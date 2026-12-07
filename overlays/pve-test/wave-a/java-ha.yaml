@@ -5,7 +5,7 @@ metadata:
   name: tianshu-admin-stable
   namespace: stellar-platform-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-admin
@@ -21,8 +21,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: tianshu-admin-stable
-  minReplicas: 2
-  maxReplicas: 4
+  minReplicas: 1
+  maxReplicas: 1
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
@@ -46,7 +46,7 @@ metadata:
   name: tianshu-config
   namespace: stellar-system-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-config
@@ -62,8 +62,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: tianshu-config
-  minReplicas: 2
-  maxReplicas: 4
+  minReplicas: 1
+  maxReplicas: 1
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
@@ -87,7 +87,7 @@ metadata:
   name: tianshu-observer
   namespace: stellar-system-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-observer
@@ -99,7 +99,7 @@ metadata:
   name: tianshu-config-publisher
   namespace: stellar-system-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianshu-config-publisher
@@ -111,7 +111,7 @@ metadata:
   name: tianquan-shoubing-stable
   namespace: stellar-permission-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-shoubing
@@ -127,8 +127,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: tianquan-shoubing-stable
-  minReplicas: 2
-  maxReplicas: 4
+  minReplicas: 1
+  maxReplicas: 1
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
@@ -152,7 +152,7 @@ metadata:
   name: tianquan-jianshen
   namespace: stellar-permission-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianquan-jianshen
@@ -168,8 +168,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: tianquan-jianshen
-  minReplicas: 2
-  maxReplicas: 4
+  minReplicas: 1
+  maxReplicas: 1
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
@@ -186,3 +186,15 @@ spec:
       target:
         type: Utilization
         averageUtilization: 80
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianquan
+  namespace: stellar-permission-test
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianquan
+      release: stable

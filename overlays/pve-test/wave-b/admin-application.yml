@@ -67,7 +67,11 @@ yuheng:
       si-reader:
         enabled: "${YUHENG_MCP_SI_READER_ENABLED:false}"
     exposure:
-      role: ADMIN
+      role: "${YUHENG_ADMIN_EXPOSURE_ROLE:ADMIN}"
+      in-process-publisher-enabled: "${YUHENG_ADMIN_IN_PROCESS_PUBLISHER_ENABLED:false}"
+      api-server: "${YUHENG_PUBLISHER_API_SERVER:}"
+      ca-file: "${YUHENG_PUBLISHER_CA_FILE:}"
+      token-file: "${YUHENG_PUBLISHER_TOKEN_FILE:}"
       request-timeout: "${YUHENG_PUBLISHER_REQUEST_TIMEOUT:5s}"
       max-response-bytes: "${YUHENG_PUBLISHER_MAX_RESPONSE_BYTES:1048576}"
     cache:
@@ -111,6 +115,7 @@ egon:
           usage-observation:
             enabled: true
             receiver: YUHENG_ADMIN
+            delivery-mode: ASYNC
             fallback-issuer: "${TIANQUAN_SHOUBING_OAUTH_ISSUER}"
             allow-local-plaintext: false
           authority:
@@ -201,9 +206,22 @@ egon:
           enabled: "${UNIFIED_IDENTITY_ENABLED:true}"
           register-filter: false
           system-code: stellar-enclosure-yuheng-admin
+          field-enforcement:
+            mode: SENSITIVE_ONLY
+          catalog-sync:
+            on-startup: true
+            timeout: 3s
+          runtime:
+            verify-deployment-binding: false
           authorization:
             endpoint: "${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT}"
             fetch-timeout: 5s
+            snapshot-cache:
+              ttl: 20s
+              max-size: 5000
+            service-policy-cache:
+              ttl: 20s
+              max-size: 5000
             service-token:
               enabled: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_ENABLED:true}"
               resource-uri: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI}"
@@ -211,8 +229,11 @@ egon:
     component:
       transactional-outbox:
         enabled: true
+        node-id: "${YUHENG_PUBLISHER_NODE_ID:${HOSTNAME:yuheng-admin}}"
         polling:
-          enabled: false
+          enabled: "${YUHENG_ADMIN_OUTBOX_POLLING_ENABLED:false}"
+          fixed-delay: 10s
+          concurrency: 1
         cleanup:
           enabled: false
         storage:

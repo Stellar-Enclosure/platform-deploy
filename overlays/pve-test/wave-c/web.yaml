@@ -7,7 +7,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yaoguang-web
@@ -230,7 +230,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yaoguang-web
@@ -248,7 +248,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: yaoguang-web
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 4
   metrics:
   - type: Resource
@@ -273,7 +273,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianji-web
@@ -559,7 +559,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: tianji-web
@@ -577,7 +577,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: tianji-web
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 4
   metrics:
   - type: Resource

@@ -614,6 +614,7 @@ spec:
       operator: In
       values:
       - tianquan-shoubing
+      - tianquan
   ingress:
   - fromEntities:
     - ingress
@@ -634,12 +635,15 @@ spec:
       operator: In
       values:
       - tianquan-jianshen
+      - tianquan
   ingress:
   - fromEntities:
     - ingress
     toPorts:
     - ports:
       - port: '18124'
+        protocol: TCP
+      - port: '18120'
         protocol: TCP
 ---
 apiVersion: cilium.io/v2
@@ -656,6 +660,29 @@ spec:
       - tianshu-config-verifier
       - tianshu-observer
       - tianshu-config-publisher
+  egress:
+  - toEntities:
+    - kube-apiserver
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+      - port: '6443'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-platform-kube-api
+  namespace: stellar-platform-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: io.cilium.k8s.policy.serviceaccount
+      operator: In
+      values:
+      - tianshu-admin
+      - yuheng-admin
   egress:
   - toEntities:
     - kube-apiserver

@@ -54,6 +54,13 @@ configMapGenerator:
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
+- name: tianquan-runtime
+  namespace: stellar-permission-test
+  files:
+  - application.yaml=tianquan-runtime.yml
+  options:
+    annotations:
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: shoubing-runtime
   namespace: stellar-permission-test
   files:

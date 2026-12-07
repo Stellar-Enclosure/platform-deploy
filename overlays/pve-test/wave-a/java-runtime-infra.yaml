@@ -6,14 +6,17 @@ metadata:
   namespace: stellar-platform-test
 data:
   pool-2.properties: |
-    maximumPoolSize=2
-    minimumIdle=0
-  pool-3.properties: |
-    maximumPoolSize=3
-    minimumIdle=0
-  pool-4.properties: |
     maximumPoolSize=4
-    minimumIdle=0
+    minimumIdle=1
+    idleTimeout=300000
+  pool-3.properties: |
+    maximumPoolSize=6
+    minimumIdle=1
+    idleTimeout=300000
+  pool-4.properties: |
+    maximumPoolSize=10
+    minimumIdle=2
+    idleTimeout=300000
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -22,14 +25,17 @@ metadata:
   namespace: stellar-system-test
 data:
   pool-2.properties: |
-    maximumPoolSize=2
-    minimumIdle=0
-  pool-3.properties: |
-    maximumPoolSize=3
-    minimumIdle=0
-  pool-4.properties: |
     maximumPoolSize=4
-    minimumIdle=0
+    minimumIdle=1
+    idleTimeout=300000
+  pool-3.properties: |
+    maximumPoolSize=6
+    minimumIdle=1
+    idleTimeout=300000
+  pool-4.properties: |
+    maximumPoolSize=10
+    minimumIdle=2
+    idleTimeout=300000
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -38,11 +44,14 @@ metadata:
   namespace: stellar-permission-test
 data:
   pool-2.properties: |
-    maximumPoolSize=2
-    minimumIdle=0
-  pool-3.properties: |
-    maximumPoolSize=3
-    minimumIdle=0
-  pool-4.properties: |
     maximumPoolSize=4
-    minimumIdle=0
+    minimumIdle=1
+    idleTimeout=300000
+  pool-3.properties: |
+    maximumPoolSize=6
+    minimumIdle=1
+    idleTimeout=300000
+  pool-4.properties: |
+    maximumPoolSize=12
+    minimumIdle=3
+    idleTimeout=300000

@@ -77,6 +77,8 @@ egon:
         node-id: ${YUHENG_PUBLISHER_NODE_ID}
         polling:
           enabled: true
+          fixed-delay: 10s
+          concurrency: 1
         cleanup:
           enabled: false
         annotation:

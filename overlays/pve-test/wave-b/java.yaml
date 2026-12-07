@@ -16,7 +16,7 @@ metadata:
     stellar.io/id-lease: required
     stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yuheng-admin
@@ -45,7 +45,7 @@ spec:
           protocol: TCP
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
@@ -82,9 +82,9 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
           value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
@@ -163,6 +163,20 @@ spec:
           value: 0.0.0.0
         - name: YUHENG_ADMIN_CILIUM_ROUTE_NAMESPACE
           value: stellar-web-test
+        - name: YUHENG_ADMIN_CILIUM_GATEWAY_CLASS_NAME
+          value: cnpl-internal
+        - name: YUHENG_ADMIN_IN_PROCESS_PUBLISHER_ENABLED
+          value: 'true'
+        - name: YUHENG_PUBLISHER_API_SERVER
+          value: https://kubernetes.default.svc
+        - name: YUHENG_PUBLISHER_CA_FILE
+          value: "/var/run/stellar/kube/ca.crt"
+        - name: YUHENG_PUBLISHER_TOKEN_FILE
+          value: "/var/run/stellar/kube/token"
+        - name: YUHENG_PUBLISHER_NODE_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
         - name: YUHENG_ADMIN_CILIUM_ALLOW_EMPTY_BOOTSTRAP_INVENTORY
           value: 'true'
         - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_FILE
@@ -222,7 +236,7 @@ spec:
             cpu: 220m
             memory: 864Mi
           limits:
-            memory: 880Mi
+            memory: 1Gi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -273,6 +287,9 @@ spec:
           readOnly: true
         - name: publication
           mountPath: "/etc/stellar/publication"
+          readOnly: true
+        - name: kube-api
+          mountPath: "/var/run/stellar/kube"
           readOnly: true
         command:
         - "/bin/sh"
@@ -458,6 +475,17 @@ spec:
       - name: publication
         configMap:
           name: wave-b-publication-inventory
+      - name: kube-api
+        projected:
+          sources:
+          - serviceAccountToken:
+              path: token
+              expirationSeconds: 3600
+          - configMap:
+              name: kube-root-ca.crt
+              items:
+              - key: ca.crt
+                path: ca.crt
       initContainers:
       - name: prepare-jdk-trust
         image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
@@ -500,7 +528,7 @@ metadata:
   name: yuheng-admin
   namespace: stellar-platform-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yuheng-admin
@@ -516,8 +544,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: yuheng-admin
-  minReplicas: 2
-  maxReplicas: 4
+  minReplicas: 1
+  maxReplicas: 1
   metrics:
   - type: Resource
     resource:
@@ -551,7 +579,7 @@ metadata:
     stellar.io/probe-mode: http
     stellar.io/id-lease: disabled
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: model-access-service
@@ -610,9 +638,9 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
           value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
@@ -861,7 +889,7 @@ metadata:
   name: model-access-service
   namespace: stellar-apps-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: model-access-service
@@ -877,8 +905,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: model-access-service
-  minReplicas: 2
-  maxReplicas: 4
+  minReplicas: 1
+  maxReplicas: 1
   metrics:
   - type: Resource
     resource:
@@ -912,7 +940,7 @@ metadata:
     stellar.io/probe-mode: http
     stellar.io/id-lease: disabled
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: mcp-access-service
@@ -975,9 +1003,9 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
           value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
         - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
@@ -1293,7 +1321,7 @@ metadata:
   name: mcp-access-service
   namespace: stellar-apps-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: mcp-access-service
@@ -1309,8 +1337,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: mcp-access-service
-  minReplicas: 2
-  maxReplicas: 4
+  minReplicas: 1
+  maxReplicas: 1
   metrics:
   - type: Resource
     resource:

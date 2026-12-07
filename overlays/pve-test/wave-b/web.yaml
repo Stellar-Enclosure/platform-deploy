@@ -5,7 +5,7 @@ metadata:
   name: yuheng-web
   namespace: stellar-web-test
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yuheng-web
@@ -220,7 +220,7 @@ metadata:
   name: yuheng-web
   namespace: stellar-web-test
 spec:
-  minAvailable: 1
+  maxUnavailable: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: yuheng-web
@@ -236,7 +236,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: yuheng-web
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 4
   metrics:
   - type: Resource

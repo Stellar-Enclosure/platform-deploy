@@ -6,8 +6,10 @@ metadata:
   namespace: stellar-apps-test
 data:
   pool-3.properties: |
-    maximumPoolSize=3
-    minimumIdle=0
+    maximumPoolSize=6
+    minimumIdle=1
+    idleTimeout=300000
   pool-4.properties: |
-    maximumPoolSize=4
-    minimumIdle=0
+    maximumPoolSize=10
+    minimumIdle=2
+    idleTimeout=300000

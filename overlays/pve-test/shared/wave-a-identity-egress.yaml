@@ -46,6 +46,7 @@ spec:
       values:
       - tianquan-shoubing
       - tianquan-jianshen
+      - tianquan
   egress:
   - toCIDR:
     - 172.22.92.202/32

@@ -18,7 +18,7 @@ metadata:
     stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
     argocd.argoproj.io/sync-wave: '1'
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels: &1
       app.kubernetes.io/name: yaoguang
@@ -65,7 +65,7 @@ spec:
         - name: YAOGUANG_KNOWLEDGE_ENABLED
           value: 'true'
         - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
-          value: 'false'
+          value: 'true'
         - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
           value: "/var/run/stellar/id/client.yml"
         - name: MANAGEMENT_SERVER_PORT
@@ -99,9 +99,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -317,7 +317,7 @@ spec:
     type: RollingUpdate
     rollingUpdate:
       maxSurge: 0
-      maxUnavailable: 50%
+      maxUnavailable: 1
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -400,9 +400,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -639,7 +639,8 @@ metadata:
     stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
     argocd.argoproj.io/sync-wave: '1'
 spec:
-  replicas: 1
+  # Retired in Phase 4B (consolidated into yaoguang-stable).
+  replicas: 0
   selector:
     matchLabels: &1
       app.kubernetes.io/name: yaoguang
@@ -707,9 +708,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -944,7 +945,7 @@ metadata:
     stellar.io/id-lease: disabled
     argocd.argoproj.io/sync-wave: '2'
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels: &1
       app.kubernetes.io/name: tianji-agent-api
@@ -1007,9 +1008,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_agent
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -1220,7 +1221,7 @@ metadata:
     stellar.io/id-lease: disabled
     argocd.argoproj.io/sync-wave: '2'
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels: &1
       app.kubernetes.io/name: tianji-process-api
@@ -1283,9 +1284,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '4'
+          value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '2'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -1299,7 +1300,7 @@ spec:
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
           value: 5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836
         - name: STELLAR_FLOWABLE_ASYNC_ENABLED
-          value: 'false'
+          value: 'true'
         resources:
           requests:
             cpu: 100m
@@ -1496,7 +1497,8 @@ metadata:
     stellar.io/id-lease: disabled
     argocd.argoproj.io/sync-wave: '2'
 spec:
-  replicas: 1
+  # Retired in Phase 4B (consolidated into tianji-process-api).
+  replicas: 0
   selector:
     matchLabels: &1
       app.kubernetes.io/name: tianji-flowable-worker
@@ -1559,9 +1561,9 @@ spec:
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
-          value: '3'
+          value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '0'
+          value: '1'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
