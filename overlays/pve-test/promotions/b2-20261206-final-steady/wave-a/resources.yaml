@@ -7249,7 +7249,7 @@ spec:
               apiVersion: v1
               fieldPath: metadata.uid
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/tenant-receiver/application.yml
+          value: file:/etc/stellar/tenant-receiver-jianshen/application.yml,file:/etc/stellar/tenant-receiver/application.yml
         - name: TIANQUAN_JIANSHEN_ADVERTISED_PORT
           value: '18124'
         - name: TIANQUAN_SHOUBING_RPC_SERVICE_NAME
@@ -7460,6 +7460,9 @@ spec:
         - mountPath: /etc/stellar/jianshen-audit
           name: jianshen-audit
           readOnly: true
+        - mountPath: /etc/stellar/tenant-receiver-jianshen
+          name: tenant-receiver-jianshen
+          readOnly: true
       dnsPolicy: ClusterFirst
       imagePullSecrets:
       - name: stellar-harbor-pull
@@ -7608,6 +7611,10 @@ spec:
         secret:
           defaultMode: 420
           secretName: stellar-test-jianshen-audit-cursor
+      - name: tenant-receiver-jianshen
+        secret:
+          defaultMode: 420
+          secretName: jianshen-tenant-entry-runtime
       hostAliases:
       - hostnames:
         - tianshu.test.stellar.k8s.internal.egon.top
