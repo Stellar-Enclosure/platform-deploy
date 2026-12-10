@@ -1937,7 +1937,7 @@ spec:
           value: /var/run/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:d7f477ded155eaecc7f5818dd4b5ce006e1f3a4ed4458852e30469725e7b3e6e
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:250470e5f08652a72f9c6fff716321c07e6e200e97579e5e656a7d70e69898fa
         lifecycle:
           preStop:
             exec:
@@ -2035,7 +2035,7 @@ spec:
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
         env: []
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:d7f477ded155eaecc7f5818dd4b5ce006e1f3a4ed4458852e30469725e7b3e6e
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:250470e5f08652a72f9c6fff716321c07e6e200e97579e5e656a7d70e69898fa
         name: prepare-jdk-trust
         resources:
           limits:
@@ -2264,7 +2264,7 @@ spec:
               fieldPath: metadata.uid
         - name: SPRING_APPLICATION_JSON
           value: '{"server.forward-headers-strategy":"NONE","spring.ssl.bundle.pem.tenant-entry-control.keystore.certificate":"file:/etc/stellar/tenant-control-tls/tls.crt","spring.ssl.bundle.pem.tenant-entry-control.keystore.private-key":"file:/etc/stellar/tenant-control-tls/tls.key","egon.cola.platform.tianquan.shoubing.tenant-ingress.enabled":true,"egon.cola.platform.tianquan.shoubing.tenant-ingress.receiver":"YAOGUANG","egon.cola.platform.tianquan.shoubing.tenant-ingress.instance-id":"${TENANT_ENTRY_POD_UID}","egon.cola.platform.tianquan.shoubing.tenant-ingress.trusted-peer-cidrs":["10.244.3.77/32","10.244.4.107/32","10.244.8.215/32","10.244.9.137/32","10.244.3.84/32","10.244.4.204/32","10.244.8.40/32","10.244.9.37/32","172.22.92.104/32","172.22.92.105/32","172.22.92.109/32","172.22.92.110/32"],"egon.cola.platform.tianquan.shoubing.tenant-ingress.control.enabled":true,"egon.cola.platform.tianquan.shoubing.tenant-ingress.control.bind-address":"0.0.0.0","egon.cola.platform.tianquan.shoubing.tenant-ingress.control.host":"yaoguang-tenant-entry-control.stellar-apps-test.svc.cluster.local","egon.cola.platform.tianquan.shoubing.tenant-ingress.control.ssl-bundle":"tenant-entry-control"}'
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:7879ffa2ffe4c9568d08be069f1648cc102e68615082eb1dbd140fff2c4b4322
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:250470e5f08652a72f9c6fff716321c07e6e200e97579e5e656a7d70e69898fa
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2385,7 +2385,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:7879ffa2ffe4c9568d08be069f1648cc102e68615082eb1dbd140fff2c4b4322
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:250470e5f08652a72f9c6fff716321c07e6e200e97579e5e656a7d70e69898fa
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -2613,7 +2613,7 @@ spec:
           value: /var/run/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:250470e5f08652a72f9c6fff716321c07e6e200e97579e5e656a7d70e69898fa
         lifecycle:
           preStop:
             exec:
@@ -2711,7 +2711,7 @@ spec:
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
         env: []
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:c16d134230e62178c34ed572d9d1df160f0c1eecd2bd2ac9f0506c87aa79d79a
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:250470e5f08652a72f9c6fff716321c07e6e200e97579e5e656a7d70e69898fa
         name: prepare-jdk-trust
         resources:
           limits:
