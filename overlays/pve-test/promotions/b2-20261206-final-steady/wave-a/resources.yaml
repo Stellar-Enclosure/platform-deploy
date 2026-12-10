@@ -4136,7 +4136,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.uid
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:4eda4039ff8d850043c18a978f0378235ff9157a90b97d08d8a207280e56d4fe
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:b2b553b21e3b7125a5615fdaff4ee2066b46905dee00997376658b0fbced77b8
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -4309,7 +4309,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:4eda4039ff8d850043c18a978f0378235ff9157a90b97d08d8a207280e56d4fe
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:b2b553b21e3b7125a5615fdaff4ee2066b46905dee00997376658b0fbced77b8
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -7291,7 +7291,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:473a1a7ca5d6f0213d657d160ac6a279ac736e89a9ea9c6dc978844379e46fdf
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0d4da04b3f12cd338d045acfd9a6e07cd68a396bebf0284494e10fc60f163353
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -7437,7 +7437,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:473a1a7ca5d6f0213d657d160ac6a279ac736e89a9ea9c6dc978844379e46fdf
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0d4da04b3f12cd338d045acfd9a6e07cd68a396bebf0284494e10fc60f163353
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
