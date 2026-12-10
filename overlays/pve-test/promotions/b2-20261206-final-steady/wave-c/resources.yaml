@@ -2264,7 +2264,7 @@ spec:
               fieldPath: metadata.uid
         - name: SPRING_APPLICATION_JSON
           value: '{"server.forward-headers-strategy":"NONE","spring.ssl.bundle.pem.tenant-entry-control.keystore.certificate":"file:/etc/stellar/tenant-control-tls/tls.crt","spring.ssl.bundle.pem.tenant-entry-control.keystore.private-key":"file:/etc/stellar/tenant-control-tls/tls.key","egon.cola.platform.tianquan.shoubing.tenant-ingress.enabled":true,"egon.cola.platform.tianquan.shoubing.tenant-ingress.receiver":"YAOGUANG","egon.cola.platform.tianquan.shoubing.tenant-ingress.instance-id":"${TENANT_ENTRY_POD_UID}","egon.cola.platform.tianquan.shoubing.tenant-ingress.trusted-peer-cidrs":["10.244.3.77/32","10.244.4.107/32","10.244.8.215/32","10.244.9.137/32","10.244.3.84/32","10.244.4.204/32","10.244.8.40/32","10.244.9.37/32","172.22.92.104/32","172.22.92.105/32","172.22.92.109/32","172.22.92.110/32"],"egon.cola.platform.tianquan.shoubing.tenant-ingress.control.enabled":true,"egon.cola.platform.tianquan.shoubing.tenant-ingress.control.bind-address":"0.0.0.0","egon.cola.platform.tianquan.shoubing.tenant-ingress.control.host":"yaoguang-tenant-entry-control.stellar-apps-test.svc.cluster.local","egon.cola.platform.tianquan.shoubing.tenant-ingress.control.ssl-bundle":"tenant-entry-control"}'
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:20f13f2a947285feea650a424e5e848d695668556a25063a7145f1617396c0a6
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:7879ffa2ffe4c9568d08be069f1648cc102e68615082eb1dbd140fff2c4b4322
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2385,7 +2385,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:20f13f2a947285feea650a424e5e848d695668556a25063a7145f1617396c0a6
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:7879ffa2ffe4c9568d08be069f1648cc102e68615082eb1dbd140fff2c4b4322
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
