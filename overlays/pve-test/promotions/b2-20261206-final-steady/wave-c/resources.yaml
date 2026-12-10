@@ -1937,7 +1937,7 @@ spec:
           value: /var/run/stellar/id/client.yml
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:d7f477ded155eaecc7f5818dd4b5ce006e1f3a4ed4458852e30469725e7b3e6e
         lifecycle:
           preStop:
             exec:
@@ -2035,7 +2035,7 @@ spec:
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
         env: []
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:d7f477ded155eaecc7f5818dd4b5ce006e1f3a4ed4458852e30469725e7b3e6e
         name: prepare-jdk-trust
         resources:
           limits:

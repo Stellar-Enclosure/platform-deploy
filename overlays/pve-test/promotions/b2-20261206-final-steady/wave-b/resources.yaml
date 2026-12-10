@@ -2063,7 +2063,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.uid
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:cb8d0d050bea1a97b93d08892fb804cb4700da6ffa6592c7f2fd6b3341a48f41
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:bbcfafaf46664f66812c1d5ba4fec6983dd3b244b74d297b3d09fdcc3aef0304
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2243,7 +2243,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:cb8d0d050bea1a97b93d08892fb804cb4700da6ffa6592c7f2fd6b3341a48f41
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:bbcfafaf46664f66812c1d5ba4fec6983dd3b244b74d297b3d09fdcc3aef0304
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:

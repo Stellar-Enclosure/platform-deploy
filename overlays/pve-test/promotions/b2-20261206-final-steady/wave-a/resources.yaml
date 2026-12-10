@@ -509,6 +509,7 @@ data:
     \      origin: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ORIGIN:http://tianshu-admin-http.platform-prod.svc.cluster.local:18080}\n\
     \      audience: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_AUDIENCE:}\n      timeout:\
     \ ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_TIMEOUT:PT2S}\n      command-tenant: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_COMMAND_TENANT:}\n\
+    \      registration-id: jianshen-tenant-a\n      app-id: ${TIANQUAN_JIANSHEN_SERVICE_APP_ID}\n\
     \    maximum-active-roots: 16\n    component-keys: ${TIANQUAN_JIANSHEN_COMPONENT_KEYS}\n\
     \    security:\n      audit-cursor-secret-file: /etc/stellar/jianshen-audit/cursor-key\n\
     \  cola:\n    component:\n      cache:\n        enabled: false\n      id:\n  \
@@ -4135,7 +4136,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.uid
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:20bbac28ee960aa2debd83778c8bd96f9b6ffd241481f3323bb2e036a41caacb
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:11f4367bbf7101727034d5d69cfab128b56669fac58f39fe282ab22170313361
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -4308,7 +4309,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:20bbac28ee960aa2debd83778c8bd96f9b6ffd241481f3323bb2e036a41caacb
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:11f4367bbf7101727034d5d69cfab128b56669fac58f39fe282ab22170313361
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -6534,6 +6535,7 @@ data:
     \      origin: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ORIGIN:http://tianshu-admin-http.platform-prod.svc.cluster.local:18080}\n\
     \      audience: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_AUDIENCE:}\n      timeout:\
     \ ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_TIMEOUT:PT2S}\n      command-tenant: ${TIANQUAN_JIANSHEN_LOGICAL_CATALOG_COMMAND_TENANT:}\n\
+    \      registration-id: jianshen-tenant-a\n      app-id: ${TIANQUAN_JIANSHEN_SERVICE_APP_ID}\n\
     \    maximum-active-roots: 16\n    component-keys: ${TIANQUAN_JIANSHEN_COMPONENT_KEYS}\n\
     \    security:\n      audit-cursor-secret-file: /etc/stellar/jianshen-audit/cursor-key\n\
     \  cola:\n    component:\n      cache:\n        enabled: false\n      id:\n  \
@@ -7289,7 +7291,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:847a1275a5ab878067739c56e0bc3d27025d05ff629aed6b704a901df945f3f7
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:9325e6605004907c69eabe8840bf3abd57f4859223cc543f20c69cb2a18e5813
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -7435,7 +7437,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:847a1275a5ab878067739c56e0bc3d27025d05ff629aed6b704a901df945f3f7
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:9325e6605004907c69eabe8840bf3abd57f4859223cc543f20c69cb2a18e5813
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
