@@ -7291,7 +7291,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0e7c63b6641611c09a7f20c87716bbcf4f4580a3d15cd04e46dc46ad9e7533d7
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:473a1a7ca5d6f0213d657d160ac6a279ac736e89a9ea9c6dc978844379e46fdf
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -7437,7 +7437,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0e7c63b6641611c09a7f20c87716bbcf4f4580a3d15cd04e46dc46ad9e7533d7
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:473a1a7ca5d6f0213d657d160ac6a279ac736e89a9ea9c6dc978844379e46fdf
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
