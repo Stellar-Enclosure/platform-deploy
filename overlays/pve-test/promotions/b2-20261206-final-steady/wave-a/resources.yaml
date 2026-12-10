@@ -1125,7 +1125,7 @@ data:
     \n        namespace: \"${DEPLOYMENT_NAMESPACE:default}\"\n        max-config-bytes:\
     \ \"${TIANSHU_MAX_CONFIG_BYTES:1048576}\"\n        catalog-authority:\n      \
     \    bindings:\n            '[81000001]':\n              target: *tianshu-catalog-scope\n\
-    \              producer-id: tianshu-java\n              base-uri: https://jianshen.test.stellar.k8s.internal.egon.top/\n\
+    \              producer-id: tianshu-java\n              base-uri: http://tianquan-jianshen.stellar-permission-test.svc.cluster.local:18124/\n\
     \              resource-uri: \"${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI}\"\
     \n              registration-id: \"${TIANSHU_IDENTITY_TENANT_A_REGISTRATION_ID}\"\
     \n              app-id: tianshu\n        si:\n          vector-dimensions: \"\
@@ -1631,7 +1631,7 @@ data:
     \n        namespace: \"${DEPLOYMENT_NAMESPACE:default}\"\n        max-config-bytes:\
     \ \"${TIANSHU_MAX_CONFIG_BYTES:1048576}\"\n        catalog-authority:\n      \
     \    bindings:\n            '[81000001]':\n              target: *tianshu-catalog-scope\n\
-    \              producer-id: tianshu-java\n              base-uri: https://jianshen.test.stellar.k8s.internal.egon.top/\n\
+    \              producer-id: tianshu-java\n              base-uri: http://tianquan-jianshen.stellar-permission-test.svc.cluster.local:18124/\n\
     \              resource-uri: \"${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI}\"\
     \n              registration-id: \"${TIANSHU_IDENTITY_TENANT_A_REGISTRATION_ID}\"\
     \n              app-id: tianshu\n        si:\n          vector-dimensions: \"\
@@ -4136,7 +4136,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.uid
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:78a97e64f5e4060eac38c0ee1e79c1cbf535ae9255bfbb62cdd0e31dad6f3da0
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:23df3d4631ea018cc6c76d9f72b6c42948c9ddcf7b7524110793b74c9469fecd
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -4309,7 +4309,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:78a97e64f5e4060eac38c0ee1e79c1cbf535ae9255bfbb62cdd0e31dad6f3da0
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:23df3d4631ea018cc6c76d9f72b6c42948c9ddcf7b7524110793b74c9469fecd
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
