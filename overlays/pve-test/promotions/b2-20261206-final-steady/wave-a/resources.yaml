@@ -356,7 +356,7 @@ data:
     \  issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
     \      tenant-id: '119667689788309504'\n      resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
     \      application-codes:\n      - tianquan-shoubing\n      - tianquan-jianshen\n\
-    \      - yuheng\n      - tianshu\n      - yaoguang\n      - tianji\n    catalog-runtime:\n\
+    \      - yuheng\n      - tianshu\n      - yaoguang\n      - tianji\n      - tianxuan\n    catalog-runtime:\n\
     \      snapshot-ttl: PT2M\n      bindings:\n      - scope:\n          catalog-scope-id:\
     \ '81000003'\n          tenant-id: '119667689788309504'\n          business-code:\
     \ xingyuan\n          application-code: tianquan-jianshen\n          namespace-code:\
@@ -6632,7 +6632,7 @@ data:
     \      enabled: true\n      issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504\n\
     \      tenant-id: '119667689788309504'\n      resource: https://portal.test.stellar.k8s.internal.egon.top/api\n\
     \      application-codes:\n      - tianquan-shoubing\n      - tianquan-jianshen\n\
-    \      - yuheng\n      - tianshu\n      - yaoguang\n      - tianji\n    catalog-runtime:\n\
+    \      - yuheng\n      - tianshu\n      - yaoguang\n      - tianji\n      - tianxuan\n    catalog-runtime:\n\
     \      snapshot-ttl: PT2M\n      bindings:\n      - scope:\n          catalog-scope-id:\
     \ '81000003'\n          tenant-id: '119667689788309504'\n          business-code:\
     \ xingyuan\n          application-code: tianquan-jianshen\n          namespace-code:\
@@ -7589,7 +7589,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:2f6a911174189e563c4f176b7da45ef611c11162016da10c333600c51d941bbc
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:3ea7494df9796f865469da32315e168fe497726267211180bd3bb8db09e8910f
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -7735,7 +7735,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:2f6a911174189e563c4f176b7da45ef611c11162016da10c333600c51d941bbc
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:3ea7494df9796f865469da32315e168fe497726267211180bd3bb8db09e8910f
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
