@@ -360,7 +360,7 @@ egon.cola.platform:
             operation: TOKEN
             method: POST
             path: "/tenants/119667689788309504/oauth2/token"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -373,7 +373,7 @@ egon.cola.platform:
             operation: TOKEN
             method: POST
             path: "/tenants/119667689788309504/oauth2/token"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -386,7 +386,7 @@ egon.cola.platform:
             operation: TOKEN
             method: POST
             path: "/tenants/119667689788309504/oauth2/token"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -399,7 +399,7 @@ egon.cola.platform:
             operation: AUTHORITY_RESOLVE
             method: POST
             path: "/internal/v1/identity/security-state:resolve"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -412,7 +412,7 @@ egon.cola.platform:
             operation: AUTHORITY_AUDIT
             method: POST
             path: "/internal/v1/identity/audit-events"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -425,7 +425,7 @@ egon.cola.platform:
             operation: TOKEN
             method: POST
             path: "/platform/oauth2/token"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -438,7 +438,7 @@ egon.cola.platform:
             operation: TOKEN
             method: POST
             path: "/platform/oauth2/token"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -451,7 +451,7 @@ egon.cola.platform:
             operation: TOKEN
             method: POST
             path: "/platform/oauth2/token"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -464,7 +464,7 @@ egon.cola.platform:
             operation: AUTHORITY_RESOLVE
             method: POST
             path: "/internal/v1/identity/security-state:resolve"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -477,7 +477,7 @@ egon.cola.platform:
             operation: AUTHORITY_AUDIT
             method: POST
             path: "/internal/v1/identity/audit-events"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-token
             port: 18120
             transport: HTTP
@@ -490,7 +490,7 @@ egon.cola.platform:
             operation: RPC
             method: POST
             path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/GetTenantMembership"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-rpc
             port: 18122
             transport: H2C
@@ -503,7 +503,7 @@ egon.cola.platform:
             operation: RPC
             method: POST
             path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetIdentityProfiles"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-rpc
             port: 18122
             transport: H2C
@@ -516,7 +516,7 @@ egon.cola.platform:
             operation: RPC
             method: POST
             path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/FindTenantIdentityByMobile"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-rpc
             port: 18122
             transport: H2C
@@ -529,7 +529,7 @@ egon.cola.platform:
             operation: RPC
             method: POST
             path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/BatchGetTenantIdentityProfiles"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-rpc
             port: 18122
             transport: H2C
@@ -542,7 +542,7 @@ egon.cola.platform:
             operation: RPC
             method: POST
             path: "/egon.tianquan.shoubing.v1.IdentityDirectoryService/SearchTenantIdentitySubjects"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-shoubing-rpc
             port: 18122
             transport: H2C

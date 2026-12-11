@@ -10,7 +10,7 @@ resources:
 - java-ha.yaml
 configMapGenerator:
 - name: tianshu-migration-config
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   files:
   - tianshu-persistence.yaml
   options:
@@ -19,27 +19,27 @@ configMapGenerator:
       argocd.argoproj.io/sync-wave: "-1"
       argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 - name: shoubing-migration-target
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   files:
   - connection.json=shoubing-migration-target.json
   options:
     annotations: *1
 - name: tianshu-runtime-persistence
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   files:
   - tianshu-persistence.yaml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: tianshu-runtime-persistence
-  namespace: stellar-system-test
+  namespace: ziwei-test
   files:
   - tianshu-persistence.yaml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: tianshu-runtime
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   files:
   - application.yaml=tianshu-runtime.yml
   - tianshu-publication-policy.json
@@ -47,7 +47,7 @@ configMapGenerator:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: tianshu-runtime
-  namespace: stellar-system-test
+  namespace: ziwei-test
   files:
   - application.yaml=tianshu-runtime.yml
   - tianshu-publication-policy.json
@@ -55,35 +55,35 @@ configMapGenerator:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: tianquan-runtime
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   files:
   - application.yaml=tianquan-runtime.yml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: shoubing-runtime
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   files:
   - application.yaml=shoubing-runtime.yml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: jianshen-runtime
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   files:
   - application.yaml=jianshen-runtime.yml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-a-spa-nginx
-  namespace: stellar-web-test
+  namespace: ziwei-test
   files:
   - default.conf=wave-a-spa-nginx.conf
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: shoubing-spa-nginx
-  namespace: stellar-web-test
+  namespace: ziwei-test
   files:
   - default.conf=shoubing-spa-nginx.conf
   options:

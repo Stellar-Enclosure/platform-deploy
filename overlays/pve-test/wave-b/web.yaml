@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: yuheng-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   replicas: 1
   selector:
@@ -70,7 +70,7 @@ spec:
           name: wave-b-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f
         ports:
         - name: http
           containerPort: 8080
@@ -123,7 +123,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: yuheng-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   selector:
     app.kubernetes.io/name: yuheng-web
@@ -138,7 +138,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: yuheng-web-runtime
-  namespace: stellar-web-test
+  namespace: ziwei-test
 data:
   config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"webOrigin":"https://yuheng.test.stellar.k8s.internal.egon.top","activeResource":"tenant-a","workspaces":{"yuheng":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-yuheng","resource":"https://yuheng.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://yuheng.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","yuheng:entry","yuheng:applications:write","yuheng:catalog:write","yuheng:credentials:write","yuheng:drafts:write","yuheng:exposures:reopen","yuheng:exposures:write","yuheng:groups:write","yuheng:llm:read","yuheng:llm:write","yuheng:mcp:approve","yuheng:mcp:read","yuheng:mcp:runtime:read","yuheng:mcp:test","yuheng:mcp:write","yuheng:read","yuheng:releases:write"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://yuheng.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","popupRedirectUri":"https://yuheng.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","browserBound":false,"embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/yuheng/tenant-a"}]},"tianshuConsoleUrl":"https://tianshu.test.stellar.k8s.internal.egon.top/","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
 
@@ -149,7 +149,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: yuheng-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   parentRefs:
   - name: stellar-test-gw
@@ -163,7 +163,7 @@ spec:
         value: "/api"
     backendRefs:
     - name: yuheng-admin
-      namespace: stellar-platform-test
+      namespace: ziwei-test
       port: 8080
     filters:
     - type: CORS
@@ -218,7 +218,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: yuheng-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -230,7 +230,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: yuheng-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

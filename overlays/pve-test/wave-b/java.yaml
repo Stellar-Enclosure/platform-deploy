@@ -3,14 +3,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: yuheng-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: yuheng-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -162,7 +162,7 @@ spec:
         - name: MANAGEMENT_SERVER_ADDRESS
           value: 0.0.0.0
         - name: YUHENG_ADMIN_CILIUM_ROUTE_NAMESPACE
-          value: stellar-web-test
+          value: ziwei-test
         - name: YUHENG_ADMIN_CILIUM_GATEWAY_CLASS_NAME
           value: cnpl-internal
         - name: YUHENG_ADMIN_IN_PROCESS_PUBLISHER_ENABLED
@@ -253,7 +253,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
@@ -320,7 +320,7 @@ spec:
           timeoutSeconds: 3
           failureThreshold: 3
       - name: https-edge
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:d7f0ee8e0e9f9f0a69443bc9c9819eca8d6b7d1925df9c6b2560dfb0dc0b8ef7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:d7f0ee8e0e9f9f0a69443bc9c9819eca8d6b7d1925df9c6b2560dfb0dc0b8ef7
         command:
         - nginx
         - "-g"
@@ -488,7 +488,7 @@ spec:
                 path: ca.crt
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
         command:
         - "/bin/sh"
         - "-ec"
@@ -526,7 +526,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: yuheng-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -538,7 +538,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: yuheng-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -567,14 +567,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: model-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: model-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: disabled
@@ -727,7 +727,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
@@ -849,7 +849,7 @@ spec:
           name: model-access-service-identity-config
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259
         command:
         - "/bin/sh"
         - "-ec"
@@ -887,7 +887,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: model-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -899,7 +899,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: model-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -928,14 +928,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: mcp-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mcp-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: disabled
@@ -1136,7 +1136,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
@@ -1281,7 +1281,7 @@ spec:
           sizeLimit: 512Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc
         command:
         - "/bin/sh"
         - "-ec"
@@ -1319,7 +1319,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: mcp-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -1331,7 +1331,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: mcp-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

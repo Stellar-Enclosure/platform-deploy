@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: portal-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   replicas: 1
   selector:
@@ -70,7 +70,7 @@ spec:
           name: wave-a-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea
         ports:
         - name: http
           containerPort: 8080
@@ -123,7 +123,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: portal-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   selector:
     app.kubernetes.io/name: portal-web
@@ -138,7 +138,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: portal-web-runtime
-  namespace: stellar-web-test
+  namespace: ziwei-test
 data:
   config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-portal","resource":"https://portal.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://portal.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","portal:entry"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false}],"activeResource":"tenant-a"},"childBindings":{"tianquan-shoubing":{"resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","url":"https://shoubing.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://shoubing.test.stellar.k8s.internal.egon.top/overview"},"tianquan-jianshen":{"resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","url":"https://jianshen.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://jianshen.test.stellar.k8s.internal.egon.top/iam/roles"},"yuheng":{"resource":"https://yuheng.test.stellar.k8s.internal.egon.top/api","url":"https://yuheng.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://yuheng.test.stellar.k8s.internal.egon.top/dashboard"},"tianshu":{"resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","url":"https://tianshu.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://tianshu.test.stellar.k8s.internal.egon.top/registry"},"yaoguang":{"resource":"https://yaoguang.test.stellar.k8s.internal.egon.top/api","url":"https://yaoguang.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://yaoguang.test.stellar.k8s.internal.egon.top/knowledge"},"tianji":{"resource":"https://tianji.test.stellar.k8s.internal.egon.top/api","url":"https://tianji.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://tianji.test.stellar.k8s.internal.egon.top/process-definitions"}},"portalManifest":{"tianquan-shoubing":{"key":"tianquan-shoubing","displayName":"tianquan-shoubing","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","url":"https://shoubing.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://shoubing.test.stellar.k8s.internal.egon.top/overview","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"tianquan-jianshen":{"key":"tianquan-jianshen","displayName":"tianquan-jianshen","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","url":"https://jianshen.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://jianshen.test.stellar.k8s.internal.egon.top/iam/roles","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"yuheng":{"key":"yuheng","displayName":"yuheng","resource":"https://yuheng.test.stellar.k8s.internal.egon.top/api","url":"https://yuheng.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://yuheng.test.stellar.k8s.internal.egon.top/dashboard","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"tianshu":{"key":"tianshu","displayName":"tianshu","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","url":"https://tianshu.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://tianshu.test.stellar.k8s.internal.egon.top/registry","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"yaoguang":{"key":"yaoguang","displayName":"yaoguang","resource":"https://yaoguang.test.stellar.k8s.internal.egon.top/api","url":"https://yaoguang.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://yaoguang.test.stellar.k8s.internal.egon.top/knowledge","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]},"tianji":{"key":"tianji","displayName":"tianji","resource":"https://tianji.test.stellar.k8s.internal.egon.top/api","url":"https://tianji.test.stellar.k8s.internal.egon.top/","standaloneUrl":"https://tianji.test.stellar.k8s.internal.egon.top/process-definitions","version":"0.0.1","contractVersion":"workbench-1","compatibleHostRange":">=0.0.1 <0.1.0","requiredCapabilities":[]}},"portalEnvironment":"pve-test"});
 
@@ -149,7 +149,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: portal-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   parentRefs:
   - name: stellar-test-gw
@@ -164,7 +164,7 @@ spec:
     backendRefs:
     - name: tianquan-jianshen
       port: 18124
-      namespace: stellar-permission-test
+      namespace: ziwei-test
   - matches:
     - path:
         type: Exact
@@ -172,7 +172,7 @@ spec:
     backendRefs:
     - name: tianquan-shoubing
       port: 18120
-      namespace: stellar-permission-test
+      namespace: ziwei-test
   - matches:
     - path:
         type: PathPrefix
@@ -180,7 +180,7 @@ spec:
     backendRefs:
     - name: yaoguang-public
       port: 80
-      namespace: stellar-apps-test
+      namespace: ziwei-test
   - matches:
     - path:
         type: PathPrefix
@@ -194,7 +194,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: portal-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -206,7 +206,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: portal-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -233,7 +233,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   replicas: 1
   selector:
@@ -300,7 +300,7 @@ spec:
           name: wave-a-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89
         ports:
         - name: http
           containerPort: 8080
@@ -353,7 +353,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianshu-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   selector:
     app.kubernetes.io/name: tianshu-web
@@ -368,7 +368,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: tianshu-web-runtime
-  namespace: stellar-web-test
+  namespace: ziwei-test
 data:
   config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-tianshu","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianshu.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianshu:entry","TIANSHU_AI_READ","TIANSHU_AI_WRITE","TIANSHU_CACHE","TIANSHU_I18N_READ","TIANSHU_PUBLISH","TIANSHU_READ","TIANSHU_SI_READ","TIANSHU_SI_WRITE","TIANSHU_WRITE"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://tianshu.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://tianshu.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianshu/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://tianshu.test.stellar.k8s.internal.egon.top","resource":"https://tianshu.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://tianshu.test.stellar.k8s.internal.egon.top","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
 
@@ -379,7 +379,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: tianshu-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   parentRefs:
   - name: stellar-test-gw
@@ -399,7 +399,7 @@ spec:
     backendRefs:
     - name: tianshu-admin-http-stable
       port: 18080
-      namespace: stellar-platform-test
+      namespace: ziwei-test
   - matches:
     - path:
         type: PathPrefix
@@ -407,7 +407,7 @@ spec:
     backendRefs:
     - name: tianshu-admin-http-stable
       port: 18080
-      namespace: stellar-platform-test
+      namespace: ziwei-test
     filters:
     - type: CORS
       cors:
@@ -449,7 +449,7 @@ spec:
     backendRefs:
     - name: tianshu-admin-http-stable
       port: 18080
-      namespace: stellar-platform-test
+      namespace: ziwei-test
     filters:
     - type: CORS
       cors:
@@ -503,7 +503,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianshu-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -515,7 +515,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianshu-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -542,7 +542,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianquan-shoubing-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   replicas: 1
   selector:
@@ -609,7 +609,7 @@ spec:
           name: shoubing-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac
         ports:
         - name: http
           containerPort: 8080
@@ -662,7 +662,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianquan-shoubing-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   selector:
     app.kubernetes.io/name: tianquan-shoubing-web
@@ -677,7 +677,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: tianquan-shoubing-web-runtime
-  namespace: stellar-web-test
+  namespace: ziwei-test
 data:
   config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-shoubing","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://shoubing.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianquan-shoubing:entry","tianquan-shoubing:audit:read","tianquan-shoubing:bootstrap:read","tianquan-shoubing:identity-user:create","tianquan-shoubing:identity-user:password-reset","tianquan-shoubing:identity-user:read","tianquan-shoubing:identity-user:revoke-all","tianquan-shoubing:identity-user:update","tianquan-shoubing:identity:self:read","tianquan-shoubing:identity:self:session-revoke","tianquan-shoubing:oauth-client:create","tianquan-shoubing:oauth-client:read","tianquan-shoubing:oauth-client:update","tianquan-shoubing:resource-server:create","tianquan-shoubing:resource-server:grant","tianquan-shoubing:resource-server:read","tianquan-shoubing:resource-server:status","tianquan-shoubing:signing-key:activate","tianquan-shoubing:signing-key:publish","tianquan-shoubing:signing-key:read","tianquan-shoubing:signing-key:retire","tianquan-shoubing:tenant:manage","tianquan-shoubing:tenant:read"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://shoubing.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://shoubing.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-shoubing/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://shoubing.test.stellar.k8s.internal.egon.top","resource":"https://shoubing.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://shoubing.test.stellar.k8s.internal.egon.top","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
 
@@ -688,7 +688,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: tianquan-shoubing-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   parentRefs:
   - name: stellar-test-gw
@@ -703,7 +703,7 @@ spec:
     backendRefs:
     - name: tianquan-shoubing
       port: 18120
-      namespace: stellar-permission-test
+      namespace: ziwei-test
     filters:
     - type: CORS
       cors:
@@ -745,7 +745,7 @@ spec:
     backendRefs:
     - name: tianquan-shoubing
       port: 18120
-      namespace: stellar-permission-test
+      namespace: ziwei-test
   - matches:
     - path:
         type: PathPrefix
@@ -753,7 +753,7 @@ spec:
     backendRefs:
     - name: tianquan-shoubing
       port: 18120
-      namespace: stellar-permission-test
+      namespace: ziwei-test
   - matches:
     - path:
         type: PathPrefix
@@ -764,7 +764,7 @@ spec:
     backendRefs:
     - name: tianquan-shoubing
       port: 18120
-      namespace: stellar-permission-test
+      namespace: ziwei-test
   - matches:
     - path:
         type: PathPrefix
@@ -784,7 +784,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianquan-shoubing-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -796,7 +796,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianquan-shoubing-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -823,7 +823,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianquan-jianshen-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   replicas: 1
   selector:
@@ -890,7 +890,7 @@ spec:
           name: wave-a-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f
         ports:
         - name: http
           containerPort: 8080
@@ -943,7 +943,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianquan-jianshen-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   selector:
     app.kubernetes.io/name: tianquan-jianshen-web
@@ -958,7 +958,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: tianquan-jianshen-web-runtime
-  namespace: stellar-web-test
+  namespace: ziwei-test
 data:
   config.js: 'window.__STELLAR_CONFIG__ = Object.freeze({"oauthConfig":{"registrations":[{"id":"tenant-a","tenantId":"119667689788309504","issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","clientId":"stellar-test-jianshen","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://jianshen.test.stellar.k8s.internal.egon.top","scopes":["openid","profile","tianquan-jianshen:entry","system:about:read","system:application:manage","system:application:read","system:audit:read","system:authorization-constraint:manage","system:authorization-constraint:read","system:authorization-runtime:operate","system:authorization-runtime:read","system:authorization-simulation:execute","system:business:read","system:data-rule:manage","system:data-rule:read","system:directory-snapshot:read","system:directory:read","system:directory:sync","system:field-definition:manage","system:field-definition:read","system:field-rule:manage","system:field-rule:read","system:management-policy:manage","system:management-policy:read","system:operation-sod:manage","system:operation-sod:read","system:organization:manage","system:organization:read","system:permission-catalog:activate","system:permission-catalog:manage","system:permission-catalog:read","system:permission:manage","system:permission:read","system:position:manage","system:position:read","system:resource-permission:manage","system:resource-permission:read","system:resource:archive","system:resource:read","system:role-activation:read","system:role-activation:use","system:role-assignment:manage","system:role-inheritance:manage","system:role-permission:manage","system:role-permission:read","system:role-resource:manage","system:role-resource:read","system:role:create","system:role:read","system:role:update","system:user-application-access:read","system:user-business-access:manage","system:user-business-access:read","system:user-organization:manage","system:user-organization:read","system:user-position:manage","system:user-position:read","system:user-status:manage","system:user:manage","system:user:read"],"authorizationEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/authorize","tokenEndpoint":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token","jwksUri":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json","redirectUri":"https://jianshen.test.stellar.k8s.internal.egon.top/auth/oidc/callback/tenant-a","browserBound":false,"popupRedirectUri":"https://jianshen.test.stellar.k8s.internal.egon.top/auth/oidc/popup/tenant-a","embeddedPopupRedirectUri":"https://portal.test.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianquan-jianshen/tenant-a"}],"activeResource":"tenant-a","webOrigin":"https://jianshen.test.stellar.k8s.internal.egon.top","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","apiBaseUrl":"https://jianshen.test.stellar.k8s.internal.egon.top","embeddedOrigin":"https://portal.test.stellar.k8s.internal.egon.top"},"permissionNamespace":"default","permissionEnvironment":"test"});
 
@@ -969,7 +969,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: tianquan-jianshen-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   parentRefs:
   - name: stellar-test-gw
@@ -986,7 +986,7 @@ spec:
     backendRefs:
     - name: tianquan-jianshen
       port: 18124
-      namespace: stellar-permission-test
+      namespace: ziwei-test
   - matches:
     - path:
         type: PathPrefix
@@ -994,7 +994,7 @@ spec:
     backendRefs:
     - name: tianquan-jianshen
       port: 18124
-      namespace: stellar-permission-test
+      namespace: ziwei-test
     filters:
     - type: CORS
       cors:
@@ -1048,7 +1048,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianquan-jianshen-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -1060,7 +1060,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianquan-jianshen-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

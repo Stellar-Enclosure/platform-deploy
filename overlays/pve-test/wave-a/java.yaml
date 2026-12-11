@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-admin-stable
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -122,7 +122,7 @@ spec:
               name: tianshu-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}},"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-snapshots":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/snapshots/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-policies":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/policies/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.jianshen.authorization.fetch-timeout":"5s","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}},"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-snapshots":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/snapshots/current","namespace":"ziwei-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-policies":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/policies/current","namespace":"ziwei-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.jianshen.authorization.fetch-timeout":"5s","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
@@ -258,7 +258,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -376,7 +376,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         command:
         - "/bin/sh"
         - "-ec"
@@ -414,7 +414,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-admin-canary
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -531,7 +531,7 @@ spec:
               name: tianshu-pg-runtime-auth
               key: password
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}},"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-snapshots":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/snapshots/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-policies":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/policies/current","namespace":"stellar-permission-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.jianshen.authorization.fetch-timeout":"5s","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"tianshu","egon.cola.component.tianshu.logical-catalog.callers":{"[119667689788309504]":{"issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","resource-uri":"https://tianshu.test.stellar.k8s.internal.egon.top/api","client-id":"stellar-test-jianshen-service-tenant-a","app-id":"tianquan-jianshen","source-biz-code":"permission","source-app-code":"tianquan-jianshen","source-environment":"test"}},"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-snapshots":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/snapshots/current","namespace":"ziwei-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.shoubing.transport.bindings.tenant-a-jianshen-policies":{"version":1,"canonical-issuer":"https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504","canonical-endpoint":"https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current","resource":"https://jianshen.test.stellar.k8s.internal.egon.top/api","registration-id":"tianshu-tenant-a","operation":"RESOURCE","method":"GET","path":"/internal/v1/authorization/policies/current","namespace":"ziwei-test","service":"tianquan-jianshen","port":18124,"transport":"HTTP"},"egon.cola.platform.tianquan.jianshen.authorization.fetch-timeout":"5s","management.metrics.distribution.percentiles-histogram.http.server.requests":true}'
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yaml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
@@ -667,7 +667,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -785,7 +785,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         command:
         - "/bin/sh"
         - "-ec"
@@ -823,7 +823,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-config
-  namespace: stellar-system-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -1054,7 +1054,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -1171,7 +1171,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         command:
         - "/bin/sh"
         - "-ec"
@@ -1209,7 +1209,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-observer
-  namespace: stellar-system-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: exec
     stellar.io/id-lease: required
@@ -1436,7 +1436,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         ports:
         - name: management
           containerPort: 9090
@@ -1561,7 +1561,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         command:
         - "/bin/sh"
         - "-ec"
@@ -1599,7 +1599,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-config-publisher
-  namespace: stellar-system-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: exec
     stellar.io/id-lease: required
@@ -1826,7 +1826,7 @@ spec:
         - name: jdk-trust
           mountPath: "/etc/stellar/jdk-trust"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         ports:
         - name: management
           containerPort: 9090
@@ -1951,7 +1951,7 @@ spec:
           sizeLimit: 2Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         command:
         - "/bin/sh"
         - "-ec"
@@ -1989,7 +1989,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianquan-shoubing-stable
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -2158,7 +2158,7 @@ spec:
         - name: TIANQUAN_SHOUBING_RESOURCE_URI
           value: https://shoubing.test.stellar.k8s.internal.egon.top/api
         - name: TIANSHU_CONFIG_SERVICE_ORIGIN
-          value: http://tianshu-config.stellar-system-test.svc.cluster.local
+          value: http://tianshu-config.ziwei-test.svc.cluster.local
         - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
           value: https://jianshen.test.stellar.k8s.internal.egon.top
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_EXECUTION_TIMEOUT
@@ -2204,7 +2204,7 @@ spec:
         - name: TIANQUAN_SHOUBING_TOKEN_SERVICE
           value: tianquan-shoubing-token
         - name: TIANQUAN_SHOUBING_TOKEN_SERVICE_NAMESPACE
-          value: stellar-permission-test
+          value: ziwei-test
         - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_ID
           value: stellar-test-v1
         - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_FILE
@@ -2300,7 +2300,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2420,7 +2420,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b
         command:
         - "/bin/sh"
         - "-ec"
@@ -2464,7 +2464,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianquan-shoubing-canary
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -2628,7 +2628,7 @@ spec:
         - name: TIANQUAN_SHOUBING_RESOURCE_URI
           value: https://shoubing.test.stellar.k8s.internal.egon.top/api
         - name: TIANSHU_CONFIG_SERVICE_ORIGIN
-          value: http://tianshu-config.stellar-system-test.svc.cluster.local
+          value: http://tianshu-config.ziwei-test.svc.cluster.local
         - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
           value: https://jianshen.test.stellar.k8s.internal.egon.top
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_EXECUTION_TIMEOUT
@@ -2674,7 +2674,7 @@ spec:
         - name: TIANQUAN_SHOUBING_TOKEN_SERVICE
           value: tianquan-shoubing-token
         - name: TIANQUAN_SHOUBING_TOKEN_SERVICE_NAMESPACE
-          value: stellar-permission-test
+          value: ziwei-test
         - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_ID
           value: stellar-test-v1
         - name: EGON_TIANQUAN_SHOUBING_OAUTH_KEK_FILE
@@ -2770,7 +2770,7 @@ spec:
         - name: identity-kek
           mountPath: "/etc/stellar/identity"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -2890,7 +2890,7 @@ spec:
           secretName: stellar-test-shoubing-kek
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b
         command:
         - "/bin/sh"
         - "-ec"
@@ -2934,7 +2934,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianquan-jianshen
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -3076,7 +3076,7 @@ spec:
         - name: TIANQUAN_SHOUBING_RESOURCE_URI
           value: https://shoubing.test.stellar.k8s.internal.egon.top/api
         - name: TIANSHU_CONFIG_SERVICE_ORIGIN
-          value: http://tianshu-config.stellar-system-test.svc.cluster.local
+          value: http://tianshu-config.ziwei-test.svc.cluster.local
         - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
           value: https://jianshen.test.stellar.k8s.internal.egon.top
         - name: EGON_COLA_COMPONENT_TRANSACTIONAL_OUTBOX_STATE_MACHINE_EXECUTION_TIMEOUT
@@ -3116,7 +3116,7 @@ spec:
         - name: TIANQUAN_JIANSHEN_RESOURCE_URI
           value: https://jianshen.test.stellar.k8s.internal.egon.top/api
         - name: TIANQUAN_JIANSHEN_ADVERTISED_HOST
-          value: tianquan-jianshen.stellar-permission-test.svc.cluster.local
+          value: tianquan-jianshen.ziwei-test.svc.cluster.local
         - name: TIANQUAN_JIANSHEN_DECLARED_HOSTS
           value: jianshen.test.stellar.k8s.internal.egon.top
         - name: TIANQUAN_JIANSHEN_ARTIFACT_VERSION
@@ -3126,9 +3126,9 @@ spec:
         - name: TIANQUAN_JIANSHEN_COMPONENT_KEYS
           value: tianquan-jianshen-page
         - name: TIANQUAN_SHOUBING_RPC_SERVICE_NAMESPACE
-          value: stellar-permission-test
+          value: ziwei-test
         - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_ORIGIN
-          value: http://tianshu-admin-http-stable.stellar-platform-test.svc.cluster.local:18080
+          value: http://tianshu-admin-http-stable.ziwei-test.svc.cluster.local:18080
         - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_AUDIENCE
           value: https://tianshu.test.stellar.k8s.internal.egon.top/api
         - name: TIANQUAN_JIANSHEN_LOGICAL_CATALOG_TIMEOUT
@@ -3197,7 +3197,7 @@ spec:
         - name: jianshen-audit
           mountPath: "/etc/stellar/jianshen-audit"
           readOnly: true
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -3321,7 +3321,7 @@ spec:
           secretName: stellar-test-jianshen-audit-cursor
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1
         command:
         - "/bin/sh"
         - "-ec"
@@ -3359,14 +3359,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianquan
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: tianquan
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   type: ClusterIP
   selector:
@@ -3388,7 +3388,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianquan
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -3570,7 +3570,7 @@ spec:
         - name: TIANQUAN_OAUTH_ALLOWED_ORIGINS
           value: https://portal.test.stellar.k8s.internal.egon.top,https://tianshu.test.stellar.k8s.internal.egon.top,https://shoubing.test.stellar.k8s.internal.egon.top,https://jianshen.test.stellar.k8s.internal.egon.top,https://yuheng.test.stellar.k8s.internal.egon.top,https://yaoguang.test.stellar.k8s.internal.egon.top,https://tianji.test.stellar.k8s.internal.egon.top
         - name: TIANSHU_CONFIG_SERVICE_ORIGIN
-          value: http://tianshu-admin-http-stable.stellar-platform-test.svc.cluster.local:18080
+          value: http://tianshu-admin-http-stable.ziwei-test.svc.cluster.local:18080
         resources:
           requests:
             cpu: 300m
@@ -3622,7 +3622,7 @@ spec:
           mountPath: "/etc/stellar/jianshen-audit"
           readOnly: true
         # Pin to immutable @sha256 digest in images.lock.json after unified tianquan image CI build.
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0365f6004331c7e94c3ba4689b9ec6c695b4766ed9f740147b2e7bf3eb63b62e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:0365f6004331c7e94c3ba4689b9ec6c695b4766ed9f740147b2e7bf3eb63b62e
         startupProbe:
           httpGet:
             path: "/actuator/health/readiness"
@@ -3732,7 +3732,7 @@ spec:
           secretName: stellar-test-jianshen-audit-cursor
       initContainers:
       - name: prepare-runtime-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:0365f6004331c7e94c3ba4689b9ec6c695b4766ed9f740147b2e7bf3eb63b62e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:0365f6004331c7e94c3ba4689b9ec6c695b4766ed9f740147b2e7bf3eb63b62e
         command:
         - "/bin/sh"
         - "-ec"

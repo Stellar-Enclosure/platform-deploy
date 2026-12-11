@@ -2,22 +2,15 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  name: stellar-test
+  name: ziwei-test
   namespace: argocd
 spec:
+  description: Stellar Enclosure Ziwei test workloads (single ziwei-test namespace)
   sourceRepos:
-  - https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+  - https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
   destinations:
   - server: https://kubernetes.default.svc
-    namespace: stellar-platform-test
-  - server: https://kubernetes.default.svc
-    namespace: stellar-system-test
-  - server: https://kubernetes.default.svc
-    namespace: stellar-permission-test
-  - server: https://kubernetes.default.svc
-    namespace: stellar-apps-test
-  - server: https://kubernetes.default.svc
-    namespace: stellar-web-test
+    namespace: ziwei-test
   namespaceResourceWhitelist:
   - group: ''
     kind: ConfigMap
@@ -56,17 +49,17 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: stellar-test-shared
+  name: ziwei-test-shared
   namespace: argocd
 spec:
-  project: stellar-test
+  project: ziwei-test
   source:
-    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
     targetRevision: dev
     path: overlays/pve-test/shared
   destination:
     server: https://kubernetes.default.svc
-    namespace: stellar-platform-test
+    namespace: ziwei-test
   ignoreDifferences:
   - group: apps
     kind: Deployment
@@ -85,17 +78,17 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: stellar-test-wave-a
+  name: ziwei-test-wave-a
   namespace: argocd
 spec:
-  project: stellar-test
+  project: ziwei-test
   source:
-    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
     targetRevision: dev
     path: overlays/pve-test/wave-a
   destination:
     server: https://kubernetes.default.svc
-    namespace: stellar-web-test
+    namespace: ziwei-test
   ignoreDifferences:
   - group: apps
     kind: Deployment
@@ -104,7 +97,7 @@ spec:
   - group: apps
     kind: Deployment
     name: tianquan-shoubing-stable
-    namespace: stellar-permission-test
+    namespace: ziwei-test
     jqPathExpressions:
     - .spec.template.spec.volumes[] | select(.name == "tianshu-baseline") | .configMap.name
     - .spec.template.metadata.annotations["stellar.io/config-revision"]
@@ -113,7 +106,7 @@ spec:
   - group: apps
     kind: Deployment
     name: tianquan-jianshen
-    namespace: stellar-permission-test
+    namespace: ziwei-test
     jqPathExpressions:
     - .spec.template.spec.volumes[] | select(.name == "tianshu-baseline") | .configMap.name
     - .spec.template.metadata.annotations["stellar.io/config-revision"]
@@ -132,17 +125,17 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: stellar-test-wave-b
+  name: ziwei-test-wave-b
   namespace: argocd
 spec:
-  project: stellar-test
+  project: ziwei-test
   source:
-    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
     targetRevision: dev
     path: overlays/pve-test/wave-b
   destination:
     server: https://kubernetes.default.svc
-    namespace: stellar-web-test
+    namespace: ziwei-test
   ignoreDifferences:
   - group: apps
     kind: Deployment
@@ -161,17 +154,17 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: stellar-test-wave-c
+  name: ziwei-test-wave-c
   namespace: argocd
 spec:
-  project: stellar-test
+  project: ziwei-test
   source:
-    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/platform-deploy.git
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
     targetRevision: dev
     path: overlays/pve-test/wave-c
   destination:
     server: https://kubernetes.default.svc
-    namespace: stellar-web-test
+    namespace: ziwei-test
   ignoreDifferences:
   - group: apps
     kind: Deployment

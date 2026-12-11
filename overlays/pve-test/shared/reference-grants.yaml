@@ -2,13 +2,13 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: ReferenceGrant
 metadata:
-  name: stellar-web-test-backends
-  namespace: stellar-platform-test
+  name: ziwei-test-backends
+  namespace: ziwei-test
 spec:
   from:
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
-    namespace: stellar-web-test
+    namespace: ziwei-test
   to:
   - group: ''
     kind: Service
@@ -20,13 +20,13 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1
 kind: ReferenceGrant
 metadata:
-  name: stellar-web-test-backends
-  namespace: stellar-permission-test
+  name: ziwei-test-backends
+  namespace: ziwei-test
 spec:
   from:
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
-    namespace: stellar-web-test
+    namespace: ziwei-test
   to:
   - group: ''
     kind: Service
@@ -38,13 +38,13 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1
 kind: ReferenceGrant
 metadata:
-  name: stellar-web-test-backends
-  namespace: stellar-apps-test
+  name: ziwei-test-backends
+  namespace: ziwei-test
 spec:
   from:
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
-    namespace: stellar-web-test
+    namespace: ziwei-test
   to:
   - group: ''
     kind: Service

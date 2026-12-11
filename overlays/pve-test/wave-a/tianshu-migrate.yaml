@@ -3,7 +3,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: tianshu-migrate
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/hook: PreSync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
@@ -72,7 +72,7 @@ spec:
           name: tianshu-migration-config
       containers:
       - name: migrate
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

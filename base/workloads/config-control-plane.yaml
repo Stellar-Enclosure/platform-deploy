@@ -3,14 +3,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianshu-admin
-  namespace: platform-prod
+  namespace: ziwei-prod
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-admin-stable
-  namespace: platform-prod
+  namespace: ziwei-prod
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -108,7 +108,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-admin-canary
-  namespace: platform-prod
+  namespace: ziwei-prod
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -206,7 +206,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-config
-  namespace: platform-system
+  namespace: ziwei-prod
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -307,7 +307,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianshu-config
-  namespace: platform-system
+  namespace: ziwei-prod
 spec:
   type: ClusterIP
   selector:
@@ -323,7 +323,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-observer
-  namespace: platform-system
+  namespace: ziwei-prod
   annotations:
     stellar.io/probe-mode: exec
     stellar.io/id-lease: required
@@ -413,7 +413,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianshu-config-publisher
-  namespace: platform-system
+  namespace: ziwei-prod
   annotations:
     stellar.io/probe-mode: exec
     stellar.io/id-lease: required

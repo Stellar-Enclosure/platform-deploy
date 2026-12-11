@@ -547,7 +547,7 @@ egon.cola.platform:
             operation: RESOURCE
             method: GET
             path: "/internal/v1/authorization/snapshots/current"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-jianshen
             port: 18124
             transport: HTTP
@@ -560,7 +560,7 @@ egon.cola.platform:
             operation: RESOURCE
             method: GET
             path: "/internal/v1/authorization/policies/current"
-            namespace: stellar-permission-test
+            namespace: ziwei-test
             service: tianquan-jianshen
             port: 18124
             transport: HTTP

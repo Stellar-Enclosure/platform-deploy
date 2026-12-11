@@ -4,7 +4,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: shoubing-rpc-from-jianshen
-  namespace: permission-prod
+  namespace: ziwei-prod
 spec:
   endpointSelector:
     matchLabels:
@@ -15,7 +15,7 @@ spec:
   ingress:
   - fromEndpoints:
     - matchLabels:
-        k8s:io.kubernetes.pod.namespace: permission-prod
+        k8s:io.kubernetes.pod.namespace: ziwei-prod
         k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
         k8s:app.kubernetes.io/name: tianquan-jianshen
         k8s:io.cilium.k8s.policy.serviceaccount: tianquan-jianshen
@@ -29,7 +29,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: jianshen-to-shoubing-rpc
-  namespace: permission-prod
+  namespace: ziwei-prod
 spec:
   endpointSelector:
     matchLabels:
@@ -39,7 +39,7 @@ spec:
   egress:
   - toEndpoints:
     - matchLabels:
-        k8s:io.kubernetes.pod.namespace: permission-prod
+        k8s:io.kubernetes.pod.namespace: ziwei-prod
         k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
         k8s:app.kubernetes.io/name: tianquan-shoubing
         k8s:io.cilium.k8s.policy.serviceaccount: tianquan-shoubing

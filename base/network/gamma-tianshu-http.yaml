@@ -4,7 +4,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: tianshu-http-from-validation-probe
-  namespace: platform-prod
+  namespace: ziwei-prod
 spec:
   endpointSelector:
     matchLabels:
@@ -15,7 +15,7 @@ spec:
   ingress:
   - fromEndpoints:
     - matchLabels:
-        k8s:io.kubernetes.pod.namespace: platform-prod
+        k8s:io.kubernetes.pod.namespace: ziwei-prod
         k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
         k8s:io.cilium.k8s.policy.serviceaccount: gamma-http-probe
         k8s:stellar.io/security-domain: config-prod
@@ -28,7 +28,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: validation-probe-to-tianshu-http
-  namespace: platform-prod
+  namespace: ziwei-prod
 spec:
   endpointSelector:
     matchLabels:
@@ -37,7 +37,7 @@ spec:
   egress:
   - toEndpoints:
     - matchLabels:
-        k8s:io.kubernetes.pod.namespace: platform-prod
+        k8s:io.kubernetes.pod.namespace: ziwei-prod
         k8s:io.cilium.k8s.namespace.labels.stellar.io/network-zone: platform
         k8s:app.kubernetes.io/name: tianshu-admin
         k8s:io.cilium.k8s.policy.serviceaccount: tianshu-admin

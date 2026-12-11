@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: yaoguang-portal-avatar-runtime-grants
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/hook: PreSync
     argocd.argoproj.io/sync-wave: '1'

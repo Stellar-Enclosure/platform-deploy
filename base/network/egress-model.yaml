@@ -4,7 +4,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: model-access-service-external
-  namespace: apps-prod
+  namespace: ziwei-prod
 spec:
   endpointSelector:
     matchLabels:

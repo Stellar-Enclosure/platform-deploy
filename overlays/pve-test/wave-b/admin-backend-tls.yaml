@@ -2,7 +2,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: BackendTLSPolicy
 metadata:
   name: yuheng-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 spec:
   targetRefs:
   - group: ""
@@ -14,4 +14,4 @@ spec:
     - group: ""
       kind: ConfigMap
       name: stellar-internal-ca
-    hostname: yuheng-admin.stellar-platform-test.svc.cluster.local
+    hostname: yuheng-admin.ziwei-test.svc.cluster.local

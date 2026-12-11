@@ -6,7 +6,6 @@ resources:
 - mesh.yaml
 - network.yaml
 - rbac.yaml
-- reference-grants.yaml
 - wave-a-identity-egress.yaml
 - wave-b-network.yaml
 - wave-c-network.yaml

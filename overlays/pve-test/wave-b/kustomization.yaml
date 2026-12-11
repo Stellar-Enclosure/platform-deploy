@@ -11,7 +11,7 @@ resources:
 - publisher.yaml
 configMapGenerator:
 - name: wave-b-admin-runtime
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   files:
   - application.yml=admin-application.yml
   - persistence.yml
@@ -19,7 +19,7 @@ configMapGenerator:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-admin-runtime
-  namespace: stellar-system-test
+  namespace: ziwei-test
   files:
   - application.yml=admin-application.yml
   - application-publisher.yml
@@ -28,7 +28,7 @@ configMapGenerator:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-migration-config
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   files:
   - migration.yml=persistence.yml
   options:
@@ -37,7 +37,7 @@ configMapGenerator:
       argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
       argocd.argoproj.io/sync-wave: "-1"
 - name: wave-b-mcp-publication
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   files:
   - mcp-execution-bindings.json
   - mcp-active-catalog.json
@@ -45,63 +45,63 @@ configMapGenerator:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-model-persistence
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   files:
   - persistence.yml=model-persistence.yml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-mcp-persistence
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   files:
   - persistence.yml=mcp-persistence.yml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: yuheng-admin-edge-config
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   files:
   - default.conf=admin-edge-nginx.conf
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: yuheng-admin-identity-config
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   files:
   - identity.yml=yuheng-admin-identity.yml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: model-access-service-identity-config
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   files:
   - identity.yml=model-access-service-identity.yml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: mcp-access-service-identity-config
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   files:
   - identity.yml=mcp-access-service-identity.yml
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-publication-inventory
-  namespace: stellar-platform-test
+  namespace: ziwei-test
   files:
   - inventory.json=publication-inventory.json
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-publication-inventory
-  namespace: stellar-system-test
+  namespace: ziwei-test
   files:
   - inventory.json=publication-inventory.json
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: wave-b-spa-nginx
-  namespace: stellar-web-test
+  namespace: ziwei-test
   files:
   - default.conf=wave-b-spa-nginx.conf
   options:

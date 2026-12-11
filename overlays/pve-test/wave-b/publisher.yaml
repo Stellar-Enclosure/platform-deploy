@@ -3,14 +3,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: yuheng-publisher
-  namespace: stellar-system-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: yuheng-publisher
-  namespace: stellar-system-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: exec
     stellar.io/id-lease: required
@@ -152,7 +152,7 @@ spec:
         - name: STELLAR_WORKER_PROBE_ENABLED
           value: 'true'
         - name: YUHENG_ADMIN_CILIUM_ROUTE_NAMESPACE
-          value: stellar-web-test
+          value: ziwei-test
         - name: YUHENG_ADMIN_CILIUM_GATEWAY_CLASS_NAME
           value: cnpl-internal
         - name: YUHENG_ADMIN_CILIUM_ALLOW_EMPTY_BOOTSTRAP_INVENTORY
@@ -213,7 +213,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
         volumeMounts:
         - name: trust
           mountPath: "/etc/stellar/trust"
@@ -362,7 +362,7 @@ spec:
           name: wave-b-publication-inventory
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
         command:
         - "/bin/sh"
         - "-ec"

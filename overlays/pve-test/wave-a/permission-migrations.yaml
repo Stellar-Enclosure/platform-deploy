@@ -3,7 +3,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: shoubing-migrate
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/hook: PreSync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
@@ -89,7 +89,7 @@ spec:
           sizeLimit: 1Mi
       containers:
       - name: migrate
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a
         securityContext:
           allowPrivilegeEscalation: false
           capabilities: &1
@@ -121,7 +121,7 @@ spec:
         - "/private/connection.json"
       initContainers:
       - name: prepare-private-inputs
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a
         securityContext:
           allowPrivilegeEscalation: false
           capabilities: *1
@@ -151,7 +151,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: jianshen-migrate
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/hook: PreSync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
@@ -218,7 +218,7 @@ spec:
           name: stellar-internal-ca
       containers:
       - name: migrate
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -255,7 +255,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: jianshen-iam-runtime-grants
-  namespace: stellar-permission-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/hook: PreSync
     argocd.argoproj.io/sync-wave: '1'

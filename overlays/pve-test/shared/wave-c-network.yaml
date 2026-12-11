@@ -3,7 +3,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: wave-c-test-gateway
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchExpressions:
@@ -35,7 +35,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: wave-c-worker-identity-egress
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchLabels:
@@ -53,7 +53,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: wave-c-web-gateway
-  namespace: stellar-web-test
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchExpressions:

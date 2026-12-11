@@ -3,7 +3,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: yuheng-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 spec:
   type: ClusterIP
   selector:
@@ -19,7 +19,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: model-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   type: ClusterIP
   selector:
@@ -35,7 +35,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: mcp-access-service
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   type: ClusterIP
   selector:

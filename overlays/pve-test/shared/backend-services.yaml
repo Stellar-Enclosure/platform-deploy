@@ -4,7 +4,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianshu-si-catalog
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 spec:
   selector:
     app.kubernetes.io/name: tianshu-admin
@@ -19,7 +19,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianshu-config
-  namespace: stellar-system-test
+  namespace: ziwei-test
 spec:
   type: ClusterIP
   selector:
@@ -35,7 +35,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianquan-shoubing-token
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   type: ClusterIP
   selector:
@@ -51,7 +51,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianquan-jianshen
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   type: ClusterIP
   selector:
@@ -67,28 +67,28 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianshu-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianquan-shoubing
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianquan-jianshen
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: tianquan-shoubing
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   selector:
     app.kubernetes.io/name: tianquan

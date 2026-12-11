@@ -288,7 +288,7 @@ egon:
             binding-id: "${YAOGUANG_CONFIG_TARGET_BINDING_ID}"
             binding-revision: '1'
             cluster-id: pveprod
-            kubernetes-namespace: stellar-apps-test
+            kubernetes-namespace: ziwei-test
             workload-uid: "${WORKLOAD_UID}"
             container-name: application
       yuheng:

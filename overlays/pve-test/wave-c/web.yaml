@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: yaoguang-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
@@ -72,7 +72,7 @@ spec:
           name: wave-c-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5
         ports:
         - name: http
           containerPort: 8080
@@ -125,7 +125,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: yaoguang-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
@@ -142,7 +142,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: yaoguang-web-runtime
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 data:
@@ -155,7 +155,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: yaoguang-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
@@ -171,7 +171,7 @@ spec:
         value: "/api"
     backendRefs:
     - name: yaoguang-public
-      namespace: stellar-apps-test
+      namespace: ziwei-test
       port: 80
     filters:
     - type: CORS
@@ -226,7 +226,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: yaoguang-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
@@ -240,7 +240,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: yaoguang-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
@@ -269,7 +269,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianji-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
@@ -338,7 +338,7 @@ spec:
           name: wave-c-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01
         ports:
         - name: http
           containerPort: 8080
@@ -391,7 +391,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: tianji-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
@@ -408,7 +408,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: tianji-web-runtime
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 data:
@@ -421,7 +421,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: tianji-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
@@ -458,7 +458,7 @@ spec:
         value: "/api/v1/authorization/effective-permissions"
     backendRefs:
     - name: tianji-agent-api
-      namespace: stellar-apps-test
+      namespace: ziwei-test
       port: 8080
     filters:
     - type: CORS
@@ -500,7 +500,7 @@ spec:
         value: "/api/tianji"
     backendRefs:
     - name: tianji-process-api
-      namespace: stellar-apps-test
+      namespace: ziwei-test
       port: 8080
     filters:
     - type: CORS
@@ -555,7 +555,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianji-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
@@ -569,7 +569,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianji-web
-  namespace: stellar-web-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:

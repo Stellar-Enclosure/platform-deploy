@@ -2,7 +2,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: yaoguang-portal-avatar-s3
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchLabels:

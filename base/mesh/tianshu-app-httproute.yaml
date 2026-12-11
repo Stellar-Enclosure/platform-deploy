@@ -2,7 +2,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: tianshu-app-list-internal
-  namespace: platform-prod
+  namespace: ziwei-prod
 spec:
   parentRefs:
   - group: ''

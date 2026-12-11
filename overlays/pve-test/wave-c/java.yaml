@@ -3,14 +3,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: yaoguang
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: yaoguang-stable
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -151,7 +151,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
         startupProbe:
           httpGet:
             port: 9090
@@ -281,7 +281,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
         command:
         - "/bin/sh"
         - "-ec"
@@ -323,7 +323,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: yaoguang-canary
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -452,7 +452,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
         startupProbe:
           httpGet:
             port: 9090
@@ -582,7 +582,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
         command:
         - "/bin/sh"
         - "-ec"
@@ -624,14 +624,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: yaoguang-worker
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: yaoguang-worker
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
@@ -760,7 +760,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
         startupProbe:
           httpGet:
             port: 9090
@@ -890,7 +890,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e
         command:
         - "/bin/sh"
         - "-ec"
@@ -932,14 +932,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianji-agent-api
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianji-agent-api
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: disabled
@@ -1048,7 +1048,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
         startupProbe:
           httpGet:
             port: 9090
@@ -1166,7 +1166,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
         command:
         - "/bin/sh"
         - "-ec"
@@ -1208,14 +1208,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianji-process-api
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianji-process-api
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: disabled
@@ -1324,7 +1324,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         startupProbe:
           httpGet:
             port: 9090
@@ -1442,7 +1442,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         command:
         - "/bin/sh"
         - "-ec"
@@ -1484,14 +1484,14 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianji-flowable-worker
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: tianji-flowable-worker
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     stellar.io/probe-mode: http
     stellar.io/id-lease: disabled
@@ -1601,7 +1601,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         startupProbe:
           httpGet:
             port: 9090
@@ -1719,7 +1719,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         command:
         - "/bin/sh"
         - "-ec"

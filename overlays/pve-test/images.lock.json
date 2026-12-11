@@ -6,7 +6,7 @@
       "wave": "A",
       "commit": "2eef8e3eeab66b731af690f9d7fed2327e208068",
       "pipelineId": 263,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:7cc9c46393cae415a77afeaa5ef81924433f2a117ccd9825857cf9d9127283ea",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -17,7 +17,7 @@
       "wave": "A",
       "commit": "5824a7b70e76fca359175319aa6ffad7c6b3e971",
       "pipelineId": 28,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
@@ -38,7 +38,7 @@
       "wave": "A",
       "commit": "243591507721bf10990d4ca045f10c58d7626266",
       "pipelineId": 269,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -49,7 +49,7 @@
       "wave": "A",
       "commit": "f409315bceb6a153e981739ce811d73494a52927",
       "pipelineId": 271,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -60,7 +60,7 @@
       "wave": "A",
       "commit": "a472546897541e1e0c0e539dffb63340c11bb25e",
       "pipelineId": 268,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -71,7 +71,7 @@
       "wave": "A",
       "commit": "29208178c31ff4778231de9c736bd858dea7b45a",
       "pipelineId": 251,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:8903c8e2e1d273d31e92761cc56e33b74f466152ed7912f983e1a9cdcd4e264e",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -82,7 +82,7 @@
       "wave": "A",
       "commit": "12addc114a1ae4a479aa612cc6c942b7710598fd",
       "pipelineId": 265,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -93,7 +93,7 @@
       "wave": "B",
       "commit": "cf17f867693c8412295f8f58304c24bd20d785e7",
       "pipelineId": 123,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
@@ -114,7 +114,7 @@
       "wave": "B",
       "commit": "cf17f867693c8412295f8f58304c24bd20d785e7",
       "pipelineId": 123,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
@@ -135,7 +135,7 @@
       "wave": "B",
       "commit": "735fe0c3dc284983e0dadcffebc46227c9d679b0",
       "pipelineId": 146,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
@@ -155,7 +155,7 @@
       "wave": "B",
       "commit": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
       "pipelineId": 266,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-web@sha256:f879562887e602acc47035738361758448cde3dd373b94720611e67f762b247f",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -166,7 +166,7 @@
       "wave": "C",
       "commit": "593b8e2c1d2056eb932513462344cc2eba867dbc",
       "pipelineId": 134,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
@@ -187,7 +187,7 @@
       "wave": "C",
       "commit": "593b8e2c1d2056eb932513462344cc2eba867dbc",
       "pipelineId": 134,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
@@ -208,7 +208,7 @@
       "wave": "C",
       "commit": "139391fb2517dcbdb9bf5c31ecf4b1b235fb8024",
       "pipelineId": 264,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -219,7 +219,7 @@
       "wave": "C",
       "commit": "1eb3803bfc4edac314a14c409efd00180fb8a011",
       "pipelineId": 235,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:459023ff9cdbb420c4a2dcaececef442582c57e5ea8f91bc21128a8e5023db3e",
       "trivySummary": {
         "status": "Success",
         "scanner": "Trivy",
@@ -240,7 +240,7 @@
       "wave": "C",
       "commit": "a7468dcfb3c43e2c5d3ef9dddd3312542556001a",
       "pipelineId": 267,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-enclosure/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5",
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-web@sha256:d5de1842fa5420f6413567256370ff94eaf58db5135cb50c9835d3ccf37a1ff5",
       "trivySummary": {
         "status": "NotObserved"
       }

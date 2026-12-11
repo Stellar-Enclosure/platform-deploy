@@ -3,7 +3,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: yaoguang-stable
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
@@ -17,7 +17,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: yaoguang-stable
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '1'
 spec:
@@ -48,7 +48,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianji-agent-api
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
@@ -62,7 +62,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianji-agent-api
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
@@ -93,7 +93,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianji-process-api
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:
@@ -107,7 +107,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianji-process-api
-  namespace: stellar-apps-test
+  namespace: ziwei-test
   annotations:
     argocd.argoproj.io/sync-wave: '2'
 spec:

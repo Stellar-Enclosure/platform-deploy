@@ -3,7 +3,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianshu-admin-stable
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -15,7 +15,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianshu-admin-stable
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -44,7 +44,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianshu-config
-  namespace: stellar-system-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -56,7 +56,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianshu-config
-  namespace: stellar-system-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -85,7 +85,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianshu-observer
-  namespace: stellar-system-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -97,7 +97,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianshu-config-publisher
-  namespace: stellar-system-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -109,7 +109,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianquan-shoubing-stable
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -121,7 +121,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianquan-shoubing-stable
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -150,7 +150,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianquan-jianshen
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
@@ -162,7 +162,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tianquan-jianshen
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -191,7 +191,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: tianquan
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:

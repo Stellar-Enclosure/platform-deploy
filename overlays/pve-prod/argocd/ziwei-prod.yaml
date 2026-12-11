@@ -1,0 +1,77 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ziwei-prod
+  namespace: argocd
+spec:
+  description: Stellar Enclosure Ziwei production workloads (single ziwei-prod namespace)
+  sourceRepos:
+  - https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  namespaceResourceWhitelist:
+  - group: ''
+    kind: ConfigMap
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: ServiceAccount
+  - group: apps
+    kind: Deployment
+  - group: argoproj.io
+    kind: Rollout
+  - group: argoproj.io
+    kind: AnalysisTemplate
+  - group: autoscaling
+    kind: HorizontalPodAutoscaler
+  - group: batch
+    kind: Job
+  - group: cilium.io
+    kind: CiliumNetworkPolicy
+  - group: gateway.networking.k8s.io
+    kind: BackendTLSPolicy
+  - group: gateway.networking.k8s.io
+    kind: GRPCRoute
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+  - group: gateway.networking.k8s.io
+    kind: ReferenceGrant
+  - group: policy
+    kind: PodDisruptionBudget
+  - group: rbac.authorization.k8s.io
+    kind: Role
+  - group: rbac.authorization.k8s.io
+    kind: RoleBinding
+  clusterResourceWhitelist:
+  - group: rbac.authorization.k8s.io
+    kind: ClusterRole
+  - group: rbac.authorization.k8s.io
+    kind: ClusterRoleBinding
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-platform
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - /spec/replicas
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true

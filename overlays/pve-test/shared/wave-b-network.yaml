@@ -3,7 +3,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: wave-b-yuheng-gateway
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchLabels:
@@ -24,8 +24,8 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: wave-b-yuheng-gateway
-  namespace: stellar-web-test
+  name: wave-b-yuheng-web-gateway
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchLabels:
@@ -41,7 +41,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: wave-b-access-test-identity
-  namespace: stellar-apps-test
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchExpressions:
@@ -59,7 +59,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: wave-b-publisher-kube-api
-  namespace: stellar-system-test
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchLabels:
@@ -77,7 +77,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: yuheng-catalog-metadata-gateway
-  namespace: stellar-permission-test
+  namespace: ziwei-test
 spec:
   endpointSelector:
     matchExpressions:

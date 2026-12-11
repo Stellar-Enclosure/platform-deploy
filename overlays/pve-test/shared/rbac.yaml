@@ -1,17 +1,17 @@
-# Test namespace projection of the Wave A identities in base/rbac.
+# Test namespace projection of the Wave A identities in base/rbac (consolidated in ziwei-test).
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianshu-observer
-  namespace: stellar-system-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: tianshu-observer
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 rules:
 - apiGroups:
   - apps
@@ -45,7 +45,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: tianshu-observer
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -53,23 +53,23 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: tianshu-observer
-  namespace: stellar-system-test
+  namespace: ziwei-test
 - kind: ServiceAccount
   name: tianshu-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianshu-config-publisher
-  namespace: stellar-system-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: tianshu-config-publisher
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 rules:
 - apiGroups:
   - ''
@@ -88,12 +88,15 @@ rules:
   resourceNames:
   - tianshu-app-stable
   - tianshu-app-canary
+  - tianquan-shoubing-stable
+  - tianquan-jianshen
+  - tianquan
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: tianshu-config-publisher
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -101,16 +104,16 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: tianshu-config-publisher
-  namespace: stellar-system-test
+  namespace: ziwei-test
 - kind: ServiceAccount
   name: tianshu-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: tianshu-config-verifier
-  namespace: stellar-system-test
+  namespace: ziwei-test
 automountServiceAccountToken: false
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -136,16 +139,16 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: tianshu-config-verifier
-  namespace: stellar-system-test
+  namespace: ziwei-test
 - kind: ServiceAccount
   name: tianshu-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: tianshu-config-verifier
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 rules:
 - apiGroups:
   - ''
@@ -166,7 +169,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: tianshu-config-verifier
-  namespace: stellar-platform-test
+  namespace: ziwei-test
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -174,138 +177,7 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: tianshu-config-verifier
-  namespace: stellar-system-test
+  namespace: ziwei-test
 - kind: ServiceAccount
   name: tianshu-admin
-  namespace: stellar-platform-test
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  name: tianshu-observer
-  namespace: stellar-permission-test
-rules:
-- apiGroups:
-  - apps
-  resources:
-  - deployments
-  - replicasets
-  - statefulsets
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
-  - ''
-  resources:
-  - pods
-  - services
-  verbs:
-  - get
-  - list
-  - watch
-- apiGroups:
-  - discovery.k8s.io
-  resources:
-  - endpointslices
-  verbs:
-  - get
-  - list
-  - watch
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: tianshu-observer
-  namespace: stellar-permission-test
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: Role
-  name: tianshu-observer
-subjects:
-- kind: ServiceAccount
-  name: tianshu-observer
-  namespace: stellar-system-test
-- kind: ServiceAccount
-  name: tianshu-admin
-  namespace: stellar-platform-test
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  name: tianshu-config-publisher
-  namespace: stellar-permission-test
-rules:
-- apiGroups:
-  - ''
-  resources:
-  - configmaps
-  verbs:
-  - get
-  - create
-- apiGroups:
-  - apps
-  resources:
-  - deployments
-  verbs:
-  - get
-  - patch
-  resourceNames:
-  - tianquan-shoubing-stable
-  - tianquan-jianshen
-  - tianquan
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: tianshu-config-publisher
-  namespace: stellar-permission-test
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: Role
-  name: tianshu-config-publisher
-subjects:
-- kind: ServiceAccount
-  name: tianshu-config-publisher
-  namespace: stellar-system-test
-- kind: ServiceAccount
-  name: tianshu-admin
-  namespace: stellar-platform-test
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  name: tianshu-config-verifier
-  namespace: stellar-permission-test
-rules:
-- apiGroups:
-  - ''
-  resources:
-  - pods
-  verbs:
-  - get
-- apiGroups:
-  - apps
-  resources:
-  - deployments
-  - replicasets
-  - statefulsets
-  verbs:
-  - get
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: tianshu-config-verifier
-  namespace: stellar-permission-test
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: Role
-  name: tianshu-config-verifier
-subjects:
-- kind: ServiceAccount
-  name: tianshu-config-verifier
-  namespace: stellar-system-test
-- kind: ServiceAccount
-  name: tianshu-admin
-  namespace: stellar-platform-test
+  namespace: ziwei-test

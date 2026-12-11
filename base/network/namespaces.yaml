@@ -1,54 +1,14 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: apps-prod
+  name: ziwei-prod
   labels:
+    app.kubernetes.io/part-of: stellar-enclosure
+    stellar.io/system: ziwei
+    stellar.io/env: prod
     stellar.io/network-zone: business
     stellar.io/policy-owner: platform
-    security.egon.top/business-workload: "true"
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/enforce-version: v1.35
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: permission-prod
-  labels:
-    stellar.io/network-zone: platform
-    stellar.io/policy-owner: platform
-    security.egon.top/business-workload: "true"
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/enforce-version: v1.35
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: platform-prod
-  labels:
-    stellar.io/network-zone: platform
-    stellar.io/policy-owner: platform
-    security.egon.top/business-workload: "true"
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/enforce-version: v1.35
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: platform-system
-  labels:
-    stellar.io/network-zone: platform
-    stellar.io/policy-owner: platform
-    security.egon.top/business-workload: "true"
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/enforce-version: v1.35
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: yuheng-routes
-  labels:
-    stellar.io/network-zone: platform
-    stellar.io/policy-owner: platform
+    workload.egon.top/environment: prod
     security.egon.top/business-workload: "true"
     pod-security.kubernetes.io/enforce: restricted
     pod-security.kubernetes.io/enforce-version: v1.35

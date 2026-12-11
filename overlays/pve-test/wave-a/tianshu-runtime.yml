@@ -159,7 +159,7 @@ egon:
                 operation: TOKEN
                 method: POST
                 path: "/tenants/119667689788309504/oauth2/token"
-                namespace: stellar-permission-test
+                namespace: ziwei-test
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
@@ -172,7 +172,7 @@ egon:
                 operation: TOKEN
                 method: POST
                 path: "/tenants/119667689788309504/oauth2/token"
-                namespace: stellar-permission-test
+                namespace: ziwei-test
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
@@ -185,7 +185,7 @@ egon:
                 operation: AUTHORITY_RESOLVE
                 method: POST
                 path: "/internal/v1/identity/security-state:resolve"
-                namespace: stellar-permission-test
+                namespace: ziwei-test
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
@@ -198,7 +198,7 @@ egon:
                 operation: AUTHORITY_AUDIT
                 method: POST
                 path: "/internal/v1/identity/audit-events"
-                namespace: stellar-permission-test
+                namespace: ziwei-test
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
@@ -211,7 +211,7 @@ egon:
                 operation: TOKEN
                 method: POST
                 path: "/platform/oauth2/token"
-                namespace: stellar-permission-test
+                namespace: ziwei-test
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
@@ -224,7 +224,7 @@ egon:
                 operation: TOKEN
                 method: POST
                 path: "/platform/oauth2/token"
-                namespace: stellar-permission-test
+                namespace: ziwei-test
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
@@ -237,7 +237,7 @@ egon:
                 operation: AUTHORITY_RESOLVE
                 method: POST
                 path: "/internal/v1/identity/security-state:resolve"
-                namespace: stellar-permission-test
+                namespace: ziwei-test
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
@@ -250,7 +250,7 @@ egon:
                 operation: AUTHORITY_AUDIT
                 method: POST
                 path: "/internal/v1/identity/audit-events"
-                namespace: stellar-permission-test
+                namespace: ziwei-test
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
@@ -479,7 +479,7 @@ egon:
                 appCode: tianquan-shoubing
                 resourceName: application.yml
               clusterId: pveprod
-              k8sNamespace: stellar-permission-test
+              k8sNamespace: ziwei-test
               serviceAccountName: tianquan-shoubing
               deploymentName: tianquan-shoubing-stable
               workloadUid: 990aac93-61fb-482d-86d1-4f7d263b0eec
@@ -505,7 +505,7 @@ egon:
                 appCode: tianquan-jianshen
                 resourceName: application.yml
               clusterId: pveprod
-              k8sNamespace: stellar-permission-test
+              k8sNamespace: ziwei-test
               serviceAccountName: tianquan-jianshen
               deploymentName: tianquan-jianshen
               workloadUid: b9481d8b-e8c5-4c68-b39d-7e43d31b9bd0

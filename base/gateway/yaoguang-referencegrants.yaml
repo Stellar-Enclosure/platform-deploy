@@ -2,12 +2,12 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: ReferenceGrant
 metadata:
   name: allow-yuheng-yaoguang-stable
-  namespace: apps-prod
+  namespace: ziwei-prod
 spec:
   from:
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
-    namespace: yuheng-routes
+    namespace: ziwei-prod
   to:
   - group: ''
     kind: Service
@@ -17,12 +17,12 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: ReferenceGrant
 metadata:
   name: allow-yuheng-yaoguang-canary
-  namespace: apps-prod
+  namespace: ziwei-prod
 spec:
   from:
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
-    namespace: yuheng-routes
+    namespace: ziwei-prod
   to:
   - group: ''
     kind: Service

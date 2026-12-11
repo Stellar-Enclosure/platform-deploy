@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: yaoguang-public
-  namespace: apps-prod
+  namespace: ziwei-prod
   labels:
     app.kubernetes.io/name: yaoguang
     stellar.io/exposure-tier: public
@@ -25,7 +25,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: yaoguang-public-canary
-  namespace: apps-prod
+  namespace: ziwei-prod
   labels:
     app.kubernetes.io/name: yaoguang
     stellar.io/exposure-tier: public

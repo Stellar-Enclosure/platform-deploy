@@ -2,7 +2,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: GRPCRoute
 metadata:
   name: shoubing-identity-directory
-  namespace: permission-prod
+  namespace: ziwei-prod
 spec:
   parentRefs:
   - group: ''
