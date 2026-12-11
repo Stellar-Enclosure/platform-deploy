@@ -1325,7 +1325,31 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: mcp-access-service
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:96d922a6487b72aa2e34e8c64fd67bdf11457ae925acb163e67a05967e65b069
         lifecycle:
           preStop:
             exec:
@@ -1426,7 +1450,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:908d479e53d68e4ee937b9ee732713e377a1f1bfb09504eca897bf4aa0652fcc
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:96d922a6487b72aa2e34e8c64fd67bdf11457ae925acb163e67a05967e65b069
         name: prepare-jdk-trust
         resources:
           limits:
@@ -1663,7 +1687,31 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: model-access-service
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:aadcd94a67152f7cc9f915a81f00ea14a3f8d95136458c9f1054d83ad55c1cc4
         lifecycle:
           preStop:
             exec:
@@ -1750,7 +1798,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:aadcd94a67152f7cc9f915a81f00ea14a3f8d95136458c9f1054d83ad55c1cc4
         name: prepare-jdk-trust
         resources:
           limits:
@@ -2063,7 +2111,31 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.uid
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:066558b4df5c05410224516349cf97425262da5372455842c63e5a81d4366371
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: yuheng-admin
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:c6552f4a5d8f4ab54105b488ce974f5d9e9ab5cb5f67a7a45028489f2f7afd32
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2243,7 +2315,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:066558b4df5c05410224516349cf97425262da5372455842c63e5a81d4366371
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:c6552f4a5d8f4ab54105b488ce974f5d9e9ab5cb5f67a7a45028489f2f7afd32
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -2581,7 +2653,31 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: yuheng-publisher
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:c6552f4a5d8f4ab54105b488ce974f5d9e9ab5cb5f67a7a45028489f2f7afd32
         lifecycle:
           preStop:
             exec:
@@ -2674,7 +2770,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:31bdfa9862342a169ab7f6f54ff932b65e14376edcf67772f4c835ba742f1af3
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:c6552f4a5d8f4ab54105b488ce974f5d9e9ab5cb5f67a7a45028489f2f7afd32
         name: prepare-jdk-trust
         resources:
           limits:

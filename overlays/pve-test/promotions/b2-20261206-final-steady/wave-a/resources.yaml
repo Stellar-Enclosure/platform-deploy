@@ -3758,7 +3758,31 @@ spec:
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
         - name: TIANSHU_ARTIFACT_DIGEST
           value: 8f8a0a33083f87755c4932675eeb950f46f631fe0877200716989e5be07f50fb
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: tianshu-admin-canary
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         lifecycle:
           preStop:
             exec:
@@ -3855,7 +3879,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         name: prepare-jdk-trust
         resources:
           limits:
@@ -4142,7 +4166,31 @@ spec:
           value: /etc/stellar/runtime/service-observation-bindings.json
         - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
           value: 36e4cab767ec606f19bc2d4e3291aa17a4071d9e688db4f6601d6c563aebdb52
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:2b9e9e362904b783d97071dd17e8ca7a2e7a6b946e5b1dac2073833565677d6e
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: tianshu-admin-stable
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -4315,7 +4363,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:2b9e9e362904b783d97071dd17e8ca7a2e7a6b946e5b1dac2073833565677d6e
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -4629,7 +4677,31 @@ spec:
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
         - name: TIANSHU_ARTIFACT_DIGEST
           value: 9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: tianshu-config
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -4735,7 +4807,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -5050,7 +5122,31 @@ spec:
           value: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json
         - name: TIANSHU_ARTIFACT_DIGEST
           value: 9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: tianshu-config-publisher
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -5155,7 +5251,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -5472,7 +5568,31 @@ spec:
           value: /etc/stellar/runtime/service-observation-bindings.json
         - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
           value: 36e4cab767ec606f19bc2d4e3291aa17a4071d9e688db4f6601d6c563aebdb52
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: tianshu-observer
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         lifecycle:
           preStop:
             exec:
@@ -5568,7 +5688,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:9e410992130ff8a0813dbc5ef908efc929ef7b0e881ea40dd7aed4c440376cea
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
         name: prepare-jdk-trust
         resources:
           limits:
@@ -7301,7 +7421,31 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:5763d8e5890802bda822de776a14714bae73ea92cd1a44b601514c185fc201a6
+        - name: DTP_ENABLED
+          value: 'true'
+        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: DTP_REDIS_SSL
+          value: 'true'
+        - name: DTP_REDIS_CLUSTER
+          value: 'true'
+        - name: DTP_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: DTP_REDIS_PORT
+          value: '6379'
+        - name: DTP_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: DTP_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: tianquan
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:7890c58c93dd2f9c637014ca6f3fc991c6b3b8cb289e53bf768885a3c7bf59aa
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -7447,7 +7591,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:5763d8e5890802bda822de776a14714bae73ea92cd1a44b601514c185fc201a6
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:7890c58c93dd2f9c637014ca6f3fc991c6b3b8cb289e53bf768885a3c7bf59aa
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
