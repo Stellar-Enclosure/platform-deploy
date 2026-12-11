@@ -4191,9 +4191,9 @@ spec:
         - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
           value: 36e4cab767ec606f19bc2d4e3291aa17a4071d9e688db4f6601d6c563aebdb52
         - name: DTP_ENABLED
-          value: 'true'
+          value: 'false'
         - name: EGON_COLA_COMPONENT_DTP_ENABLED
-          value: 'true'
+          value: 'false'
         - name: EGON_COLA_COMPONENT_DTP_APP_NAME
           value: tianshu-admin-stable
         - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
@@ -4238,7 +4238,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:2b9e9e362904b783d97071dd17e8ca7a2e7a6b946e5b1dac2073833565677d6e
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
