@@ -7589,7 +7589,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:a3f05f5951cf2a8a63788b4117f85af269a16d56274afb6780b23f663f65dc22
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:c313878ab495a5437b877322c838f949c0a5a9d659a838ab9c51ff9a66d33aae
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -7735,7 +7735,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:a3f05f5951cf2a8a63788b4117f85af269a16d56274afb6780b23f663f65dc22
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianquan@sha256:c313878ab495a5437b877322c838f949c0a5a9d659a838ab9c51ff9a66d33aae
         imagePullPolicy: IfNotPresent
         name: prepare-runtime-inputs
         resources:
