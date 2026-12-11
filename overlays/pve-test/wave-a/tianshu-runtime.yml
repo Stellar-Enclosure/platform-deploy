@@ -419,7 +419,7 @@ egon:
             mode: KUBERNETES_PLAINTEXT
           config-publication:
             policy-file: "/etc/stellar/runtime/tianshu-publication-policy.json"
-            policy-sha256: 402a46bbb881256f3a794bbbef6de10b31a0329b325dd8f2ed24de68026ceff7
+            policy-sha256: c72ed200c5fdbd3beb824d38f0c2315e05fa3208d584652c12acace008e277de
           service-observation:
             bindings-file: "${TIANSHU_SERVICE_OBSERVATION_BINDINGS_FILE:}"
             bindings-sha256: "${TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256:}"
