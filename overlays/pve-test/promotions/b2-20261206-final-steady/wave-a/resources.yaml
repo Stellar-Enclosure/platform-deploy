@@ -3806,7 +3806,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         lifecycle:
           preStop:
             exec:
@@ -3903,7 +3903,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         name: prepare-jdk-trust
         resources:
           limits:
@@ -4238,7 +4238,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:2b9e9e362904b783d97071dd17e8ca7a2e7a6b946e5b1dac2073833565677d6e
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -4411,7 +4411,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -4773,7 +4773,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -4879,7 +4879,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -5242,7 +5242,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -5347,7 +5347,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -5712,7 +5712,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         lifecycle:
           preStop:
             exec:
@@ -5808,7 +5808,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:d82a6247b205ed9cd23c47c495ac5087156062657a905f4550f337028d8b7f08
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianshu-admin@sha256:bc012b8d4c68d062154c9a347c6317bcde730785ca8f587342ab000a531ccf24
         name: prepare-jdk-trust
         resources:
           limits:

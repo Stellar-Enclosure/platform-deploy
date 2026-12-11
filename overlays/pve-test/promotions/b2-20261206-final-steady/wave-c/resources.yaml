@@ -1469,7 +1469,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:90421ff8b78fdb6f91f8bd4a037114e233acb19641d6c598427a3aa800a28ad1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         lifecycle:
           preStop:
             exec:
@@ -1561,7 +1561,7 @@ spec:
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
         env: []
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:90421ff8b78fdb6f91f8bd4a037114e233acb19641d6c598427a3aa800a28ad1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         name: prepare-jdk-trust
         resources:
           limits:
@@ -1791,7 +1791,7 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:90421ff8b78fdb6f91f8bd4a037114e233acb19641d6c598427a3aa800a28ad1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         lifecycle:
           preStop:
             exec:
@@ -1883,7 +1883,7 @@ spec:
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
         env: []
-        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:90421ff8b78fdb6f91f8bd4a037114e233acb19641d6c598427a3aa800a28ad1
+        image: harbor.k8s.internal.egon.top/stellar-enclosure/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
         name: prepare-jdk-trust
         resources:
           limits:
