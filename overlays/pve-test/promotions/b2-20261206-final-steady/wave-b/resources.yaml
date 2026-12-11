@@ -1327,8 +1327,34 @@ spec:
               fieldPath: metadata.namespace
         - name: DTP_ENABLED
           value: 'true'
-        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+        - name: EGON_COLA_COMPONENT_DTP_ENABLED
           value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: mcp-access-service
+        - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_SSL
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_CLUSTER
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PORT
+          value: '6379'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_POOL_SIZE
+          value: '16'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_MIN_IDLE_SIZE
+          value: '4'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         - name: DTP_REDIS_SSL
           value: 'true'
         - name: DTP_REDIS_CLUSTER
@@ -1347,8 +1373,6 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
-          value: mcp-access-service
         image: harbor.k8s.internal.egon.top/stellar-enclosure/mcp-access-service@sha256:96d922a6487b72aa2e34e8c64fd67bdf11457ae925acb163e67a05967e65b069
         lifecycle:
           preStop:
@@ -1689,8 +1713,34 @@ spec:
               fieldPath: metadata.namespace
         - name: DTP_ENABLED
           value: 'true'
-        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+        - name: EGON_COLA_COMPONENT_DTP_ENABLED
           value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: model-access-service
+        - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_SSL
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_CLUSTER
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PORT
+          value: '6379'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_POOL_SIZE
+          value: '16'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_MIN_IDLE_SIZE
+          value: '4'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         - name: DTP_REDIS_SSL
           value: 'true'
         - name: DTP_REDIS_CLUSTER
@@ -1709,8 +1759,6 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
-          value: model-access-service
         image: harbor.k8s.internal.egon.top/stellar-enclosure/model-access-service@sha256:aadcd94a67152f7cc9f915a81f00ea14a3f8d95136458c9f1054d83ad55c1cc4
         lifecycle:
           preStop:
@@ -2113,8 +2161,34 @@ spec:
               fieldPath: metadata.uid
         - name: DTP_ENABLED
           value: 'true'
-        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+        - name: EGON_COLA_COMPONENT_DTP_ENABLED
           value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: yuheng-admin
+        - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_SSL
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_CLUSTER
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PORT
+          value: '6379'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_POOL_SIZE
+          value: '16'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_MIN_IDLE_SIZE
+          value: '4'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         - name: DTP_REDIS_SSL
           value: 'true'
         - name: DTP_REDIS_CLUSTER
@@ -2133,8 +2207,6 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
-          value: yuheng-admin
         image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:c6552f4a5d8f4ab54105b488ce974f5d9e9ab5cb5f67a7a45028489f2f7afd32
         imagePullPolicy: IfNotPresent
         lifecycle:
@@ -2655,8 +2727,34 @@ spec:
               fieldPath: metadata.namespace
         - name: DTP_ENABLED
           value: 'true'
-        - name: DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+        - name: EGON_COLA_COMPONENT_DTP_ENABLED
           value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+          value: yuheng-publisher
+        - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_SSL
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_CLUSTER
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PORT
+          value: '6379'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_POOL_SIZE
+          value: '16'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_MIN_IDLE_SIZE
+          value: '4'
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         - name: DTP_REDIS_SSL
           value: 'true'
         - name: DTP_REDIS_CLUSTER
@@ -2675,8 +2773,6 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
-        - name: EGON_COLA_COMPONENT_DTP_APP_NAME
-          value: yuheng-publisher
         image: harbor.k8s.internal.egon.top/stellar-enclosure/yuheng-admin@sha256:c6552f4a5d8f4ab54105b488ce974f5d9e9ab5cb5f67a7a45028489f2f7afd32
         lifecycle:
           preStop:
