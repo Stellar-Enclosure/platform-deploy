@@ -8,6 +8,7 @@ resources:
 - java.yaml
 - java-runtime-infra.yaml
 - java-ha.yaml
+- jwks-projection-renewer.yaml
 configMapGenerator:
 - name: tianshu-migration-config
   namespace: ziwei-test

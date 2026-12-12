@@ -1,0 +1,406 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: stellar-jwks-projection-renewer
+  namespace: ziwei-test
+automountServiceAccountToken: true
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: stellar-jwks-projection-renewer
+  namespace: ziwei-test
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames:
+      - stellar-test-jianshen-identity
+      - stellar-test-shoubing-identity
+      - stellar-test-tianji-agent-identity
+      - stellar-test-tianji-process-identity
+      - stellar-test-tianshu-identity
+      - stellar-test-yaoguang-identity
+      - stellar-test-yuheng-identity
+      - stellar-test-yuheng-llm-identity
+      - stellar-test-yuheng-mcp-identity
+      - stellar-test-yuheng-publisher-identity
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: stellar-jwks-projection-renewer
+  namespace: ziwei-test
+subjects:
+  - kind: ServiceAccount
+    name: stellar-jwks-projection-renewer
+    namespace: ziwei-test
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: stellar-jwks-projection-renewer
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-jwks-projection-renewer
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      io.cilium.k8s.policy.serviceaccount: stellar-jwks-projection-renewer
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+            - port: "6443"
+              protocol: TCP
+    - toEndpoints:
+        - matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: In
+              values:
+                - tianquan
+                - tianquan-service
+      toPorts:
+        - ports:
+            - port: "18120"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stellar-jwks-projection-renewer-ingress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values:
+          - tianquan
+          - tianquan-service
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            io.cilium.k8s.policy.serviceaccount: stellar-jwks-projection-renewer
+      toPorts:
+        - ports:
+            - port: "18120"
+              protocol: TCP
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stellar-jwks-projection-renewer-script
+  namespace: ziwei-test
+data:
+  renew_jwks.py: |
+    #!/usr/bin/env python3
+    """Synchronize projected JWKS trust snapshots into ziwei-test identity Secrets."""
+    import base64
+    import datetime as dt
+    import json
+    import os
+    import ssl
+    import sys
+    import urllib.error
+    import urllib.request
+
+    NAMESPACE = os.environ.get("TARGET_NAMESPACE", "ziwei-test")
+    TTL_DAYS = int(os.environ.get("JWKS_TTL_DAYS", "30"))
+    RENEW_BEFORE_DAYS = int(os.environ.get("JWKS_RENEW_BEFORE_DAYS", "15"))
+    FORCE_RENEW = os.environ.get("FORCE_RENEW", "false").lower() == "true"
+
+    TARGET_SECRETS = [
+        "stellar-test-jianshen-identity",
+        "stellar-test-shoubing-identity",
+        "stellar-test-tianji-agent-identity",
+        "stellar-test-tianji-process-identity",
+        "stellar-test-tianshu-identity",
+        "stellar-test-yaoguang-identity",
+        "stellar-test-yuheng-identity",
+        "stellar-test-yuheng-llm-identity",
+        "stellar-test-yuheng-mcp-identity",
+        "stellar-test-yuheng-publisher-identity",
+    ]
+
+    ISSUER_SOURCES = [
+        {
+            "issuer": "https://shoubing.test.stellar.k8s.internal.egon.top/platform",
+            "jwksUri": "https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json",
+            "fetchUrl": "http://tianquan-shoubing.ziwei-test.svc.cluster.local:18120/platform/.well-known/jwks.json",
+        },
+        {
+            "issuer": "https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504",
+            "jwksUri": "https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json",
+            "fetchUrl": "http://tianquan-shoubing.ziwei-test.svc.cluster.local:18120/tenants/119667689788309504/.well-known/jwks.json",
+        },
+        {
+            "issuer": "https://auth-control.stellar.k8s.internal.egon.top",
+            "jwksUri": "https://auth-control.stellar.k8s.internal.egon.top/.well-known/jwks.json",
+            "fetchUrl": "http://tianquan-service.ziwei-test.svc.cluster.local:18120/.well-known/jwks.json",
+        },
+    ]
+
+    SA_TOKEN_PATH = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+    SA_CA_PATH = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+
+
+    def parse_utc(ts: str) -> dt.datetime:
+        return dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+
+
+    def format_utc(ts: dt.datetime) -> str:
+        return ts.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+    def fetch_live_keys(fetch_url: str) -> list:
+        req = urllib.request.Request(fetch_url, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            if resp.status != 200:
+                raise RuntimeError(f"Unexpected HTTP {resp.status} from {fetch_url}")
+            payload = json.loads(resp.read().decode("utf-8"))
+        keys = payload.get("keys")
+        if not isinstance(keys, list) or not keys:
+            raise RuntimeError(f"Empty or invalid keys list from {fetch_url}")
+        for key in keys:
+            if not isinstance(key, dict) or not key.get("kty") or not key.get("kid"):
+                raise RuntimeError(f"Malformed JWK entry from {fetch_url}")
+        return keys
+
+
+    def k8s_request(method: str, path: str, token: str, ctx: ssl.SSLContext, body: dict | None = None) -> dict:
+        url = f"https://kubernetes.default.svc{path}"
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/json",
+        }
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode("utf-8")
+            headers["Content-Type"] = "application/strategic-merge-patch+json"
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        with urllib.request.urlopen(req, context=ctx, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+
+    def canonical_keys(keys: list) -> str:
+        return json.dumps(sorted(keys, key=lambda k: str(k.get("kid", ""))), sort_keys=True, separators=(",", ":"))
+
+
+    def main() -> int:
+        now = dt.datetime.now(dt.timezone.utc)
+        new_valid_until = format_utc(now + dt.timedelta(days=TTL_DAYS))
+        renew_threshold = dt.timedelta(days=RENEW_BEFORE_DAYS)
+
+        with open(SA_TOKEN_PATH, "r", encoding="utf-8") as f:
+            token = f.read().strip()
+        ssl_ctx = ssl.create_default_context(cafile=SA_CA_PATH)
+
+        live_by_issuer: dict[str, dict] = {}
+        for src in ISSUER_SOURCES:
+            keys = fetch_live_keys(src["fetchUrl"])
+            live_by_issuer[src["issuer"]] = {
+                "issuer": src["issuer"],
+                "jwksUri": src["jwksUri"],
+                "keys": keys,
+            }
+
+        summary = {
+            "atUtc": format_utc(now),
+            "namespace": NAMESPACE,
+            "ttlDays": TTL_DAYS,
+            "renewBeforeDays": RENEW_BEFORE_DAYS,
+            "forceRenew": FORCE_RENEW,
+            "updated": [],
+            "unchanged": [],
+        }
+
+        for secret_name in TARGET_SECRETS:
+            path = f"/api/v1/namespaces/{NAMESPACE}/secrets/{secret_name}"
+            secret = k8s_request("GET", path, token, ssl_ctx)
+            raw_b64 = secret.get("data", {}).get("jwks.json")
+            if not raw_b64:
+                raise RuntimeError(f"Secret {secret_name} missing data['jwks.json']")
+            current_doc = json.loads(base64.b64decode(raw_b64).decode("utf-8"))
+            existing_by_issuer = {
+                entry["issuer"]: entry
+                for entry in current_doc.get("issuers", [])
+                if isinstance(entry, dict) and entry.get("issuer")
+            }
+
+            needs_update = False
+            reasons = []
+            next_issuers = []
+
+            for src in ISSUER_SOURCES:
+                issuer = src["issuer"]
+                live = live_by_issuer[issuer]
+                prev = existing_by_issuer.get(issuer)
+
+                if prev is None:
+                    needs_update = True
+                    reasons.append(f"added:{issuer}")
+                    next_issuers.append({
+                        "issuer": issuer,
+                        "jwksUri": live["jwksUri"],
+                        "keys": live["keys"],
+                        "trustVersion": 1,
+                        "validUntil": new_valid_until,
+                    })
+                    continue
+
+                prev_keys = prev.get("keys", [])
+                prev_tv = int(prev.get("trustVersion", 1))
+                prev_vu_str = prev.get("validUntil", "")
+                keys_changed = canonical_keys(prev_keys) != canonical_keys(live["keys"])
+
+                remaining = dt.timedelta(seconds=-1)
+                if prev_vu_str:
+                    try:
+                        remaining = parse_utc(prev_vu_str) - now
+                    except ValueError:
+                        remaining = dt.timedelta(seconds=-1)
+
+                if keys_changed:
+                    needs_update = True
+                    reasons.append(f"keys_changed:{issuer}")
+                    next_issuers.append({
+                        "issuer": issuer,
+                        "jwksUri": live["jwksUri"],
+                        "keys": live["keys"],
+                        "trustVersion": prev_tv + 1,
+                        "validUntil": new_valid_until,
+                    })
+                elif FORCE_RENEW or remaining < renew_threshold:
+                    needs_update = True
+                    reasons.append(f"ttl_renew:{issuer}:remaining_hours={int(remaining.total_seconds() // 3600)}")
+                    next_issuers.append({
+                        "issuer": issuer,
+                        "jwksUri": live["jwksUri"],
+                        "keys": live["keys"],
+                        "trustVersion": prev_tv,
+                        "validUntil": new_valid_until,
+                    })
+                else:
+                    next_issuers.append(prev)
+
+            # Preserve any extra issuers not managed by ISSUER_SOURCES
+            managed = {src["issuer"] for src in ISSUER_SOURCES}
+            for entry in current_doc.get("issuers", []):
+                if isinstance(entry, dict) and entry.get("issuer") not in managed:
+                    next_issuers.append(entry)
+
+            if needs_update:
+                new_doc = {"issuers": next_issuers}
+                new_b64 = base64.b64encode(
+                    (json.dumps(new_doc, separators=(",", ":")) + "\n").encode("utf-8")
+                ).decode("ascii")
+                k8s_request("PATCH", path, token, ssl_ctx, {"data": {"jwks.json": new_b64}})
+                summary["updated"].append({
+                    "secret": secret_name,
+                    "validUntil": new_valid_until,
+                    "reasons": reasons,
+                })
+            else:
+                min_vu = min(entry.get("validUntil", "") for entry in next_issuers)
+                summary["unchanged"].append({
+                    "secret": secret_name,
+                    "minValidUntil": min_vu,
+                })
+
+        print(json.dumps(summary, ensure_ascii=False))
+        return 0
+
+
+    if __name__ == "__main__":
+        try:
+            sys.exit(main())
+        except Exception as exc:
+            print(json.dumps({"status": "ERROR", "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            sys.exit(1)
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: stellar-jwks-projection-renewer
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: stellar-jwks-projection-renewer
+    app.kubernetes.io/part-of: stellar-enclosure
+spec:
+  schedule: "15 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  startingDeadlineSeconds: 600
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 120
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: stellar-jwks-projection-renewer
+            app.kubernetes.io/part-of: stellar-enclosure
+        spec:
+          serviceAccountName: stellar-jwks-projection-renewer
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: renewer
+              image: harbor.k8s.internal.egon.top/bootstrap/pveprod-10/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49
+              imagePullPolicy: IfNotPresent
+              command: ["python3", "/opt/renewer/renew_jwks.py"]
+              env:
+                - name: TARGET_NAMESPACE
+                  value: ziwei-test
+                - name: JWKS_TTL_DAYS
+                  value: "30"
+                - name: JWKS_RENEW_BEFORE_DAYS
+                  value: "15"
+                - name: FORCE_RENEW
+                  value: "false"
+              resources:
+                requests:
+                  cpu: 20m
+                  memory: 32Mi
+                limits:
+                  cpu: 100m
+                  memory: 128Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: script
+                  mountPath: /opt/renewer
+                  readOnly: true
+          volumes:
+            - name: script
+              configMap:
+                name: stellar-jwks-projection-renewer-script
+                defaultMode: 0555
