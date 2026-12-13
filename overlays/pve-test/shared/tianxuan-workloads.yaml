@@ -445,7 +445,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:40b4baa62cd4bd401c8ae6eea8fb8cec11f10d3885086e1b656ca9aac7ef49d9
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:3c92eb8defebf7b96b84e4167c4ca29b04ffec5dbba35573feb8d87e04e98d73
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
@@ -592,7 +592,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:a3c2fa01e2ae75bedfe6d9726c3ff8fdcfd5d5637c9e81adb07dcc196f17dbc8
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:949032184a497be1cd7d2c21a9a644a681579499080260f309ad5961bde60515
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
