@@ -52,6 +52,7 @@ spec:
       imagePullSecrets:
       - name: stellar-harbor-pull
       securityContext:
+        fsGroup: 10001
         runAsGroup: 10001
         runAsNonRoot: true
         runAsUser: 10001
@@ -240,7 +241,7 @@ spec:
           name: stellar-internal-ca
       - name: jwt-signing
         secret:
-          defaultMode: 288
+          defaultMode: 292
           secretName: tianquan-jwt-signing-key
       - name: tmp
         emptyDir:
