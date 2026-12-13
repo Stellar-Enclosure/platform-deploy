@@ -79,7 +79,7 @@ yaoguang:
     s3-access-key-id: "${YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID:}"
     s3-secret-access-key: "${YAOGUANG_PORTAL_AVATAR_S3_SECRET_ACCESS_KEY:}"
   public-http:
-    allowed-origins: https://yaoguang.test.stellar.k8s.internal.egon.top,https://portal.test.stellar.k8s.internal.egon.top
+    allowed-origins: https://yaoguang.test.stellar.k8s.internal.egon.top,https://portal.test.stellar.k8s.internal.egon.top,https://control.stellar.k8s.internal.egon.top,https://test1.stellar.k8s.internal.egon.top,https://test2.stellar.k8s.internal.egon.top
   persistence:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
