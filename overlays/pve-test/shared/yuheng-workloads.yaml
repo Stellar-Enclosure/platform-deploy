@@ -657,8 +657,8 @@ spec:
       stellar.io/entry-variant: tenant-path
   strategy:
     rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
+      maxSurge: 0
+      maxUnavailable: 1
     type: RollingUpdate
   template:
     metadata:

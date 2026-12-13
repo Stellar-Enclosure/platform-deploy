@@ -455,6 +455,8 @@ spec:
           value: 'false'
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_SERVICE_ANY_SCOPE_RESOURCES
+          value: ''
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&currentSchema=tianji_process
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
