@@ -32,21 +32,6 @@ configMapGenerator:
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
-- name: tianshu-runtime-persistence
-  namespace: ziwei-test
-  files:
-  - tianshu-persistence.yaml
-  options:
-    annotations:
-      argocd.argoproj.io/compare-options: IgnoreExtraneous
-- name: tianshu-runtime
-  namespace: ziwei-test
-  files:
-  - application.yaml=tianshu-runtime.yml
-  - tianshu-publication-policy.json
-  options:
-    annotations:
-      argocd.argoproj.io/compare-options: IgnoreExtraneous
 - name: tianshu-runtime
   namespace: ziwei-test
   files:

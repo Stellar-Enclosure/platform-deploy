@@ -300,7 +300,7 @@ spec:
           name: wave-a-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:97036d23e8989a3fea3975ae4c283689838b404ff263f3d31d9ff34961952b89
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:09aeba1816e036ea73f695cb79a9694679902ca35d23ec983bfa1126ac4aea59
         ports:
         - name: http
           containerPort: 8080

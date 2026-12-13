@@ -113,9 +113,6 @@ spec:
     - .spec.template.metadata.annotations["stellar.io/config-content-sha256"]
     - .spec.template.metadata.annotations["stellar.io/config-restart-digest"]
   syncPolicy:
-    automated:
-      selfHeal: true
-      prune: false
     syncOptions:
     - RespectIgnoreDifferences=true
     - CreateNamespace=false
@@ -142,9 +139,6 @@ spec:
     jsonPointers:
     - "/spec/replicas"
   syncPolicy:
-    automated:
-      selfHeal: true
-      prune: false
     syncOptions:
     - RespectIgnoreDifferences=true
     - CreateNamespace=false

@@ -419,7 +419,7 @@ egon:
             mode: KUBERNETES_PLAINTEXT
           config-publication:
             policy-file: "/etc/stellar/runtime/tianshu-publication-policy.json"
-            policy-sha256: c72ed200c5fdbd3beb824d38f0c2315e05fa3208d584652c12acace008e277de
+            policy-sha256: 8e3da1a172815bd6af9768ea1f075c1a75cef26a235c6181c22c211f693d96f4
           service-observation:
             bindings-file: "${TIANSHU_SERVICE_OBSERVATION_BINDINGS_FILE:}"
             bindings-sha256: "${TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256:}"
@@ -461,8 +461,8 @@ egon:
             delivery-token-ttl: "${TIANSHU_CONFIG_DELIVERY_TOKEN_TTL:120s}"
             snapshot-validity: "${TIANSHU_CONFIG_SNAPSHOT_VALIDITY:5m}"
             bindings:
-            - targetBindingId: pve-test-tianquan-shoubing
-              targetBindingRevision: 1
+            - targetBindingId: pve-test-tianquan
+              targetBindingRevision: 2
               identityTenantId: '119667689788309504'
               clientId: stellar-test-shoubing-service-tenant-a
               credentialIds:
@@ -481,37 +481,11 @@ egon:
               clusterId: pveprod
               k8sNamespace: ziwei-test
               serviceAccountName: tianquan-shoubing
-              deploymentName: tianquan-shoubing-stable
-              workloadUid: 990aac93-61fb-482d-86d1-4f7d263b0eec
+              deploymentName: tianquan
+              workloadUid: be3d6791-5ecb-49b9-9003-afe09202348d
               containerName: application
               podSelector:
-                "[app.kubernetes.io/name]": tianquan-shoubing
-                release: stable
-            - targetBindingId: pve-test-tianquan-jianshen
-              targetBindingRevision: 1
-              identityTenantId: '119667689788309504'
-              clientId: stellar-test-jianshen-service-tenant-a
-              credentialIds:
-              - '119671380020854784:1'
-              appId: tianquan-jianshen
-              sourceBizCode: permission
-              sourceAppCode: tianquan-jianshen
-              sourceEnvironment: test
-              resourceUri: https://tianshu.test.stellar.k8s.internal.egon.top/api
-              scope:
-                tenantId: '119667689788309504'
-                bizCode: permission
-                env: test
-                appCode: tianquan-jianshen
-                resourceName: application.yml
-              clusterId: pveprod
-              k8sNamespace: ziwei-test
-              serviceAccountName: tianquan-jianshen
-              deploymentName: tianquan-jianshen
-              workloadUid: b9481d8b-e8c5-4c68-b39d-7e43d31b9bd0
-              containerName: application
-              podSelector:
-                "[app.kubernetes.io/name]": tianquan-jianshen
+                "[app.kubernetes.io/name]": tianquan
                 release: stable
           max-config-bytes: "${TIANSHU_MAX_CONFIG_BYTES:1048576}"
           ui-i18n:
@@ -539,6 +513,15 @@ egon:
             recovery-stale-ms: 120000
           tenancy:
             bindings:
+            - tenant-id: 1
+              identity-tenant-id: '1'
+              enabled: true
+            - tenant-id: 2
+              identity-tenant-id: '2'
+              enabled: true
+            - tenant-id: 3
+              identity-tenant-id: '3'
+              enabled: true
             - tenant-id: 119667689788309504
               identity-tenant-id: '119667689788309504'
               enabled: true

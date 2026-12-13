@@ -14,14 +14,6 @@ configMapGenerator:
   namespace: ziwei-test
   files:
   - application.yml=admin-application.yml
-  - persistence.yml
-  options:
-    annotations:
-      argocd.argoproj.io/compare-options: IgnoreExtraneous
-- name: wave-b-admin-runtime
-  namespace: ziwei-test
-  files:
-  - application.yml=admin-application.yml
   - application-publisher.yml
   - persistence.yml
   options:
@@ -83,13 +75,6 @@ configMapGenerator:
   namespace: ziwei-test
   files:
   - identity.yml=mcp-access-service-identity.yml
-  options:
-    annotations:
-      argocd.argoproj.io/compare-options: IgnoreExtraneous
-- name: wave-b-publication-inventory
-  namespace: ziwei-test
-  files:
-  - inventory.json=publication-inventory.json
   options:
     annotations:
       argocd.argoproj.io/compare-options: IgnoreExtraneous
