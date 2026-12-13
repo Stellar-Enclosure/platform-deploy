@@ -445,7 +445,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:3166689b4b3c191254b84db5866bd56f930a0306beb656e3b814628c84ac3213
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:4a1c95e59439b35bae3dcb75b7d3e97ea6678136ba7667d6e7d64b7c383bc851
         imagePullPolicy: IfNotPresent
         ports:
         - name: http

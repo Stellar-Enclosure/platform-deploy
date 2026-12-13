@@ -1,0 +1,368 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: tianquan-service
+spec:
+  selector:
+    app.kubernetes.io/name: tianquan-service
+  ports:
+  - name: http
+    port: 18120
+    protocol: TCP
+    targetPort: http
+  - name: management
+    port: 9090
+    protocol: TCP
+    targetPort: management
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianquan-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: tianquan-service
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianquan-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/rabbitmq-test: 'true'
+        app.kubernetes.io/name: tianquan-service
+        stellar.io/management-port: '9090'
+    spec:
+      automountServiceAccountToken: true
+      serviceAccountName: tianquan-gateway-sync
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: application
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:1f4adcabe8a77da9eb3d6672847b8dbad43b6aebf1165909d39824d39e39ead4
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Duser.timezone=UTC -Xms192m -Xmx512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+        - name: SERVER_PORT
+          value: '18120'
+        - name: MANAGEMENT_PORT
+          value: '9090'
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: password
+        - name: TIANQUAN_FLYWAY_ENABLED
+          value: 'true'
+        - name: TIANQUAN_S3_ENABLED
+          value: 'true'
+        - name: TIANQUAN_S3_ENDPOINT
+          value: https://s3.svc.internal.egon.top
+        - name: TIANQUAN_S3_REGION
+          value: us-east-1
+        - name: TIANQUAN_S3_BUCKET
+          value: business-files
+        - name: TIANQUAN_S3_CA_CERT
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: access-key-id
+        - name: TIANQUAN_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: secret-access-key
+        - name: TIANQUAN_TIANSHU_DB_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: TIANQUAN_TIANSHU_DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tianshu-pg-runtime-auth
+              key: username
+        - name: TIANQUAN_TIANSHU_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianshu-pg-runtime-auth
+              key: password
+        - name: TIANQUAN_GATEWAY_ENABLED
+          value: 'true'
+        - name: TIANQUAN_GATEWAY_NAMESPACE
+          value: ziwei-test
+        - name: TIANQUAN_GATEWAY_NAME
+          value: stellar-test-gw
+        - name: TIANQUAN_GATEWAY_SECTION_NAME
+          value: tenant-entry-https
+        - name: TIANQUAN_GATEWAY_BASE_DOMAIN
+          value: stellar.k8s.internal.egon.top
+        - name: TIANQUAN_RABBITMQ_ENABLED
+          value: 'true'
+        - name: SPRING_RABBITMQ_HOST
+          value: rabbitmq-test.data-test.svc.cluster.local
+        - name: SPRING_RABBITMQ_PORT
+          value: '5671'
+        - name: SPRING_RABBITMQ_VIRTUAL_HOST
+          value: stellar-test
+        - name: SPRING_RABBITMQ_SSL_ENABLED
+          value: 'true'
+        - name: SPRING_RABBITMQ_SSL_VERIFY_HOSTNAME
+          value: 'true'
+        - name: TIANQUAN_RABBITMQ_CA_CERT
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_RABBITMQ_TENANT_BOOTSTRAP_EXCHANGE
+          value: stellar.tenant.bootstrap.fanout
+        - name: SPRING_RABBITMQ_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-rabbitmq-test-auth
+              key: username
+        - name: SPRING_RABBITMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-rabbitmq-test-auth
+              key: password
+        ports:
+        - name: http
+          containerPort: 18120
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 768Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: trust
+        configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal-web-path
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: portal-web-path
+    stellar.io/entry-variant: tenant-path
+  ports:
+  - appProtocol: http
+    name: http
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-web-path
+  namespace: ziwei-test
+  annotations:
+    stellar.io/build-base-path: /portal/
+    stellar.io/phase: 1-static-candidate
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: portal-web-path
+      stellar.io/entry-variant: tenant-path
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: portal-web-path
+        stellar.io/entry-variant: tenant-path
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 35
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - infra02
+                - worker02
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - infra02
+                - worker02
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: portal-web-path
+            topologyKey: kubernetes.io/hostname
+      containers:
+      - name: nginx
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:1d7ccc8599c41337b8ad45b8bb457f2c384d9fd5a5e80747ead3c3ae97267d3c
+        imagePullPolicy: IfNotPresent
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - sleep 8
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 12
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            memory: 96Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/conf.d/default.conf
+          subPath: default.conf
+          readOnly: true
+      volumes:
+      - name: nginx-config
+        configMap:
+          defaultMode: 420
+          name: tenant-entry-path-nginx
