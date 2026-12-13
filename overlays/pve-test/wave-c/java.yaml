@@ -97,7 +97,7 @@ spec:
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -121,7 +121,7 @@ spec:
         - name: WORKLOAD_UID
           value: 11d93370-02fa-4f8c-8fa1-23d55016c829
         - name: YAOGUANG_DATABASE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: STELLAR_YAOGUANG_MANAGED_DDL
           value: 'false'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
@@ -398,7 +398,7 @@ spec:
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -422,7 +422,7 @@ spec:
         - name: WORKLOAD_UID
           value: 11d93370-02fa-4f8c-8fa1-23d55016c829
         - name: YAOGUANG_DATABASE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: STELLAR_YAOGUANG_MANAGED_DDL
           value: 'false'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
@@ -706,7 +706,7 @@ spec:
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -730,7 +730,7 @@ spec:
         - name: WORKLOAD_UID
           value: f092e8d4-188f-4b5c-be63-42e3e019f818
         - name: YAOGUANG_DATABASE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: STELLAR_YAOGUANG_MANAGED_DDL
           value: 'false'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
