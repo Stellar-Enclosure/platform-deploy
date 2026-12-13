@@ -125,6 +125,11 @@ spec:
           $verify_avatar_owner$;
           GRANT USAGE ON SCHEMA public TO :"runtime_role";
           GRANT SELECT, INSERT ON TABLE public.yaoguang_portal_avatar_t0 TO :"runtime_role";
+          GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
+              public.yaoguang_knowledge_category_t0,
+              public.yaoguang_knowledge_folder_t0,
+              public.yaoguang_knowledge_acl_t0
+          TO :"runtime_role";
           DO $verify_avatar_grants$
           BEGIN
               IF NOT has_table_privilege('yaoguang_runtime', 'public.yaoguang_portal_avatar_t0', 'SELECT')
