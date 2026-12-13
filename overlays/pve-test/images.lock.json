@@ -4,9 +4,9 @@
       "name": "portal-web",
       "repo": "portal",
       "wave": "A",
-      "commit": "48e8cb63d4d4c69b014796b2a3e6414761a4b4d2",
-      "pipelineId": 43,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:1d7ccc8599c41337b8ad45b8bb457f2c384d9fd5a5e80747ead3c3ae97267d3c",
+      "commit": "c7d8f67fb5d4ad53738b0dbf8282464649810f00",
+      "pipelineId": 44,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:cbbdf998123e43d94a001f89fa84818dec772605a4e39a8a17dfabb20625b5f3",
       "trivySummary": {
         "status": "NotObserved"
       }
