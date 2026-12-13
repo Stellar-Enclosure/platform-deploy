@@ -59,7 +59,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:ee5c20782fe975b7cba63cbd008f41aa9fadd069132e9245bcde9fbfbc4c086b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:22dc80dddc6ebf1b162af419d9c09b7a13fe75f99fc6aa5422440c6f3f6b30dd
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -308,7 +308,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:855e9de59e09067d3edbde4d2cf3f071ff0a31215261c970e271120e227ea13f
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:973fee5fc49c621627c584d6573663dd6fc857549d768d660e12bd0abb0271ea
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
