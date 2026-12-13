@@ -72,7 +72,7 @@ spec:
           name: wave-c-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-web@sha256:d5fd15b48aa5d46618519644ac0c629332028ee11ccc2d52d335cd7ac31abe1b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-web@sha256:978372507e7b0336c0ea64366238c8b7b8a742b245523c8072a0858550db329f
         ports:
         - name: http
           containerPort: 8080
@@ -338,7 +338,7 @@ spec:
           name: wave-c-spa-nginx
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:96ab84121ae67f48dbb1db1d91e5b85330bea99edd89f8b590ca62aefba21b01
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:ee4e81da5cff24e1e656110bc4f3963ce3c86d8b8ec6600c4239aa914824c9e3
         ports:
         - name: http
           containerPort: 8080
