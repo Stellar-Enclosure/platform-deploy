@@ -175,7 +175,19 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:85e00a03bf9645db7685c1e2f2e494d00351164a76c30d4702401b46577db1aa
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: stellar-redis-test-auth
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:5887b633e0be26ea9fe2a15a0f0c1d4dff6064e6b295a616a696bb6e6fab0e5b
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -278,7 +290,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:85e00a03bf9645db7685c1e2f2e494d00351164a76c30d4702401b46577db1aa
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:5887b633e0be26ea9fe2a15a0f0c1d4dff6064e6b295a616a696bb6e6fab0e5b
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -525,7 +537,19 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:34bfd6523a0376671fab2f8a5ceaf0f4eec3234441d96f536b970d5af08c1961
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: stellar-redis-test-auth
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:a00b3010cc94e27dd02081edd8226fbc5792d70260ea8ceca978bd45d027daa5
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -628,7 +652,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:34bfd6523a0376671fab2f8a5ceaf0f4eec3234441d96f536b970d5af08c1961
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:a00b3010cc94e27dd02081edd8226fbc5792d70260ea8ceca978bd45d027daa5
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -748,7 +772,7 @@ spec:
     spec:
       automountServiceAccountToken: false
       containers:
-      - image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:c57182fa5985e15978c60e5d18ea14366c4e3a82a182390eb87982384bbc14ac
+      - image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:87aa67476dd2b2aeddea672cde796a5e0c2f91d5f238c12e44c0433318916f11
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 3

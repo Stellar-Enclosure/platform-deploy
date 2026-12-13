@@ -150,11 +150,6 @@ data:
             "jwksUri": "https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json",
             "fetchUrl": "http://tianquan-shoubing.ziwei-test.svc.cluster.local:18120/tenants/119667689788309504/.well-known/jwks.json",
         },
-        {
-            "issuer": "https://auth-control.stellar.k8s.internal.egon.top",
-            "jwksUri": "https://auth-control.stellar.k8s.internal.egon.top/.well-known/jwks.json",
-            "fetchUrl": "http://tianquan-service.ziwei-test.svc.cluster.local:18120/.well-known/jwks.json",
-        },
     ]
 
     SA_TOKEN_PATH = "/var/run/secrets/kubernetes.io/serviceaccount/token"
@@ -181,6 +176,8 @@ data:
         for key in keys:
             if not isinstance(key, dict) or not key.get("kty") or not key.get("kid"):
                 raise RuntimeError(f"Malformed JWK entry from {fetch_url}")
+            if key.get("kty") == "RSA" and (not key.get("n") or not key.get("e")):
+                raise RuntimeError(f"RSA JWK entry missing modulus/exponent from {fetch_url}")
         return keys
 
 

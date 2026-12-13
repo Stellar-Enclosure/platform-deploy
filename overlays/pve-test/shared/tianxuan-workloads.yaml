@@ -235,7 +235,7 @@ spec:
       terminationGracePeriodSeconds: 30
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:89d71b46b4dfc14fe0e3901503e36dc5b67020ba610bccd5cd2c0e66bb96e773
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:b6407525b7a46606ba6d9be087776efabedf0d12986ee2a15519c703d55a511b
         imagePullPolicy: IfNotPresent
         command:
         - /bin/sh
@@ -271,7 +271,7 @@ spec:
           mountPath: /output
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:89d71b46b4dfc14fe0e3901503e36dc5b67020ba610bccd5cd2c0e66bb96e773
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:b6407525b7a46606ba6d9be087776efabedf0d12986ee2a15519c703d55a511b
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -320,6 +320,18 @@ spec:
           value: 'false'
         - name: MANAGEMENT_METRICS_TAGS_APPLICATION
           value: tianxuan-service
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         ports:
         - name: http
           containerPort: 8080
@@ -445,7 +457,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:3688b400fed3cab6f2a77970537be9f452acece9fce2afd617c5267e8c98e3b5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:1d37e85d3a6360e2df95104ff8cf4e39823426c3cf2a75eb366723731ce3787a
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
@@ -592,7 +604,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:b0ddea95b09959ffdcc3d3b7012ec3af1309ed78dfc39d49a3b9cf5d1e17a4fc
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:55848bd9e0b6e95073d8adecd245ea1f8fee99227e569c3c432f5ab0708d2d7f
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:

@@ -128,6 +128,18 @@ spec:
           value: "/var/run/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         resources:
           requests:
             cpu: 100m
@@ -151,7 +163,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:df87ab33352a4ad6c3693946fa10f50b7c8aba07144b9b7322c77f9c2898dbd7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:be9b5af8ff1d87a0a5dfeef3adbecc00a8569f1793b477b09e034ad7f5ba7d86
         startupProbe:
           httpGet:
             port: 9090
@@ -281,7 +293,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:df87ab33352a4ad6c3693946fa10f50b7c8aba07144b9b7322c77f9c2898dbd7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:be9b5af8ff1d87a0a5dfeef3adbecc00a8569f1793b477b09e034ad7f5ba7d86
         command:
         - "/bin/sh"
         - "-ec"
@@ -429,6 +441,18 @@ spec:
           value: "/var/run/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         resources:
           requests:
             cpu: 100m
@@ -452,7 +476,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:df87ab33352a4ad6c3693946fa10f50b7c8aba07144b9b7322c77f9c2898dbd7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:be9b5af8ff1d87a0a5dfeef3adbecc00a8569f1793b477b09e034ad7f5ba7d86
         startupProbe:
           httpGet:
             port: 9090
@@ -582,7 +606,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:df87ab33352a4ad6c3693946fa10f50b7c8aba07144b9b7322c77f9c2898dbd7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:be9b5af8ff1d87a0a5dfeef3adbecc00a8569f1793b477b09e034ad7f5ba7d86
         command:
         - "/bin/sh"
         - "-ec"
@@ -737,6 +761,18 @@ spec:
           value: "/var/run/stellar/id/client.yml"
         - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         resources:
           requests:
             cpu: 100m
@@ -760,7 +796,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:df87ab33352a4ad6c3693946fa10f50b7c8aba07144b9b7322c77f9c2898dbd7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:be9b5af8ff1d87a0a5dfeef3adbecc00a8569f1793b477b09e034ad7f5ba7d86
         startupProbe:
           httpGet:
             port: 9090
@@ -890,7 +926,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:df87ab33352a4ad6c3693946fa10f50b7c8aba07144b9b7322c77f9c2898dbd7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:be9b5af8ff1d87a0a5dfeef3adbecc00a8569f1793b477b09e034ad7f5ba7d86
         command:
         - "/bin/sh"
         - "-ec"

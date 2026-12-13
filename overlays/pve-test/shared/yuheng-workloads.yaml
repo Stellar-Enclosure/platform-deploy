@@ -330,7 +330,19 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:92dc8eb1ecc054db5305930ae5e1865b0fe17684253573904e302d6961dfc30e
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              key: username
+              name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: stellar-redis-test-auth
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:7fdb157b0f168d2e0703fe538f81499dd3cf8ea0c92c8eaa7bf456a4422906e2
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -510,7 +522,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:92dc8eb1ecc054db5305930ae5e1865b0fe17684253573904e302d6961dfc30e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:7fdb157b0f168d2e0703fe538f81499dd3cf8ea0c92c8eaa7bf456a4422906e2
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -713,7 +725,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       automountServiceAccountToken: false
       containers:
-      - image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-web@sha256:907bbf1110b10a533df6e160a07a92e899bf9b44cd7811b98d971c6f0566b82a
+      - image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-web@sha256:7de57d6b5dd4696e0fe87aeec75453ec34806b973983ba774704bb5883675ad2
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
