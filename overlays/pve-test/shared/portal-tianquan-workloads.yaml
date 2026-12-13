@@ -59,7 +59,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:8eef0c0c1277b0d8e38907130208765b6b319bcaa435f91cc488f4d042a6922e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:ee5c20782fe975b7cba63cbd008f41aa9fadd069132e9245bcde9fbfbc4c086b
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
