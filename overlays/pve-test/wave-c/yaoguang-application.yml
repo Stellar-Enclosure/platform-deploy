@@ -228,6 +228,8 @@ egon:
         enabled: false
       cache:
         enabled: false
+      dtp:
+        enabled: "${DTP_ENABLED:false}"
       mybatis-plus:
         ddl:
           enabled: false
