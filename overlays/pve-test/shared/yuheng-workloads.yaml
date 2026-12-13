@@ -342,7 +342,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:7fdb157b0f168d2e0703fe538f81499dd3cf8ea0c92c8eaa7bf456a4422906e2
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:93bebfc3b66f0265bd5cc9565b61c584f51fd00416737a75fecfdf1872f3d563
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -522,7 +522,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:7fdb157b0f168d2e0703fe538f81499dd3cf8ea0c92c8eaa7bf456a4422906e2
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:93bebfc3b66f0265bd5cc9565b61c584f51fd00416737a75fecfdf1872f3d563
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
