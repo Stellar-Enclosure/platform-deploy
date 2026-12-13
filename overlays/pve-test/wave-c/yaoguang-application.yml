@@ -84,8 +84,8 @@ yaoguang:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
     service-user-id: stellar-test-yaoguang
-    expected-schema-version: '20261129_001'
-    expected-schema-sha256: '98577ea91fe752565db4ea5bb49a2d6a1c77d0f52cc97a266480dc875e087940'
+    expected-schema-version: '20261213_001'
+    expected-schema-sha256: '30dab50c70dda111dfce457b7eb7d0bf62d5a79dc83a4087b6a92774781f089d'
     managed-ddl-enabled: false
   knowledge:
     enabled: "${YAOGUANG_KNOWLEDGE_ENABLED:true}"
@@ -253,6 +253,12 @@ egon:
             yaoguang_portal_avatar:
               type: STANDARD_TENANT_ID
             yaoguang_knowledge_base:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_category:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_folder:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_acl:
               type: STANDARD_TENANT_ID
             yaoguang_knowledge_document:
               type: STANDARD_TENANT_ID

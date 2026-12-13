@@ -680,7 +680,7 @@ spec:
         - name: YUHENG_LLM_CACHE_ENABLED
           value: 'false'
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":false,"yuheng.llm.max-request-bytes":2097152,"yuheng.llm.max-frame-bytes":1048576,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":true,"yuheng.llm.allowed-local-cidrs":["llama-bge-m3.ziwei-test.svc.cluster.local"],"yuheng.llm.secrets-root":"/etc/stellar/llm-secrets","yuheng.llm.max-request-bytes":2097152,"yuheng.llm.max-frame-bytes":1048576,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
@@ -749,6 +749,9 @@ spec:
           readOnly: true
         - name: identity-config
           mountPath: "/etc/stellar/identity-config"
+          readOnly: true
+        - name: llm-secrets
+          mountPath: "/etc/stellar/llm-secrets"
           readOnly: true
         command:
         - "/bin/sh"
@@ -847,6 +850,10 @@ spec:
       - name: identity-config
         configMap:
           name: model-access-service-identity-config
+      - name: llm-secrets
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
       initContainers:
       - name: prepare-jdk-trust
         image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:fd02de38a62d4efac31c749634044521c94264f7db7bc2cb4f65c563fbf76259

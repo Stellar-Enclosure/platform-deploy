@@ -217,30 +217,20 @@
       "name": "yaoguang-admin",
       "repo": "yaoguang-service",
       "wave": "C",
-      "commit": "fbe149ad790a6f0c0519b5f32910a20af9201dc4",
-      "pipelineId": 27,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:8e715eb445cb320642769a1f0c23b59aae3c36303cbae5a1c54e0d6432e40694",
+      "commit": "ff294215f088ed50c2b16ab527bbdc5b80613dd8",
+      "pipelineId": 28,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:54b8ea985f7ef0d5b4088a51e3890fdc9165c8d27962047f25d2404c7982f3ff",
       "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "Critical",
-        "total": 49,
-        "fixable": 24,
-        "critical": 1,
-        "high": 6,
-        "medium": 36,
-        "low": 6,
-        "negligible": 0,
-        "unknown": 0
+        "status": "NotObserved"
       }
     },
     {
       "name": "yaoguang-web",
       "repo": "yaoguang-web",
       "wave": "C",
-      "commit": "cc6a65422aba1a847838717560d7614ae5267d9d",
-      "pipelineId": 17,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-web@sha256:10d2468a636f335a21e639e8e83aa766f26e58b7e89b1fe567c3cb19b299864b",
+      "commit": "21d6033eed3d281eed5a371dbd4a5c148e76b5f4",
+      "pipelineId": 18,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-web@sha256:ad31e31a0ab4738d7a12a0cc87df9daf66bc732297278e61cb328d74f1a7217d",
       "trivySummary": {
         "status": "NotObserved"
       }

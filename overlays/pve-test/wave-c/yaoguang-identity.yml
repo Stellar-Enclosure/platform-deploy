@@ -187,6 +187,19 @@ egon:
                 service: tianquan-shoubing-token
                 port: 18120
                 transport: HTTP
+              tenant-a-model-models:
+                version: 1
+                canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                canonical-endpoint: https://yuheng.test.stellar.k8s.internal.egon.top/v1/models
+                resource: https://yuheng.test.stellar.k8s.internal.egon.top/llm
+                registration-id: yaoguang-tenant-a
+                operation: RESOURCE
+                method: GET
+                path: "/v1/models"
+                namespace: ziwei-test
+                service: model-access-service
+                port: 8080
+                transport: HTTP
               tenant-a-model-model-policies:
                 version: 1
                 canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
