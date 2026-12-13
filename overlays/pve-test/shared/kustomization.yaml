@@ -15,3 +15,4 @@ resources:
 - llama-bge-m3.yaml
 - yuheng-workloads.yaml
 - tianji-workloads.yaml
+- tianquan-yaoguang-web-workloads.yaml
