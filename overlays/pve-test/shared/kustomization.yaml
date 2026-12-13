@@ -13,3 +13,5 @@ resources:
 - portal-tianquan-workloads.yaml
 - tianxuan-workloads.yaml
 - llama-bge-m3.yaml
+- yuheng-workloads.yaml
+- tianji-workloads.yaml
