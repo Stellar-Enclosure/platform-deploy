@@ -43,6 +43,7 @@ spec:
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/rabbitmq-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
         app.kubernetes.io/name: tianquan-service
         stellar.io/management-port: '9090'
     spec:
@@ -59,7 +60,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:22dc80dddc6ebf1b162af419d9c09b7a13fe75f99fc6aa5422440c6f3f6b30dd
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:f7c2ddb32321ddae70f8e4849b1bbf260e626aef41bf2c96ef2cce9c21d65777
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -150,6 +151,36 @@ spec:
             secretKeyRef:
               name: stellar-rabbitmq-test-auth
               key: password
+        - name: TIANQUAN_JWT_KEYS_FILE
+          value: /etc/stellar/jwt-signing/keys.json
+        - name: TIANQUAN_JWT_SERVICE_CLIENTS_FILE
+          value: /etc/stellar/jwt-signing/service-clients.json
+        - name: TIANQUAN_JWT_EPHEMERAL_FALLBACK
+          value: 'false'
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_CLUSTER
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_SSL
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: TIANQUAN_AUTH_REDIS_PORT
+          value: '6379'
+        - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
         ports:
         - name: http
           containerPort: 18120
@@ -197,6 +228,9 @@ spec:
         - name: trust
           mountPath: /etc/stellar/trust
           readOnly: true
+        - name: jwt-signing
+          mountPath: /etc/stellar/jwt-signing
+          readOnly: true
         - name: tmp
           mountPath: /tmp
       volumes:
@@ -204,6 +238,10 @@ spec:
         configMap:
           defaultMode: 420
           name: stellar-internal-ca
+      - name: jwt-signing
+        secret:
+          defaultMode: 288
+          secretName: tianquan-jwt-signing-key
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi
