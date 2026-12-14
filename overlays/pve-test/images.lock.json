@@ -80,9 +80,9 @@
       "name": "tianshu-admin",
       "repo": "tianshu-service",
       "wave": "A",
-      "commit": "9549cf0ef5097807345d26009fe6aac34c329671",
-      "pipelineId": 58,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:7c7dd9f514cd81dba9a87c9b35d31442076d7b51b3dcdf3ff31c86e9e5ffa1c3",
+      "commit": "608cc7c508bc2fe2e6ae59039bcbb59dc896a5f4",
+      "pipelineId": 59,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:84cf935af43fee38022c177b4003ad03b8c0eba199d3d4937a3430eff5fe1f2f",
       "trivySummary": {
         "status": "NotObserved"
       }
