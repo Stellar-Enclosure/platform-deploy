@@ -130,6 +130,8 @@ spec:
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
         - name: TIANQUAN_AUTH_REDIS_USERNAME
           valueFrom:
             secretKeyRef:
@@ -443,6 +445,8 @@ spec:
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
         - name: TIANQUAN_AUTH_REDIS_USERNAME
           valueFrom:
             secretKeyRef:
@@ -763,6 +767,8 @@ spec:
           value: rediss://redis-test-leader.data-test.svc.cluster.local:6379
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
         - name: TIANQUAN_AUTH_REDIS_USERNAME
           valueFrom:
             secretKeyRef:

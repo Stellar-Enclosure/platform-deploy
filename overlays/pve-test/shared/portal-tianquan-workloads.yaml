@@ -162,6 +162,8 @@ spec:
           value: https://tianquan.stellar.internal
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
         - name: TIANQUAN_AUTH_REDIS_CLUSTER
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_SSL
