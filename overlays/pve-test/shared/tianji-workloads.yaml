@@ -441,6 +441,10 @@ spec:
           value: servlet
         - name: STELLAR_TIANJI_PROCESS_API_ENABLED
           value: 'true'
+        - name: STELLAR_TIANJI_PROCESS_API_START_RECEIPT_READ_ENABLED
+          value: 'true'
+        - name: STELLAR_TIANJI_PROCESS_AUTOMATION_ENABLED
+          value: 'true'
         - name: STELLAR_TIANJI_PROCESS_WORKER_ENABLED
           value: 'false'
         - name: SERVER_PORT
@@ -776,7 +780,7 @@ spec:
     spec:
       automountServiceAccountToken: false
       containers:
-      - image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:87aa67476dd2b2aeddea672cde796a5e0c2f91d5f238c12e44c0433318916f11
+      - image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:8e5b161fdad943bb875318e69a73922ef8a9cf2ba505140e22da6ccb9a3fc5c0
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 3
