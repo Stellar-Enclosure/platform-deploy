@@ -105,7 +105,7 @@ spec:
   template:
     metadata:
       annotations:
-        stellar.io/sharding-rollout: 2026-12-14-2db4tbl-v1
+        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v1'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -153,8 +153,8 @@ spec:
       automountServiceAccountToken: false
       containers:
         - command:
-            - /bin/sh
-            - -ec
+            - '/bin/sh'
+            - '-ec'
             - 'exec java -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStoreType=PKCS12 "-Djavax.net.ssl.trustStorePassword=$(cat /etc/stellar/jdk-trust/store-pass)" -jar /app/app.jar "$@"'
             - stellar-java
           env:
@@ -179,7 +179,7 @@ spec:
             - name: SPRING_PROFILES_ACTIVE
               value: pve-test
             - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
-              value: /etc/stellar/id/client.yml
+              value: '/etc/stellar/id/client.yml'
             - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
               value: 'rediss://redis-test-leader.data-test.svc.cluster.local:6379'
             - name: YUHENG_PERSISTENCE_TENANT_ID
@@ -189,9 +189,9 @@ spec:
             - name: YUHENG_PERSISTENCE_SERVICE_USER_ID
               value: stellar-test-yuheng-mcp
             - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_VERSION
-              value: 20261214_001
+              value: '20261214_001'
             - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
-              value: 79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33
+              value: '79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33'
             - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
               value: '6'
             - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -249,15 +249,15 @@ spec:
             - name: YUHENG_MCP_REDIS_CLUSTER_NODES
               value: 'rediss://redis-test-leader.data-test.svc.cluster.local:6379'
             - name: YUHENG_MCP_ARTIFACT_ROOT
-              value: /var/lib/egon-yuheng-mcp
+              value: '/var/lib/egon-yuheng-mcp'
             - name: YUHENG_MCP_BINDINGS_FILE
-              value: /etc/stellar/mcp/mcp-execution-bindings.json
+              value: '/etc/stellar/mcp/mcp-execution-bindings.json'
             - name: YUHENG_MCP_BINDINGS_SHA256
-              value: 73ba0928636807fc8c49614dbeddaa3829d1b6c46f64f1bbd026db2503ee0d52
+              value: '73ba0928636807fc8c49614dbeddaa3829d1b6c46f64f1bbd026db2503ee0d52'
             - name: YUHENG_MCP_CATALOG_FILE
-              value: /etc/stellar/mcp/mcp-active-catalog.json
+              value: '/etc/stellar/mcp/mcp-active-catalog.json'
             - name: YUHENG_MCP_CATALOG_SHA256
-              value: 9077a9d56cc8fca1ad77b527f1e6cde644674d14129ace56f6f63e65fbaed020
+              value: '9077a9d56cc8fca1ad77b527f1e6cde644674d14129ace56f6f63e65fbaed020'
             - name: SPRING_APPLICATION_JSON
               value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.jianshen.authorization.service-token.enabled":true,"egon.cola.platform.tianquan.jianshen.authorization.service-token.resource-uri":"https://jianshen.test.stellar.k8s.internal.egon.top/api","egon.cola.platform.tianquan.jianshen.authorization.service-token.scopes":"service:authorization:snapshot,service:authorization:policy","egon.cola.platform.tianquan.jianshen.system-code":"yuheng","egon.cola.platform.tianquan.jianshen.runtime.catalog-scopes":[{"catalog-scope-id":"81000004","tenant-id":"119667689788309504","business-code":"xingyuan","application-code":"yuheng","namespace-code":"default","environment":"test"}],"egon.cola.platform.tianquan.jianshen.runtime.artifact-digest":"747a1f4cc689766d0b47cb423fdca44517793a13c392198861f7416304048548"}'
             - name: STELLAR_YUHENG_DB_USER
@@ -357,19 +357,19 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:4228a848e84134f11dba2e5e8756ed69c7a14d6a701d13b03c5afdde7129fbf0'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:7dbd38e21383bda903f420beaa1509e7b69ff01bf9ef1277d897a5c66f64a94e'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
               exec:
                 command:
-                  - /bin/sh
-                  - -c
-                  - sleep 8
+                  - '/bin/sh'
+                  - '-c'
+                  - 'sleep 8'
           livenessProbe:
             failureThreshold: 3
             httpGet:
-              path: /actuator/health/liveness
+              path: '/actuator/health/liveness'
               port: management
               scheme: HTTP
             periodSeconds: 10
@@ -386,7 +386,7 @@ spec:
           readinessProbe:
             failureThreshold: 3
             httpGet:
-              path: /actuator/health/readiness
+              path: '/actuator/health/readiness'
               port: management
               scheme: HTTP
             periodSeconds: 5
@@ -394,10 +394,10 @@ spec:
             timeoutSeconds: 3
           resources:
             limits:
-              memory: 880Mi
+              memory: '880Mi'
             requests:
-              cpu: 220m
-              memory: 768Mi
+              cpu: '220m'
+              memory: '768Mi'
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -410,47 +410,47 @@ spec:
           startupProbe:
             failureThreshold: 30
             httpGet:
-              path: /actuator/health/readiness
+              path: '/actuator/health/readiness'
               port: management
               scheme: HTTP
             periodSeconds: 10
             successThreshold: 1
             timeoutSeconds: 3
-          terminationMessagePath: /dev/termination-log
+          terminationMessagePath: '/dev/termination-log'
           terminationMessagePolicy: File
           volumeMounts:
-            - mountPath: /etc/stellar/trust
+            - mountPath: '/etc/stellar/trust'
               name: trust
               readOnly: true
-            - mountPath: /etc/stellar/id
+            - mountPath: '/etc/stellar/id'
               name: id-authority
               readOnly: true
-            - mountPath: /etc/stellar/jdk-trust
+            - mountPath: '/etc/stellar/jdk-trust'
               name: jdk-trust
               readOnly: true
-            - mountPath: /etc/stellar/hikari
+            - mountPath: '/etc/stellar/hikari'
               name: hikari
               readOnly: true
-            - mountPath: /tmp
+            - mountPath: '/tmp'
               name: tmp
-            - mountPath: /var/run/tianquan/identity
+            - mountPath: '/var/run/tianquan/identity'
               name: identity
               readOnly: true
-            - mountPath: /etc/stellar/identity-config
+            - mountPath: '/etc/stellar/identity-config'
               name: identity-config
               readOnly: true
-            - mountPath: /etc/stellar/mcp-persistence
+            - mountPath: '/etc/stellar/mcp-persistence'
               name: persistence
               readOnly: true
-            - mountPath: /etc/stellar/mcp/mcp-execution-bindings.json
+            - mountPath: '/etc/stellar/mcp/mcp-execution-bindings.json'
               name: mcp-publication
               readOnly: true
               subPath: mcp-execution-bindings.json
-            - mountPath: /etc/stellar/mcp/mcp-active-catalog.json
+            - mountPath: '/etc/stellar/mcp/mcp-active-catalog.json'
               name: mcp-publication
               readOnly: true
               subPath: mcp-active-catalog.json
-            - mountPath: /var/lib/egon-yuheng-mcp
+            - mountPath: '/var/lib/egon-yuheng-mcp'
               name: mcp-data
       dnsPolicy: ClusterFirst
       imagePullSecrets:
@@ -462,31 +462,31 @@ spec:
                 head -c 24 /dev/urandom | base64 > /output/store-pass
                 keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
           command:
-            - /bin/sh
-            - -ec
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:4228a848e84134f11dba2e5e8756ed69c7a14d6a701d13b03c5afdde7129fbf0'
+            - '/bin/sh'
+            - '-ec'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:7dbd38e21383bda903f420beaa1509e7b69ff01bf9ef1277d897a5c66f64a94e'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
             limits:
-              cpu: 100m
-              memory: 96Mi
+              cpu: '100m'
+              memory: '96Mi'
             requests:
-              cpu: 20m
-              memory: 32Mi
+              cpu: '20m'
+              memory: '32Mi'
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
             readOnlyRootFilesystem: true
-          terminationMessagePath: /dev/termination-log
+          terminationMessagePath: '/dev/termination-log'
           terminationMessagePolicy: File
           volumeMounts:
-            - mountPath: /etc/stellar/trust
+            - mountPath: '/etc/stellar/trust'
               name: trust
               readOnly: true
-            - mountPath: /output
+            - mountPath: '/output'
               name: jdk-trust
       restartPolicy: Always
       schedulerName: default-scheduler
@@ -510,11 +510,11 @@ spec:
             defaultMode: 420
             secretName: yuheng-id-authority
         - emptyDir:
-            sizeLimit: 128Mi
+            sizeLimit: '128Mi'
           name: tmp
         - emptyDir:
             medium: Memory
-            sizeLimit: 2Mi
+            sizeLimit: '2Mi'
           name: jdk-trust
         - configMap:
             defaultMode: 420
@@ -537,7 +537,7 @@ spec:
             name: wave-b-mcp-publication-8f42529hff
           name: mcp-publication
         - emptyDir:
-            sizeLimit: 512Mi
+            sizeLimit: '512Mi'
           name: mcp-data
 ---
 apiVersion: apps/v1
@@ -564,7 +564,7 @@ spec:
   template:
     metadata:
       annotations:
-        stellar.io/sharding-rollout: 2026-12-14-2db4tbl-v1
+        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v1'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -612,8 +612,8 @@ spec:
       automountServiceAccountToken: false
       containers:
         - command:
-            - /bin/sh
-            - -ec
+            - '/bin/sh'
+            - '-ec'
             - 'exec java -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStoreType=PKCS12 "-Djavax.net.ssl.trustStorePassword=$(cat /etc/stellar/jdk-trust/store-pass)" -jar /app/app.jar "$@"'
             - stellar-java
           env:
@@ -644,9 +644,9 @@ spec:
             - name: YUHENG_PERSISTENCE_SERVICE_USER_ID
               value: stellar-test-yuheng-llm
             - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_VERSION
-              value: 20261214_001
+              value: '20261214_001'
             - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
-              value: 79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33
+              value: '79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33'
             - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
               value: '6'
             - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -768,19 +768,19 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:c37f2a141ec69e7c594027b471c256c50d3e1255482aadb292a8b9b1dde57ca1'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:1f04c63be04f25c6be9918d2f564f6328e2aef6db90d9e2195d6150389ee38b4'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
               exec:
                 command:
-                  - /bin/sh
-                  - -c
-                  - sleep 8
+                  - '/bin/sh'
+                  - '-c'
+                  - 'sleep 8'
           livenessProbe:
             failureThreshold: 3
             httpGet:
-              path: /actuator/health/liveness
+              path: '/actuator/health/liveness'
               port: management
               scheme: HTTP
             periodSeconds: 10
@@ -797,7 +797,7 @@ spec:
           readinessProbe:
             failureThreshold: 3
             httpGet:
-              path: /actuator/health/readiness
+              path: '/actuator/health/readiness'
               port: management
               scheme: HTTP
             periodSeconds: 5
@@ -805,10 +805,10 @@ spec:
             timeoutSeconds: 3
           resources:
             limits:
-              memory: 880Mi
+              memory: '880Mi'
             requests:
-              cpu: 220m
-              memory: 768Mi
+              cpu: '220m'
+              memory: '768Mi'
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -821,36 +821,36 @@ spec:
           startupProbe:
             failureThreshold: 30
             httpGet:
-              path: /actuator/health/readiness
+              path: '/actuator/health/readiness'
               port: management
               scheme: HTTP
             periodSeconds: 10
             successThreshold: 1
             timeoutSeconds: 3
-          terminationMessagePath: /dev/termination-log
+          terminationMessagePath: '/dev/termination-log'
           terminationMessagePolicy: File
           volumeMounts:
-            - mountPath: /etc/stellar/llm-secrets
+            - mountPath: '/etc/stellar/llm-secrets'
               name: llm-secrets
               readOnly: true
-            - mountPath: /etc/stellar/trust
+            - mountPath: '/etc/stellar/trust'
               name: trust
               readOnly: true
-            - mountPath: /etc/stellar/jdk-trust
+            - mountPath: '/etc/stellar/jdk-trust'
               name: jdk-trust
               readOnly: true
-            - mountPath: /etc/stellar/hikari
+            - mountPath: '/etc/stellar/hikari'
               name: hikari
               readOnly: true
-            - mountPath: /tmp
+            - mountPath: '/tmp'
               name: tmp
-            - mountPath: /etc/stellar/model-persistence
+            - mountPath: '/etc/stellar/model-persistence'
               name: persistence
               readOnly: true
-            - mountPath: /var/run/tianquan/identity
+            - mountPath: '/var/run/tianquan/identity'
               name: identity
               readOnly: true
-            - mountPath: /etc/stellar/identity-config
+            - mountPath: '/etc/stellar/identity-config'
               name: identity-config
               readOnly: true
       dnsPolicy: ClusterFirst
@@ -863,31 +863,31 @@ spec:
                 head -c 24 /dev/urandom | base64 > /output/store-pass
                 keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
           command:
-            - /bin/sh
-            - -ec
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:c37f2a141ec69e7c594027b471c256c50d3e1255482aadb292a8b9b1dde57ca1'
+            - '/bin/sh'
+            - '-ec'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:1f04c63be04f25c6be9918d2f564f6328e2aef6db90d9e2195d6150389ee38b4'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
             limits:
-              cpu: 100m
-              memory: 96Mi
+              cpu: '100m'
+              memory: '96Mi'
             requests:
-              cpu: 20m
-              memory: 32Mi
+              cpu: '20m'
+              memory: '32Mi'
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
             readOnlyRootFilesystem: true
-          terminationMessagePath: /dev/termination-log
+          terminationMessagePath: '/dev/termination-log'
           terminationMessagePolicy: File
           volumeMounts:
-            - mountPath: /etc/stellar/trust
+            - mountPath: '/etc/stellar/trust'
               name: trust
               readOnly: true
-            - mountPath: /output
+            - mountPath: '/output'
               name: jdk-trust
       restartPolicy: Always
       schedulerName: default-scheduler
@@ -904,18 +904,18 @@ spec:
       volumes:
         - emptyDir:
             medium: Memory
-            sizeLimit: 1Mi
+            sizeLimit: '1Mi'
           name: llm-secrets
         - configMap:
             defaultMode: 420
             name: stellar-internal-ca
           name: trust
         - emptyDir:
-            sizeLimit: 128Mi
+            sizeLimit: '128Mi'
           name: tmp
         - emptyDir:
             medium: Memory
-            sizeLimit: 2Mi
+            sizeLimit: '2Mi'
           name: jdk-trust
         - configMap:
             defaultMode: 420
