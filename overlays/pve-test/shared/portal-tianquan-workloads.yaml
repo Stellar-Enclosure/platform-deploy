@@ -40,6 +40,8 @@ spec:
       maxUnavailable: 25%
   template:
     metadata:
+      annotations:
+        stellar.io/openapi-push-rollout: '2026-12-14-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/rabbitmq-test: 'true'

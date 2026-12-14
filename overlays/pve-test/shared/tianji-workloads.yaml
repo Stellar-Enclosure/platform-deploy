@@ -24,6 +24,7 @@ spec:
     metadata:
       annotations:
         kubectl.kubernetes.io/restartedAt: '2026-12-12T13:24:25+08:00'
+        stellar.io/openapi-push-rollout: '2026-12-14-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -428,6 +429,7 @@ spec:
     metadata:
       annotations:
         kubectl.kubernetes.io/restartedAt: '2026-12-12T13:24:25+08:00'
+        stellar.io/openapi-push-rollout: '2026-12-14-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
