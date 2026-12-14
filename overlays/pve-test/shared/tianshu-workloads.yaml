@@ -196,8 +196,6 @@ data:
                 sql-session-factory-bean-name: sqlSessionFactory
                 auto-initialize-ddl: false
                 manifest-resource: db/egon-outbox-mp/manifest.json
-          transactional-outbox:
-            require-active-transaction: false
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -221,7 +219,7 @@ spec:
     metadata:
       annotations:
         stellar.io/id-authority-revision: '2026-11-27T07:38:23Z'
-        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v1'
+        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/rabbitmq-test: 'true'
@@ -795,7 +793,7 @@ spec:
     metadata:
       annotations:
         stellar.io/id-authority-revision: '2026-11-27T07:38:23Z'
-        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v1'
+        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -1260,7 +1258,7 @@ spec:
     metadata:
       annotations:
         stellar.io/id-authority-revision: '2026-11-27T07:38:23Z'
-        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v1'
+        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -1733,7 +1731,7 @@ spec:
     metadata:
       annotations:
         stellar.io/id-authority-revision: '2026-11-27T07:38:23Z'
-        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v1'
+        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'

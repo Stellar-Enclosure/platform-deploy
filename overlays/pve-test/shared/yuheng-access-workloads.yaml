@@ -105,7 +105,7 @@ spec:
   template:
     metadata:
       annotations:
-        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v1'
+        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -357,7 +357,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:7dbd38e21383bda903f420beaa1509e7b69ff01bf9ef1277d897a5c66f64a94e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:1c20aa3ebfb84443172142d93c68e7b612dc21a089c3b31afc54dc0df828e546'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -434,7 +434,7 @@ spec:
             - mountPath: '/tmp'
               name: tmp
             - mountPath: '/var/run/tianquan/identity'
-              name: identity
+              name: identity-projected
               readOnly: true
             - mountPath: '/etc/stellar/identity-config'
               name: identity-config
@@ -464,7 +464,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:7dbd38e21383bda903f420beaa1509e7b69ff01bf9ef1277d897a5c66f64a94e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:1c20aa3ebfb84443172142d93c68e7b612dc21a089c3b31afc54dc0df828e546'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -520,10 +520,20 @@ spec:
             defaultMode: 420
             name: wave-b-hikari
           name: hikari
-        - name: identity
-          secret:
+        - name: identity-projected
+          projected:
             defaultMode: 420
-            secretName: stellar-test-yuheng-mcp-identity
+            sources:
+              - secret:
+                  name: stellar-test-yuheng-identity
+                  items:
+                    - key: jwks.json
+                      path: jwks.json
+              - secret:
+                  name: stellar-test-yuheng-mcp-identity
+                  items:
+                    - key: service-credentials.json
+                      path: service-credentials.json
         - configMap:
             defaultMode: 420
             name: mcp-access-service-identity-config-cmkdgtgd87
@@ -564,7 +574,7 @@ spec:
   template:
     metadata:
       annotations:
-        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v1'
+        stellar.io/sharding-rollout: '2026-12-14-2db4tbl-v2'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -768,7 +778,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:1f04c63be04f25c6be9918d2f564f6328e2aef6db90d9e2195d6150389ee38b4'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:4b19716da840428f5e087cc4793b76c8863468337b52224cffc9084bfa773459'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -865,7 +875,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:1f04c63be04f25c6be9918d2f564f6328e2aef6db90d9e2195d6150389ee38b4'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:4b19716da840428f5e087cc4793b76c8863468337b52224cffc9084bfa773459'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
