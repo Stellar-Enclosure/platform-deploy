@@ -61,7 +61,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:c0c482e4f1c91b7ac472965647c45b8b45476d9966a7e7b890c7383abaea76ff
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:a02a56a1990fa5025f90eda6f677bde691eddfff01bf0552efbdfffb06bb53a4
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -192,6 +192,50 @@ spec:
             secretKeyRef:
               name: stellar-redis-test-auth
               key: password
+        - name: YUHENG_OPENAPI_REPORTING_ENABLED
+          value: 'true'
+        - name: SPRINGDOC_API_DOCS_ENABLED
+          value: 'true'
+        - name: SPRINGDOC_API_DOCS_VERSION
+          value: OPENAPI_3_1
+        - name: SPRINGDOC_SWAGGER_UI_ENABLED
+          value: 'false'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_PUBLISHED_GROUPS
+          value: tianquan
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BIZ_CODE
+          value: xingyuan
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_CODE
+          value: tianquan-service
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_NAME
+          value: 天权身份与权限治理服务
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENV
+          value: test
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
+          value: ziwei-test
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
+          value: '0.1.0'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
+          value: ad1b0b37-65
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
+          value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
+          value: /etc/stellar/trust/ca.crt
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
+          value: '20'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yuheng-reporting-bootstrap
+              key: access-key
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yuheng-reporting-bootstrap
+              key: secret-key
         ports:
         - name: http
           containerPort: 18120

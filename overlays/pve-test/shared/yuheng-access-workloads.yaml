@@ -357,7 +357,51 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:3a6844b0d4548e2fd2280732100676789be0c353a0547d9de5639cb4a5148d14'
+            - name: YUHENG_OPENAPI_REPORTING_ENABLED
+              value: 'true'
+            - name: SPRINGDOC_API_DOCS_ENABLED
+              value: 'true'
+            - name: SPRINGDOC_API_DOCS_VERSION
+              value: OPENAPI_3_1
+            - name: SPRINGDOC_SWAGGER_UI_ENABLED
+              value: 'false'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_PUBLISHED_GROUPS
+              value: yuheng-mcp
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BIZ_CODE
+              value: xingyuan
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_CODE
+              value: mcp-access-service
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_NAME
+              value: 玉衡 MCP 接入服务
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENV
+              value: test
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
+              value: ziwei-test
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
+              value: '0.0.3'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
+              value: 5c61760c-42
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
+              value: 'https://yuheng-admin.ziwei-test.svc.cluster.local:8080'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
+              value: '/etc/stellar/trust/ca.crt'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
+              value: '20'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: access-key
+                  name: yuheng-reporting-bootstrap
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: secret-key
+                  name: yuheng-reporting-bootstrap
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:ae90e96b3ca2d8acdfe70decf205efcdca491d42c4f75f8985b0f39f326de054'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -464,7 +508,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:3a6844b0d4548e2fd2280732100676789be0c353a0547d9de5639cb4a5148d14'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:ae90e96b3ca2d8acdfe70decf205efcdca491d42c4f75f8985b0f39f326de054'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -778,7 +822,51 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:f3a6ba726bd69c7bfe2af7643d0960b116e98a5ddd6c6c0e521236761051fb4a'
+            - name: YUHENG_OPENAPI_REPORTING_ENABLED
+              value: 'true'
+            - name: SPRINGDOC_API_DOCS_ENABLED
+              value: 'true'
+            - name: SPRINGDOC_API_DOCS_VERSION
+              value: OPENAPI_3_1
+            - name: SPRINGDOC_SWAGGER_UI_ENABLED
+              value: 'false'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_PUBLISHED_GROUPS
+              value: yuheng-llm
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BIZ_CODE
+              value: xingyuan
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_CODE
+              value: model-access-service
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_NAME
+              value: 玉衡模型接入服务
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENV
+              value: test
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
+              value: ziwei-test
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
+              value: '0.0.3'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
+              value: 5c61760c-42
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
+              value: 'https://yuheng-admin.ziwei-test.svc.cluster.local:8080'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
+              value: '/etc/stellar/trust/ca.crt'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
+              value: '20'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: access-key
+                  name: yuheng-reporting-bootstrap
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: secret-key
+                  name: yuheng-reporting-bootstrap
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:13fcd4a42e2cdd2dca4b0227d595aa7b1818f4c91154d3b38cfde895a8ff3afb'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -875,7 +963,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:f3a6ba726bd69c7bfe2af7643d0960b116e98a5ddd6c6c0e521236761051fb4a'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:13fcd4a42e2cdd2dca4b0227d595aa7b1818f4c91154d3b38cfde895a8ff3afb'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:

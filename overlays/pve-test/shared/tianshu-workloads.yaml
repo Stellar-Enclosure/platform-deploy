@@ -501,7 +501,51 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: TIANSHU_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e'
+            - name: YUHENG_OPENAPI_REPORTING_ENABLED
+              value: 'true'
+            - name: SPRINGDOC_API_DOCS_ENABLED
+              value: 'true'
+            - name: SPRINGDOC_API_DOCS_VERSION
+              value: OPENAPI_3_1
+            - name: SPRINGDOC_SWAGGER_UI_ENABLED
+              value: 'false'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_PUBLISHED_GROUPS
+              value: tianshu
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BIZ_CODE
+              value: xingyuan
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_CODE
+              value: tianshu-admin
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_NAME
+              value: 天枢配置与元数据服务
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENV
+              value: test
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
+              value: ziwei-test
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
+              value: '0.0.1'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
+              value: 001e23b6-61
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
+              value: 'https://yuheng-admin.ziwei-test.svc.cluster.local:8080'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
+              value: '/etc/stellar/trust/ca.crt'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
+              value: '20'
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: access-key
+                  name: yuheng-reporting-bootstrap
+            - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: secret-key
+                  name: yuheng-reporting-bootstrap
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -678,7 +722,7 @@ spec:
           env:
             - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
               value: '5c78afce0356d55a0ab46835520fa338335bfdf6a9fb442439b56006f872f7d4'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -1045,7 +1089,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: TIANSHU_MODELING_AUTO_INIT
               value: 'false'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -1149,7 +1193,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -1515,7 +1559,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: TIANSHU_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -1618,7 +1662,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -1991,7 +2035,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: TIANSHU_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -2094,7 +2138,7 @@ spec:
           env:
             - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
               value: '5c78afce0356d55a0ab46835520fa338335bfdf6a9fb442439b56006f872f7d4'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:

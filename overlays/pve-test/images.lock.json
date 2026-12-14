@@ -15,9 +15,9 @@
       "name": "tianquan",
       "repo": "tianquan-service",
       "wave": "A",
-      "commit": "a1f2889d7d8eacf38798ef2ae8ffb377121ff02b",
-      "pipelineId": 64,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:c0c482e4f1c91b7ac472965647c45b8b45476d9966a7e7b890c7383abaea76ff",
+      "commit": "ad1b0b3759d62bd25ea9a91d982c0de7e43b578b",
+      "pipelineId": 65,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:a02a56a1990fa5025f90eda6f677bde691eddfff01bf0552efbdfffb06bb53a4",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -80,9 +80,9 @@
       "name": "tianshu-admin",
       "repo": "tianshu-service",
       "wave": "A",
-      "commit": "c17ecb0f1beb6fefa31d72f41dd316f8b7ce2fe7",
-      "pipelineId": 60,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:4567d8d64298147ff45004af9078312ed1fcfc9909e9a68e0c91b35391c5a05e",
+      "commit": "001e23b6d898df9b9de4f237dcb7385817fb0d96",
+      "pipelineId": 61,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -102,9 +102,9 @@
       "name": "mcp-access-service",
       "repo": "yuheng-service",
       "wave": "B",
-      "commit": "7d3c46d967cf10d07cb71bb03477176f9ad963b8",
-      "pipelineId": 41,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:3a6844b0d4548e2fd2280732100676789be0c353a0547d9de5639cb4a5148d14",
+      "commit": "5c61760cdc90f2e9ead681e7fd28dabfa4659ba9",
+      "pipelineId": 42,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:ae90e96b3ca2d8acdfe70decf205efcdca491d42c4f75f8985b0f39f326de054",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -113,9 +113,9 @@
       "name": "model-access-service",
       "repo": "yuheng-service",
       "wave": "B",
-      "commit": "7d3c46d967cf10d07cb71bb03477176f9ad963b8",
-      "pipelineId": 41,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:f3a6ba726bd69c7bfe2af7643d0960b116e98a5ddd6c6c0e521236761051fb4a",
+      "commit": "5c61760cdc90f2e9ead681e7fd28dabfa4659ba9",
+      "pipelineId": 42,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:13fcd4a42e2cdd2dca4b0227d595aa7b1818f4c91154d3b38cfde895a8ff3afb",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -124,9 +124,9 @@
       "name": "yuheng-admin",
       "repo": "yuheng-service",
       "wave": "B",
-      "commit": "7d3c46d967cf10d07cb71bb03477176f9ad963b8",
-      "pipelineId": 41,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:d41624acd3af6d4851b9d9021d7afd678ab09320653ae14eedd9f125618911e5",
+      "commit": "5c61760cdc90f2e9ead681e7fd28dabfa4659ba9",
+      "pipelineId": 42,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:3522f7552ca14444b729f12caa9324b4ad6cfe16637976513fb9630ba56c2763",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -146,9 +146,9 @@
       "name": "tianji-agent-server",
       "repo": "tianji-service",
       "wave": "C",
-      "commit": "990a699ab048df213ca8eb5673e6611ee9b38021",
-      "pipelineId": 14,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:b1c80ccc7eed1d69a91327717c925b8b2081ca97dcef17eca71235e11992ae5e",
+      "commit": "cab9a8bd39175e644899c7ecbe302686c74dee06",
+      "pipelineId": 15,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:0d74621cc950f9bcf355d567ff7e09cb0dd04ed8f167207ab363ec065b1b0915",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -157,9 +157,9 @@
       "name": "tianji-process-server",
       "repo": "tianji-service",
       "wave": "C",
-      "commit": "990a699ab048df213ca8eb5673e6611ee9b38021",
-      "pipelineId": 14,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:8b16d2c286976792ceb600b98ed95c8e306b481fcaf6b8b3c2e62e7fce0f6817",
+      "commit": "cab9a8bd39175e644899c7ecbe302686c74dee06",
+      "pipelineId": 15,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:7b4b28db8c0ae56053a7893adc5a1ca32fdf4439148170e06e666badb464297d",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -179,9 +179,9 @@
       "name": "yaoguang-admin",
       "repo": "yaoguang-service",
       "wave": "C",
-      "commit": "95aef2f2a2246208a76f01729a87097aa20f0a7b",
-      "pipelineId": 36,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:c4d42ffd3f031a777ce8cee07717d050e3afbee9a86b1f1abc6b23c8af029f6a",
+      "commit": "3acff873ebbe7c301aa48458167ff194edcd1c54",
+      "pipelineId": 38,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:82024e801efa4f794ee33baa8590c07175091adaa20ab92b9d56587c9e67a6df",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -201,9 +201,9 @@
       "name": "tianxuan-service",
       "repo": "tianxuan-service",
       "wave": "A",
-      "commit": "6bf4b8df050cdbf31414d06e7662c991f8149933",
-      "pipelineId": 14,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:90e2ee2be1098310f2f3777d0359d013c512fd435834dbff81b0f9f8d9ee009a",
+      "commit": "dd26cf30a4a440da97a6e0bf3c75938aa5b637ce",
+      "pipelineId": 16,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:a9450336ca834cc22c5751fae77ef1d0b525deca0ef2b39daa124e5e905bb20a",
       "trivySummary": {
         "status": "NotObserved"
       }
