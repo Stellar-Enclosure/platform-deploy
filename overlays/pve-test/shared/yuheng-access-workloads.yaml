@@ -357,7 +357,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:5cc17780bfe2f05eb2b95a7ca2943954db538f22b4d77fc2adc3d40e30997958'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b570e0832db887e6e2ad9d00c8400dab1f7b69b7a4266e7651aae9228db228f9'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -464,7 +464,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:5cc17780bfe2f05eb2b95a7ca2943954db538f22b4d77fc2adc3d40e30997958'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b570e0832db887e6e2ad9d00c8400dab1f7b69b7a4266e7651aae9228db228f9'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -778,7 +778,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:1b21c7a668904b62b921545ae8e1dd4f86b55252d321f8d618a2508fa751271a'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:ebd3f0ef9274a3b75ca999c55b3da882cb13bb4e8fc9b53e2655c1e2b87be85c'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -875,7 +875,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:1b21c7a668904b62b921545ae8e1dd4f86b55252d321f8d618a2508fa751271a'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:ebd3f0ef9274a3b75ca999c55b3da882cb13bb4e8fc9b53e2655c1e2b87be85c'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
