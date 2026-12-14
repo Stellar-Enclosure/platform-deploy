@@ -222,12 +222,14 @@ spec:
           value: 0.0.0.0
         - name: YUHENG_ADMIN_CILIUM_ROUTE_NAMESPACE
           value: ziwei-test
+        - name: YUHENG_ADMIN_CILIUM_GATEWAY_CLASS_NAME
+          value: cnpl-internal
         - name: YUHENG_ADMIN_CILIUM_ALLOW_EMPTY_BOOTSTRAP_INVENTORY
-          value: 'true'
+          value: 'false'
         - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_FILE
           value: /etc/stellar/publication/inventory.json
         - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_SHA256
-          value: cb22a4b714e54066441accddc3bba20cd9f78ffa40e7ade639f743c9d79fa081
+          value: 535bb63dad17aeeb3361546b86a3efdc55288ff0b59e0114b25f70b54030dbba
         - name: SPRING_RABBITMQ_HOST
           value: rabbitmq-test.data-test.svc.cluster.local
         - name: SPRING_RABBITMQ_PORT
@@ -344,7 +346,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:93bebfc3b66f0265bd5cc9565b61c584f51fd00416737a75fecfdf1872f3d563
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:fff81aa4ba7d54f58570d1915861d75ad8051440932c9db69fb9be93e13335a4
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -524,7 +526,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:93bebfc3b66f0265bd5cc9565b61c584f51fd00416737a75fecfdf1872f3d563
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:fff81aa4ba7d54f58570d1915861d75ad8051440932c9db69fb9be93e13335a4
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -620,7 +622,7 @@ spec:
         name: edge-tmp
       - configMap:
           defaultMode: 420
-          name: wave-b-publication-inventory-kgh6c62f5k
+          name: yuheng-publication-inventory
         name: publication
       - name: tenant-receiver-runtime
         secret:
@@ -1011,13 +1013,13 @@ spec:
         - name: YUHENG_ADMIN_CILIUM_GATEWAY_CLASS_NAME
           value: cnpl-internal
         - name: YUHENG_ADMIN_CILIUM_ALLOW_EMPTY_BOOTSTRAP_INVENTORY
-          value: 'true'
+          value: 'false'
         - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_FILE
           value: /etc/stellar/publication/inventory.json
         - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_SHA256
-          value: cb22a4b714e54066441accddc3bba20cd9f78ffa40e7ade639f743c9d79fa081
+          value: 535bb63dad17aeeb3361546b86a3efdc55288ff0b59e0114b25f70b54030dbba
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"tianquan.auth.enabled":false}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
@@ -1096,7 +1098,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:c6552f4a5d8f4ab54105b488ce974f5d9e9ab5cb5f67a7a45028489f2f7afd32
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:fff81aa4ba7d54f58570d1915861d75ad8051440932c9db69fb9be93e13335a4
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1192,7 +1194,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:c6552f4a5d8f4ab54105b488ce974f5d9e9ab5cb5f67a7a45028489f2f7afd32
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:fff81aa4ba7d54f58570d1915861d75ad8051440932c9db69fb9be93e13335a4
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1269,5 +1271,14 @@ spec:
         name: probe-state
       - configMap:
           defaultMode: 420
-          name: wave-b-publication-inventory-kgh6c62f5k
+          name: yuheng-publication-inventory
         name: publication
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yuheng-publication-inventory
+  namespace: ziwei-test
+data:
+  inventory.json: |
+    {"schemaVersion":"1","bindings":[{"ownerTenantId":119667689788309504,"gatewayGroupId":1,"routeId":"yaoguang-public-smoke","operationId":"yaoguang-smoke-op","environment":"test","logicalNamespace":"ziwei-test","bindingId":"ziwei-test-yaoguang-public-v1","bindingVersion":1,"publicationDomain":{"clusterId":"pve-test","publicationDomainId":"ziwei-test-tenant-entry","topologyVersion":"ziwei-test-v1","bindings":[{"gatewayNamespace":"ziwei-test","gatewayName":"stellar-test-gw","listenerName":"tenant-entry-https"}],"complete":true},"gateway":{"namespace":"ziwei-test","name":"stellar-test-gw","uid":"0c6e1638-2f83-4d3d-bb09-9b2dfb0d32b4","listenerName":"tenant-entry-https","https443Verified":true,"forwardedHeadersVerified":true},"routeNamespace":"ziwei-test","approvedHostnames":["control.stellar.k8s.internal.egon.top","yaoguang-api.stellar.k8s.internal.egon.top"],"approvedMethods":["GET","HEAD","POST"],"approvedPathPrefixes":["/api/v1/yaoguang/public"],"backends":[{"namespace":"ziwei-test","name":"yaoguang-public","uid":"a90a2f00-49b9-4232-b90c-412f4fbc86de","resourceVersion":"14253101","port":80,"targetPort":8080,"weight":100,"upstreamProtocol":"HTTP_1_1","grant":null,"endpointSliceDigest":"333322aa6b2004dad156ddbd895d437cac6cde5ad41a1c06d0e68b1f6eb3b605","readyEndpointIds":["6c30eeff-0ed4-4472-8736-70af4f83f8f3"],"networkAdmissionVerified":true}],"authorization":{"profile":"oauth2-resource-server-v1","resourceUri":"https://yaoguang-api.stellar.k8s.internal.egon.top/api/v1/yaoguang","version":"1","contentSha256":"0000000000000000000000000000000000000000000000000000000000000000","resourceServerVerified":true,"policies":[]}}]}
