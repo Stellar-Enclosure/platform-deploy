@@ -400,8 +400,6 @@ spec:
           value: '0.0.1-SNAPSHOT'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
           value: dd26cf30-16
-        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ENABLED
-          value: 'true'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
