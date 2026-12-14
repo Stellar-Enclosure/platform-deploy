@@ -289,8 +289,7 @@ rules:
   - services
   verbs:
   - get
-  resourceNames:
-  - yaoguang-public
+  - list
 - apiGroups:
   - discovery.k8s.io
   resources:

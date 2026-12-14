@@ -232,10 +232,20 @@ spec:
           value: cnpl-internal
         - name: YUHENG_ADMIN_CILIUM_ALLOW_EMPTY_BOOTSTRAP_INVENTORY
           value: 'false'
-        - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_FILE
-          value: /etc/stellar/publication/inventory.json
-        - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_SHA256
-          value: 535bb63dad17aeeb3361546b86a3efdc55288ff0b59e0114b25f70b54030dbba
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_ENABLED
+          value: 'true'
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_CLUSTER_ID
+          value: pve-test
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_GATEWAY_NAMESPACE
+          value: ziwei-test
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_GATEWAY_NAME
+          value: stellar-test-gw
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_GATEWAY_UID
+          value: 0c6e1638-2f83-4d3d-bb09-9b2dfb0d32b4
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_LISTENER_NAME
+          value: tenant-entry-https
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_APPROVED_HOSTNAMES_0
+          value: '*.stellar.k8s.internal.egon.top'
         - name: SPRING_RABBITMQ_HOST
           value: rabbitmq-test.data-test.svc.cluster.local
         - name: SPRING_RABBITMQ_PORT
@@ -352,7 +362,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:c6c9c1e354055d3e5736e4a5ce7b7c4a4dc943a9da0317dfd311419b571334bc
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:79b18eefbc8779f5f17f423b849fc76d20481e704a2e57a9219220e6bdee14dd
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -535,7 +545,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:c6c9c1e354055d3e5736e4a5ce7b7c4a4dc943a9da0317dfd311419b571334bc
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:79b18eefbc8779f5f17f423b849fc76d20481e704a2e57a9219220e6bdee14dd
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -742,7 +752,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       automountServiceAccountToken: false
       containers:
-      - image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-web@sha256:7de57d6b5dd4696e0fe87aeec75453ec34806b973983ba774704bb5883675ad2
+      - image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-web@sha256:79cb9a70f9e13c1ed394b5d6325730a60629fce59ae7840fbcc1de4d6061e6a2
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1033,10 +1043,20 @@ spec:
           value: cnpl-internal
         - name: YUHENG_ADMIN_CILIUM_ALLOW_EMPTY_BOOTSTRAP_INVENTORY
           value: 'false'
-        - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_FILE
-          value: /etc/stellar/publication/inventory.json
-        - name: YUHENG_ADMIN_CILIUM_PUBLICATION_INVENTORY_SHA256
-          value: 535bb63dad17aeeb3361546b86a3efdc55288ff0b59e0114b25f70b54030dbba
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_ENABLED
+          value: 'true'
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_CLUSTER_ID
+          value: pve-test
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_GATEWAY_NAMESPACE
+          value: ziwei-test
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_GATEWAY_NAME
+          value: stellar-test-gw
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_GATEWAY_UID
+          value: 0c6e1638-2f83-4d3d-bb09-9b2dfb0d32b4
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_LISTENER_NAME
+          value: tenant-entry-https
+        - name: YUHENG_ADMIN_CILIUM_DYNAMIC_APPROVED_HOSTNAMES_0
+          value: '*.stellar.k8s.internal.egon.top'
         - name: SPRING_APPLICATION_JSON
           value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"tianquan.auth.enabled":false}'
         - name: STELLAR_YUHENG_DB_USER
@@ -1117,7 +1137,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:c6c9c1e354055d3e5736e4a5ce7b7c4a4dc943a9da0317dfd311419b571334bc
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:79b18eefbc8779f5f17f423b849fc76d20481e704a2e57a9219220e6bdee14dd
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1216,7 +1236,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:c6c9c1e354055d3e5736e4a5ce7b7c4a4dc943a9da0317dfd311419b571334bc
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:79b18eefbc8779f5f17f423b849fc76d20481e704a2e57a9219220e6bdee14dd
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
