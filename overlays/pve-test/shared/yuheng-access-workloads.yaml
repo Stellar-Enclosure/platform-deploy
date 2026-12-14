@@ -399,7 +399,7 @@ spec:
                 secretKeyRef:
                   key: secret-key
                   name: yuheng-reporting-bootstrap
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:122bdd97ed2c947d55fc6ffc5539750a1d0192c7e604e4d2a220757765d24698'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:f3dea8f943139da1a1bebf1d4e5ed4cc9f58b956003e187db2f692d851e55f6e'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -506,7 +506,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:122bdd97ed2c947d55fc6ffc5539750a1d0192c7e604e4d2a220757765d24698'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:f3dea8f943139da1a1bebf1d4e5ed4cc9f58b956003e187db2f692d851e55f6e'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -862,7 +862,7 @@ spec:
                 secretKeyRef:
                   key: secret-key
                   name: yuheng-reporting-bootstrap
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:806e4b959737f3b89d16b70ebfb10d28f625e969369ae037cf4c8088eb56d2c7'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:74812d5d8746355a584a708a7607ee792043ce7ae916f2fcb6522cd68f58d998'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -959,7 +959,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:806e4b959737f3b89d16b70ebfb10d28f625e969369ae037cf4c8088eb56d2c7'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:74812d5d8746355a584a708a7607ee792043ce7ae916f2fcb6522cd68f58d998'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:

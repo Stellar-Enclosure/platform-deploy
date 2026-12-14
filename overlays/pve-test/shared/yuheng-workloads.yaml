@@ -428,7 +428,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:d190337dfd05201a3aa78223cbe37c08d15ad6b581ac7331ce44698e38d31896
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:e00b3868938819bd2ff440c4bb1ea4b270d9419fe6b2485ed3b4309b9404651f
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -611,7 +611,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:d190337dfd05201a3aa78223cbe37c08d15ad6b581ac7331ce44698e38d31896
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:e00b3868938819bd2ff440c4bb1ea4b270d9419fe6b2485ed3b4309b9404651f
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1236,7 +1236,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:d190337dfd05201a3aa78223cbe37c08d15ad6b581ac7331ce44698e38d31896
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:e00b3868938819bd2ff440c4bb1ea4b270d9419fe6b2485ed3b4309b9404651f
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1335,7 +1335,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:d190337dfd05201a3aa78223cbe37c08d15ad6b581ac7331ce44698e38d31896
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:e00b3868938819bd2ff440c4bb1ea4b270d9419fe6b2485ed3b4309b9404651f
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
