@@ -61,7 +61,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:aecce473e2b95216fbf5ee07f7cc411b0ddc10eb1483d9da598b63b2c1557149
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:8d161e603d156c969f2e81a7846861ecf1f6cdf3b16677532c8beaec529761cf
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -71,7 +71,15 @@ spec:
         - name: MANAGEMENT_PORT
           value: '9090'
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: TIANQUAN_SINGLE_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: TIANQUAN_SHARD_0_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: TIANQUAN_SHARD_1_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: TIANQUAN_SHARDING_TABLES_PER_GROUP
+          value: '4'
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -83,7 +91,7 @@ spec:
               name: tianquan-pg-runtime-auth
               key: password
         - name: TIANQUAN_FLYWAY_ENABLED
-          value: 'true'
+          value: 'false'
         - name: TIANQUAN_S3_ENABLED
           value: 'true'
         - name: TIANQUAN_S3_ENDPOINT
@@ -105,7 +113,7 @@ spec:
               name: yaoguang-portal-avatar-s3
               key: secret-access-key
         - name: TIANQUAN_TIANSHU_DB_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt,jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANQUAN_TIANSHU_DB_USERNAME
           valueFrom:
             secretKeyRef:

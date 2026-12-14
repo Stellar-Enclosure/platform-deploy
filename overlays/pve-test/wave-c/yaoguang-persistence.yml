@@ -4,60 +4,133 @@ yaoguang:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
     service-user-id: stellar-test-yaoguang
-    expected-schema-version: '20261213_001'
-    expected-schema-sha256: '30dab50c70dda111dfce457b7eb7d0bf62d5a79dc83a4087b6a92774781f089d'
+    expected-schema-version: '20261214_001'
+    expected-schema-sha256: '8e1761c182c0267a544627e2f29e606c4416d2b56b1969c2a57f1295a2222c23'
     managed-ddl-enabled: "${STELLAR_YAOGUANG_MANAGED_DDL:false}"
 egon:
   cola:
     component:
       transactional-outbox:
         enabled: false
+        require-active-transaction: false
       mybatis-plus:
         enabled: true
         ddl:
           enabled: "${STELLAR_YAOGUANG_MANAGED_DDL:false}"
           auto-migrate: false
+        tenant-id:
+          ignored-tables:
+          - egon_cola_outbox_message
+          - ddl_history
         sharding:
           enabled: true
           mode: SHARDING
           config-style: STRATEGY
           transaction-default-type: LOCAL
           data-sources:
+          - name: yaoguang_single
+            logical-name: yaoguang_single
+            role: PRIMARY
+            driver-class-name: org.postgresql.Driver
+            jdbc-url: "${YAOGUANG_SINGLE_DATABASE_URL:${SPRING_DATASOURCE_URL}}"
+            username: "${SPRING_DATASOURCE_USERNAME}"
+            password: "${SPRING_DATASOURCE_PASSWORD}"
           - name: yaoguang_0
             logical-name: yaoguang_0
             role: PRIMARY
             driver-class-name: org.postgresql.Driver
-            jdbc-url: "${SPRING_DATASOURCE_URL}"
+            jdbc-url: "${YAOGUANG_SHARD_0_DATABASE_URL:${SPRING_DATASOURCE_URL}}"
+            username: "${SPRING_DATASOURCE_USERNAME}"
+            password: "${SPRING_DATASOURCE_PASSWORD}"
+          - name: yaoguang_1
+            logical-name: yaoguang_1
+            role: PRIMARY
+            driver-class-name: org.postgresql.Driver
+            jdbc-url: "${YAOGUANG_SHARD_1_DATABASE_URL:${SPRING_DATASOURCE_URL}}"
             username: "${SPRING_DATASOURCE_USERNAME}"
             password: "${SPRING_DATASOURCE_PASSWORD}"
           tables:
             yaoguang_portal_avatar:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_knowledge_base:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_knowledge_category:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_knowledge_folder:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_knowledge_acl:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_knowledge_document:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_knowledge_revision:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_knowledge_chunk:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_knowledge_job:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_wiki_page:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_wiki_revision:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_idempotency_record:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
             yaoguang_audit_log:
               type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            egon_cola_outbox_message:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              table-columns: [tenant_id, shard_slot]
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+              schema: egon_outbox
+            egon_cola_outbox_queue_member:
+              type: SINGLE
+              data-source: yaoguang_single
+              schema: egon_outbox
+            egon_cola_outbox_queue_lease:
+              type: SINGLE
+              data-source: yaoguang_single
+              schema: egon_outbox
             ddl_history:
               type: SINGLE
-              data-source: yaoguang_0
+              data-source: yaoguang_single
               schema: public

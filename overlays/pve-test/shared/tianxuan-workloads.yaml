@@ -30,7 +30,7 @@ data:
         name: tianxuan-service
       datasource:
         driver-class-name: org.postgresql.Driver
-        url: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianxuan_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        url: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianxuan_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         username: ${SPRING_DATASOURCE_USERNAME}
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
@@ -68,6 +68,12 @@ data:
             enabled: false
           mybatis-plus:
             enabled: true
+            ddl:
+              enabled: false
+            tenant-id:
+              ignored-tables:
+              - egon_cola_outbox_message
+              - ddl_history
             sharding:
               enabled: true
               mode: SHARDING
@@ -78,15 +84,49 @@ data:
                 logical-name: master_data
                 role: PRIMARY
                 driver-class-name: org.postgresql.Driver
-                jdbc-url: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianxuan_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+                jdbc-url: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianxuan_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+                username: ${SPRING_DATASOURCE_USERNAME}
+                password: ${SPRING_DATASOURCE_PASSWORD}
+              - name: shard_0
+                logical-name: shard_0
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianxuan_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+                username: ${SPRING_DATASOURCE_USERNAME}
+                password: ${SPRING_DATASOURCE_PASSWORD}
+              - name: shard_1
+                logical-name: shard_1
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianxuan_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
                 username: ${SPRING_DATASOURCE_USERNAME}
                 password: ${SPRING_DATASOURCE_PASSWORD}
               tables:
                 tianxuan_dtp_audit_events:
+                  type: STANDARD_TENANT_ID
+                  shard-groups: [shard_0, shard_1]
+                  tables-per-group: 4
+                egon_cola_outbox_message:
+                  type: STANDARD_TENANT_ID
+                  shard-groups: [shard_0, shard_1]
+                  tables-per-group: 4
+                  table-columns: [tenant_id, shard_slot]
+                  schema: egon_outbox
+                egon_cola_outbox_queue_member:
                   type: SINGLE
                   data-source: master_data
+                  schema: egon_outbox
+                egon_cola_outbox_queue_lease:
+                  type: SINGLE
+                  data-source: master_data
+                  schema: egon_outbox
+                ddl_history:
+                  type: SINGLE
+                  data-source: master_data
+                  schema: public
           transactional-outbox:
             enabled: false
+            require-active-transaction: false
             rabbitmq:
               enabled: false
           rpc:
@@ -213,7 +253,7 @@ spec:
   template:
     metadata:
       annotations:
-        stellar.io/runtime-config-rev: '2026-12-13-k8s-console-v1'
+        stellar.io/runtime-config-rev: '2026-12-14-sharding-2db4tbl-v1'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -235,7 +275,7 @@ spec:
       terminationGracePeriodSeconds: 30
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:47c4323d14d6e44c0f4b91f30f34564d0d29855faff1637f852e740a57f61145
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:90e2ee2be1098310f2f3777d0359d013c512fd435834dbff81b0f9f8d9ee009a
         imagePullPolicy: IfNotPresent
         command:
         - /bin/sh
@@ -271,7 +311,7 @@ spec:
           mountPath: /output
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:47c4323d14d6e44c0f4b91f30f34564d0d29855faff1637f852e740a57f61145
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:90e2ee2be1098310f2f3777d0359d013c512fd435834dbff81b0f9f8d9ee009a
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS

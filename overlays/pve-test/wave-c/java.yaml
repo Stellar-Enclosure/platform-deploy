@@ -97,7 +97,13 @@ spec:
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SINGLE_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SHARD_0_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SHARD_1_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -121,7 +127,7 @@ spec:
         - name: WORKLOAD_UID
           value: 11d93370-02fa-4f8c-8fa1-23d55016c829
         - name: YAOGUANG_DATABASE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: STELLAR_YAOGUANG_MANAGED_DDL
           value: 'false'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
@@ -165,7 +171,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:ee3ca987b47aaa2f947623ac972ab1f161a43f9ee33bc5e5cbef6c9bfdcec1c3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:081f342ffb356996bf942242e85192c43825a975fa32fa9141a66b7cb162e7eb
         startupProbe:
           httpGet:
             port: 9090
@@ -295,7 +301,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:ee3ca987b47aaa2f947623ac972ab1f161a43f9ee33bc5e5cbef6c9bfdcec1c3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:081f342ffb356996bf942242e85192c43825a975fa32fa9141a66b7cb162e7eb
         command:
         - "/bin/sh"
         - "-ec"
@@ -412,7 +418,13 @@ spec:
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SINGLE_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SHARD_0_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SHARD_1_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -436,7 +448,7 @@ spec:
         - name: WORKLOAD_UID
           value: 11d93370-02fa-4f8c-8fa1-23d55016c829
         - name: YAOGUANG_DATABASE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: STELLAR_YAOGUANG_MANAGED_DDL
           value: 'false'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
@@ -480,7 +492,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:ee3ca987b47aaa2f947623ac972ab1f161a43f9ee33bc5e5cbef6c9bfdcec1c3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:081f342ffb356996bf942242e85192c43825a975fa32fa9141a66b7cb162e7eb
         startupProbe:
           httpGet:
             port: 9090
@@ -610,7 +622,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:ee3ca987b47aaa2f947623ac972ab1f161a43f9ee33bc5e5cbef6c9bfdcec1c3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:081f342ffb356996bf942242e85192c43825a975fa32fa9141a66b7cb162e7eb
         command:
         - "/bin/sh"
         - "-ec"
@@ -734,7 +746,13 @@ spec:
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SINGLE_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SHARD_0_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: YAOGUANG_SHARD_1_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -758,7 +776,7 @@ spec:
         - name: WORKLOAD_UID
           value: f092e8d4-188f-4b5c-be63-42e3e019f818
         - name: YAOGUANG_DATABASE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: STELLAR_YAOGUANG_MANAGED_DDL
           value: 'false'
         - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
@@ -802,7 +820,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:ee3ca987b47aaa2f947623ac972ab1f161a43f9ee33bc5e5cbef6c9bfdcec1c3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:081f342ffb356996bf942242e85192c43825a975fa32fa9141a66b7cb162e7eb
         startupProbe:
           httpGet:
             port: 9090
@@ -932,7 +950,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:ee3ca987b47aaa2f947623ac972ab1f161a43f9ee33bc5e5cbef6c9bfdcec1c3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:081f342ffb356996bf942242e85192c43825a975fa32fa9141a66b7cb162e7eb
         command:
         - "/bin/sh"
         - "-ec"

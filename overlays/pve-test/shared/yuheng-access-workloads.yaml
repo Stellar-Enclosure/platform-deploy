@@ -1,0 +1,935 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yuheng-mcp-sharded-persistence
+  namespace: ziwei-test
+data:
+  persistence.yml: |
+    ---
+    egon:
+      cola:
+        component:
+          mybatis-plus:
+            enabled: true
+            ddl:
+              enabled: false
+              auto-migrate: false
+            sharding:
+              enabled: true
+              mode: SHARDING
+              config-style: STRATEGY
+              transaction-default-type: LOCAL
+              data-sources:
+              - name: yuheng_0
+                logical-name: yuheng_0
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_SHARD_0_JDBC_URL}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              - name: yuheng_1
+                logical-name: yuheng_1
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_SHARD_1_JDBC_URL}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              tables:
+                gateway_idempotency_record: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_audit_log: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_approval: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_task_instance: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yuheng-model-sharded-persistence
+  namespace: ziwei-test
+data:
+  persistence.yml: |
+    ---
+    egon:
+      cola:
+        component:
+          mybatis-plus:
+            enabled: true
+            ddl:
+              enabled: false
+              auto-migrate: false
+            sharding:
+              enabled: true
+              mode: SHARDING
+              config-style: STRATEGY
+              transaction-default-type: LOCAL
+              data-sources:
+              - name: yuheng_0
+                logical-name: yuheng_0
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_SHARD_0_JDBC_URL}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              - name: yuheng_1
+                logical-name: yuheng_1
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_SHARD_1_JDBC_URL}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              tables:
+                gateway_llm_channel: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_llm_model: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-access-service
+  namespace: ziwei-test
+  annotations:
+    stellar.io/id-lease: disabled
+    stellar.io/probe-mode: http
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mcp-access-service
+      release: stable
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        stellar.io/sharding-rollout: 2026-12-14-2db4tbl-v1
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: mcp-access-service
+        release: stable
+        stellar.io/management-port: '9090'
+        stellar.io/security-domain: mcp-egress-test
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - preference:
+                matchExpressions:
+                  - key: node-role.kubernetes.io/worker
+                    operator: Exists
+              weight: 80
+            - preference:
+                matchExpressions:
+                  - key: node-role.kubernetes.io/infra
+                    operator: Exists
+              weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/worker
+                    operator: Exists
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+                  - key: node-role.kubernetes.io/storage
+                    operator: DoesNotExist
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/infra
+                    operator: Exists
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+                  - key: node-role.kubernetes.io/storage
+                    operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: mcp-access-service
+                  release: stable
+              topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+        - command:
+            - /bin/sh
+            - -ec
+            - 'exec java -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStoreType=PKCS12 "-Djavax.net.ssl.trustStorePassword=$(cat /etc/stellar/jdk-trust/store-pass)" -jar /app/app.jar "$@"'
+            - stellar-java
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: '-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties'
+            - name: MANAGEMENT_SERVER_PORT
+              value: '9090'
+            - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+              value: 'health,info,metrics,prometheus'
+            - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+              value: 'true'
+            - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+              value: 'http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces'
+            - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+              value: 'http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces'
+            - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+              value: '1.0'
+            - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+              value: logstash
+            - name: SPRING_FLYWAY_ENABLED
+              value: 'false'
+            - name: SPRING_PROFILES_ACTIVE
+              value: pve-test
+            - name: STELLAR_SHARED_ID_AUTHORITY_CONFIG_FILE
+              value: /etc/stellar/id/client.yml
+            - name: STELLAR_SHARED_ID_REDIS_ENDPOINTS
+              value: 'rediss://redis-test-leader.data-test.svc.cluster.local:6379'
+            - name: YUHENG_PERSISTENCE_TENANT_ID
+              value: '119667689788309504'
+            - name: YUHENG_PERSISTENCE_IDENTITY_TENANT_ID
+              value: '119667689788309504'
+            - name: YUHENG_PERSISTENCE_SERVICE_USER_ID
+              value: stellar-test-yuheng-mcp
+            - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_VERSION
+              value: 20261214_001
+            - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
+              value: 79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33
+            - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+              value: '6'
+            - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+              value: '1'
+            - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504'
+            - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top'
+            - name: TIANQUAN_SHOUBING_AUTHORITY_RESOURCE_URI
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/api'
+            - name: TIANQUAN_SHOUBING_JWK_SET_URI
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json'
+            - name: TIANQUAN_SHOUBING_TENANT_REALM_KEY
+              value: 'tenant:119667689788309504'
+            - name: TIANSHU_TENANT_ID
+              value: '119667689788309504'
+            - name: TIANQUAN_SHOUBING_PLATFORM_OAUTH_ISSUER
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/platform'
+            - name: TIANQUAN_SHOUBING_PLATFORM_JWK_SET_URI
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json'
+            - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
+              value: 'https://jianshen.test.stellar.k8s.internal.egon.top'
+            - name: STELLAR_YUHENG_JDBC_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+            - name: SPRING_DATASOURCE_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+            - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+              value: 'file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/mcp-persistence/persistence.yml'
+            - name: SERVER_PORT
+              value: '18084'
+            - name: YUHENG_MCP_AUTHORITY_PLATFORM_REGISTRATION_ID
+              value: yuheng-mcp-platform
+            - name: YUHENG_MCP_AUTHORITY_TENANT_A_REGISTRATION_ID
+              value: yuheng-mcp-tenant-a
+            - name: YUHENG_MCP_AUTHORITY_SERVICE_APP_ID
+              value: yuheng-mcp
+            - name: YUHENG_MCP_ENGINE_RESOURCE_SERVER_ID
+              value: stellar-test-yuheng-mcp
+            - name: YUHENG_MCP_ENGINE_RESOURCE_URI
+              value: 'https://yuheng.test.stellar.k8s.internal.egon.top/mcp'
+            - name: YUHENG_MCP_POSTGRES_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+            - name: YUHENG_MCP_TIANQUAN_JIANSHEN_SYSTEM_CODE
+              value: yuheng
+            - name: YUHENG_MCP_TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
+              value: 'https://jianshen.test.stellar.k8s.internal.egon.top'
+            - name: YUHENG_MCP_SI_CALLER_APP_CODE
+              value: yuheng-mcp
+            - name: YUHENG_MCP_SI_BINDING_ID
+              value: tianshu-si-catalog
+            - name: YUHENG_MCP_SI_BINDING_VERSION
+              value: '1'
+            - name: YUHENG_MCP_REDIS_ENABLED
+              value: 'true'
+            - name: YUHENG_MCP_REDIS_CLUSTER_NODES
+              value: 'rediss://redis-test-leader.data-test.svc.cluster.local:6379'
+            - name: YUHENG_MCP_ARTIFACT_ROOT
+              value: /var/lib/egon-yuheng-mcp
+            - name: YUHENG_MCP_BINDINGS_FILE
+              value: /etc/stellar/mcp/mcp-execution-bindings.json
+            - name: YUHENG_MCP_BINDINGS_SHA256
+              value: 73ba0928636807fc8c49614dbeddaa3829d1b6c46f64f1bbd026db2503ee0d52
+            - name: YUHENG_MCP_CATALOG_FILE
+              value: /etc/stellar/mcp/mcp-active-catalog.json
+            - name: YUHENG_MCP_CATALOG_SHA256
+              value: 9077a9d56cc8fca1ad77b527f1e6cde644674d14129ace56f6f63e65fbaed020
+            - name: SPRING_APPLICATION_JSON
+              value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.id.redis.enabled":true,"egon.cola.component.id.redis.require-lease":true,"egon.cola.component.id.redis.env":"test","egon.cola.component.id.redis.app":"yuheng","egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"egon.cola.platform.tianquan.jianshen.authorization.require-managed-transport":true,"egon.cola.platform.tianquan.jianshen.authorization.service-token.enabled":true,"egon.cola.platform.tianquan.jianshen.authorization.service-token.resource-uri":"https://jianshen.test.stellar.k8s.internal.egon.top/api","egon.cola.platform.tianquan.jianshen.authorization.service-token.scopes":"service:authorization:snapshot,service:authorization:policy","egon.cola.platform.tianquan.jianshen.system-code":"yuheng","egon.cola.platform.tianquan.jianshen.runtime.catalog-scopes":[{"catalog-scope-id":"81000004","tenant-id":"119667689788309504","business-code":"xingyuan","application-code":"yuheng","namespace-code":"default","environment":"test"}],"egon.cola.platform.tianquan.jianshen.runtime.artifact-digest":"747a1f4cc689766d0b47cb423fdca44517793a13c392198861f7416304048548"}'
+            - name: STELLAR_YUHENG_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: yuheng-pg-runtime-auth
+            - name: STELLAR_YUHENG_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: yuheng-pg-runtime-auth
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: yuheng-pg-runtime-auth
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: yuheng-pg-runtime-auth
+            - name: YUHENG_MCP_POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: yuheng-pg-runtime-auth
+            - name: YUHENG_MCP_POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: yuheng-pg-runtime-auth
+            - name: YUHENG_MCP_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: YUHENG_MCP_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
+            - name: DEPLOYMENT_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+            - name: DTP_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+              value: mcp-access-service
+            - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_SSL
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_CLUSTER
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_HOST
+              value: redis-test-leader.data-test.svc.cluster.local
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PORT
+              value: '6379'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_POOL_SIZE
+              value: '16'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_MIN_IDLE_SIZE
+              value: '4'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
+            - name: DTP_REDIS_SSL
+              value: 'true'
+            - name: DTP_REDIS_CLUSTER
+              value: 'true'
+            - name: DTP_REDIS_HOST
+              value: redis-test-leader.data-test.svc.cluster.local
+            - name: DTP_REDIS_PORT
+              value: '6379'
+            - name: DTP_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: DTP_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
+            - name: STELLAR_YUHENG_SHARD_0_JDBC_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+            - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:4228a848e84134f11dba2e5e8756ed69c7a14d6a701d13b03c5afdde7129fbf0'
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - sleep 8
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /actuator/health/liveness
+              port: management
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 3
+          name: application
+          ports:
+            - containerPort: 18084
+              name: http
+              protocol: TCP
+            - containerPort: 9090
+              name: management
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /actuator/health/readiness
+              port: management
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 3
+          resources:
+            limits:
+              memory: 880Mi
+            requests:
+              cpu: 220m
+              memory: 768Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /actuator/health/readiness
+              port: management
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 3
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/stellar/trust
+              name: trust
+              readOnly: true
+            - mountPath: /etc/stellar/id
+              name: id-authority
+              readOnly: true
+            - mountPath: /etc/stellar/jdk-trust
+              name: jdk-trust
+              readOnly: true
+            - mountPath: /etc/stellar/hikari
+              name: hikari
+              readOnly: true
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /var/run/tianquan/identity
+              name: identity
+              readOnly: true
+            - mountPath: /etc/stellar/identity-config
+              name: identity-config
+              readOnly: true
+            - mountPath: /etc/stellar/mcp-persistence
+              name: persistence
+              readOnly: true
+            - mountPath: /etc/stellar/mcp/mcp-execution-bindings.json
+              name: mcp-publication
+              readOnly: true
+              subPath: mcp-execution-bindings.json
+            - mountPath: /etc/stellar/mcp/mcp-active-catalog.json
+              name: mcp-publication
+              readOnly: true
+              subPath: mcp-active-catalog.json
+            - mountPath: /var/lib/egon-yuheng-mcp
+              name: mcp-data
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+        - name: stellar-harbor-pull
+      initContainers:
+        - args:
+            - |
+                umask 077
+                head -c 24 /dev/urandom | base64 > /output/store-pass
+                keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+          command:
+            - /bin/sh
+            - -ec
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:4228a848e84134f11dba2e5e8756ed69c7a14d6a701d13b03c5afdde7129fbf0'
+          imagePullPolicy: IfNotPresent
+          name: prepare-jdk-trust
+          resources:
+            limits:
+              cpu: 100m
+              memory: 96Mi
+            requests:
+              cpu: 20m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/stellar/trust
+              name: trust
+              readOnly: true
+            - mountPath: /output
+              name: jdk-trust
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: mcp-access-service
+      serviceAccountName: mcp-access-service
+      terminationGracePeriodSeconds: 35
+      volumes:
+        - configMap:
+            defaultMode: 420
+            name: stellar-internal-ca
+          name: trust
+        - name: id-authority
+          secret:
+            defaultMode: 420
+            secretName: yuheng-id-authority
+        - emptyDir:
+            sizeLimit: 128Mi
+          name: tmp
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 2Mi
+          name: jdk-trust
+        - configMap:
+            defaultMode: 420
+            name: wave-b-hikari
+          name: hikari
+        - name: identity
+          secret:
+            defaultMode: 420
+            secretName: stellar-test-yuheng-mcp-identity
+        - configMap:
+            defaultMode: 420
+            name: mcp-access-service-identity-config-cmkdgtgd87
+          name: identity-config
+        - configMap:
+            defaultMode: 420
+            name: yuheng-mcp-sharded-persistence
+          name: persistence
+        - configMap:
+            defaultMode: 420
+            name: wave-b-mcp-publication-8f42529hff
+          name: mcp-publication
+        - emptyDir:
+            sizeLimit: 512Mi
+          name: mcp-data
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-access-service
+  namespace: ziwei-test
+  annotations:
+    stellar.io/id-lease: disabled
+    stellar.io/probe-mode: http
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: model-access-service
+      release: stable
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        stellar.io/sharding-rollout: 2026-12-14-2db4tbl-v1
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: model-access-service
+        release: stable
+        stellar.io/management-port: '9090'
+        stellar.io/security-domain: model-egress-test
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - preference:
+                matchExpressions:
+                  - key: node-role.kubernetes.io/worker
+                    operator: Exists
+              weight: 80
+            - preference:
+                matchExpressions:
+                  - key: node-role.kubernetes.io/infra
+                    operator: Exists
+              weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/worker
+                    operator: Exists
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+                  - key: node-role.kubernetes.io/storage
+                    operator: DoesNotExist
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/infra
+                    operator: Exists
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+                  - key: node-role.kubernetes.io/storage
+                    operator: DoesNotExist
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: model-access-service
+                  release: stable
+              topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+        - command:
+            - /bin/sh
+            - -ec
+            - 'exec java -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStoreType=PKCS12 "-Djavax.net.ssl.trustStorePassword=$(cat /etc/stellar/jdk-trust/store-pass)" -jar /app/app.jar "$@"'
+            - stellar-java
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: '-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties'
+            - name: MANAGEMENT_SERVER_PORT
+              value: '9090'
+            - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+              value: 'health,info,metrics,prometheus'
+            - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+              value: 'true'
+            - name: MANAGEMENT_OTLP_TRACING_ENDPOINT
+              value: 'http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces'
+            - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+              value: 'http://alloy-cluster.observability.svc.cluster.local:4318/v1/traces'
+            - name: MANAGEMENT_TRACING_SAMPLING_PROBABILITY
+              value: '1.0'
+            - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
+              value: logstash
+            - name: SPRING_FLYWAY_ENABLED
+              value: 'false'
+            - name: SPRING_PROFILES_ACTIVE
+              value: pve-test
+            - name: YUHENG_PERSISTENCE_TENANT_ID
+              value: '119667689788309504'
+            - name: YUHENG_PERSISTENCE_IDENTITY_TENANT_ID
+              value: '119667689788309504'
+            - name: YUHENG_PERSISTENCE_SERVICE_USER_ID
+              value: stellar-test-yuheng-llm
+            - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_VERSION
+              value: 20261214_001
+            - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
+              value: 79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33
+            - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+              value: '6'
+            - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+              value: '1'
+            - name: TIANQUAN_SHOUBING_OAUTH_ISSUER
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504'
+            - name: TIANQUAN_SHOUBING_AUTHORITY_BASE_URI
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top'
+            - name: TIANQUAN_SHOUBING_AUTHORITY_RESOURCE_URI
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/api'
+            - name: TIANQUAN_SHOUBING_JWK_SET_URI
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json'
+            - name: TIANQUAN_SHOUBING_TENANT_REALM_KEY
+              value: 'tenant:119667689788309504'
+            - name: TIANSHU_TENANT_ID
+              value: '119667689788309504'
+            - name: TIANQUAN_SHOUBING_PLATFORM_OAUTH_ISSUER
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/platform'
+            - name: TIANQUAN_SHOUBING_PLATFORM_JWK_SET_URI
+              value: 'https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json'
+            - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
+              value: 'https://jianshen.test.stellar.k8s.internal.egon.top'
+            - name: STELLAR_YUHENG_JDBC_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+            - name: SPRING_DATASOURCE_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+            - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+              value: 'file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/model-persistence/persistence.yml'
+            - name: SERVER_PORT
+              value: '8080'
+            - name: YUHENG_LLM_AUTHORITY_PLATFORM_REGISTRATION_ID
+              value: yuheng-llm-platform
+            - name: YUHENG_LLM_AUTHORITY_TENANT_A_REGISTRATION_ID
+              value: yuheng-llm-tenant-a
+            - name: YUHENG_LLM_AUTHORITY_SERVICE_APP_ID
+              value: yuheng-llm
+            - name: YUHENG_LLM_RESOURCE_SERVER_ID
+              value: stellar-test-yuheng-llm
+            - name: YUHENG_LLM_RESOURCE_URI
+              value: 'https://yuheng.test.stellar.k8s.internal.egon.top/llm'
+            - name: YUHENG_LLM_CACHE_ENABLED
+              value: 'false'
+            - name: SPRING_APPLICATION_JSON
+              value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":true,"yuheng.llm.allowed-local-cidrs":["llama-bge-m3.ziwei-test.svc.cluster.local"],"yuheng.llm.secrets-root":"/etc/stellar/llm-secrets","yuheng.llm.max-request-bytes":2097152,"yuheng.llm.max-frame-bytes":1048576,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
+            - name: STELLAR_YUHENG_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: yuheng-pg-runtime-auth
+            - name: STELLAR_YUHENG_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: yuheng-pg-runtime-auth
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: yuheng-pg-runtime-auth
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: yuheng-pg-runtime-auth
+            - name: DEPLOYMENT_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+            - name: DTP_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_APP_NAME
+              value: model-access-service
+            - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_SSL
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_CLUSTER
+              value: 'true'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_HOST
+              value: redis-test-leader.data-test.svc.cluster.local
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PORT
+              value: '6379'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_POOL_SIZE
+              value: '16'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_MIN_IDLE_SIZE
+              value: '4'
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
+            - name: DTP_REDIS_SSL
+              value: 'true'
+            - name: DTP_REDIS_CLUSTER
+              value: 'true'
+            - name: DTP_REDIS_HOST
+              value: redis-test-leader.data-test.svc.cluster.local
+            - name: DTP_REDIS_PORT
+              value: '6379'
+            - name: DTP_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: DTP_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
+            - name: STELLAR_YUHENG_SHARD_0_JDBC_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+            - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
+              value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:c37f2a141ec69e7c594027b471c256c50d3e1255482aadb292a8b9b1dde57ca1'
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - sleep 8
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /actuator/health/liveness
+              port: management
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 3
+          name: application
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+            - containerPort: 9090
+              name: management
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /actuator/health/readiness
+              port: management
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 3
+          resources:
+            limits:
+              memory: 880Mi
+            requests:
+              cpu: 220m
+              memory: 768Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /actuator/health/readiness
+              port: management
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 3
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/stellar/llm-secrets
+              name: llm-secrets
+              readOnly: true
+            - mountPath: /etc/stellar/trust
+              name: trust
+              readOnly: true
+            - mountPath: /etc/stellar/jdk-trust
+              name: jdk-trust
+              readOnly: true
+            - mountPath: /etc/stellar/hikari
+              name: hikari
+              readOnly: true
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /etc/stellar/model-persistence
+              name: persistence
+              readOnly: true
+            - mountPath: /var/run/tianquan/identity
+              name: identity
+              readOnly: true
+            - mountPath: /etc/stellar/identity-config
+              name: identity-config
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+        - name: stellar-harbor-pull
+      initContainers:
+        - args:
+            - |
+                umask 077
+                head -c 24 /dev/urandom | base64 > /output/store-pass
+                keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
+          command:
+            - /bin/sh
+            - -ec
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:c37f2a141ec69e7c594027b471c256c50d3e1255482aadb292a8b9b1dde57ca1'
+          imagePullPolicy: IfNotPresent
+          name: prepare-jdk-trust
+          resources:
+            limits:
+              cpu: 100m
+              memory: 96Mi
+            requests:
+              cpu: 20m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/stellar/trust
+              name: trust
+              readOnly: true
+            - mountPath: /output
+              name: jdk-trust
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: model-access-service
+      serviceAccountName: model-access-service
+      terminationGracePeriodSeconds: 35
+      volumes:
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
+          name: llm-secrets
+        - configMap:
+            defaultMode: 420
+            name: stellar-internal-ca
+          name: trust
+        - emptyDir:
+            sizeLimit: 128Mi
+          name: tmp
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 2Mi
+          name: jdk-trust
+        - configMap:
+            defaultMode: 420
+            name: wave-b-hikari
+          name: hikari
+        - configMap:
+            defaultMode: 420
+            name: yuheng-model-sharded-persistence
+          name: persistence
+        - name: identity
+          secret:
+            defaultMode: 420
+            secretName: stellar-test-yuheng-llm-identity
+        - configMap:
+            defaultMode: 420
+            name: model-access-service-identity-config-5428tcb284
+          name: identity-config

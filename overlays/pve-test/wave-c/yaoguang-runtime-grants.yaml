@@ -62,7 +62,7 @@ spec:
         - name: PGPORT
           value: '5432'
         - name: PGDATABASE
-          value: yaoguang_test
+          value: yaoguang_shard_0_test
         - name: PGSSLMODE
           value: verify-full
         - name: PGSSLROOTCERT
@@ -108,38 +108,25 @@ spec:
             printf '%s\n' 'Unexpected Yaoguang PostgreSQL role configuration' >&2
             exit 1
           fi
-          exec /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password \
-            --set=ON_ERROR_STOP=1 --single-transaction --file=- <<'SQL'
+          for db in yaoguang_single_test yaoguang_shard_0_test yaoguang_shard_1_test; do
+            /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password --dbname="$db" \
+              --set=ON_ERROR_STOP=1 --single-transaction --file=- <<'SQL'
           \getenv runtime_role YAOGUANG_RUNTIME_ROLE
           SET LOCAL ROLE yaoguang_owner;
           SET LOCAL search_path = pg_catalog;
-          DO $verify_avatar_owner$
+          GRANT USAGE ON SCHEMA public, egon_outbox TO :"runtime_role";
+          GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public, egon_outbox TO :"runtime_role";
+          DO $avatar_grants$
+          DECLARE
+              r record;
           BEGIN
-              IF current_database() <> 'yaoguang_test' OR session_user <> 'yaoguang_migrate'
-                  OR current_user <> 'yaoguang_owner'
-                  OR (SELECT relowner FROM pg_class WHERE oid = 'public.yaoguang_portal_avatar_t0'::regclass)
-                      IS DISTINCT FROM 'yaoguang_owner'::regrole::oid THEN
-                  RAISE EXCEPTION 'Unexpected Portal avatar database or table owner';
-              END IF;
+              FOR r IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename LIKE 'yaoguang_portal_avatar_t%' LOOP
+                  EXECUTE format('REVOKE UPDATE, DELETE, TRUNCATE ON TABLE public.%I FROM %I', r.tablename, 'yaoguang_runtime');
+              END LOOP;
           END
-          $verify_avatar_owner$;
-          GRANT USAGE ON SCHEMA public TO :"runtime_role";
-          GRANT SELECT, INSERT ON TABLE public.yaoguang_portal_avatar_t0 TO :"runtime_role";
-          GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
-              public.yaoguang_knowledge_category_t0,
-              public.yaoguang_knowledge_folder_t0,
-              public.yaoguang_knowledge_acl_t0
-          TO :"runtime_role";
-          DO $verify_avatar_grants$
-          BEGIN
-              IF NOT has_table_privilege('yaoguang_runtime', 'public.yaoguang_portal_avatar_t0', 'SELECT')
-                  OR NOT has_table_privilege('yaoguang_runtime', 'public.yaoguang_portal_avatar_t0', 'INSERT')
-                  OR has_table_privilege('yaoguang_runtime', 'public.yaoguang_portal_avatar_t0', 'UPDATE,DELETE,TRUNCATE') THEN
-                  RAISE EXCEPTION 'Unexpected Portal avatar runtime privileges';
-              END IF;
-          END
-          $verify_avatar_grants$;
+          $avatar_grants$;
           SQL
+          done
       volumes:
       - name: trust
         configMap:

@@ -137,9 +137,9 @@ spec:
         - name: YUHENG_PERSISTENCE_SERVICE_USER_ID
           value: stellar-test-yuheng
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_VERSION
-          value: '20261117_004'
+          value: '20261214_001'
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
-          value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
+          value: 79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -165,11 +165,17 @@ spec:
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: STELLAR_YUHENG_JDBC_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YUHENG_SINGLE_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YUHENG_SHARD_0_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/runtime/persistence.yml,file:/etc/stellar/tenant-receiver/application.yml
+          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/sharded-persistence/persistence.yml,file:/etc/stellar/tenant-receiver/application.yml
         - name: SERVER_PORT
           value: '8443'
         - name: MYBATIS_PLUS_MAPPER_LOCATIONS
@@ -346,7 +352,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:fff81aa4ba7d54f58570d1915861d75ad8051440932c9db69fb9be93e13335a4
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:7aaffe9aca6405d929182eef2ced2f5a7065d89af9bcc80b83047d7f35aa0f99
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -437,6 +443,9 @@ spec:
         - mountPath: /etc/stellar/runtime
           name: runtime
           readOnly: true
+        - mountPath: /etc/stellar/sharded-persistence
+          name: sharded-persistence
+          readOnly: true
         - mountPath: /etc/stellar/admin-server-tls
           name: admin-server-tls
           readOnly: true
@@ -526,7 +535,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:fff81aa4ba7d54f58570d1915861d75ad8051440932c9db69fb9be93e13335a4
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:7aaffe9aca6405d929182eef2ced2f5a7065d89af9bcc80b83047d7f35aa0f99
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -594,6 +603,10 @@ spec:
           defaultMode: 420
           name: wave-b-admin-runtime-f2dh77mkcm
         name: runtime
+      - configMap:
+          defaultMode: 420
+          name: yuheng-sharded-persistence
+        name: sharded-persistence
       - name: admin-server-tls
         secret:
           defaultMode: 288
@@ -929,9 +942,9 @@ spec:
         - name: YUHENG_PERSISTENCE_SERVICE_USER_ID
           value: stellar-test-yuheng-publisher
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_VERSION
-          value: '20261117_004'
+          value: '20261214_001'
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
-          value: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
+          value: 79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -955,15 +968,21 @@ spec:
         - name: TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT
           value: https://jianshen.test.stellar.k8s.internal.egon.top
         - name: STELLAR_YUHENG_JDBC_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YUHENG_SINGLE_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YUHENG_SHARD_0_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: STELLAR_YUHENG_SHARD_1_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: MYBATIS_PLUS_MAPPER_LOCATIONS
           value: classpath*:/mybatis/mapper/**/*.xml,classpath*:mapper/outbox/OutboxMessageMapper.xml
         - name: SPRING_CONFIG_LOCATION
           value: file:/etc/stellar/runtime/application.yml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/runtime/persistence.yml
+          value: file:/etc/stellar/sharded-persistence/persistence.yml
         - name: SERVER_SSL_ENABLED
           value: 'false'
         - name: YUHENG_ADMIN_TRANSPORT_SECURITY_MODE
@@ -1098,7 +1117,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:fff81aa4ba7d54f58570d1915861d75ad8051440932c9db69fb9be93e13335a4
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:7aaffe9aca6405d929182eef2ced2f5a7065d89af9bcc80b83047d7f35aa0f99
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1174,6 +1193,9 @@ spec:
         - mountPath: /etc/stellar/runtime
           name: runtime
           readOnly: true
+        - mountPath: /etc/stellar/sharded-persistence
+          name: sharded-persistence
+          readOnly: true
         - mountPath: /var/run/stellar/kube
           name: kube-api
           readOnly: true
@@ -1194,7 +1216,7 @@ spec:
         command:
         - /bin/sh
         - -ec
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:fff81aa4ba7d54f58570d1915861d75ad8051440932c9db69fb9be93e13335a4
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:7aaffe9aca6405d929182eef2ced2f5a7065d89af9bcc80b83047d7f35aa0f99
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1254,6 +1276,10 @@ spec:
           defaultMode: 420
           name: wave-b-admin-runtime-9gf2hhd4dc
         name: runtime
+      - configMap:
+          defaultMode: 420
+          name: yuheng-sharded-persistence
+        name: sharded-persistence
       - name: kube-api
         projected:
           defaultMode: 420
@@ -1282,3 +1308,116 @@ metadata:
 data:
   inventory.json: |
     {"schemaVersion":"1","bindings":[{"ownerTenantId":119667689788309504,"gatewayGroupId":1,"routeId":"yaoguang-public-smoke","operationId":"yaoguang-smoke-op","environment":"test","logicalNamespace":"ziwei-test","bindingId":"ziwei-test-yaoguang-public-v1","bindingVersion":1,"publicationDomain":{"clusterId":"pve-test","publicationDomainId":"ziwei-test-tenant-entry","topologyVersion":"ziwei-test-v1","bindings":[{"gatewayNamespace":"ziwei-test","gatewayName":"stellar-test-gw","listenerName":"tenant-entry-https"}],"complete":true},"gateway":{"namespace":"ziwei-test","name":"stellar-test-gw","uid":"0c6e1638-2f83-4d3d-bb09-9b2dfb0d32b4","listenerName":"tenant-entry-https","https443Verified":true,"forwardedHeadersVerified":true},"routeNamespace":"ziwei-test","approvedHostnames":["control.stellar.k8s.internal.egon.top","yaoguang-api.stellar.k8s.internal.egon.top"],"approvedMethods":["GET","HEAD","POST"],"approvedPathPrefixes":["/api/v1/yaoguang/public"],"backends":[{"namespace":"ziwei-test","name":"yaoguang-public","uid":"a90a2f00-49b9-4232-b90c-412f4fbc86de","resourceVersion":"14253101","port":80,"targetPort":8080,"weight":100,"upstreamProtocol":"HTTP_1_1","grant":null,"endpointSliceDigest":"333322aa6b2004dad156ddbd895d437cac6cde5ad41a1c06d0e68b1f6eb3b605","readyEndpointIds":["6c30eeff-0ed4-4472-8736-70af4f83f8f3"],"networkAdmissionVerified":true}],"authorization":{"profile":"oauth2-resource-server-v1","resourceUri":"https://yaoguang-api.stellar.k8s.internal.egon.top/api/v1/yaoguang","version":"1","contentSha256":"0000000000000000000000000000000000000000000000000000000000000000","resourceServerVerified":true,"policies":[]}}]}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yuheng-sharded-persistence
+  namespace: ziwei-test
+data:
+  persistence.yml: |
+    ---
+    yuheng:
+      persistence:
+        tenant-id: '119667689788309504'
+        identity-tenant-id: '119667689788309504'
+        service-user-id: "${YUHENG_PERSISTENCE_SERVICE_USER_ID:stellar-test-yuheng}"
+        expected-schema-version: '20261214_001'
+        expected-schema-sha256: 79dc85c530af63b055e8f17d4cece233fd0e5e747532324be79e7b552220dd33
+        managed-ddl-enabled: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+    egon:
+      cola:
+        component:
+          mybatis-plus:
+            enabled: true
+            ddl:
+              enabled: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+              auto-migrate: false
+            sharding:
+              enabled: true
+              mode: SHARDING
+              config-style: STRATEGY
+              transaction-default-type: LOCAL
+              data-sources:
+              - name: yuheng_single
+                logical-name: yuheng_single
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_SINGLE_JDBC_URL:${STELLAR_YUHENG_JDBC_URL}}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              - name: yuheng_0
+                logical-name: yuheng_0
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_SHARD_0_JDBC_URL}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              - name: yuheng_1
+                logical-name: yuheng_1
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_SHARD_1_JDBC_URL}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              tables:
+                gateway_group: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_application: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_application_credential: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_hmac_nonce: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_business_domain: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_entity_domain: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_interface_group: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_operation: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_definition_set: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_operation_definition: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_definition_set_operation: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_route_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_policy_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_release: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_release_content: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_release_attempt: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_release_target: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_release_publication: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_idempotency_record: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_audit_log: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_call_event_summary: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_call_metric_minute: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_call_event_consume_failure: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_server: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_app_artifact: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_remote_provider: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_remote_capability: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_remote_mount_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_resource_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_resource_template_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_prompt_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_task_policy_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_app_binding_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_remote_tool_draft: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_approval: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_task_instance: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_mcp_managed_tool_override: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_openapi_snapshot: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_openapi_sync_state: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_llm_channel: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+                gateway_llm_model: { type: STANDARD_TENANT_ID, schema: public, sharding-column: tenant_id, shard-groups: [yuheng_0, yuheng_1], tables-per-group: 4 }
+            tenant-id:
+              ignored-tables:
+              - egon_cola_outbox_message
+              - ddl_history
+          transactional-outbox:
+            enabled: true
+            require-active-transaction: false
+            storage:
+              type: MYBATIS_PLUS
+              data-source-bean-name: dataSource
+              transaction-manager-bean-name: gatewayTransactionManager
+              validate-schema: true
+              mp:
+                sql-session-factory-bean-name: sqlSessionFactory
+                auto-initialize-ddl: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+                migration-mode: false
+                manifest-resource: db/egon-outbox-mp/manifest.json
+                previous-route-fingerprints: []

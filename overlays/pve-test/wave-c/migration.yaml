@@ -58,14 +58,20 @@ spec:
                 operator: Exists
       containers:
       - name: migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:ee3ca987b47aaa2f947623ac972ab1f161a43f9ee33bc5e5cbef6c9bfdcec1c3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:081f342ffb356996bf942242e85192c43825a975fa32fa9141a66b7cb162e7eb
         args:
         - migrate-only
         env:
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms64m -Xmx320m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError"
         - name: SPRING_DATASOURCE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+        - name: YAOGUANG_SINGLE_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+        - name: YAOGUANG_SHARD_0_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+        - name: YAOGUANG_SHARD_1_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
         - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
@@ -81,7 +87,7 @@ spec:
         - name: STELLAR_YAOGUANG_MANAGED_DDL
           value: 'true'
         - name: YAOGUANG_DATABASE_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
         - name: YAOGUANG_DATABASE_USERNAME
           valueFrom:
             secretKeyRef:
