@@ -8,7 +8,6 @@ resources:
 - web.yaml
 - hikari.yaml
 - admin-backend-tls.yaml
-- publisher.yaml
 configMapGenerator:
 - name: wave-b-admin-runtime
   namespace: ziwei-test
