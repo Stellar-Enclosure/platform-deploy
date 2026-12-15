@@ -168,9 +168,9 @@
       "name": "tianji-web",
       "repo": "tianji-web",
       "wave": "C",
-      "commit": "fc8d2ca4eee1b39cc48d3f7c1b13f0ac3f666303",
-      "pipelineId": 28,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:f668344c1c0a18b639b0100d12edfb536610d3924a44b3b4bc6255154a5b23d1",
+      "commit": "f3963a941a3ee086faa00e7f65c0d7414f462cf4",
+      "pipelineId": 29,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:68a866aff793d99e1e61b08551269e37697401ddfd4684b9f37c67a2c24b31eb",
       "trivySummary": {
         "status": "NotObserved"
       }
