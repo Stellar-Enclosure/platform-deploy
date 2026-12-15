@@ -7,13 +7,21 @@ import sys
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
-PROFILE = [str(ROOT / "tools/render_tenant_ingress.py"), "entry-web"]
-WRAPPER = [str(ROOT / "candidates/pve-test/tenant-entry-web/render.py")]
+if __package__:
+    from ._ingress_baseline import ingress_checkout
+else:
+    from _ingress_baseline import ingress_checkout
+
 REGISTRY = "harbor.k8s.internal.egon.top/stellar-enclosure/"
 
 
 class StaticCandidateTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root = ingress_checkout(cls)
+        cls.profile = [str(cls.root / "tools/render_tenant_ingress.py"), "entry-web"]
+        cls.wrapper = [str(cls.root / "candidates/pve-test/tenant-entry-web/render.py")]
+
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
@@ -39,7 +47,7 @@ class StaticCandidateTest(unittest.TestCase):
     def test_profile_and_wrapper_produce_same_bundle_outside_repository(self):
         profile_output = self.path / "profile.yaml"
         wrapper_output = self.path / "wrapper.yaml"
-        for entry, output in ((PROFILE, profile_output), (WRAPPER, wrapper_output)):
+        for entry, output in ((self.profile, profile_output), (self.wrapper, wrapper_output)):
             result = self.run_render(entry, output)
             self.assertEqual(result.returncode, 0, result.stderr)
         rendered = profile_output.read_text()
@@ -48,12 +56,12 @@ class StaticCandidateTest(unittest.TestCase):
             self.assertIn(image, rendered)
 
     def test_rejects_existing_portal_root_artifact(self):
-        legacy_manifest = (ROOT / "overlays/pve-test/wave-a/web.yaml").read_text()
+        legacy_manifest = (self.root / "overlays/pve-test/wave-a/web.yaml").read_text()
         old_image = re.search(rf"{re.escape(REGISTRY)}portal-web@sha256:[a-f0-9]{{64}}", legacy_manifest)
         self.assertIsNotNone(old_image)
         self.images["PORTAL_PATH_IMAGE"] = old_image[0]
         output = self.path / "should-not-exist.yaml"
-        result = self.run_render(PROFILE, output)
+        result = self.run_render(self.profile, output)
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("must reference a separately built fixed-path image", result.stderr)
         self.assertFalse(output.exists())

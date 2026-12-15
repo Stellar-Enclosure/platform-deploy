@@ -11,6 +11,11 @@ import unittest
 from jsonschema import Draft7Validator
 import yaml
 
+if __package__:
+    from ._ingress_baseline import ingress_checkout
+else:
+    from _ingress_baseline import ingress_checkout
+
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "candidates/pve-test/tenant-ingress-phase4b"
 SUFFIX = "stellar.k8s.internal.egon.top"
@@ -61,13 +66,17 @@ def objects(path):
 
 
 class TenantIngressPreparationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.renderer = ingress_checkout(cls) / HERE.relative_to(ROOT) / "render.py"
+
     def run_render(self, directory, settings=None, existing_gateway=None, extra=()):
         root = Path(directory)
         params = root / "protected.json"
         params.write_text(json.dumps(settings if settings is not None else fixture()))
         params.chmod(0o600)
         output = root / "output"
-        command = [sys.executable, str(HERE / "render.py"), "--parameters", str(params), "--output-dir", str(output)]
+        command = [sys.executable, str(self.renderer), "--parameters", str(params), "--output-dir", str(output)]
         if existing_gateway is not None:
             baseline = root / "readback.json"
             baseline.write_text(json.dumps(existing_gateway))

@@ -12,6 +12,11 @@ import unittest
 
 import yaml
 
+if __package__:
+    from ._ingress_baseline import ingress_checkout
+else:
+    from _ingress_baseline import ingress_checkout
+
 PLATFORM_ROOT = Path(__file__).resolve().parents[2]
 HERE = PLATFORM_ROOT / "candidates/pve-test/tenant-ingress-phase4b15"
 ROOT = Path(os.environ.get("STELLAR_TEST_PLATFORM_ROOT", str(PLATFORM_ROOT)))
@@ -74,14 +79,28 @@ def port_set(rules):
 class StableIngressTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.old_waves = CORE["load_waves"]()
+        if "STELLAR_TEST_PLATFORM_ROOT" in os.environ or "STELLAR_TEST_RENDERER" in os.environ:
+            cls.root, cls.renderer = ROOT, RENDERER
+        else:
+            cls.root = ingress_checkout(cls)
+            cls.renderer = cls.root / HERE.relative_to(PLATFORM_ROOT) / "render.py"
+        cls.old_waves = [
+            item for wave in ("wave-a", "wave-b", "wave-c")
+            for item in CORE["documents"](cls.render_source(wave).decode())
+        ]
+
+    @classmethod
+    def render_source(cls, wave):
+        return subprocess.check_output(
+            ["kubectl", "kustomize", str(cls.root / "overlays/pve-test" / wave)], timeout=20
+        )
 
     def run_render(self, temp, params=None, gateway=False):
         inputs = temp / "inputs.json"
         inputs.write_text(json.dumps(fixture() if params is None else params))
         inputs.chmod(0o600)
         output = temp / "output"
-        command = [sys.executable, str(RENDERER), "--parameters", str(inputs), "--output-dir", str(output)]
+        command = [sys.executable, str(self.renderer), "--parameters", str(inputs), "--output-dir", str(output)]
         if gateway:
             baseline = temp / "gateway.json"
             baseline.write_text(json.dumps(TEST_CORE["gateway"]()))
@@ -193,9 +212,7 @@ class StableIngressTest(unittest.TestCase):
     def test_full_wave_promotion_uses_existing_objects_and_freezes_only_confirmed_hpa_counts(self):
         roots = ("shared", "wave-a", "wave-b", "wave-c")
         def original_hashes():
-            return {root: hashlib.sha256(subprocess.check_output([
-                "kubectl", "kustomize", str(ROOT / "overlays/pve-test" / root)
-            ])).hexdigest() for root in roots}
+            return {root: hashlib.sha256(self.render_source(root)).hexdigest() for root in roots}
         before_hashes = original_hashes()
         params = fixture()
         params["hpaWindow"] = {"evidenceRef": "fixture-hpa-readback", "replicas": HPA_COUNTS}
