@@ -76,7 +76,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/stellar-website@sha256:ccebf5f5b7b95e6afdb510a13301a8490f697d2c55c735269ea6083bf36eaecd
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/stellar-website@sha256:331089f34c054b59167c6daba7cbb8ec1e81a1d20c01e855cb4991937e852a59
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
