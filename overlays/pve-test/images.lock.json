@@ -179,9 +179,9 @@
       "name": "yaoguang-admin",
       "repo": "yaoguang-service",
       "wave": "C",
-      "commit": "ccbb78c69747514a633f9036a5678895c1f23523",
-      "pipelineId": 44,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:ce9872bc7180cc6772578681e9de71efe88593d904a39802ab6733634b86b8cb",
+      "commit": "ef116154ee8836925a449a2892874349e69f7755",
+      "pipelineId": 45,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:d1bad4c77d1c11c13e2d718e63ca105219902ff6b236a69348f1586f90d03562",
       "trivySummary": {
         "status": "NotObserved"
       }
