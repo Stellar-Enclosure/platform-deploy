@@ -19,3 +19,4 @@ resources:
 - tianji-taxonomy-migration.yaml
 - tianji-workloads.yaml
 - tianquan-yaoguang-web-workloads.yaml
+- stellar-website.yaml

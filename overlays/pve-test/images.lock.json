@@ -229,6 +229,17 @@
       "trivySummary": {
         "status": "NotObserved"
       }
+    },
+    {
+      "name": "stellar-website",
+      "repo": "stellar-website",
+      "wave": "A",
+      "commit": "d436af883744fa2ceb8522255d3045014b0e11bc",
+      "pipelineId": 2,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/stellar-website@sha256:ccebf5f5b7b95e6afdb510a13301a8490f697d2c55c735269ea6083bf36eaecd",
+      "trivySummary": {
+        "status": "NotObserved"
+      }
     }
   ]
 }
