@@ -1,0 +1,953 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tianshi-gateway-ingress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - zongren-service
+      - zongren-web-path
+      - bodu-service
+      - bodu-web-path
+      - liesi-service
+      - liesi-web-path
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zongren-web-path-config
+  namespace: ziwei-test
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bodu-web-path-config
+  namespace: ziwei-test
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: liesi-web-path-config
+  namespace: ziwei-test
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zongren-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: zongren-service
+    stellar.io/management-port: '9090'
+spec:
+  selector:
+    app.kubernetes.io/name: zongren-service
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  - name: management
+    port: 9090
+    protocol: TCP
+    targetPort: management
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bodu-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: bodu-service
+    stellar.io/management-port: '9090'
+spec:
+  selector:
+    app.kubernetes.io/name: bodu-service
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  - name: management
+    port: 9090
+    protocol: TCP
+    targetPort: management
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: liesi-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: liesi-service
+    stellar.io/management-port: '9090'
+spec:
+  selector:
+    app.kubernetes.io/name: liesi-service
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  - name: management
+    port: 9090
+    protocol: TCP
+    targetPort: management
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zongren-web-path
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: zongren-web-path
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bodu-web-path
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: bodu-web-path
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: liesi-web-path
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: liesi-web-path
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zongren-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: zongren-service
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: zongren-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: zongren-service
+        stellar.io/management-port: '9090'
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: application
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:1331b867f4e02d05ba372d68c5f006e511c0be4ca5dc3bba2948d046da021b43
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: ZONGREN_DB_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/zongren_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: ZONGREN_DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: zongren-pg-runtime-auth
+              key: username
+        - name: ZONGREN_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: zongren-pg-runtime-auth
+              key: password
+        - name: ZONGREN_FLYWAY_ENABLED
+          value: 'true'
+        - name: ZONGREN_JWT_PRIVATE_KEY_PATH
+          value: /etc/stellar/zongren-jwt/private.pem
+        - name: ZONGREN_JWT_PUBLIC_KEY_PATH
+          value: /etc/stellar/zongren-jwt/public.pem
+        - name: ZONGREN_JWT_KID
+          value: zongren-rs256-202612
+        - name: ZONGREN_JWT_ISSUER
+          value: https://zongren.stellar.internal
+        - name: ZONGREN_JWT_AUDIENCE
+          value: stellar-toc
+        - name: ZONGREN_OTP_DEV_ECHO
+          value: 'true'
+        - name: ZONGREN_REDIS_SESSION_KEY_PREFIX
+          value: stellar:zr:sess
+        - name: ZONGREN_REDIS_OTP_KEY_PREFIX
+          value: stellar:zr:otp
+        - name: BODU_INTEGRATION_ENABLED
+          value: 'true'
+        - name: BODU_INTERNAL_BASE_URL
+          value: http://bodu-service.ziwei-test.svc.cluster.local:8080
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_JWKS_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/jwks
+        - name: TIANQUAN_AUTH_TOKEN_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
+        - name: TIANQUAN_AUTH_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              name: tianshi-m2m-client-auth
+              key: zongren-client-id
+        - name: TIANQUAN_AUTH_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: tianshi-m2m-client-auth
+              key: zongren-client-secret
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
+        - name: TIANQUAN_AUTH_REDIS_CLUSTER
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_SSL
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: TIANQUAN_AUTH_REDIS_PORT
+          value: '6379'
+        - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: YUHENG_OPENAPI_PUSH_ENABLED
+          value: 'false'
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 6
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 640Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        - name: zongren-jwt
+          mountPath: /etc/stellar/zongren-jwt
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: trust
+        configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+      - name: zongren-jwt
+        secret:
+          defaultMode: 292
+          secretName: zongren-jwt-signing-key
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bodu-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: bodu-service
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bodu-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: bodu-service
+        stellar.io/management-port: '9090'
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: application
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:ff6f1bcf66719297503c12369845a15eb2e414da907c843ff920c6dba37dc42d
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: BODU_DB_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/bodu_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: BODU_DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: bodu-pg-runtime-auth
+              key: username
+        - name: BODU_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: bodu-pg-runtime-auth
+              key: password
+        - name: BODU_FLYWAY_ENABLED
+          value: 'true'
+        - name: ZONGREN_JWT_ISSUER
+          value: https://zongren.stellar.internal
+        - name: ZONGREN_JWKS_URI
+          value: http://zongren-service.ziwei-test.svc.cluster.local:8080/.well-known/jwks.json
+        - name: ZONGREN_JWT_AUDIENCE
+          value: stellar-toc
+        - name: ZONGREN_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_JWKS_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/jwks
+        - name: TIANQUAN_AUTH_TOKEN_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
+        - name: TIANQUAN_AUTH_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
+        - name: TIANQUAN_AUTH_REDIS_CLUSTER
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_SSL
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: TIANQUAN_AUTH_REDIS_PORT
+          value: '6379'
+        - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: YUHENG_OPENAPI_PUSH_ENABLED
+          value: 'false'
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 6
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 640Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: trust
+        configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liesi-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: liesi-service
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: liesi-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: liesi-service
+        stellar.io/management-port: '9090'
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: application
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi@sha256:89bd48f176f1cacf971620836df550ea1e566e02bd8f57ba677e0b9142ec46b4
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: LIESI_DB_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/liesi_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: LIESI_DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: liesi-pg-runtime-auth
+              key: username
+        - name: LIESI_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: liesi-pg-runtime-auth
+              key: password
+        - name: LIESI_FLYWAY_ENABLED
+          value: 'true'
+        - name: ZONGREN_JWT_ISSUER
+          value: https://zongren.stellar.internal
+        - name: ZONGREN_JWKS_URI
+          value: http://zongren-service.ziwei-test.svc.cluster.local:8080/.well-known/jwks.json
+        - name: ZONGREN_JWT_AUDIENCE
+          value: stellar-toc
+        - name: ZONGREN_SESSION_REDIS_KEY_PREFIX
+          value: stellar:zr:sess
+        - name: BODU_INTERNAL_BASE_URL
+          value: http://bodu-service.ziwei-test.svc.cluster.local:8080
+        - name: BODU_OAUTH_AUDIENCE
+          value: bodu
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_JWKS_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/jwks
+        - name: TIANQUAN_AUTH_TOKEN_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
+        - name: TIANQUAN_AUTH_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              name: tianshi-m2m-client-auth
+              key: liesi-client-id
+        - name: TIANQUAN_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: tianshi-m2m-client-auth
+              key: liesi-client-secret
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
+        - name: TIANQUAN_AUTH_REDIS_CLUSTER
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_SSL
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: TIANQUAN_AUTH_REDIS_PORT
+          value: '6379'
+        - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: YUHENG_OPENAPI_PUSH_ENABLED
+          value: 'false'
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 6
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 640Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: trust
+        configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zongren-web-path
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: zongren-web-path
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: zongren-web-path
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: zongren-web-path
+        app: zongren-web-path
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 101
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: web
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:2b644f72acf2fe84f724c66cc20d5dd52e5173a6543d2f517816f3bc18842ece
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config-js
+          mountPath: /srv/app/config.js
+          subPath: config.js
+          readOnly: true
+      volumes:
+      - name: config-js
+        configMap:
+          defaultMode: 420
+          name: zongren-web-path-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bodu-web-path
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: bodu-web-path
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bodu-web-path
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bodu-web-path
+        app: bodu-web-path
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 101
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: web
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:a47c4b8ec251e7b88ae7bab219d12bfdfa42fb49b3b55d5583721f20a45174e9
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config-js
+          mountPath: /srv/app/config.js
+          subPath: config.js
+          readOnly: true
+      volumes:
+      - name: config-js
+        configMap:
+          defaultMode: 420
+          name: bodu-web-path-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liesi-web-path
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: liesi-web-path
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: liesi-web-path
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: liesi-web-path
+        app: liesi-web-path
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 101
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: web
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi-web@sha256:8c5420c7170ad4d4bc4afaa7a02d9989761a0baae0e0cd68ffd92e3020767e81
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config-js
+          mountPath: /srv/app/config.js
+          subPath: config.js
+          readOnly: true
+      volumes:
+      - name: config-js
+        configMap:
+          defaultMode: 420
+          name: liesi-web-path-config

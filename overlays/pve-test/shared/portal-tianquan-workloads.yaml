@@ -41,7 +41,7 @@ spec:
   template:
     metadata:
       annotations:
-        stellar.io/openapi-push-rollout: '2026-12-14-v2'
+        stellar.io/openapi-push-rollout: '2026-12-15-tianshi-v1'
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/rabbitmq-test: 'true'
@@ -63,7 +63,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:27015953f3b072b63c3edc02c9c0995c7d2d16b54c25c47184038737ba378922
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:9b5542a9b43d054fc16d44b79129787a026299f4da7a8f33f54766ca75daca18
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -219,7 +219,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: '0.1.0'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: f1c18911-67
+          value: 04c792d7-68
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -401,7 +401,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:b691ae886df77e1bcb441ddf3748ac27ec88c77c83f3f7a804317d75aa92747f
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:b23d1f8f67639964b3e4eb45750a3d17dddcbe15098a7c786a8c3dae1094ceb9
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
