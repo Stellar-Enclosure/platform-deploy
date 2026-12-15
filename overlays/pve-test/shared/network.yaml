@@ -291,3 +291,22 @@ spec:
     - ports:
       - port: '9090'
         protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tianxuan-loki-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: tianxuan-service
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: loki
+    toPorts:
+    - ports:
+      - port: '3100'
+        protocol: TCP
