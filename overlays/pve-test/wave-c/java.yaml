@@ -45,7 +45,8 @@ spec:
           containerPort: 9090
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djava.awt.headless=true -Duser.timezone=UTC
             -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: YAOGUANG_ADMIN_PORT
@@ -173,7 +174,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: '0.0.1-SNAPSHOT'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 3acff873-38
+          value: cbaff586-40
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -213,7 +214,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:82024e801efa4f794ee33baa8590c07175091adaa20ab92b9d56587c9e67a6df
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:e79cf0760c011a77c9abd1b0a7ad7effe975c43ef480fbf23d5ba1aa5582b0a0
         startupProbe:
           httpGet:
             port: 9090
@@ -343,7 +344,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:82024e801efa4f794ee33baa8590c07175091adaa20ab92b9d56587c9e67a6df
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:e79cf0760c011a77c9abd1b0a7ad7effe975c43ef480fbf23d5ba1aa5582b0a0
         command:
         - "/bin/sh"
         - "-ec"
@@ -420,11 +421,22 @@ spec:
           containerPort: 9090
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djava.awt.headless=true -Duser.timezone=UTC
             -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: YAOGUANG_ADMIN_PORT
           value: '8080'
+        - name: YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: access-key-id
+        - name: YAOGUANG_PORTAL_AVATAR_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: secret-access-key
         - name: YAOGUANG_KNOWLEDGE_ENABLED
           value: 'true'
         - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
@@ -538,7 +550,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:82024e801efa4f794ee33baa8590c07175091adaa20ab92b9d56587c9e67a6df
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:e79cf0760c011a77c9abd1b0a7ad7effe975c43ef480fbf23d5ba1aa5582b0a0
         startupProbe:
           httpGet:
             port: 9090
@@ -668,7 +680,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:82024e801efa4f794ee33baa8590c07175091adaa20ab92b9d56587c9e67a6df
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:e79cf0760c011a77c9abd1b0a7ad7effe975c43ef480fbf23d5ba1aa5582b0a0
         command:
         - "/bin/sh"
         - "-ec"
@@ -752,11 +764,22 @@ spec:
           containerPort: 9090
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+            -Djava.awt.headless=true -Duser.timezone=UTC
             -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
         - name: YAOGUANG_ADMIN_PORT
           value: '8080'
+        - name: YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: access-key-id
+        - name: YAOGUANG_PORTAL_AVATAR_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: secret-access-key
         - name: YAOGUANG_KNOWLEDGE_ENABLED
           value: 'true'
         - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
@@ -866,7 +889,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:82024e801efa4f794ee33baa8590c07175091adaa20ab92b9d56587c9e67a6df
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:e79cf0760c011a77c9abd1b0a7ad7effe975c43ef480fbf23d5ba1aa5582b0a0
         startupProbe:
           httpGet:
             port: 9090
@@ -996,7 +1019,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:82024e801efa4f794ee33baa8590c07175091adaa20ab92b9d56587c9e67a6df
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:e79cf0760c011a77c9abd1b0a7ad7effe975c43ef480fbf23d5ba1aa5582b0a0
         command:
         - "/bin/sh"
         - "-ec"

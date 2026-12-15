@@ -4,8 +4,8 @@ yaoguang:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
     service-user-id: stellar-test-yaoguang
-    expected-schema-version: '20261214_001'
-    expected-schema-sha256: '8e1761c182c0267a544627e2f29e606c4416d2b56b1969c2a57f1295a2222c23'
+    expected-schema-version: '20261215_001'
+    expected-schema-sha256: '6e9baa15392b8bf9b35d0e2a4ffbaa8360f8bd0752afc31eb98be4fd1dfbb36b'
     managed-ddl-enabled: "${STELLAR_YAOGUANG_MANAGED_DDL:false}"
 egon:
   cola:
@@ -81,6 +81,11 @@ egon:
               shard-groups: [yaoguang_0, yaoguang_1]
               tables-per-group: 4
             yaoguang_knowledge_revision:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_knowledge_asset:
               type: STANDARD_TENANT_ID
               sharding-column: tenant_id
               shard-groups: [yaoguang_0, yaoguang_1]

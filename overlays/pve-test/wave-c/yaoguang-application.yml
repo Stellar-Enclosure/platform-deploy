@@ -16,8 +16,8 @@ spring:
     timeout-per-shutdown-phase: 20s
   servlet:
     multipart:
-      max-file-size: 20MB
-      max-request-size: 21MB
+      max-file-size: 100MB
+      max-request-size: 105MB
   flyway:
     enabled: false
   config:
@@ -84,12 +84,22 @@ yaoguang:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
     service-user-id: stellar-test-yaoguang
-    expected-schema-version: '20261213_001'
-    expected-schema-sha256: '30dab50c70dda111dfce457b7eb7d0bf62d5a79dc83a4087b6a92774781f089d'
+    expected-schema-version: '20261215_001'
+    expected-schema-sha256: '6e9baa15392b8bf9b35d0e2a4ffbaa8360f8bd0752afc31eb98be4fd1dfbb36b'
     managed-ddl-enabled: false
   knowledge:
     enabled: "${YAOGUANG_KNOWLEDGE_ENABLED:true}"
     worker-enabled: "${YAOGUANG_KNOWLEDGE_WORKER_ENABLED:false}"
+    workspace:
+      storage-mode: "${YAOGUANG_WORKSPACE_STORAGE_MODE:S3}"
+      s3-endpoint: "${YAOGUANG_WORKSPACE_S3_ENDPOINT:https://s3.svc.internal.egon.top}"
+      s3-region: "${YAOGUANG_WORKSPACE_S3_REGION:us-east-1}"
+      s3-bucket: "${YAOGUANG_WORKSPACE_S3_BUCKET:business-files}"
+      s3-access-key-id: "${YAOGUANG_WORKSPACE_S3_ACCESS_KEY_ID:${YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID:}}"
+      s3-secret-access-key: "${YAOGUANG_WORKSPACE_S3_SECRET_ACCESS_KEY:${YAOGUANG_PORTAL_AVATAR_S3_SECRET_ACCESS_KEY:}}"
+      s3-path-style-access: true
+      s3-key-prefix: "${YAOGUANG_WORKSPACE_S3_KEY_PREFIX:yaoguang}"
+      max-upload-bytes: 104857600
     model-client:
       base-url: https://yuheng.test.stellar.k8s.internal.egon.top
       token-mode: MANAGED_OAUTH
@@ -263,6 +273,8 @@ egon:
             yaoguang_knowledge_document:
               type: STANDARD_TENANT_ID
             yaoguang_knowledge_revision:
+              type: STANDARD_TENANT_ID
+            yaoguang_knowledge_asset:
               type: STANDARD_TENANT_ID
             yaoguang_knowledge_chunk:
               type: STANDARD_TENANT_ID
