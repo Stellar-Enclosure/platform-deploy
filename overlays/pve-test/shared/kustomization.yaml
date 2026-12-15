@@ -16,5 +16,6 @@ resources:
 - yuheng-workloads.yaml
 - yuheng-access-workloads.yaml
 - tianshu-workloads.yaml
+- tianji-taxonomy-migration.yaml
 - tianji-workloads.yaml
 - tianquan-yaoguang-web-workloads.yaml

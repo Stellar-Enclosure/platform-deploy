@@ -193,7 +193,7 @@ spec:
                 operator: Exists
       containers:
       - name: migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:89d73becac70cb3f3746ea08740636b2b9a0fe5cee15ec28390aa0225b6e310a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:37268e4e7ffd89d71fadc96f8d700364a3e0cbd1f7650c32a6bf043345ac5d18
         args:
         - migrate-only
         env:
@@ -213,6 +213,14 @@ spec:
               key: password
         - name: STELLAR_TIANJI_MEMORY_DIMENSIONS
           value: '1536'
+        - name: DTP_ENABLED
+          value: 'false'
+        - name: EGON_COLA_COMPONENT_DTP_ENABLED
+          value: 'false'
+        - name: YUHENG_OPENAPI_REPORTING_ENABLED
+          value: 'false'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENABLED
+          value: 'false'
         resources:
           requests:
             cpu: 120m
@@ -244,7 +252,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: agent-migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bde34169b3cab3d05ed97a3b33eff4bb65896f5f4bd35607c3968a5a15a5842b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:dc386ec1451c6b7bdffc1cb42859ce46cd061f712ab490d7dd5c50b0354c7dce
         args:
         - migrate-only
         env:
@@ -264,6 +272,14 @@ spec:
               key: password
         - name: STELLAR_TIANJI_MEMORY_DIMENSIONS
           value: '1536'
+        - name: DTP_ENABLED
+          value: 'false'
+        - name: EGON_COLA_COMPONENT_DTP_ENABLED
+          value: 'false'
+        - name: YUHENG_OPENAPI_REPORTING_ENABLED
+          value: 'false'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENABLED
+          value: 'false'
         resources:
           requests:
             cpu: 120m
