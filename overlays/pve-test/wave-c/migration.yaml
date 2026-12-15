@@ -63,7 +63,7 @@ spec:
         - migrate-only
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: "-Xms64m -Xmx320m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError"
+          value: "-Xms64m -Xmx320m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
         - name: YAOGUANG_SINGLE_DATABASE_URL
@@ -123,6 +123,9 @@ spec:
         - name: migration
           mountPath: "/etc/stellar/migration"
           readOnly: true
+        - name: hikari
+          mountPath: "/etc/stellar/hikari"
+          readOnly: true
       volumes:
       - name: trust
         configMap:
@@ -133,6 +136,9 @@ spec:
       - name: migration
         configMap:
           name: wave-c-migration-config
+      - name: hikari
+        configMap:
+          name: wave-c-hikari
 ---
 apiVersion: batch/v1
 kind: Job
