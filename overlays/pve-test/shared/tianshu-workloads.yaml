@@ -519,6 +519,20 @@ spec:
                 secretKeyRef:
                   key: password
                   name: stellar-redis-test-auth
+            - name: TIANQUAN_AUTH_REDIS_ENABLED
+              value: 'true'
+            - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+              value: stellar:tq:sess
+            - name: TIANQUAN_AUTH_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: TIANQUAN_AUTH_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
             - name: TIANSHU_MODELING_AUTO_INIT
               value: 'false'
             - name: TIANSHU_SINGLE_JDBC_URL
@@ -1105,6 +1119,20 @@ spec:
                 secretKeyRef:
                   key: password
                   name: stellar-redis-test-auth
+            - name: TIANQUAN_AUTH_REDIS_ENABLED
+              value: 'true'
+            - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+              value: stellar:tq:sess
+            - name: TIANQUAN_AUTH_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: TIANQUAN_AUTH_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
             - name: TIANSHU_SINGLE_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: TIANSHU_SHARD_0_JDBC_URL
@@ -1573,6 +1601,20 @@ spec:
                   key: username
                   name: stellar-redis-test-auth
             - name: DTP_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
+            - name: TIANQUAN_AUTH_REDIS_ENABLED
+              value: 'true'
+            - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+              value: stellar:tq:sess
+            - name: TIANQUAN_AUTH_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: TIANQUAN_AUTH_REDIS_PASSWORD
               valueFrom:
                 secretKeyRef:
                   key: password
@@ -2049,6 +2091,20 @@ spec:
                   key: username
                   name: stellar-redis-test-auth
             - name: DTP_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: stellar-redis-test-auth
+            - name: TIANQUAN_AUTH_REDIS_ENABLED
+              value: 'true'
+            - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+              value: stellar:tq:sess
+            - name: TIANQUAN_AUTH_REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: stellar-redis-test-auth
+            - name: TIANQUAN_AUTH_REDIS_PASSWORD
               valueFrom:
                 secretKeyRef:
                   key: password
