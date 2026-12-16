@@ -34,8 +34,8 @@ data:
         username: ${SPRING_DATASOURCE_USERNAME}
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
-          maximum-pool-size: 8
-          minimum-idle: 2
+          maximum-pool-size: 4
+          minimum-idle: 1
       data:
         redis:
           cluster:
@@ -324,7 +324,11 @@ spec:
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -XX:MaxRAMPercentage=75 -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStorePassword=changeit -Djava.io.tmpdir=/tmp
+          value: -Duser.timezone=UTC -XX:MaxRAMPercentage=75 -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts -Djavax.net.ssl.trustStorePassword=changeit -Djava.io.tmpdir=/tmp
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
         - name: SPRING_PROFILES_ACTIVE
           value: test
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
@@ -470,6 +474,9 @@ spec:
         - name: trust
           mountPath: /etc/stellar/trust
           readOnly: true
+        - name: hikari
+          mountPath: /etc/stellar/hikari
+          readOnly: true
         - name: jdk-trust
           mountPath: /etc/stellar/jdk-trust
           readOnly: true
@@ -489,6 +496,10 @@ spec:
         configMap:
           defaultMode: 420
           name: stellar-internal-ca
+      - name: hikari
+        configMap:
+          defaultMode: 420
+          name: wave-a-hikari
       - name: jdk-trust
         emptyDir:
           medium: Memory

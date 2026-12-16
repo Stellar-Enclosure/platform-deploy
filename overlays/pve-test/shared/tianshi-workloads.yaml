@@ -214,7 +214,11 @@ spec:
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
         - name: SERVER_PORT
           value: '8080'
         - name: MANAGEMENT_SERVER_PORT
@@ -344,6 +348,9 @@ spec:
         - name: trust
           mountPath: /etc/stellar/trust
           readOnly: true
+        - name: hikari
+          mountPath: /etc/stellar/hikari
+          readOnly: true
         - name: zongren-jwt
           mountPath: /etc/stellar/zongren-jwt
           readOnly: true
@@ -354,6 +361,10 @@ spec:
         configMap:
           defaultMode: 420
           name: stellar-internal-ca
+      - name: hikari
+        configMap:
+          defaultMode: 420
+          name: wave-a-hikari
       - name: zongren-jwt
         secret:
           defaultMode: 292
@@ -405,7 +416,11 @@ spec:
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
         - name: SERVER_PORT
           value: '8080'
         - name: MANAGEMENT_SERVER_PORT
@@ -513,6 +528,9 @@ spec:
         - name: trust
           mountPath: /etc/stellar/trust
           readOnly: true
+        - name: hikari
+          mountPath: /etc/stellar/hikari
+          readOnly: true
         - name: tmp
           mountPath: /tmp
       volumes:
@@ -520,6 +538,10 @@ spec:
         configMap:
           defaultMode: 420
           name: stellar-internal-ca
+      - name: hikari
+        configMap:
+          defaultMode: 420
+          name: wave-a-hikari
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi
@@ -567,7 +589,11 @@ spec:
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
         - name: SERVER_PORT
           value: '8080'
         - name: MANAGEMENT_SERVER_PORT
@@ -689,6 +715,9 @@ spec:
         - name: trust
           mountPath: /etc/stellar/trust
           readOnly: true
+        - name: hikari
+          mountPath: /etc/stellar/hikari
+          readOnly: true
         - name: tmp
           mountPath: /tmp
       volumes:
@@ -696,6 +725,10 @@ spec:
         configMap:
           defaultMode: 420
           name: stellar-internal-ca
+      - name: hikari
+        configMap:
+          defaultMode: 420
+          name: wave-a-hikari
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi
