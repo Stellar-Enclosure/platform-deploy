@@ -1,0 +1,125 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tianquan-v13-datascope-migrate
+  namespace: ziwei-test
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/sync-wave: '0'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianquan-v13-datascope-migrate
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+      containers:
+      - name: migrate-tianquan-shards
+        image: harbor.k8s.internal.egon.top/bootstrap/pveprod-10/postgresql@sha256:864f6c9626b93c04f4cd2b684f95b0625b1ae54129ed4330f9f1b60f2ff8a629
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: PGHOST
+          value: pg-test-rw.data-test.svc.cluster.local
+        - name: PGPORT
+          value: '5432'
+        - name: PGSSLMODE
+          value: verify-full
+        - name: PGSSLROOTCERT
+          value: /etc/stellar/trust/ca.crt
+        - name: PGGSSENCMODE
+          value: disable
+        - name: PGCONNECT_TIMEOUT
+          value: '10'
+        - name: PGTARGETSESSIONATTRS
+          value: read-write
+        - name: PGAPPNAME
+          value: tianquan-v13-datascope-migrate
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: username
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: password
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 256Mi
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        command: [/bin/sh, -ec]
+        args:
+        - |-
+          migrate_shard() {
+            db="$1"
+            shift
+            for idx in "$@"; do
+              /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password --dbname="$db" \
+                --set=ON_ERROR_STOP=1 --single-transaction <<SQL
+          ALTER TABLE tq_login_log_t${idx} ADD COLUMN IF NOT EXISTS dept_id BIGINT;
+          ALTER TABLE tq_operation_log_t${idx} ADD COLUMN IF NOT EXISTS dept_id BIGINT;
+          ALTER TABLE tq_announcement_t${idx} ADD COLUMN IF NOT EXISTS org_id BIGINT;
+          ALTER TABLE tq_announcement_t${idx} ADD COLUMN IF NOT EXISTS dept_id BIGINT;
+          CREATE INDEX IF NOT EXISTS idx_tq_login_log_t${idx}_tenant_org_dept ON tq_login_log_t${idx} (tenant_id, org_id, dept_id);
+          CREATE INDEX IF NOT EXISTS idx_tq_oplog_t${idx}_tenant_org_dept ON tq_operation_log_t${idx} (tenant_id, org_id, dept_id);
+          CREATE INDEX IF NOT EXISTS idx_tq_announcement_t${idx}_tenant_org_dept ON tq_announcement_t${idx} (tenant_id, org_id, dept_id);
+          SQL
+            done
+          }
+          migrate_shard tianquan_shard_0_test 0 1 2 3
+          migrate_shard tianquan_shard_1_test 4 5 6 7
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca

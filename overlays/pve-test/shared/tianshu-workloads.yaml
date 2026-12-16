@@ -30,6 +30,32 @@ data:
                 - ts_admin_region
                 - ts_tax_id_type
                 - ts_industry
+            data-scope:
+              enabled: true
+              require-context: false
+              ignored-tables:
+                - ddc_list_definition
+                - ddc_list_template
+                - ddc_list_template_column
+                - ddc_list_selection
+                - ddc_metadata_bootstrap_receipt
+                - ddc_i18n_page
+                - ddc_metadata_scope
+                - ddc_source_import_grant
+                - ddc_i18n_source_version
+                - ddc_resource_metadata_projection
+                - ddc_i18n_source_message
+                - ddc_i18n_import_receipt
+                - ddc_catalog_activation_projection
+                - ddc_catalog_activation_producer
+                - ddc_i18n_published_override
+                - ddc_config_boot_binding
+                - ddc_config_boot_binding_t0
+                - ddc_tenant_ingress_binding
+                - ddc_tenant_ingress_snapshot
+                - ddc_tenant_ingress_intent
+                - ddc_tenant_ingress_desired
+                - ddc_tenant_ingress_step
             ddl:
               enabled: false
             lifecycle:
@@ -543,7 +569,7 @@ spec:
                 secretKeyRef:
                   key: secret-key
                   name: yuheng-reporting-bootstrap
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:09a10b941f91cedd7b1996615d8732b1f2486e3f512df9234b875436ce4468a5'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -720,7 +746,7 @@ spec:
           env:
             - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
               value: '5c78afce0356d55a0ab46835520fa338335bfdf6a9fb442439b56006f872f7d4'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:09a10b941f91cedd7b1996615d8732b1f2486e3f512df9234b875436ce4468a5'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -1087,7 +1113,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: TIANSHU_MODELING_AUTO_INIT
               value: 'false'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:09a10b941f91cedd7b1996615d8732b1f2486e3f512df9234b875436ce4468a5'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -1191,7 +1217,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:09a10b941f91cedd7b1996615d8732b1f2486e3f512df9234b875436ce4468a5'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -1557,7 +1583,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: TIANSHU_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:09a10b941f91cedd7b1996615d8732b1f2486e3f512df9234b875436ce4468a5'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -1660,7 +1686,7 @@ spec:
           command:
             - '/bin/sh'
             - '-ec'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:09a10b941f91cedd7b1996615d8732b1f2486e3f512df9234b875436ce4468a5'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:
@@ -2033,7 +2059,7 @@ spec:
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
             - name: TIANSHU_SHARD_1_JDBC_URL
               value: 'jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:09a10b941f91cedd7b1996615d8732b1f2486e3f512df9234b875436ce4468a5'
           imagePullPolicy: IfNotPresent
           lifecycle:
             preStop:
@@ -2136,7 +2162,7 @@ spec:
           env:
             - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
               value: '5c78afce0356d55a0ab46835520fa338335bfdf6a9fb442439b56006f872f7d4'
-          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1c956136de6a5ee4b2afaf09c67b84637425073719883bd047cb950b4bcf46e5'
+          image: 'harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:09a10b941f91cedd7b1996615d8732b1f2486e3f512df9234b875436ce4468a5'
           imagePullPolicy: IfNotPresent
           name: prepare-jdk-trust
           resources:

@@ -11,6 +11,7 @@ resources:
 - wave-c-network.yaml
 - portal-avatar-s3-egress.yaml
 - portal-tianquan-workloads.yaml
+- tianquan-datascope-migration.yaml
 - tianxuan-workloads.yaml
 - llama-bge-m3.yaml
 - yuheng-workloads.yaml

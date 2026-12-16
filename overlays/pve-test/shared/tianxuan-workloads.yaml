@@ -284,7 +284,7 @@ spec:
       terminationGracePeriodSeconds: 30
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:a232c52951f53f908ad1dc65ef6f9ab0b2edcc0582a93632097246ed8492ef25
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:670a3028b90670bf78e982a4a0f107e9995bde6cf00ed3aa834ce35d6e14468b
         imagePullPolicy: IfNotPresent
         command:
         - /bin/sh
@@ -320,7 +320,7 @@ spec:
           mountPath: /output
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:a232c52951f53f908ad1dc65ef6f9ab0b2edcc0582a93632097246ed8492ef25
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:670a3028b90670bf78e982a4a0f107e9995bde6cf00ed3aa834ce35d6e14468b
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
