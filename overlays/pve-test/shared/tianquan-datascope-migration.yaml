@@ -5,7 +5,7 @@ metadata:
   name: tianquan-v13-datascope-migrate
   namespace: ziwei-test
   annotations:
-    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook: PostSync
     argocd.argoproj.io/sync-wave: '0'
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:

@@ -5,7 +5,7 @@ metadata:
   name: tianji-process-v16-migrate
   namespace: ziwei-test
   annotations:
-    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook: PostSync
     argocd.argoproj.io/sync-wave: '0'
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:
@@ -65,6 +65,10 @@ spec:
         env:
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms64m -Xmx320m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError"
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '2'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dtianji_owner
         - name: SPRING_DATASOURCE_USERNAME
@@ -117,6 +121,10 @@ spec:
         env:
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms64m -Xmx320m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError"
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '2'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
         - name: SPRING_DATASOURCE_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianji_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dtianji_owner&currentSchema=tianji_process
         - name: SPRING_DATASOURCE_USERNAME
@@ -175,7 +183,7 @@ metadata:
   name: tianji-process-v16-runtime-grants
   namespace: ziwei-test
   annotations:
-    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook: PostSync
     argocd.argoproj.io/sync-wave: '1'
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:
