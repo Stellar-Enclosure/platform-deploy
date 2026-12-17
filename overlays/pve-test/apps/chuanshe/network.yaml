@@ -23,6 +23,23 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
+  name: mailpit-gateway-ingress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: mailpit
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8025'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
   name: chuanshe-external-mail-egress
   namespace: ziwei-test
 spec:

@@ -1,0 +1,166 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mailpit
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: mailpit
+spec:
+  selector:
+    app.kubernetes.io/name: mailpit
+  ports:
+  - name: smtp
+    port: 1025
+    protocol: TCP
+    targetPort: smtp
+  - name: http
+    port: 8025
+    protocol: TCP
+    targetPort: http
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mailpit
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: mailpit
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mailpit
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mailpit
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 15
+      containers:
+      - name: mailpit
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mailpit@sha256:c77114b22db59fa1ce39612a85f000fd078fc518d8f75283310b7b08a54ade77
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: TZ
+          value: UTC
+        - name: TMPDIR
+          value: /tmp
+        - name: MP_SMTP_BIND_ADDR
+          value: 0.0.0.0:1025
+        - name: MP_UI_BIND_ADDR
+          value: 0.0.0.0:8025
+        - name: MP_WEBROOT
+          value: /mailpit
+        - name: MP_DATABASE
+          value: /tmp/mailpit.db
+        - name: MP_MAX_MESSAGES
+          value: '500'
+        - name: MP_SMTP_AUTH_ACCEPT_ANY
+          value: '1'
+        - name: MP_SMTP_AUTH_ALLOW_INSECURE
+          value: '1'
+        ports:
+        - name: smtp
+          containerPort: 1025
+          protocol: TCP
+        - name: http
+          containerPort: 8025
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /mailpit/api/v1/info
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 6
+        livenessProbe:
+          httpGet:
+            path: /mailpit/api/v1/info
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: control-mailpit
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: mailpit
+spec:
+  hostnames:
+  - control.stellar.k8s.internal.egon.top
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: stellar-test-gw
+    namespace: ziwei-test
+    sectionName: tenant-entry-https
+  rules:
+  - matches:
+    - method: GET
+      path:
+        type: Exact
+        value: /mailpit
+    - method: HEAD
+      path:
+        type: Exact
+        value: /mailpit
+    filters:
+    - type: RequestRedirect
+      requestRedirect:
+        path:
+          type: ReplaceFullPath
+          replaceFullPath: /mailpit/
+        statusCode: 302
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /mailpit
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: mailpit
+      namespace: ziwei-test
+      port: 8025
+      weight: 1

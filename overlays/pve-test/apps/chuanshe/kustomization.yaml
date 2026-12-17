@@ -5,3 +5,4 @@ resources:
 - network.yaml
 - backend.yaml
 - web.yaml
+- mailpit.yaml
