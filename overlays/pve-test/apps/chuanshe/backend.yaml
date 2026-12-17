@@ -61,7 +61,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe@sha256:735ae2c86fa6afbfc333bd3404fcd521c5b97795951fcb8f3d887962969f6c77
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe@sha256:2a4b23843687dae00580a70e74bb55e1eb7221b3fc1a6812f2c618b9ce0b8fd3
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -181,6 +181,18 @@ spec:
           valueFrom:
             secretKeyRef:
               name: stellar-rabbitmq-test-consumer-auth
+              key: password
+        - name: CHUANSHE_MQ_PUBLISHER_ENABLED
+          value: 'true'
+        - name: CHUANSHE_MQ_PUBLISHER_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-rabbitmq-test-auth
+              key: username
+        - name: CHUANSHE_MQ_PUBLISHER_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-rabbitmq-test-auth
               key: password
         - name: ZONGREN_JWT_ISSUER
           value: https://zongren.stellar.internal
