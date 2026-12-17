@@ -256,7 +256,7 @@ spec:
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_ENABLED
           value: 'true'
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_BASE_URL
-          value: http://tianshu-admin-http.ziwei-test.svc.cluster.local:18080
+          value: http://tianshu-admin-http-stable.ziwei-test.svc.cluster.local:18080
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_BIZ_CODE
           value: ziwei
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_NAMESPACE_CODE
