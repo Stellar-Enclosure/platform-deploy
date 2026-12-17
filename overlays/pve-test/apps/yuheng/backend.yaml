@@ -670,10 +670,10 @@ spec:
       - name: identity
         secret:
           defaultMode: 420
-          secretName: stellar-test-yuheng-identity
+          secretName: ziwei-yuheng-identity
       - configMap:
           defaultMode: 420
-          name: yuheng-admin-identity-config-ck66f427th
+          name: yuheng-admin-identity
         name: identity-config
       - configMap:
           defaultMode: 420
@@ -704,7 +704,7 @@ spec:
           secretName: stellar-yuheng-admin-proxy-client-tls
       - configMap:
           defaultMode: 420
-          name: yuheng-admin-edge-config-5d97k5t8b9
+          name: yuheng-admin-edge-config
         name: edge-config
       - emptyDir:
           sizeLimit: 16Mi
@@ -1420,7 +1420,7 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: mcp-access-service
+  name: yuheng-mcp-service
   namespace: ziwei-test
   annotations:
     stellar.io/id-lease: disabled
@@ -1431,7 +1431,7 @@ spec:
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app.kubernetes.io/name: mcp-access-service
+      app.kubernetes.io/name: yuheng-mcp-service
       release: stable
   strategy:
     rollingUpdate:
@@ -1445,7 +1445,7 @@ spec:
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
-        app.kubernetes.io/name: mcp-access-service
+        app.kubernetes.io/name: yuheng-mcp-service
         release: stable
         stellar.io/management-port: '9090'
         stellar.io/security-domain: mcp-egress-test
@@ -1483,7 +1483,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
                 matchLabels:
-                  app.kubernetes.io/name: mcp-access-service
+                  app.kubernetes.io/name: yuheng-mcp-service
                   release: stable
               topologyKey: kubernetes.io/hostname
       automountServiceAccountToken: false
@@ -1646,7 +1646,7 @@ spec:
             - name: EGON_COLA_COMPONENT_DTP_ENABLED
               value: 'true'
             - name: EGON_COLA_COMPONENT_DTP_APP_NAME
-              value: mcp-access-service
+              value: yuheng-mcp-service
             - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
               value: 'true'
             - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_SSL
@@ -1875,8 +1875,8 @@ spec:
         runAsUser: 10001
         seccompProfile:
           type: RuntimeDefault
-      serviceAccount: mcp-access-service
-      serviceAccountName: mcp-access-service
+      serviceAccount: yuheng-mcp-service
+      serviceAccountName: yuheng-mcp-service
       terminationGracePeriodSeconds: 35
       volumes:
         - configMap:
@@ -1903,18 +1903,18 @@ spec:
             defaultMode: 420
             sources:
               - secret:
-                  name: stellar-test-yuheng-identity
+                  name: ziwei-yuheng-identity
                   items:
                     - key: jwks.json
                       path: jwks.json
               - secret:
-                  name: stellar-test-yuheng-mcp-identity
+                  name: ziwei-yuheng-mcp-identity
                   items:
                     - key: service-credentials.json
                       path: service-credentials.json
         - configMap:
             defaultMode: 420
-            name: mcp-access-service-identity-config-cmkdgtgd87
+            name: yuheng-mcp-identity
           name: identity-config
         - configMap:
             defaultMode: 420
@@ -1931,7 +1931,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: model-access-service
+  name: yuheng-model-service
   namespace: ziwei-test
   annotations:
     stellar.io/id-lease: disabled
@@ -1942,7 +1942,7 @@ spec:
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app.kubernetes.io/name: model-access-service
+      app.kubernetes.io/name: yuheng-model-service
       release: stable
   strategy:
     rollingUpdate:
@@ -1956,7 +1956,7 @@ spec:
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
-        app.kubernetes.io/name: model-access-service
+        app.kubernetes.io/name: yuheng-model-service
         release: stable
         stellar.io/management-port: '9090'
         stellar.io/security-domain: model-egress-test
@@ -1994,7 +1994,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
                 matchLabels:
-                  app.kubernetes.io/name: model-access-service
+                  app.kubernetes.io/name: yuheng-model-service
                   release: stable
               topologyKey: kubernetes.io/hostname
       automountServiceAccountToken: false
@@ -2109,7 +2109,7 @@ spec:
             - name: EGON_COLA_COMPONENT_DTP_ENABLED
               value: 'true'
             - name: EGON_COLA_COMPONENT_DTP_APP_NAME
-              value: model-access-service
+              value: yuheng-model-service
             - name: EGON_COLA_COMPONENT_DTP_SPRING_DEFAULT_EXECUTOR_ENABLED
               value: 'true'
             - name: EGON_COLA_COMPONENT_DTP_REGISTRY_REDIS_SSL
@@ -2328,8 +2328,8 @@ spec:
         runAsUser: 10001
         seccompProfile:
           type: RuntimeDefault
-      serviceAccount: model-access-service
-      serviceAccountName: model-access-service
+      serviceAccount: yuheng-model-service
+      serviceAccountName: yuheng-model-service
       terminationGracePeriodSeconds: 35
       volumes:
         - emptyDir:
@@ -2358,10 +2358,10 @@ spec:
         - name: identity
           secret:
             defaultMode: 420
-            secretName: stellar-test-yuheng-llm-identity
+            secretName: ziwei-yuheng-model-identity
         - configMap:
             defaultMode: 420
-            name: model-access-service-identity-config-5428tcb284
+            name: yuheng-model-identity
           name: identity-config
 ---
 apiVersion: v1
@@ -2375,20 +2375,20 @@ apiVersion: v1
 automountServiceAccountToken: false
 kind: ServiceAccount
 metadata:
-  name: mcp-access-service
+  name: yuheng-mcp-service
   namespace: ziwei-test
 ---
 apiVersion: v1
 automountServiceAccountToken: false
 kind: ServiceAccount
 metadata:
-  name: model-access-service
+  name: yuheng-model-service
   namespace: ziwei-test
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: mcp-access-service
+  name: yuheng-mcp-service
   namespace: ziwei-test
 spec:
   clusterIP: 192.168.20.40
@@ -2405,7 +2405,7 @@ spec:
       protocol: TCP
       targetPort: 18084
   selector:
-    app.kubernetes.io/name: mcp-access-service
+    app.kubernetes.io/name: yuheng-mcp-service
     release: stable
   sessionAffinity: None
   type: ClusterIP
@@ -2413,7 +2413,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: model-access-service
+  name: yuheng-model-service
   namespace: ziwei-test
 spec:
   clusterIP: 192.168.20.42
@@ -2430,7 +2430,7 @@ spec:
       protocol: TCP
       targetPort: 8080
   selector:
-    app.kubernetes.io/name: model-access-service
+    app.kubernetes.io/name: yuheng-model-service
     release: stable
   sessionAffinity: None
   type: ClusterIP
@@ -3595,7 +3595,7 @@ data:
     }
 kind: ConfigMap
 metadata:
-  name: yuheng-admin-edge-config-5d97k5t8b9
+  name: yuheng-admin-edge-config
   namespace: ziwei-test
 ---
 apiVersion: v1
@@ -3779,7 +3779,7 @@ data:
                     transport: HTTP
 kind: ConfigMap
 metadata:
-  name: yuheng-admin-identity-config-ck66f427th
+  name: yuheng-admin-identity
   namespace: ziwei-test
 ---
 apiVersion: v1
@@ -3959,7 +3959,7 @@ data:
                       group: tianshu
                       version: 1.0.0
                       process-identity:
-                        "[applicationName]": stellar-enclosure-mcp-access-service
+                        "[applicationName]": stellar-enclosure-yuheng-mcp-service
                         env: test
                       mode: SERVICE
                       app-id: yuheng-mcp
@@ -3986,7 +3986,7 @@ data:
                   - egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource
 kind: ConfigMap
 metadata:
-  name: mcp-access-service-identity-config-cmkdgtgd87
+  name: yuheng-mcp-identity
   namespace: ziwei-test
 ---
 apiVersion: v1
@@ -4101,7 +4101,7 @@ data:
                     transport: HTTP
 kind: ConfigMap
 metadata:
-  name: model-access-service-identity-config-5428tcb284
+  name: yuheng-model-identity
   namespace: ziwei-test
 ---
 apiVersion: autoscaling/v2
@@ -4150,7 +4150,7 @@ spec:
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: mcp-access-service
+  name: yuheng-mcp-service
   namespace: ziwei-test
 spec:
   behavior:
@@ -4188,12 +4188,12 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: mcp-access-service
+    name: yuheng-mcp-service
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: model-access-service
+  name: yuheng-model-service
   namespace: ziwei-test
 spec:
   behavior:
@@ -4231,7 +4231,7 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: model-access-service
+    name: yuheng-model-service
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -4248,23 +4248,23 @@ spec:
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: mcp-access-service
+  name: yuheng-mcp-service
   namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: mcp-access-service
+      app.kubernetes.io/name: yuheng-mcp-service
       release: stable
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: model-access-service
+  name: yuheng-model-service
   namespace: ziwei-test
 spec:
   maxUnavailable: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: model-access-service
+      app.kubernetes.io/name: yuheng-model-service
       release: stable

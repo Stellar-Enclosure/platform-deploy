@@ -47,7 +47,7 @@ spec:
     matchExpressions:
     - key: k8s:app.kubernetes.io/name
       operator: In
-      values: [model-access-service, mcp-access-service]
+      values: [yuheng-model-service, yuheng-mcp-service]
   egress:
   - toCIDR: [172.22.92.202/32]
     toPorts:
@@ -71,26 +71,6 @@ spec:
       - port: '443'
         protocol: TCP
       - port: '6443'
-        protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: yuheng-catalog-metadata-gateway
-  namespace: ziwei-test
-spec:
-  endpointSelector:
-    matchExpressions:
-    - key: k8s:app.kubernetes.io/name
-      operator: In
-      values:
-      - tianquan-jianshen
-      - tianquan
-  egress:
-  - toCIDR: [192.168.20.108/32]
-    toPorts:
-    - ports:
-      - port: '443'
         protocol: TCP
 ---
 apiVersion: cilium.io/v2

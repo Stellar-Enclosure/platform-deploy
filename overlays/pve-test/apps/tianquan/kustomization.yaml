@@ -6,4 +6,5 @@ resources:
 - rbac.yaml
 - backend.yaml
 - web.yaml
+- routes.yaml
 - migration.yaml

@@ -954,7 +954,7 @@ spec:
           name: persistence
         - configMap:
             defaultMode: 420
-            name: tianshu-runtime-762bfbdcd9
+            name: tianshu-runtime
           name: runtime
         - configMap:
             defaultMode: 420
@@ -963,7 +963,7 @@ spec:
         - name: identity
           secret:
             defaultMode: 420
-            secretName: stellar-test-tianshu-identity
+            secretName: ziwei-tianshu-identity
         - emptyDir:
             medium: Memory
             sizeLimit: '2Mi'
@@ -1451,7 +1451,7 @@ spec:
                   name: kube-root-ca.crt
         - configMap:
             defaultMode: 420
-            name: tianshu-runtime-762bfbdcd9
+            name: tianshu-runtime
           name: runtime
         - configMap:
             defaultMode: 420
@@ -1460,7 +1460,7 @@ spec:
         - name: identity
           secret:
             defaultMode: 420
-            secretName: stellar-test-tianshu-identity
+            secretName: ziwei-tianshu-identity
         - name: delivery-keyring
           secret:
             defaultMode: 420
@@ -1934,7 +1934,7 @@ spec:
                   name: kube-root-ca.crt
         - configMap:
             defaultMode: 420
-            name: tianshu-runtime-762bfbdcd9
+            name: tianshu-runtime
           name: runtime
         - configMap:
             defaultMode: 420
@@ -1943,7 +1943,7 @@ spec:
         - name: identity
           secret:
             defaultMode: 420
-            secretName: stellar-test-tianshu-identity
+            secretName: ziwei-tianshu-identity
         - emptyDir:
             medium: Memory
             sizeLimit: '1Mi'
@@ -2424,7 +2424,7 @@ spec:
                   name: kube-root-ca.crt
         - configMap:
             defaultMode: 420
-            name: tianshu-runtime-762bfbdcd9
+            name: tianshu-runtime
           name: runtime
         - configMap:
             defaultMode: 420
@@ -2433,7 +2433,7 @@ spec:
         - name: identity
           secret:
             defaultMode: 420
-            secretName: stellar-test-tianshu-identity
+            secretName: ziwei-tianshu-identity
         - emptyDir:
             medium: Memory
             sizeLimit: '1Mi'
@@ -3062,7 +3062,7 @@ data:
     }
 kind: ConfigMap
 metadata:
-  name: tianshu-runtime-762bfbdcd9
+  name: tianshu-runtime
   namespace: ziwei-test
 ---
 apiVersion: v1

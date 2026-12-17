@@ -11,11 +11,11 @@ spec:
       operator: In
       values:
       - zongren-service
-      - zongren-web-path
+      - zongren-web
       - bodu-service
-      - bodu-web-path
+      - bodu-web
       - liesi-service
-      - liesi-web-path
+      - liesi-web
   ingress:
   - fromEntities:
     - ingress

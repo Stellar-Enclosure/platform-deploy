@@ -2,11 +2,11 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: yaoguang-web-path
+  name: yaoguang-web
   namespace: ziwei-test
 spec:
   selector:
-    app.kubernetes.io/name: yaoguang-web-path
+    app.kubernetes.io/name: yaoguang-web
     stellar.io/entry-variant: tenant-path
   ports:
   - name: http
@@ -18,7 +18,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: yaoguang-web-path
+  name: yaoguang-web
   namespace: ziwei-test
   annotations:
     stellar.io/build-base-path: /yaoguang/
@@ -27,7 +27,7 @@ spec:
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app.kubernetes.io/name: yaoguang-web-path
+      app.kubernetes.io/name: yaoguang-web
       stellar.io/entry-variant: tenant-path
   strategy:
     type: RollingUpdate
@@ -39,7 +39,7 @@ spec:
       annotations:
         kubectl.kubernetes.io/restartedAt: '2026-12-11T12:30:20+08:00'
       labels:
-        app.kubernetes.io/name: yaoguang-web-path
+        app.kubernetes.io/name: yaoguang-web
         stellar.io/entry-variant: tenant-path
     spec:
       automountServiceAccountToken: false
@@ -100,7 +100,7 @@ spec:
       - name: config-js
         configMap:
           defaultMode: 420
-          name: yaoguang-web-path-config
+          name: yaoguang-web-config
 ---
 apiVersion: v1
 data:
@@ -169,5 +169,5 @@ data:
     }
 kind: ConfigMap
 metadata:
-  name: yaoguang-web-path-config
+  name: yaoguang-web-config
   namespace: ziwei-test

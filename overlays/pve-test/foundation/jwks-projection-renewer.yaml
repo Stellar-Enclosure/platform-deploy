@@ -2,54 +2,52 @@
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: stellar-jwks-projection-renewer
+  name: ziwei-jwks-projection-renewer
   namespace: ziwei-test
 automountServiceAccountToken: true
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: stellar-jwks-projection-renewer
+  name: ziwei-jwks-projection-renewer
   namespace: ziwei-test
 rules:
   - apiGroups: [""]
     resources: ["secrets"]
     resourceNames:
-      - stellar-test-jianshen-identity
-      - stellar-test-shoubing-identity
-      - stellar-test-tianji-agent-identity
-      - stellar-test-tianji-process-identity
-      - stellar-test-tianshu-identity
-      - stellar-test-yaoguang-identity
-      - stellar-test-yuheng-identity
-      - stellar-test-yuheng-llm-identity
-      - stellar-test-yuheng-mcp-identity
-      - stellar-test-yuheng-publisher-identity
+      - ziwei-tianji-agent-identity
+      - ziwei-tianji-process-identity
+      - ziwei-tianshu-identity
+      - ziwei-yaoguang-identity
+      - ziwei-yuheng-identity
+      - ziwei-yuheng-mcp-identity
+      - ziwei-yuheng-model-identity
+      - ziwei-yuheng-publisher-identity
     verbs: ["get", "patch"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: stellar-jwks-projection-renewer
+  name: ziwei-jwks-projection-renewer
   namespace: ziwei-test
 subjects:
   - kind: ServiceAccount
-    name: stellar-jwks-projection-renewer
+    name: ziwei-jwks-projection-renewer
     namespace: ziwei-test
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
-  name: stellar-jwks-projection-renewer
+  name: ziwei-jwks-projection-renewer
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-jwks-projection-renewer
+  name: ziwei-jwks-projection-renewer
   namespace: ziwei-test
 spec:
   endpointSelector:
     matchLabels:
-      io.cilium.k8s.policy.serviceaccount: stellar-jwks-projection-renewer
+      io.cilium.k8s.policy.serviceaccount: ziwei-jwks-projection-renewer
   egress:
     - toEndpoints:
         - matchLabels:
@@ -74,7 +72,6 @@ spec:
             - key: app.kubernetes.io/name
               operator: In
               values:
-                - tianquan
                 - tianquan-service
       toPorts:
         - ports:
@@ -84,7 +81,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-jwks-projection-renewer-ingress
+  name: ziwei-jwks-projection-renewer-ingress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -92,12 +89,11 @@ spec:
       - key: app.kubernetes.io/name
         operator: In
         values:
-          - tianquan
           - tianquan-service
   ingress:
     - fromEndpoints:
         - matchLabels:
-            io.cilium.k8s.policy.serviceaccount: stellar-jwks-projection-renewer
+            io.cilium.k8s.policy.serviceaccount: ziwei-jwks-projection-renewer
       toPorts:
         - ports:
             - port: "18120"
@@ -106,7 +102,7 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: stellar-jwks-projection-renewer-script
+  name: ziwei-jwks-projection-renewer-script
   namespace: ziwei-test
 data:
   renew_jwks.py: |
@@ -127,29 +123,17 @@ data:
     FORCE_RENEW = os.environ.get("FORCE_RENEW", "false").lower() == "true"
 
     TARGET_SECRETS = [
-        "stellar-test-jianshen-identity",
-        "stellar-test-shoubing-identity",
-        "stellar-test-tianji-agent-identity",
-        "stellar-test-tianji-process-identity",
-        "stellar-test-tianshu-identity",
-        "stellar-test-yaoguang-identity",
-        "stellar-test-yuheng-identity",
-        "stellar-test-yuheng-llm-identity",
-        "stellar-test-yuheng-mcp-identity",
-        "stellar-test-yuheng-publisher-identity",
+        "ziwei-tianji-agent-identity",
+        "ziwei-tianji-process-identity",
+        "ziwei-tianshu-identity",
+        "ziwei-yaoguang-identity",
+        "ziwei-yuheng-identity",
+        "ziwei-yuheng-mcp-identity",
+        "ziwei-yuheng-model-identity",
+        "ziwei-yuheng-publisher-identity",
     ]
 
     ISSUER_SOURCES = [
-        {
-            "issuer": "https://shoubing.test.stellar.k8s.internal.egon.top/platform",
-            "jwksUri": "https://shoubing.test.stellar.k8s.internal.egon.top/platform/.well-known/jwks.json",
-            "fetchUrl": "http://tianquan-shoubing.ziwei-test.svc.cluster.local:18120/platform/.well-known/jwks.json",
-        },
-        {
-            "issuer": "https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504",
-            "jwksUri": "https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/.well-known/jwks.json",
-            "fetchUrl": "http://tianquan-shoubing.ziwei-test.svc.cluster.local:18120/tenants/119667689788309504/.well-known/jwks.json",
-        },
         {
             "issuer": "https://auth-control.stellar.k8s.internal.egon.top",
             "jwksUri": "https://auth-control.stellar.k8s.internal.egon.top/.well-known/jwks.json",
@@ -338,10 +322,10 @@ data:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: stellar-jwks-projection-renewer
+  name: ziwei-jwks-projection-renewer
   namespace: ziwei-test
   labels:
-    app.kubernetes.io/name: stellar-jwks-projection-renewer
+    app.kubernetes.io/name: ziwei-jwks-projection-renewer
     app.kubernetes.io/part-of: stellar-enclosure
 spec:
   schedule: "15 */6 * * *"
@@ -357,10 +341,10 @@ spec:
       template:
         metadata:
           labels:
-            app.kubernetes.io/name: stellar-jwks-projection-renewer
+            app.kubernetes.io/name: ziwei-jwks-projection-renewer
             app.kubernetes.io/part-of: stellar-enclosure
         spec:
-          serviceAccountName: stellar-jwks-projection-renewer
+          serviceAccountName: ziwei-jwks-projection-renewer
           restartPolicy: OnFailure
           securityContext:
             runAsNonRoot: true
@@ -402,5 +386,5 @@ spec:
           volumes:
             - name: script
               configMap:
-                name: stellar-jwks-projection-renewer-script
+                name: ziwei-jwks-projection-renewer-script
                 defaultMode: 0555

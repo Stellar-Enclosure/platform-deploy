@@ -47,9 +47,7 @@ spec:
               operator: In
               values:
                 - yuheng-tenant-ingress-publisher
-                - tianquan
-                - tianquan-shoubing
-                - tianquan-jianshen
+                - tianquan-service
                 - yuheng-admin
                 - yaoguang
           matchLabels:
@@ -118,9 +116,7 @@ spec:
               operator: NotIn
               values:
                 - yuheng-tenant-ingress-publisher
-                - tianquan
-                - tianquan-shoubing
-                - tianquan-jianshen
+                - tianquan-service
                 - yuheng-admin
                 - yaoguang
           matchLabels:

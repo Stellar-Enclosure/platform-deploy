@@ -15,63 +15,9 @@
       "name": "tianquan",
       "repo": "tianquan-service",
       "domain": "tianquan",
-      "commit": "f63aaef99c3a826dcc46f777e1befa3fd0f1f957",
-      "pipelineId": 72,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:6de27d88b8ce5e9d23f9f6167f07c526b3525b66a462096dde006ec6aa0349cc",
-      "trivySummary": {
-        "status": "NotObserved"
-      }
-    },
-    {
-      "name": "tianquan-jianshen-admin",
-      "repo": "tianquan-jianshen-service",
-      "domain": "tianquan",
-      "commit": "5824a7b70e76fca359175319aa6ffad7c6b3e971",
-      "pipelineId": 28,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
-      "trivySummary": {
-        "status": "Success",
-        "scanner": "Trivy",
-        "severity": "High",
-        "total": 41,
-        "fixable": 16,
-        "critical": 0,
-        "high": 3,
-        "medium": 33,
-        "low": 5,
-        "negligible": 0,
-        "unknown": 0
-      }
-    },
-    {
-      "name": "tianquan-jianshen-web",
-      "repo": "tianquan-jianshen-web",
-      "domain": "tianquan",
-      "commit": "243591507721bf10990d4ca045f10c58d7626266",
-      "pipelineId": 269,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-jianshen-web@sha256:1d0cfaa23081f8f539982f6e9cb4830b1f5958942b585b0963539004391e9e2f",
-      "trivySummary": {
-        "status": "NotObserved"
-      }
-    },
-    {
-      "name": "tianquan-shoubing-admin",
-      "repo": "tianquan-shoubing-service",
-      "domain": "tianquan",
-      "commit": "f409315bceb6a153e981739ce811d73494a52927",
-      "pipelineId": 271,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-admin@sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
-      "trivySummary": {
-        "status": "NotObserved"
-      }
-    },
-    {
-      "name": "tianquan-shoubing-web",
-      "repo": "tianquan-shoubing-web",
-      "domain": "tianquan",
-      "commit": "a472546897541e1e0c0e539dffb63340c11bb25e",
-      "pipelineId": 268,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-shoubing-web@sha256:668ef3c2edaa2f1203d89174d40de98a54d89ccee10de203a4450aac18b291ac",
+      "commit": "d205f45893f5d00393bbc83a3e8ee55b3f011664",
+      "pipelineId": 73,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:c531ca8a2d258c838935d6eb387c89e69f12ad159705ad180c9b94afb4c7f553",
       "trivySummary": {
         "status": "NotObserved"
       }

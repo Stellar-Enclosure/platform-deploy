@@ -338,7 +338,7 @@ spec:
           name: ziwei-hikari-defaults
       - name: identity
         secret:
-          secretName: stellar-test-yaoguang-identity
+          secretName: ziwei-yaoguang-identity
       - name: identity-config
         configMap:
           name: yaoguang-identity-config
@@ -674,7 +674,7 @@ spec:
           name: ziwei-hikari-defaults
       - name: identity
         secret:
-          secretName: stellar-test-yaoguang-identity
+          secretName: ziwei-yaoguang-identity
       - name: identity-config
         configMap:
           name: yaoguang-identity-config
@@ -1012,7 +1012,7 @@ spec:
           name: ziwei-hikari-defaults
       - name: identity
         secret:
-          secretName: stellar-test-yaoguang-identity
+          secretName: ziwei-yaoguang-identity
       - name: identity-config
         configMap:
           name: yaoguang-identity-config

@@ -438,18 +438,18 @@ spec:
       - name: identity
         secret:
           defaultMode: 420
-          secretName: stellar-test-tianji-agent-identity
+          secretName: ziwei-tianji-agent-identity
       - configMap:
           defaultMode: 420
-          name: tianji-agent-identity-config-ctct2d9tgg
+          name: tianji-agent-identity
         name: identity-config
       - configMap:
           defaultMode: 420
-          name: tianji-agent-runtime-2994hfhtd5
+          name: tianji-agent-runtime
         name: runtime
       - configMap:
           defaultMode: 420
-          name: tianji-agent-persistence-7fc2ffght6
+          name: tianji-agent-persistence
         name: persistence
       - emptyDir:
           sizeLimit: 128Mi
@@ -851,18 +851,18 @@ spec:
       - name: identity
         secret:
           defaultMode: 420
-          secretName: stellar-test-tianji-process-identity
+          secretName: ziwei-tianji-process-identity
       - configMap:
           defaultMode: 420
-          name: tianji-process-identity-config-gdmc78c4mt
+          name: tianji-process-identity
         name: identity-config
       - configMap:
           defaultMode: 420
-          name: tianji-process-runtime-2ht2bg2f86
+          name: tianji-process-runtime
         name: runtime
       - configMap:
           defaultMode: 420
-          name: tianji-process-persistence-846d7cb2kk
+          name: tianji-process-persistence
         name: persistence
       - emptyDir:
           sizeLimit: 128Mi
@@ -1126,7 +1126,7 @@ data:
                     transport: HTTP
 kind: ConfigMap
 metadata:
-  name: tianji-agent-identity-config-ctct2d9tgg
+  name: tianji-agent-identity
   namespace: ziwei-test
 ---
 apiVersion: v1
@@ -1154,7 +1154,7 @@ data:
             enabled: true
 kind: ConfigMap
 metadata:
-  name: tianji-agent-persistence-7fc2ffght6
+  name: tianji-agent-persistence
   namespace: ziwei-test
 ---
 apiVersion: v1
@@ -1325,7 +1325,7 @@ data:
                     transport: HTTP
 kind: ConfigMap
 metadata:
-  name: tianji-process-identity-config-gdmc78c4mt
+  name: tianji-process-identity
   namespace: ziwei-test
 ---
 apiVersion: v1
@@ -1363,5 +1363,5 @@ data:
                 auto-initialize-ddl: false
 kind: ConfigMap
 metadata:
-  name: tianji-process-persistence-846d7cb2kk
+  name: tianji-process-persistence
   namespace: ziwei-test

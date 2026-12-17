@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: zongren-web-path-config
+  name: zongren-web-config
   namespace: ziwei-test
 data:
   config.js: |
@@ -14,7 +14,7 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: bodu-web-path-config
+  name: bodu-web-config
   namespace: ziwei-test
 data:
   config.js: |
@@ -26,7 +26,7 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: liesi-web-path-config
+  name: liesi-web-config
   namespace: ziwei-test
 data:
   config.js: |
@@ -38,11 +38,11 @@ data:
 apiVersion: v1
 kind: Service
 metadata:
-  name: zongren-web-path
+  name: zongren-web
   namespace: ziwei-test
 spec:
   selector:
-    app.kubernetes.io/name: zongren-web-path
+    app.kubernetes.io/name: zongren-web
   ports:
   - name: http
     port: 8080
@@ -53,11 +53,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: bodu-web-path
+  name: bodu-web
   namespace: ziwei-test
 spec:
   selector:
-    app.kubernetes.io/name: bodu-web-path
+    app.kubernetes.io/name: bodu-web
   ports:
   - name: http
     port: 8080
@@ -68,11 +68,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: liesi-web-path
+  name: liesi-web
   namespace: ziwei-test
 spec:
   selector:
-    app.kubernetes.io/name: liesi-web-path
+    app.kubernetes.io/name: liesi-web
   ports:
   - name: http
     port: 8080
@@ -83,16 +83,16 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: zongren-web-path
+  name: zongren-web
   namespace: ziwei-test
   labels:
-    app.kubernetes.io/name: zongren-web-path
+    app.kubernetes.io/name: zongren-web
 spec:
   replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app.kubernetes.io/name: zongren-web-path
+      app.kubernetes.io/name: zongren-web
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -101,8 +101,8 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: zongren-web-path
-        app: zongren-web-path
+        app.kubernetes.io/name: zongren-web
+        app: zongren-web
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -162,21 +162,21 @@ spec:
       - name: config-js
         configMap:
           defaultMode: 420
-          name: zongren-web-path-config
+          name: zongren-web-config
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: bodu-web-path
+  name: bodu-web
   namespace: ziwei-test
   labels:
-    app.kubernetes.io/name: bodu-web-path
+    app.kubernetes.io/name: bodu-web
 spec:
   replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app.kubernetes.io/name: bodu-web-path
+      app.kubernetes.io/name: bodu-web
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -185,8 +185,8 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: bodu-web-path
-        app: bodu-web-path
+        app.kubernetes.io/name: bodu-web
+        app: bodu-web
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -246,21 +246,21 @@ spec:
       - name: config-js
         configMap:
           defaultMode: 420
-          name: bodu-web-path-config
+          name: bodu-web-config
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: liesi-web-path
+  name: liesi-web
   namespace: ziwei-test
   labels:
-    app.kubernetes.io/name: liesi-web-path
+    app.kubernetes.io/name: liesi-web
 spec:
   replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app.kubernetes.io/name: liesi-web-path
+      app.kubernetes.io/name: liesi-web
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -269,8 +269,8 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: liesi-web-path
-        app: liesi-web-path
+        app.kubernetes.io/name: liesi-web
+        app: liesi-web
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -330,4 +330,4 @@ spec:
       - name: config-js
         configMap:
           defaultMode: 420
-          name: liesi-web-path-config
+          name: liesi-web-config

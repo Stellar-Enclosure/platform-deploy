@@ -87,9 +87,7 @@ rules:
   resourceNames:
   - tianshu-app-stable
   - tianshu-app-canary
-  - tianquan-shoubing-stable
-  - tianquan-jianshen
-  - tianquan
+  - tianquan-service
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding

@@ -2,7 +2,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-test-network
+  name: ziwei-network-baseline
   namespace: ziwei-test
 spec:
   endpointSelector: {}
@@ -50,7 +50,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-pg-test-access
+  name: ziwei-pg-egress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -69,7 +69,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-redis-test-access
+  name: ziwei-redis-egress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -98,7 +98,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-rabbitmq-test-access
+  name: ziwei-rabbitmq-egress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -126,13 +126,16 @@ spec:
       operator: In
       values:
       - portal-web
+      - tianquan-web
       - tianshu-web
-      - tianquan-shoubing-web
-      - tianquan-jianshen-web
       - yuheng-web
       - yaoguang-web
       - tianji-web
       - tianxuan-web
+      - chuanshe-web
+      - zongren-web
+      - bodu-web
+      - liesi-web
       - tianxuan-service
   ingress:
   - fromEntities:
@@ -145,7 +148,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: ziwei-gateway-legacy-http
+  name: ziwei-gateway-tianshu-http
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -173,8 +176,7 @@ spec:
     - key: k8s:app.kubernetes.io/name
       operator: In
       values:
-      - tianquan-shoubing
-      - tianquan
+      - tianquan-service
   ingress:
   - fromEntities:
     - ingress
@@ -186,30 +188,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: ziwei-gateway-tianshu-http
-  namespace: ziwei-test
-spec:
-  endpointSelector:
-    matchExpressions:
-    - key: k8s:app.kubernetes.io/name
-      operator: In
-      values:
-      - tianquan-jianshen
-      - tianquan
-  ingress:
-  - fromEntities:
-    - ingress
-    toPorts:
-    - ports:
-      - port: '18124'
-        protocol: TCP
-      - port: '18120'
-        protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: stellar-tianshu-kube-api
+  name: ziwei-tianshu-kube-api
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -233,7 +212,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-platform-kube-api
+  name: ziwei-platform-kube-api
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -267,9 +246,7 @@ spec:
       values:
       - tianshu-admin
       - tianshu-config
-      - tianquan-shoubing
-      - tianquan-jianshen
-      - tianquan
+      - tianquan-service
   egress:
   - toCIDR:
     - 172.22.92.202/32
@@ -352,7 +329,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: tenant-entry-ingress
+  name: ziwei-tenant-entry-ingress
   namespace: ziwei-test
 spec:
   enableDefaultDeny:
@@ -399,7 +376,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: tenant-entry-ingress-apps
+  name: ziwei-tenant-entry-ingress-apps
   namespace: ziwei-test
 spec:
   enableDefaultDeny:
@@ -445,83 +422,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: tenant-entry-ingress-permission
-  namespace: ziwei-test
-spec:
-  enableDefaultDeny:
-    ingress: false
-  endpointSelector:
-    matchExpressions:
-      - key: k8s:app.kubernetes.io/name
-        operator: In
-        values:
-          - tianquan-jianshen
-          - tianquan-shoubing
-          - tianquan
-    matchLabels:
-      k8s:release: stable
-      k8s:stellar.io/entry-variant: tenant-ingress
-  ingress:
-    - fromEntities:
-        - ingress
-      toPorts:
-        - ports:
-            - port: "18128"
-              protocol: TCP
-  ingressDeny:
-    - fromEndpoints:
-        - matchExpressions:
-            - key: k8s:io.kubernetes.pod.namespace
-              operator: Exists
-      toPorts:
-        - ports:
-            - port: "18128"
-              protocol: TCP
-    - fromEntities:
-        - world
-        - host
-        - remote-node
-        - kube-apiserver
-        - unmanaged
-        - init
-        - health
-      toPorts:
-        - ports:
-            - port: "18128"
-              protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: tenant-entry-publisher-token
-  namespace: ziwei-test
-spec:
-  enableDefaultDeny:
-    ingress: false
-  endpointSelector:
-    matchExpressions:
-      - key: k8s:app.kubernetes.io/name
-        operator: In
-        values:
-          - tianquan-shoubing
-          - tianquan
-    matchLabels:
-      k8s:release: stable
-  ingress:
-    - fromEndpoints:
-        - matchLabels:
-            k8s:app.kubernetes.io/name: yuheng-tenant-ingress-publisher
-            k8s:io.cilium.k8s.policy.serviceaccount: yuheng-tenant-ingress-publisher
-            k8s:io.kubernetes.pod.namespace: ziwei-test
-      toPorts:
-        - ports:
-            - port: "18120"
-              protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: tenant-entry-web-path
+  name: ziwei-tenant-web-ingress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -534,50 +435,3 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: tenant-path-web-gateway
-  namespace: ziwei-test
-spec:
-  endpointSelector:
-    matchExpressions:
-      - key: k8s:app.kubernetes.io/name
-        operator: In
-        values:
-          - portal-web-path
-          - tianquan-jianshen-web-path
-          - yuheng-web-path
-          - tianshu-web-path
-    matchLabels:
-      k8s:stellar.io/entry-variant: tenant-path
-  ingress:
-    - fromEntities:
-        - ingress
-      toPorts:
-        - ports:
-            - port: "8080"
-              protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: ziwei-identity-gateway-permission-egress
-  namespace: ziwei-test
-spec:
-  egress:
-    - toCIDR:
-        - 172.22.92.202/32
-      toPorts:
-        - ports:
-            - port: "443"
-              protocol: TCP
-  endpointSelector:
-    matchExpressions:
-      - key: k8s:app.kubernetes.io/name
-        operator: In
-        values:
-          - tianquan-shoubing
-          - tianquan-jianshen
-          - tianquan

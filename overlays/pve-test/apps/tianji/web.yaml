@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: tianji-web-path
+  name: tianji-web
   namespace: ziwei-test
 spec:
   internalTrafficPolicy: Cluster
@@ -15,7 +15,7 @@ spec:
     protocol: TCP
     targetPort: http
   selector:
-    app.kubernetes.io/name: tianji-web-path
+    app.kubernetes.io/name: tianji-web
     stellar.io/entry-variant: tenant-path
   sessionAffinity: None
   type: ClusterIP
@@ -25,7 +25,7 @@ kind: Deployment
 metadata:
   annotations:
     stellar.io/build-base-path: /tianji/
-  name: tianji-web-path
+  name: tianji-web
   namespace: ziwei-test
 spec:
   progressDeadlineSeconds: 600
@@ -33,7 +33,7 @@ spec:
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app.kubernetes.io/name: tianji-web-path
+      app.kubernetes.io/name: tianji-web
       stellar.io/entry-variant: tenant-path
   strategy:
     rollingUpdate:
@@ -45,7 +45,7 @@ spec:
       annotations:
         kubectl.kubernetes.io/restartedAt: '2026-12-11T12:30:20+08:00'
       labels:
-        app.kubernetes.io/name: tianji-web-path
+        app.kubernetes.io/name: tianji-web
         stellar.io/entry-variant: tenant-path
     spec:
       automountServiceAccountToken: false
@@ -110,7 +110,7 @@ spec:
       volumes:
       - configMap:
           defaultMode: 420
-          name: tianji-web-path-config
+          name: tianji-web-config
         name: config-js
 ---
 apiVersion: v1
@@ -180,5 +180,5 @@ data:
     }
 kind: ConfigMap
 metadata:
-  name: tianji-web-path-config
+  name: tianji-web-config
   namespace: ziwei-test

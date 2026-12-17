@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: tianxuan-web-path-config
+  name: tianxuan-web-config
   namespace: ziwei-test
 data:
   config.js: |
@@ -14,11 +14,11 @@ data:
 apiVersion: v1
 kind: Service
 metadata:
-  name: tianxuan-web-path
+  name: tianxuan-web
   namespace: ziwei-test
 spec:
   selector:
-    app: tianxuan-web-path
+    app.kubernetes.io/name: tianxuan-web
   ports:
   - name: http
     port: 8080
@@ -29,16 +29,16 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: tianxuan-web-path
+  name: tianxuan-web
   namespace: ziwei-test
   labels:
-    app: tianxuan-web-path
+    app.kubernetes.io/name: tianxuan-web
 spec:
   replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
-      app: tianxuan-web-path
+      app.kubernetes.io/name: tianxuan-web
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -49,7 +49,7 @@ spec:
       annotations:
         stellar.io/runtime-config-rev: '2026-12-13-workbench-v1'
       labels:
-        app: tianxuan-web-path
+        app.kubernetes.io/name: tianxuan-web
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -109,4 +109,4 @@ spec:
       - name: config-js
         configMap:
           defaultMode: 420
-          name: tianxuan-web-path-config
+          name: tianxuan-web-config

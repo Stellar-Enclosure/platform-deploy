@@ -197,7 +197,7 @@ egon:
                 method: GET
                 path: "/v1/models"
                 namespace: ziwei-test
-                service: model-access-service
+                service: yuheng-model-service
                 port: 8080
                 transport: HTTP
               tenant-a-model-model-policies:
@@ -210,7 +210,7 @@ egon:
                 method: GET
                 path: "/v1/model-policies"
                 namespace: ziwei-test
-                service: model-access-service
+                service: yuheng-model-service
                 port: 8080
                 transport: HTTP
               tenant-a-model-embeddings:
@@ -223,7 +223,7 @@ egon:
                 method: POST
                 path: "/v1/embeddings"
                 namespace: ziwei-test
-                service: model-access-service
+                service: yuheng-model-service
                 port: 8080
                 transport: HTTP
               tenant-a-model-chat-completions:
@@ -236,6 +236,6 @@ egon:
                 method: POST
                 path: "/v1/chat/completions"
                 namespace: ziwei-test
-                service: model-access-service
+                service: yuheng-model-service
                 port: 8080
                 transport: HTTP

@@ -78,14 +78,14 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: tianxuan-web-path-ingress
+  name: tianxuan-web-ingress
   namespace: ziwei-test
 spec:
   enableDefaultDeny:
     ingress: false
   endpointSelector:
     matchLabels:
-      app: tianxuan-web-path
+      app.kubernetes.io/name: tianxuan-web
   ingress:
     - fromEntities:
         - ingress

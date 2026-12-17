@@ -1,0 +1,108 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: control-auth
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/part-of: stellar-enclosure
+    stellar.io/tenant-code: control
+spec:
+  hostnames:
+  - auth-control.stellar.k8s.internal.egon.top
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: stellar-test-gw
+    namespace: ziwei-test
+    sectionName: tenant-entry-https
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /.well-known
+    - path:
+        type: PathPrefix
+        value: /oauth2
+    - path:
+        type: PathPrefix
+        value: /api
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-service
+      namespace: ziwei-test
+      port: 18120
+      weight: 1
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: test1-auth
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/part-of: stellar-enclosure
+    stellar.io/tenant-code: test1
+spec:
+  hostnames:
+  - auth-test1.stellar.k8s.internal.egon.top
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: stellar-test-gw
+    namespace: ziwei-test
+    sectionName: tenant-entry-https
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /.well-known
+    - path:
+        type: PathPrefix
+        value: /oauth2
+    - path:
+        type: PathPrefix
+        value: /api
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-service
+      namespace: ziwei-test
+      port: 18120
+      weight: 1
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: test2-auth
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/part-of: stellar-enclosure
+    stellar.io/tenant-code: test2
+spec:
+  hostnames:
+  - auth-test2.stellar.k8s.internal.egon.top
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: stellar-test-gw
+    namespace: ziwei-test
+    sectionName: tenant-entry-https
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /.well-known
+    - path:
+        type: PathPrefix
+        value: /oauth2
+    - path:
+        type: PathPrefix
+        value: /api
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-service
+      namespace: ziwei-test
+      port: 18120
+      weight: 1
