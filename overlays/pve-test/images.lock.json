@@ -300,9 +300,9 @@
       "name": "liesi-web",
       "repo": "liesi-web",
       "wave": "A",
-      "commit": "5f7ee7c997147771c2f9d235b77184360333c99f",
-      "pipelineId": 1,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/liesi-web@sha256:8c5420c7170ad4d4bc4afaa7a02d9989761a0baae0e0cd68ffd92e3020767e81",
+      "commit": "7c084571456b257abba377ad706cba4893f5cc5e",
+      "pipelineId": 2,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/liesi-web@sha256:ad2964bfd03e1a0d148b9e71f065fd4e6022fa44c5221a9964cd6c8e6690fb09",
       "trivySummary": {
         "status": "NotObserved"
       }
