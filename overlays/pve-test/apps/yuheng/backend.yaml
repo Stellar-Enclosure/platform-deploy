@@ -2391,9 +2391,6 @@ metadata:
   name: yuheng-mcp-service
   namespace: ziwei-test
 spec:
-  clusterIP: 192.168.20.40
-  clusterIPs:
-    - 192.168.20.40
   internalTrafficPolicy: Cluster
   ipFamilies:
     - IPv4
@@ -2416,9 +2413,6 @@ metadata:
   name: yuheng-model-service
   namespace: ziwei-test
 spec:
-  clusterIP: 192.168.20.42
-  clusterIPs:
-    - 192.168.20.42
   internalTrafficPolicy: Cluster
   ipFamilies:
     - IPv4
@@ -3959,7 +3953,7 @@ data:
                       group: tianshu
                       version: 1.0.0
                       process-identity:
-                        "[applicationName]": stellar-enclosure-yuheng-mcp-service
+                        "[applicationName]": stellar-enclosure-mcp-access-service
                         env: test
                       mode: SERVICE
                       app-id: yuheng-mcp
