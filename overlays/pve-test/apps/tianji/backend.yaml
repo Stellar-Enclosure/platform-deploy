@@ -245,8 +245,6 @@ spec:
             secretKeyRef:
               key: tianji-agent-client-secret
               name: ziwei-m2m-client-auth
-        - name: ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS
-          value: 'false'
         - name: EGON_COLA_COMPONENT_LLM_CLIENT_ENABLED
           value: 'true'
         - name: EGON_COLA_COMPONENT_LLM_CLIENT_BASE_URL
