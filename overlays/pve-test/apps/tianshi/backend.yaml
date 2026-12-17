@@ -104,11 +104,15 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:aa9670bb621ea60798516dc0e264c536d30232ff7cde0f26a292f1b764d2ebad
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:e9e2ea2ecd67d04f6495d93e546ecd48ad0f709e1155d215630644a7818ec720
         imagePullPolicy: IfNotPresent
         env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: k8s
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+          value: "-Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m
+            -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties
+            -Djava.io.tmpdir=/tmp"
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -132,9 +136,9 @@ spec:
         - name: ZONGREN_FLYWAY_ENABLED
           value: 'true'
         - name: ZONGREN_JWT_PRIVATE_KEY_PATH
-          value: /etc/stellar/zongren-jwt/private.pem
+          value: "/etc/stellar/zongren-jwt/private.pem"
         - name: ZONGREN_JWT_PUBLIC_KEY_PATH
-          value: /etc/stellar/zongren-jwt/public.pem
+          value: "/etc/stellar/zongren-jwt/public.pem"
         - name: ZONGREN_JWT_KID
           value: zongren-rs256-202612
         - name: ZONGREN_JWT_ISSUER
@@ -164,7 +168,7 @@ spec:
         - name: TIANQUAN_AUTH_TOKEN_URI
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
         - name: TIANQUAN_AUTH_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_AUTH_CLIENT_ID
           valueFrom:
             secretKeyRef:
@@ -188,7 +192,7 @@ spec:
         - name: TIANQUAN_AUTH_REDIS_PORT
           value: '6379'
         - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_AUTH_REDIS_USERNAME
           valueFrom:
             secretKeyRef:
@@ -210,7 +214,7 @@ spec:
           protocol: TCP
         startupProbe:
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: management
             scheme: HTTP
           periodSeconds: 5
@@ -218,7 +222,7 @@ spec:
           failureThreshold: 30
         readinessProbe:
           httpGet:
-            path: /actuator/health/readiness
+            path: "/actuator/health/readiness"
             port: management
             scheme: HTTP
           periodSeconds: 5
@@ -226,7 +230,7 @@ spec:
           failureThreshold: 6
         livenessProbe:
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: management
             scheme: HTTP
           periodSeconds: 10
@@ -246,16 +250,16 @@ spec:
             - ALL
         volumeMounts:
         - name: trust
-          mountPath: /etc/stellar/trust
+          mountPath: "/etc/stellar/trust"
           readOnly: true
         - name: hikari
-          mountPath: /etc/stellar/hikari
+          mountPath: "/etc/stellar/hikari"
           readOnly: true
         - name: zongren-jwt
-          mountPath: /etc/stellar/zongren-jwt
+          mountPath: "/etc/stellar/zongren-jwt"
           readOnly: true
         - name: tmp
-          mountPath: /tmp
+          mountPath: "/tmp"
       volumes:
       - name: trust
         configMap:
@@ -312,11 +316,15 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:37aabc4f24ea90f9764d3a98fc3425b6d1b189e223024b50038b690d5a297a13
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:c3817962b0452a59258b3e35cb2b5b0e09b5a79bcee67294745a29bfec6cb368
         imagePullPolicy: IfNotPresent
         env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: k8s
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+          value: "-Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m
+            -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties
+            -Djava.io.tmpdir=/tmp"
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -346,7 +354,7 @@ spec:
         - name: ZONGREN_JWT_AUDIENCE
           value: stellar-toc
         - name: ZONGREN_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_AUTH_ISSUER
           value: https://tianquan.stellar.internal
         - name: TIANQUAN_AUTH_JWKS_URI
@@ -354,7 +362,7 @@ spec:
         - name: TIANQUAN_AUTH_TOKEN_URI
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
         - name: TIANQUAN_AUTH_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
@@ -368,7 +376,7 @@ spec:
         - name: TIANQUAN_AUTH_REDIS_PORT
           value: '6379'
         - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_AUTH_REDIS_USERNAME
           valueFrom:
             secretKeyRef:
@@ -390,7 +398,7 @@ spec:
           protocol: TCP
         startupProbe:
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: management
             scheme: HTTP
           periodSeconds: 5
@@ -398,7 +406,7 @@ spec:
           failureThreshold: 30
         readinessProbe:
           httpGet:
-            path: /actuator/health/readiness
+            path: "/actuator/health/readiness"
             port: management
             scheme: HTTP
           periodSeconds: 5
@@ -406,7 +414,7 @@ spec:
           failureThreshold: 6
         livenessProbe:
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: management
             scheme: HTTP
           periodSeconds: 10
@@ -426,13 +434,13 @@ spec:
             - ALL
         volumeMounts:
         - name: trust
-          mountPath: /etc/stellar/trust
+          mountPath: "/etc/stellar/trust"
           readOnly: true
         - name: hikari
-          mountPath: /etc/stellar/hikari
+          mountPath: "/etc/stellar/hikari"
           readOnly: true
         - name: tmp
-          mountPath: /tmp
+          mountPath: "/tmp"
       volumes:
       - name: trust
         configMap:
@@ -485,11 +493,15 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi@sha256:0f4d1667d04489b3c301ca453b93ce9b7017192a39c3e734aebfba51b715708f
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi@sha256:ea6f0f0d4542b87b692a43cf38d1e9c543153a36e6ca8e40329c363d29879eed
         imagePullPolicy: IfNotPresent
         env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: k8s
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+          value: "-Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m
+            -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties
+            -Djava.io.tmpdir=/tmp"
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -531,7 +543,7 @@ spec:
         - name: TIANQUAN_AUTH_TOKEN_URI
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
         - name: TIANQUAN_AUTH_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_CLIENT_ID
           valueFrom:
             secretKeyRef:
@@ -555,7 +567,7 @@ spec:
         - name: TIANQUAN_AUTH_REDIS_PORT
           value: '6379'
         - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_AUTH_REDIS_USERNAME
           valueFrom:
             secretKeyRef:
@@ -577,7 +589,7 @@ spec:
           protocol: TCP
         startupProbe:
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: management
             scheme: HTTP
           periodSeconds: 5
@@ -585,7 +597,7 @@ spec:
           failureThreshold: 30
         readinessProbe:
           httpGet:
-            path: /actuator/health/readiness
+            path: "/actuator/health/readiness"
             port: management
             scheme: HTTP
           periodSeconds: 5
@@ -593,7 +605,7 @@ spec:
           failureThreshold: 6
         livenessProbe:
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: management
             scheme: HTTP
           periodSeconds: 10
@@ -613,13 +625,13 @@ spec:
             - ALL
         volumeMounts:
         - name: trust
-          mountPath: /etc/stellar/trust
+          mountPath: "/etc/stellar/trust"
           readOnly: true
         - name: hikari
-          mountPath: /etc/stellar/hikari
+          mountPath: "/etc/stellar/hikari"
           readOnly: true
         - name: tmp
-          mountPath: /tmp
+          mountPath: "/tmp"
       volumes:
       - name: trust
         configMap:

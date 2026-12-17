@@ -61,9 +61,8 @@ spec:
         env:
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
-            -Djava.awt.headless=true -Duser.timezone=UTC
-            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
-            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
+            -Djava.awt.headless=true -Duser.timezone=UTC -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12
+            -Djavax.net.ssl.trustStorePassword=stellar-public-ca -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: YAOGUANG_ADMIN_PORT
           value: '8080'
         - name: YAOGUANG_PORTAL_AVATAR_ENABLED
@@ -99,9 +98,9 @@ spec:
         - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
           value: logstash
         - name: SPRING_CONFIG_LOCATION
-          value: file:/etc/stellar/runtime/application.yml
+          value: classpath:/application-k8s.yml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+          value: file:/etc/stellar/runtime/application.yml,file:/etc/stellar/identity-config/identity.yml
         - name: SPRING_MAIN_WEBAPPLICATIONTYPE
           value: servlet
         - name: DEPLOYMENT_ENV
@@ -187,13 +186,13 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
           value: ziwei-test
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
-          value: '0.0.1-SNAPSHOT'
+          value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
           value: 63298b9f-46
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
           value: '20'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
@@ -229,7 +228,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:aa56676d5ee884552b1661f1a95a137582ffaa95ec3d1f236354c92936fbfd38
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:21173613d9b25d7b227c5e07b541ecef58ccfcb934b2154b197f55a79118c371
         startupProbe:
           httpGet:
             port: 9090
@@ -269,9 +268,6 @@ spec:
           readOnly: true
         - name: runtime
           mountPath: "/etc/stellar/runtime"
-          readOnly: true
-        - name: persistence
-          mountPath: "/etc/stellar/persistence"
           readOnly: true
         - name: tmp
           mountPath: "/tmp"
@@ -345,9 +341,6 @@ spec:
       - name: runtime
         configMap:
           name: yaoguang-runtime
-      - name: persistence
-        configMap:
-          name: yaoguang-persistence
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi
@@ -359,7 +352,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:aa56676d5ee884552b1661f1a95a137582ffaa95ec3d1f236354c92936fbfd38
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:21173613d9b25d7b227c5e07b541ecef58ccfcb934b2154b197f55a79118c371
         command:
         - "/bin/sh"
         - "-ec"
@@ -437,9 +430,8 @@ spec:
         env:
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
-            -Djava.awt.headless=true -Duser.timezone=UTC
-            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
-            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
+            -Djava.awt.headless=true -Duser.timezone=UTC -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12
+            -Djavax.net.ssl.trustStorePassword=stellar-public-ca -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: YAOGUANG_ADMIN_PORT
           value: '8080'
         - name: YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID
@@ -473,9 +465,9 @@ spec:
         - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
           value: logstash
         - name: SPRING_CONFIG_LOCATION
-          value: file:/etc/stellar/runtime/application.yml
+          value: classpath:/application-k8s.yml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+          value: file:/etc/stellar/runtime/application.yml,file:/etc/stellar/identity-config/identity.yml
         - name: SPRING_MAIN_WEBAPPLICATIONTYPE
           value: servlet
         - name: DEPLOYMENT_ENV
@@ -565,7 +557,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:aa56676d5ee884552b1661f1a95a137582ffaa95ec3d1f236354c92936fbfd38
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:21173613d9b25d7b227c5e07b541ecef58ccfcb934b2154b197f55a79118c371
         startupProbe:
           httpGet:
             port: 9090
@@ -605,9 +597,6 @@ spec:
           readOnly: true
         - name: runtime
           mountPath: "/etc/stellar/runtime"
-          readOnly: true
-        - name: persistence
-          mountPath: "/etc/stellar/persistence"
           readOnly: true
         - name: tmp
           mountPath: "/tmp"
@@ -681,9 +670,6 @@ spec:
       - name: runtime
         configMap:
           name: yaoguang-runtime
-      - name: persistence
-        configMap:
-          name: yaoguang-persistence
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi
@@ -695,7 +681,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:aa56676d5ee884552b1661f1a95a137582ffaa95ec3d1f236354c92936fbfd38
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:21173613d9b25d7b227c5e07b541ecef58ccfcb934b2154b197f55a79118c371
         command:
         - "/bin/sh"
         - "-ec"
@@ -779,9 +765,8 @@ spec:
         env:
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
-            -Djava.awt.headless=true -Duser.timezone=UTC
-            -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
-            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
+            -Djava.awt.headless=true -Duser.timezone=UTC -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12
+            -Djavax.net.ssl.trustStorePassword=stellar-public-ca -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
         - name: YAOGUANG_ADMIN_PORT
           value: '8080'
         - name: YAOGUANG_PORTAL_AVATAR_S3_ACCESS_KEY_ID
@@ -815,9 +800,9 @@ spec:
         - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
           value: logstash
         - name: SPRING_CONFIG_LOCATION
-          value: file:/etc/stellar/runtime/application.yml
+          value: classpath:/application-k8s.yml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+          value: file:/etc/stellar/runtime/application.yml,file:/etc/stellar/identity-config/identity.yml
         - name: SPRING_MAIN_WEBAPPLICATIONTYPE
           value: servlet
         - name: DEPLOYMENT_ENV
@@ -903,7 +888,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:aa56676d5ee884552b1661f1a95a137582ffaa95ec3d1f236354c92936fbfd38
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:21173613d9b25d7b227c5e07b541ecef58ccfcb934b2154b197f55a79118c371
         startupProbe:
           httpGet:
             port: 9090
@@ -943,9 +928,6 @@ spec:
           readOnly: true
         - name: runtime
           mountPath: "/etc/stellar/runtime"
-          readOnly: true
-        - name: persistence
-          mountPath: "/etc/stellar/persistence"
           readOnly: true
         - name: tmp
           mountPath: "/tmp"
@@ -1019,9 +1001,6 @@ spec:
       - name: runtime
         configMap:
           name: yaoguang-runtime
-      - name: persistence
-        configMap:
-          name: yaoguang-persistence
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi
@@ -1033,7 +1012,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:aa56676d5ee884552b1661f1a95a137582ffaa95ec3d1f236354c92936fbfd38
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:21173613d9b25d7b227c5e07b541ecef58ccfcb934b2154b197f55a79118c371
         command:
         - "/bin/sh"
         - "-ec"
@@ -1124,17 +1103,17 @@ metadata:
 spec:
   clusterIP: 192.168.20.70
   clusterIPs:
-    - 192.168.20.70
+  - 192.168.20.70
   internalTrafficPolicy: Cluster
   ipFamilies:
-    - IPv4
+  - IPv4
   ipFamilyPolicy: SingleStack
   ports:
-    - appProtocol: http
-      name: http-entry
-      port: 18128
-      protocol: TCP
-      targetPort: 18128
+  - appProtocol: http
+    name: http-entry
+    port: 18128
+    protocol: TCP
+    targetPort: 18128
   selector:
     app.kubernetes.io/name: yaoguang
     release: stable

@@ -41,7 +41,7 @@ spec:
   template:
     metadata:
       annotations:
-        stellar.io/openapi-push-rollout: '2026-12-15-tianshi-v1'
+        stellar.io/openapi-push-rollout: 2026-12-15-tianshi-v1
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/rabbitmq-test: 'true'
@@ -63,11 +63,15 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:c531ca8a2d258c838935d6eb387c89e69f12ad159705ad180c9b94afb4c7f553
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:7db2d7cfbcfc5c667dd8c89252395e5f128d1344ddb0b32ef7915d857e33a3d6
         imagePullPolicy: IfNotPresent
         env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: k8s
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -Xms192m -Xmx512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+          value: "-Duser.timezone=UTC -Xms192m -Xmx512m -XX:MaxMetaspaceSize=256m
+            -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties
+            -Djava.io.tmpdir=/tmp"
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -107,7 +111,7 @@ spec:
         - name: TIANQUAN_S3_BUCKET
           value: business-files
         - name: TIANQUAN_S3_CA_CERT
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_S3_ACCESS_KEY_ID
           valueFrom:
             secretKeyRef:
@@ -153,7 +157,7 @@ spec:
         - name: SPRING_RABBITMQ_SSL_VERIFY_HOSTNAME
           value: 'true'
         - name: TIANQUAN_RABBITMQ_CA_CERT
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_RABBITMQ_TENANT_BOOTSTRAP_EXCHANGE
           value: stellar.tenant.bootstrap.fanout
         - name: SPRING_RABBITMQ_USERNAME
@@ -167,9 +171,9 @@ spec:
               name: stellar-rabbitmq-test-auth
               key: password
         - name: TIANQUAN_JWT_KEYS_FILE
-          value: /etc/stellar/jwt-signing/keys.json
+          value: "/etc/stellar/jwt-signing/keys.json"
         - name: TIANQUAN_JWT_SERVICE_CLIENTS_FILE
-          value: /etc/stellar/jwt-signing/service-clients.json
+          value: "/etc/stellar/jwt-signing/service-clients.json"
         - name: TIANQUAN_JWT_EPHEMERAL_FALLBACK
           value: 'false'
         - name: TIANQUAN_AUTH_ISSUER
@@ -187,7 +191,7 @@ spec:
         - name: TIANQUAN_AUTH_REDIS_PORT
           value: '6379'
         - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_AUTH_REDIS_USERNAME
           valueFrom:
             secretKeyRef:
@@ -221,13 +225,13 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
           value: ziwei-test
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
-          value: '0.1.0'
+          value: 0.1.0
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
           value: d205f458-73
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
           value: '20'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
@@ -249,7 +253,7 @@ spec:
           protocol: TCP
         startupProbe:
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: management
             scheme: HTTP
           periodSeconds: 5
@@ -257,7 +261,7 @@ spec:
           failureThreshold: 30
         readinessProbe:
           httpGet:
-            path: /actuator/health/readiness
+            path: "/actuator/health/readiness"
             port: management
             scheme: HTTP
           periodSeconds: 5
@@ -265,7 +269,7 @@ spec:
           failureThreshold: 3
         livenessProbe:
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: management
             scheme: HTTP
           periodSeconds: 10
@@ -285,16 +289,16 @@ spec:
             - ALL
         volumeMounts:
         - name: trust
-          mountPath: /etc/stellar/trust
+          mountPath: "/etc/stellar/trust"
           readOnly: true
         - name: hikari
-          mountPath: /etc/stellar/hikari
+          mountPath: "/etc/stellar/hikari"
           readOnly: true
         - name: jwt-signing
-          mountPath: /etc/stellar/jwt-signing
+          mountPath: "/etc/stellar/jwt-signing"
           readOnly: true
         - name: tmp
-          mountPath: /tmp
+          mountPath: "/tmp"
       volumes:
       - name: trust
         configMap:

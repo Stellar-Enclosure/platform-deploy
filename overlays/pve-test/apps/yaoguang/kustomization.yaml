@@ -15,10 +15,6 @@ configMapGenerator:
   namespace: ziwei-test
   files:
   - identity.yml=yaoguang-identity.yml
-- name: yaoguang-persistence
-  namespace: ziwei-test
-  files:
-  - persistence.yml=yaoguang-persistence.yml
 - name: yaoguang-tianshu-baseline
   namespace: ziwei-test
   files:

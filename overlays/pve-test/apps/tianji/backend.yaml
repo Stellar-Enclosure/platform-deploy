@@ -75,7 +75,7 @@ spec:
     metadata:
       annotations:
         kubectl.kubernetes.io/restartedAt: '2026-12-12T13:24:25+08:00'
-        stellar.io/openapi-push-rollout: '2026-12-14-v2'
+        stellar.io/openapi-push-rollout: 2026-12-14-v2
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -123,10 +123,12 @@ spec:
       automountServiceAccountToken: false
       containers:
       - env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: k8s
         - name: JAVA_TOOL_OPTIONS
-          value: -Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
-            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: SPRING_MAIN_WEBAPPLICATIONTYPE
           value: servlet
         - name: STELLAR_TIANJI_AGENT_API_ENABLED
@@ -149,10 +151,8 @@ spec:
           value: '1.0'
         - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
           value: logstash
-        - name: SPRING_CONFIG_LOCATION
-          value: file:/etc/stellar/runtime/application.yml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+          value: file:/etc/stellar/runtime/application.yml,file:/etc/stellar/identity-config/identity.yml
         - name: DEPLOYMENT_ENV
           value: test
         - name: SPRING_FLYWAY_ENABLED
@@ -264,13 +264,13 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
           value: ziwei-test
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
-          value: '0.0.1-SNAPSHOT'
+          value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 091ebe03-18
+          value: '091ebe03-18'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
           value: '20'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
@@ -283,19 +283,19 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:cd67140f0ec59f8e60be36b50c40f6cbedc958db432a63a3d36d2ecfff72ac04
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:d4da7e2ccfabb783509f21e8e922a51db9781242caeb9f2e17121be79343584d
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
             exec:
               command:
-              - /bin/sh
-              - -c
+              - "/bin/sh"
+              - "-c"
               - sleep 8
         livenessProbe:
           failureThreshold: 3
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: 9090
             scheme: HTTP
           periodSeconds: 10
@@ -312,7 +312,7 @@ spec:
         readinessProbe:
           failureThreshold: 3
           httpGet:
-            path: /actuator/health/readiness
+            path: "/actuator/health/readiness"
             port: 9090
             scheme: HTTP
           periodSeconds: 10
@@ -337,56 +337,51 @@ spec:
         startupProbe:
           failureThreshold: 36
           httpGet:
-            path: /actuator/health/readiness
+            path: "/actuator/health/readiness"
             port: 9090
             scheme: HTTP
           periodSeconds: 10
           successThreshold: 1
           timeoutSeconds: 3
-        terminationMessagePath: /dev/termination-log
+        terminationMessagePath: "/dev/termination-log"
         terminationMessagePolicy: File
         volumeMounts:
-        - mountPath: /etc/stellar/trust
+        - mountPath: "/etc/stellar/trust"
           name: trust
           readOnly: true
-        - mountPath: /etc/stellar/jdk
+        - mountPath: "/etc/stellar/jdk"
           name: jdk-trust
           readOnly: true
-        - mountPath: /etc/stellar/hikari
+        - mountPath: "/etc/stellar/hikari"
           name: hikari
           readOnly: true
-        - mountPath: /var/run/stellar/identity
+        - mountPath: "/var/run/stellar/identity"
           name: identity
           readOnly: true
-        - mountPath: /etc/stellar/identity-config
+        - mountPath: "/etc/stellar/identity-config"
           name: identity-config
           readOnly: true
-        - mountPath: /etc/stellar/runtime
+        - mountPath: "/etc/stellar/runtime"
           name: runtime
           readOnly: true
-        - mountPath: /etc/stellar/persistence
-          name: persistence
-          readOnly: true
-        - mountPath: /tmp
+        - mountPath: "/tmp"
           name: tmp
       dnsPolicy: ClusterFirst
       imagePullSecrets:
       - name: stellar-harbor-pull
       initContainers:
       - args:
-        - 'umask 077
-
+        - |-
+          umask 077
           head -c 24 /dev/urandom | base64 > /output/store-pass
-
-          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
-          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt'
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
         command:
-        - /bin/sh
-        - -ec
+        - "/bin/sh"
+        - "-ec"
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:cd67140f0ec59f8e60be36b50c40f6cbedc958db432a63a3d36d2ecfff72ac04
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:d4da7e2ccfabb783509f21e8e922a51db9781242caeb9f2e17121be79343584d
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -402,13 +397,13 @@ spec:
             drop:
             - ALL
           readOnlyRootFilesystem: true
-        terminationMessagePath: /dev/termination-log
+        terminationMessagePath: "/dev/termination-log"
         terminationMessagePolicy: File
         volumeMounts:
-        - mountPath: /etc/stellar/trust
+        - mountPath: "/etc/stellar/trust"
           name: trust
           readOnly: true
-        - mountPath: /etc/stellar/jdk
+        - mountPath: "/etc/stellar/jdk"
           name: jdk-trust
       restartPolicy: Always
       schedulerName: default-scheduler
@@ -447,10 +442,6 @@ spec:
           defaultMode: 420
           name: tianji-agent-runtime
         name: runtime
-      - configMap:
-          defaultMode: 420
-          name: tianji-agent-persistence
-        name: persistence
       - emptyDir:
           sizeLimit: 128Mi
         name: tmp
@@ -480,7 +471,7 @@ spec:
     metadata:
       annotations:
         kubectl.kubernetes.io/restartedAt: '2026-12-12T13:24:25+08:00'
-        stellar.io/openapi-push-rollout: '2026-12-14-v2'
+        stellar.io/openapi-push-rollout: 2026-12-14-v2
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -528,10 +519,12 @@ spec:
       automountServiceAccountToken: false
       containers:
       - env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: k8s
         - name: JAVA_TOOL_OPTIONS
-          value: -Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
+          value: "-Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12 -Djavax.net.ssl.trustStorePassword=stellar-public-ca
-            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties
+            -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
         - name: SPRING_MAIN_WEBAPPLICATIONTYPE
           value: servlet
         - name: STELLAR_TIANJI_PROCESS_API_ENABLED
@@ -560,10 +553,8 @@ spec:
           value: '1.0'
         - name: LOGGING_STRUCTURED_FORMAT_CONSOLE
           value: logstash
-        - name: SPRING_CONFIG_LOCATION
-          value: file:/etc/stellar/runtime/application.yml
         - name: SPRING_CONFIG_ADDITIONAL_LOCATION
-          value: file:/etc/stellar/identity-config/identity.yml,file:/etc/stellar/persistence/persistence.yml
+          value: file:/etc/stellar/runtime/application.yml,file:/etc/stellar/identity-config/identity.yml
         - name: DEPLOYMENT_ENV
           value: test
         - name: SPRING_FLYWAY_ENABLED
@@ -677,13 +668,13 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
           value: ziwei-test
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
-          value: '0.0.1-SNAPSHOT'
+          value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 091ebe03-18
+          value: '091ebe03-18'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
-          value: /etc/stellar/trust/ca.crt
+          value: "/etc/stellar/trust/ca.crt"
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
           value: '20'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
@@ -696,19 +687,19 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:b4b49fcfb7825281758045c3a91a7ec23eaabc640c99393ce2b5b0dad982629c
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:363180e121e09cd59cf39366fb42f51c6b5cbb6d4290c6f8f971db7ad6b76272
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
             exec:
               command:
-              - /bin/sh
-              - -c
+              - "/bin/sh"
+              - "-c"
               - sleep 8
         livenessProbe:
           failureThreshold: 3
           httpGet:
-            path: /actuator/health/liveness
+            path: "/actuator/health/liveness"
             port: 9090
             scheme: HTTP
           periodSeconds: 10
@@ -725,7 +716,7 @@ spec:
         readinessProbe:
           failureThreshold: 3
           httpGet:
-            path: /actuator/health/readiness
+            path: "/actuator/health/readiness"
             port: 9090
             scheme: HTTP
           periodSeconds: 10
@@ -750,56 +741,51 @@ spec:
         startupProbe:
           failureThreshold: 36
           httpGet:
-            path: /actuator/health/readiness
+            path: "/actuator/health/readiness"
             port: 9090
             scheme: HTTP
           periodSeconds: 10
           successThreshold: 1
           timeoutSeconds: 3
-        terminationMessagePath: /dev/termination-log
+        terminationMessagePath: "/dev/termination-log"
         terminationMessagePolicy: File
         volumeMounts:
-        - mountPath: /etc/stellar/trust
+        - mountPath: "/etc/stellar/trust"
           name: trust
           readOnly: true
-        - mountPath: /etc/stellar/jdk
+        - mountPath: "/etc/stellar/jdk"
           name: jdk-trust
           readOnly: true
-        - mountPath: /etc/stellar/hikari
+        - mountPath: "/etc/stellar/hikari"
           name: hikari
           readOnly: true
-        - mountPath: /var/run/stellar/identity
+        - mountPath: "/var/run/stellar/identity"
           name: identity
           readOnly: true
-        - mountPath: /etc/stellar/identity-config
+        - mountPath: "/etc/stellar/identity-config"
           name: identity-config
           readOnly: true
-        - mountPath: /etc/stellar/runtime
+        - mountPath: "/etc/stellar/runtime"
           name: runtime
           readOnly: true
-        - mountPath: /etc/stellar/persistence
-          name: persistence
-          readOnly: true
-        - mountPath: /tmp
+        - mountPath: "/tmp"
           name: tmp
       dnsPolicy: ClusterFirst
       imagePullSecrets:
       - name: stellar-harbor-pull
       initContainers:
       - args:
-        - 'umask 077
-
+        - |-
+          umask 077
           head -c 24 /dev/urandom | base64 > /output/store-pass
-
-          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12
-          -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt'
+          keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
         command:
-        - /bin/sh
-        - -ec
+        - "/bin/sh"
+        - "-ec"
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:b4b49fcfb7825281758045c3a91a7ec23eaabc640c99393ce2b5b0dad982629c
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:363180e121e09cd59cf39366fb42f51c6b5cbb6d4290c6f8f971db7ad6b76272
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -815,13 +801,13 @@ spec:
             drop:
             - ALL
           readOnlyRootFilesystem: true
-        terminationMessagePath: /dev/termination-log
+        terminationMessagePath: "/dev/termination-log"
         terminationMessagePolicy: File
         volumeMounts:
-        - mountPath: /etc/stellar/trust
+        - mountPath: "/etc/stellar/trust"
           name: trust
           readOnly: true
-        - mountPath: /etc/stellar/jdk
+        - mountPath: "/etc/stellar/jdk"
           name: jdk-trust
       restartPolicy: Always
       schedulerName: default-scheduler
@@ -860,10 +846,6 @@ spec:
           defaultMode: 420
           name: tianji-process-runtime
         name: runtime
-      - configMap:
-          defaultMode: 420
-          name: tianji-process-persistence
-        name: persistence
       - emptyDir:
           sizeLimit: 128Mi
         name: tmp
@@ -1131,34 +1113,6 @@ metadata:
 ---
 apiVersion: v1
 data:
-  persistence.yml: |
-    ---
-    spring:
-      datasource:
-        url: "${SPRING_DATASOURCE_URL}"
-        username: "${SPRING_DATASOURCE_USERNAME}"
-        password: "${SPRING_DATASOURCE_PASSWORD}"
-        driver-class-name: org.postgresql.Driver
-        hikari:
-          maximum-pool-size: "${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:4}"
-          minimum-idle: 0
-      flyway:
-        enabled: false
-      sql:
-        init:
-          mode: never
-    stellar:
-      tianji:
-        agent:
-          storage:
-            enabled: true
-kind: ConfigMap
-metadata:
-  name: tianji-agent-persistence
-  namespace: ziwei-test
----
-apiVersion: v1
-data:
   identity.yml: |
     ---
     egon:
@@ -1326,42 +1280,4 @@ data:
 kind: ConfigMap
 metadata:
   name: tianji-process-identity
-  namespace: ziwei-test
----
-apiVersion: v1
-data:
-  persistence.yml: |
-    ---
-    spring:
-      datasource:
-        url: "${SPRING_DATASOURCE_URL}"
-        username: "${SPRING_DATASOURCE_USERNAME}"
-        password: "${SPRING_DATASOURCE_PASSWORD}"
-        driver-class-name: org.postgresql.Driver
-        hikari:
-          maximum-pool-size: "${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:4}"
-          minimum-idle: 0
-      flyway:
-        enabled: false
-      sql:
-        init:
-          mode: never
-    flowable:
-      database-schema: tianji_process
-      database-schema-update: false
-    egon:
-      cola:
-        component:
-          transactional-outbox:
-            enabled: true
-            storage:
-              type: JDBC
-              validate-schema: true
-              jdbc:
-                schema: tianji_process
-              mp:
-                auto-initialize-ddl: false
-kind: ConfigMap
-metadata:
-  name: tianji-process-persistence
   namespace: ziwei-test
