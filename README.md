@@ -17,7 +17,7 @@
 | 目录 | 职责与边界 |
 | --- | --- |
 | `kustomization.yaml`、`base/` | 应用层生效拓扑基线；目录治理不得改变其路径或渲染语义。 |
-| `overlays/pve-test/` | Argo CD 测试环境（`ziwei-test`）现态输入，按职责拆分为 `argocd/`、`foundation/` 与 `apps/<业务域>/`；详见 [overlays/pve-test/README.md](overlays/pve-test/README.md)。 |
+| `overlays/pve-test/` | Argo CD 测试环境（`ziwei-test`）现态输入，按职责拆分为 `argocd/`、`foundation/` 与 `apps/<业务域>/`；详见 [overlays/pve-test/README.md](overlays/pve-test/README.md) 与[紫微体系命名规范](docs/specs/ziwei-naming-standard.md)。 |
 | [tools/](tools/README.md) | 可复用脚本与 `tests/`；新脚本禁止直接写入 `evidence/`，提供 `--help`、显式输入/输出及离线测试。 |
 | [docs/](docs/README.md) | `runbooks/` 现态手册、`specs/` 契约、`history/` 过程记录；已有引用路径按兼容策略逐步迁移。 |
 | [candidates/](candidates/README.md) | 活跃维护窗的候选与兼容入口；窗口结束后核查调用关系，再清理或归档。 |

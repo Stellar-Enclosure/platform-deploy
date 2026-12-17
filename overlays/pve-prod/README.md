@@ -21,6 +21,8 @@
 
 ## 核心规范对齐
 
+所有资源严格遵循 [星垣紫微体系 K8s 与运维命名规范](../../docs/specs/ziwei-naming-standard.md)：
+
 - **业务命名空间**：统一收口至单一 `ziwei-prod`，通过 `app.kubernetes.io/name` 与 `app.kubernetes.io/component` 区分前后端与服务。
 - **Harbor 制品项目**：`harbor.k8s.internal.egon.top/stellar-ziwei/<image>@sha256:...`（严格遵守 Stage 13 CEL 摘要锁定与私有镜像源策略）。
 - **数据底座契约**：对接 `data-prod`（`pg-app` / `pg-platform`、`redis-prod`、`rabbitmq-prod`），`ziwei-prod` Namespace 打标 `workload.egon.top/environment=prod`，第 10 步数据 CR 与卷归属不由 Argo CD 管理。
