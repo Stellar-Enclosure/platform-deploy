@@ -157,12 +157,12 @@ spec:
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
         - name: TIANQUAN_AUTH_TRUST_CERT_PATH
           value: "/etc/stellar/trust/ca.crt"
-        - name: TIANQUAN_AUTH_CLIENT_ID
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_ID
           valueFrom:
             secretKeyRef:
               name: ziwei-m2m-client-auth
               key: yaoguang-client-id
-        - name: TIANQUAN_AUTH_CLIENT_SECRET
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_SECRET
           valueFrom:
             secretKeyRef:
               name: ziwei-m2m-client-auth
@@ -542,12 +542,12 @@ spec:
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
         - name: TIANQUAN_AUTH_TRUST_CERT_PATH
           value: "/etc/stellar/trust/ca.crt"
-        - name: TIANQUAN_AUTH_CLIENT_ID
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_ID
           valueFrom:
             secretKeyRef:
               name: ziwei-m2m-client-auth
               key: yaoguang-client-id
-        - name: TIANQUAN_AUTH_CLIENT_SECRET
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_SECRET
           valueFrom:
             secretKeyRef:
               name: ziwei-m2m-client-auth
@@ -895,12 +895,12 @@ spec:
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
         - name: TIANQUAN_AUTH_TRUST_CERT_PATH
           value: "/etc/stellar/trust/ca.crt"
-        - name: TIANQUAN_AUTH_CLIENT_ID
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_ID
           valueFrom:
             secretKeyRef:
               name: ziwei-m2m-client-auth
               key: yaoguang-client-id
-        - name: TIANQUAN_AUTH_CLIENT_SECRET
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_SECRET
           valueFrom:
             secretKeyRef:
               name: ziwei-m2m-client-auth

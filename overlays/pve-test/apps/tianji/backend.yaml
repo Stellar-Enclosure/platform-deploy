@@ -227,6 +227,50 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_JWKS_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/jwks
+        - name: TIANQUAN_AUTH_TOKEN_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
+        - name: TIANQUAN_AUTH_TRUST_CERT_PATH
+          value: "/etc/stellar/trust/ca.crt"
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              key: tianji-agent-client-id
+              name: ziwei-m2m-client-auth
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: tianji-agent-client-secret
+              name: ziwei-m2m-client-auth
+        - name: ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS
+          value: 'false'
+        - name: EGON_COLA_COMPONENT_LLM_CLIENT_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_LLM_CLIENT_BASE_URL
+          value: http://yuheng-model-service.ziwei-test.svc.cluster.local:8080
+        - name: EGON_COLA_COMPONENT_LLM_CLIENT_DEFAULT_MODEL
+          value: gpt-6-luna
+        - name: EGON_COLA_COMPONENT_LLM_CLIENT_ALLOWED_MODELS
+          value: gpt-6-luna
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_ENABLED
+          value: 'true'
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_BASE_URL
+          value: http://tianshu-admin-http.ziwei-test.svc.cluster.local:18080
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_BIZ_CODE
+          value: ziwei
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_NAMESPACE_CODE
+          value: default
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_ENV_CODE
+          value: test
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_YAOGUANG_BASE_URL
+          value: http://yaoguang-public.ziwei-test.svc.cluster.local
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_DEFAULT_MODEL
+          value: gpt-6-luna
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_ALLOWED_MODELS
+          value: gpt-6-luna
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
@@ -283,7 +327,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:d4da7e2ccfabb783509f21e8e922a51db9781242caeb9f2e17121be79343584d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:9225e1a2e430d10fe2d2c19708a69c55817cebb9e5102054b7437f10e9b253a1
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -381,7 +425,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:d4da7e2ccfabb783509f21e8e922a51db9781242caeb9f2e17121be79343584d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:9225e1a2e430d10fe2d2c19708a69c55817cebb9e5102054b7437f10e9b253a1
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -582,7 +626,7 @@ spec:
         - name: STELLAR_PERMISSION_ARTIFACT_DIGEST
           value: 5e7a5a114359d90a3a02f9a9c81d8fa8f3dacc710d48675e488fb3f037047836
         - name: STELLAR_FLOWABLE_ASYNC_ENABLED
-          value: 'false'
+          value: 'true'
         - name: DTP_ENABLED
           value: 'true'
         - name: EGON_COLA_COMPONENT_DTP_ENABLED
@@ -631,6 +675,28 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_JWKS_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/jwks
+        - name: TIANQUAN_AUTH_TOKEN_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
+        - name: TIANQUAN_AUTH_TRUST_CERT_PATH
+          value: "/etc/stellar/trust/ca.crt"
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              key: tianji-process-client-id
+              name: ziwei-m2m-client-auth
+        - name: TIANQUAN_AUTH_CLIENT_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: tianji-process-client-secret
+              name: ziwei-m2m-client-auth
+        - name: STELLAR_TIANJI_PROCESS_LIVE_AGENT_BRIDGE_ENABLED
+          value: 'true'
+        - name: STELLAR_TIANJI_PROCESS_LIVE_AGENT_BRIDGE_AGENT_API_BASE_URL
+          value: http://tianji-agent-api.ziwei-test.svc.cluster.local:8080
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
@@ -687,7 +753,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:363180e121e09cd59cf39366fb42f51c6b5cbb6d4290c6f8f971db7ad6b76272
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:3459a6eed855173710a4ccc460c01e0025d59d89245bccfccee594dd3b4d2330
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -785,7 +851,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:363180e121e09cd59cf39366fb42f51c6b5cbb6d4290c6f8f971db7ad6b76272
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:3459a6eed855173710a4ccc460c01e0025d59d89245bccfccee594dd3b4d2330
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
