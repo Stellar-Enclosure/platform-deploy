@@ -1,0 +1,39 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- network.yaml
+- migration.yaml
+- backend.yaml
+- web.yaml
+configMapGenerator:
+- name: yaoguang-runtime
+  namespace: ziwei-test
+  files:
+  - application.yml=yaoguang-application.yml
+- name: yaoguang-identity-config
+  namespace: ziwei-test
+  files:
+  - identity.yml=yaoguang-identity.yml
+- name: yaoguang-persistence
+  namespace: ziwei-test
+  files:
+  - persistence.yml=yaoguang-persistence.yml
+- name: yaoguang-tianshu-baseline
+  namespace: ziwei-test
+  files:
+  - baseline.json=yaoguang-baseline.json
+  options:
+    immutable: true
+- name: wave-c-migration-config
+  namespace: ziwei-test
+  files:
+  - migration.yml=yaoguang-persistence.yml
+  options:
+    annotations:
+      argocd.argoproj.io/hook: PreSync
+      argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+      argocd.argoproj.io/sync-wave: "-1"
+generatorOptions:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous

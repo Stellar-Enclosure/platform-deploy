@@ -1,0 +1,182 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianshu-observer
+  namespace: ziwei-test
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tianshu-observer
+  namespace: ziwei-test
+rules:
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  - statefulsets
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - discovery.k8s.io
+  resources:
+  - endpointslices
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tianshu-observer
+  namespace: ziwei-test
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: tianshu-observer
+subjects:
+- kind: ServiceAccount
+  name: tianshu-observer
+  namespace: ziwei-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: ziwei-test
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianshu-config-publisher
+  namespace: ziwei-test
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tianshu-config-publisher
+  namespace: ziwei-test
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - create
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  verbs:
+  - get
+  - patch
+  resourceNames:
+  - tianshu-app-stable
+  - tianshu-app-canary
+  - tianquan-shoubing-stable
+  - tianquan-jianshen
+  - tianquan
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tianshu-config-publisher
+  namespace: ziwei-test
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: tianshu-config-publisher
+subjects:
+- kind: ServiceAccount
+  name: tianshu-config-publisher
+  namespace: ziwei-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: ziwei-test
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianshu-config-verifier
+  namespace: ziwei-test
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: stellar-test-tianshu-config-verifier
+rules:
+- apiGroups:
+  - authentication.k8s.io
+  resources:
+  - tokenreviews
+  verbs:
+  - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: stellar-test-tianshu-config-verifier
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: stellar-test-tianshu-config-verifier
+subjects:
+- kind: ServiceAccount
+  name: tianshu-config-verifier
+  namespace: ziwei-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: ziwei-test
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tianshu-config-verifier
+  namespace: ziwei-test
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  - statefulsets
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tianshu-config-verifier
+  namespace: ziwei-test
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: tianshu-config-verifier
+subjects:
+- kind: ServiceAccount
+  name: tianshu-config-verifier
+  namespace: ziwei-test
+- kind: ServiceAccount
+  name: tianshu-admin
+  namespace: ziwei-test

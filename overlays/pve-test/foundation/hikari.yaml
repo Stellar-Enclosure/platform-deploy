@@ -1,0 +1,65 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wave-a-hikari
+  namespace: ziwei-test
+data:
+  pool-2.properties: |
+    maximumPoolSize=4
+    minimumIdle=1
+    connectionTimeout=5000
+    idleTimeout=300000
+    maxLifetime=1800000
+  pool-3.properties: |
+    maximumPoolSize=6
+    minimumIdle=1
+    connectionTimeout=5000
+    idleTimeout=300000
+    maxLifetime=1800000
+  pool-4.properties: |
+    maximumPoolSize=10
+    minimumIdle=2
+    connectionTimeout=5000
+    idleTimeout=300000
+    maxLifetime=1800000
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wave-b-hikari
+  namespace: ziwei-test
+data:
+  pool-2.properties: |
+    maximumPoolSize=4
+    minimumIdle=1
+    connectionTimeout=5000
+    idleTimeout=300000
+    maxLifetime=1800000
+  pool-3.properties: |
+    maximumPoolSize=6
+    minimumIdle=1
+    connectionTimeout=5000
+    idleTimeout=300000
+    maxLifetime=1800000
+  pool-4.properties: |
+    maximumPoolSize=10
+    minimumIdle=2
+    connectionTimeout=5000
+    idleTimeout=300000
+    maxLifetime=1800000
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wave-c-hikari
+  namespace: ziwei-test
+data:
+  pool-3.properties: |
+    maximumPoolSize=6
+    minimumIdle=1
+    idleTimeout=300000
+  pool-4.properties: |
+    maximumPoolSize=10
+    minimumIdle=2
+    idleTimeout=300000

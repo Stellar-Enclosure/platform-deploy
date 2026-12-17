@@ -1,0 +1,48 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: chuanshe-gateway-ingress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - chuanshe-service
+      - chuanshe-web-path
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: chuanshe-external-mail-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: chuanshe-service
+  egress:
+  - toCIDRSet:
+    - cidr: 0.0.0.0/0
+      except:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+      - 169.254.0.0/16
+      - 127.0.0.0/8
+    toPorts:
+    - ports:
+      - port: '465'
+        protocol: TCP
+      - port: '587'
+        protocol: TCP
+      - port: '443'
+        protocol: TCP

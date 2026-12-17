@@ -1,0 +1,19 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- migration.yaml
+- backend.yaml
+- web.yaml
+configMapGenerator:
+- name: tianji-agent-runtime
+  namespace: ziwei-test
+  files:
+  - application.yml=tianji-agent-application.yml
+- name: tianji-process-runtime
+  namespace: ziwei-test
+  files:
+  - application.yml=tianji-process-application.yml
+generatorOptions:
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous

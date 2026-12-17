@@ -1,0 +1,333 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zongren-web-path-config
+  namespace: ziwei-test
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bodu-web-path-config
+  namespace: ziwei-test
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: liesi-web-path-config
+  namespace: ziwei-test
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zongren-web-path
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: zongren-web-path
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bodu-web-path
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: bodu-web-path
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: liesi-web-path
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: liesi-web-path
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zongren-web-path
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: zongren-web-path
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: zongren-web-path
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: zongren-web-path
+        app: zongren-web-path
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 101
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: web
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:48fb1c76aef83c684cf32de427e8bdc6c52724f4a14e7b2065ceef3cea8cf397
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config-js
+          mountPath: /srv/app/config.js
+          subPath: config.js
+          readOnly: true
+      volumes:
+      - name: config-js
+        configMap:
+          defaultMode: 420
+          name: zongren-web-path-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bodu-web-path
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: bodu-web-path
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bodu-web-path
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bodu-web-path
+        app: bodu-web-path
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 101
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: web
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:28ffd3f87d249ee8baf6932469732204cb4e20e1421c0392726cf1e524016125
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config-js
+          mountPath: /srv/app/config.js
+          subPath: config.js
+          readOnly: true
+      volumes:
+      - name: config-js
+        configMap:
+          defaultMode: 420
+          name: bodu-web-path-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liesi-web-path
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: liesi-web-path
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: liesi-web-path
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: liesi-web-path
+        app: liesi-web-path
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 101
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: web
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi-web@sha256:ad2964bfd03e1a0d148b9e71f065fd4e6022fa44c5221a9964cd6c8e6690fb09
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config-js
+          mountPath: /srv/app/config.js
+          subPath: config.js
+          readOnly: true
+      volumes:
+      - name: config-js
+        configMap:
+          defaultMode: 420
+          name: liesi-web-path-config

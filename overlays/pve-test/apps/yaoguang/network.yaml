@@ -1,0 +1,18 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: yaoguang-portal-avatar-s3
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yaoguang
+  egress:
+  - toNodes:
+    - matchLabels:
+        kubernetes.io/hostname: storage02
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP

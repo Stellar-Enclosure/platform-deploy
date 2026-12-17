@@ -1,0 +1,563 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: tianquan-service
+spec:
+  selector:
+    app.kubernetes.io/name: tianquan-service
+  ports:
+  - name: http
+    port: 18120
+    protocol: TCP
+    targetPort: http
+  - name: management
+    port: 9090
+    protocol: TCP
+    targetPort: management
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tianquan-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: tianquan-service
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianquan-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      annotations:
+        stellar.io/openapi-push-rollout: '2026-12-15-tianshi-v1'
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/rabbitmq-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: tianquan-service
+        stellar.io/management-port: '9090'
+    spec:
+      automountServiceAccountToken: true
+      serviceAccountName: tianquan-gateway-sync
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: application
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:6de27d88b8ce5e9d23f9f6167f07c526b3525b66a462096dde006ec6aa0349cc
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Duser.timezone=UTC -Xms192m -Xmx512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
+        - name: SERVER_PORT
+          value: '18120'
+        - name: MANAGEMENT_PORT
+          value: '9090'
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: TIANQUAN_SINGLE_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: TIANQUAN_SHARD_0_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: TIANQUAN_SHARD_1_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianquan_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: TIANQUAN_SHARDING_TABLES_PER_GROUP
+          value: '4'
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: password
+        - name: TIANQUAN_FLYWAY_ENABLED
+          value: 'false'
+        - name: TIANQUAN_S3_ENABLED
+          value: 'true'
+        - name: TIANQUAN_S3_ENDPOINT
+          value: https://s3.svc.internal.egon.top
+        - name: TIANQUAN_S3_REGION
+          value: us-east-1
+        - name: TIANQUAN_S3_BUCKET
+          value: business-files
+        - name: TIANQUAN_S3_CA_CERT
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: access-key-id
+        - name: TIANQUAN_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-portal-avatar-s3
+              key: secret-access-key
+        - name: TIANQUAN_TIANSHU_DB_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt,jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
+        - name: TIANQUAN_TIANSHU_DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tianshu-pg-runtime-auth
+              key: username
+        - name: TIANQUAN_TIANSHU_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianshu-pg-runtime-auth
+              key: password
+        - name: TIANQUAN_GATEWAY_ENABLED
+          value: 'true'
+        - name: TIANQUAN_GATEWAY_NAMESPACE
+          value: ziwei-test
+        - name: TIANQUAN_GATEWAY_NAME
+          value: stellar-test-gw
+        - name: TIANQUAN_GATEWAY_SECTION_NAME
+          value: tenant-entry-https
+        - name: TIANQUAN_GATEWAY_BASE_DOMAIN
+          value: stellar.k8s.internal.egon.top
+        - name: TIANQUAN_RABBITMQ_ENABLED
+          value: 'true'
+        - name: SPRING_RABBITMQ_HOST
+          value: rabbitmq-test.data-test.svc.cluster.local
+        - name: SPRING_RABBITMQ_PORT
+          value: '5671'
+        - name: SPRING_RABBITMQ_VIRTUAL_HOST
+          value: stellar-test
+        - name: SPRING_RABBITMQ_SSL_ENABLED
+          value: 'true'
+        - name: SPRING_RABBITMQ_SSL_VERIFY_HOSTNAME
+          value: 'true'
+        - name: TIANQUAN_RABBITMQ_CA_CERT
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_RABBITMQ_TENANT_BOOTSTRAP_EXCHANGE
+          value: stellar.tenant.bootstrap.fanout
+        - name: SPRING_RABBITMQ_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-rabbitmq-test-auth
+              key: username
+        - name: SPRING_RABBITMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-rabbitmq-test-auth
+              key: password
+        - name: TIANQUAN_JWT_KEYS_FILE
+          value: /etc/stellar/jwt-signing/keys.json
+        - name: TIANQUAN_JWT_SERVICE_CLIENTS_FILE
+          value: /etc/stellar/jwt-signing/service-clients.json
+        - name: TIANQUAN_JWT_EPHEMERAL_FALLBACK
+          value: 'false'
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
+        - name: TIANQUAN_AUTH_REDIS_CLUSTER
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_SSL
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: TIANQUAN_AUTH_REDIS_PORT
+          value: '6379'
+        - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: YUHENG_OPENAPI_REPORTING_ENABLED
+          value: 'true'
+        - name: SPRINGDOC_API_DOCS_ENABLED
+          value: 'true'
+        - name: SPRINGDOC_API_DOCS_VERSION
+          value: OPENAPI_3_1
+        - name: SPRINGDOC_SWAGGER_UI_ENABLED
+          value: 'false'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENABLED
+          value: 'true'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_PUBLISHED_GROUPS
+          value: tianquan
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BIZ_CODE
+          value: xingyuan
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_CODE
+          value: tianquan-service
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_APPLICATION_NAME
+          value: 天权身份与权限治理服务
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ENV
+          value: test
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_NAMESPACE
+          value: ziwei-test
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
+          value: '0.1.0'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
+          value: f63aaef9-72
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
+          value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
+          value: /etc/stellar/trust/ca.crt
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_MAX_ATTEMPTS
+          value: '20'
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yuheng-reporting-bootstrap
+              key: access-key
+        - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yuheng-reporting-bootstrap
+              key: secret-key
+        ports:
+        - name: http
+          containerPort: 18120
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 768Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        - name: hikari
+          mountPath: /etc/stellar/hikari
+          readOnly: true
+        - name: jwt-signing
+          mountPath: /etc/stellar/jwt-signing
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: trust
+        configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+      - name: hikari
+        configMap:
+          defaultMode: 420
+          name: wave-a-hikari
+      - name: jwt-signing
+        secret:
+          defaultMode: 292
+          secretName: tianquan-jwt-signing-key
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing-token
+  namespace: ziwei-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan
+    release: stable
+  ports:
+  - name: http
+    port: 18120
+    targetPort: 18120
+    appProtocol: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-jianshen
+  namespace: ziwei-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan
+    release: stable
+  ports:
+  - name: http
+    port: 18124
+    targetPort: 18120
+    appProtocol: http
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianquan-shoubing
+  namespace: ziwei-test
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tianquan-jianshen
+  namespace: ziwei-test
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: tianquan
+    release: stable
+  ports:
+  - name: http
+    port: 18120
+    targetPort: 18120
+    appProtocol: http
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GRPCRoute
+metadata:
+  name: shoubing-identity-directory
+  namespace: ziwei-test
+spec:
+  parentRefs:
+  - group: ''
+    kind: Service
+    name: tianquan-shoubing-rpc
+    port: 18122
+  rules:
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: GetTenantMembership
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: BatchGetIdentityProfiles
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: FindTenantIdentityByMobile
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: BatchGetTenantIdentityProfiles
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+  - matches:
+    - method:
+        type: Exact
+        service: egon.tianquan.shoubing.v1.IdentityDirectoryService
+        method: SearchTenantIdentitySubjects
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - x-envoy-retry-on
+        - x-envoy-retry-grpc-on
+        - x-envoy-max-retries
+        - x-envoy-retriable-status-codes
+        - x-envoy-retriable-header-names
+        - x-envoy-hedge-on-per-try-timeout
+        - x-envoy-upstream-rq-timeout-ms
+        - x-envoy-upstream-rq-per-try-timeout-ms
+        - x-envoy-upstream-rq-timeout-alt-response
+        - x-envoy-expected-rq-timeout-ms
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: tianquan-shoubing-rpc-stable
+      port: 18122
+      weight: 100
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing-rpc
+  namespace: ziwei-test
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tianquan
+    release: stable
+  ports:
+  - name: grpc
+    port: 18122
+    targetPort: 19099
+    protocol: TCP
+    appProtocol: kubernetes.io/h2c
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing-rpc-stable
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: tianquan
+    release: stable
+  ports:
+  - name: grpc
+    port: 18122
+    targetPort: 18122
+    protocol: TCP
+    appProtocol: kubernetes.io/h2c
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianquan-shoubing-rpc-canary
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: tianquan-shoubing
+    release: canary
+  ports:
+  - name: grpc
+    port: 18122
+    targetPort: 18122
+    protocol: TCP
+    appProtocol: kubernetes.io/h2c
+  type: ClusterIP

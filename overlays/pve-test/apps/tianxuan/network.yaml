@@ -1,0 +1,57 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tianxuan-kube-api-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: tianxuan-service
+  egress:
+  - toEntities:
+    - kube-apiserver
+    toPorts:
+    - ports:
+      - port: '443'
+        protocol: TCP
+      - port: '6443'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tianxuan-prometheus-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: tianxuan-service
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: prometheus
+    toPorts:
+    - ports:
+      - port: '9090'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tianxuan-loki-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: tianxuan-service
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: loki
+    toPorts:
+    - ports:
+      - port: '3100'
+        protocol: TCP

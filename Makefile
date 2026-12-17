@@ -9,10 +9,16 @@ KUBECTL ?= $(shell command -v kubectl || command -v /opt/homebrew/bin/kubectl ||
 
 KUSTOMIZE_PATHS := . \
 	overlays/pve-test/argocd \
-	overlays/pve-test/shared \
-	overlays/pve-test/wave-a \
-	overlays/pve-test/wave-b \
-	overlays/pve-test/wave-c
+	overlays/pve-test/foundation \
+	overlays/pve-test/apps/portal \
+	overlays/pve-test/apps/tianquan \
+	overlays/pve-test/apps/tianshu \
+	overlays/pve-test/apps/yuheng \
+	overlays/pve-test/apps/yaoguang \
+	overlays/pve-test/apps/tianji \
+	overlays/pve-test/apps/tianxuan \
+	overlays/pve-test/apps/chuanshe \
+	overlays/pve-test/apps/tianshi
 
 .PHONY: help check check-kustomize lint test check-links
 

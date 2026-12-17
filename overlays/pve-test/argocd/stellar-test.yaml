@@ -23,6 +23,8 @@ spec:
   - group: autoscaling
     kind: HorizontalPodAutoscaler
   - group: batch
+    kind: CronJob
+  - group: batch
     kind: Job
   - group: cilium.io
     kind: CiliumNetworkPolicy
@@ -49,14 +51,14 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ziwei-test-shared
+  name: ziwei-test-foundation
   namespace: argocd
 spec:
   project: ziwei-test
   source:
     repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
     targetRevision: dev
-    path: overlays/pve-test/shared
+    path: overlays/pve-test/foundation
   destination:
     server: https://kubernetes.default.svc
     namespace: ziwei-test
@@ -78,58 +80,14 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ziwei-test-wave-a
+  name: ziwei-test-portal
   namespace: argocd
 spec:
   project: ziwei-test
   source:
     repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
     targetRevision: dev
-    path: overlays/pve-test/wave-a
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: ziwei-test
-  ignoreDifferences:
-  - group: apps
-    kind: Deployment
-    jsonPointers:
-    - "/spec/replicas"
-  - group: apps
-    kind: Deployment
-    name: tianquan-shoubing-stable
-    namespace: ziwei-test
-    jqPathExpressions:
-    - .spec.template.spec.volumes[] | select(.name == "tianshu-baseline") | .configMap.name
-    - .spec.template.metadata.annotations["stellar.io/config-revision"]
-    - .spec.template.metadata.annotations["stellar.io/config-content-sha256"]
-    - .spec.template.metadata.annotations["stellar.io/config-restart-digest"]
-  - group: apps
-    kind: Deployment
-    name: tianquan-jianshen
-    namespace: ziwei-test
-    jqPathExpressions:
-    - .spec.template.spec.volumes[] | select(.name == "tianshu-baseline") | .configMap.name
-    - .spec.template.metadata.annotations["stellar.io/config-revision"]
-    - .spec.template.metadata.annotations["stellar.io/config-content-sha256"]
-    - .spec.template.metadata.annotations["stellar.io/config-restart-digest"]
-  syncPolicy:
-    syncOptions:
-    - RespectIgnoreDifferences=true
-    - CreateNamespace=false
-    - ServerSideApply=true
-    - FailOnSharedResource=true
----
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: ziwei-test-wave-b
-  namespace: argocd
-spec:
-  project: ziwei-test
-  source:
-    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
-    targetRevision: dev
-    path: overlays/pve-test/wave-b
+    path: overlays/pve-test/apps/portal
   destination:
     server: https://kubernetes.default.svc
     namespace: ziwei-test
@@ -139,6 +97,9 @@ spec:
     jsonPointers:
     - "/spec/replicas"
   syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
     syncOptions:
     - RespectIgnoreDifferences=true
     - CreateNamespace=false
@@ -148,14 +109,217 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ziwei-test-wave-c
+  name: ziwei-test-tianquan
   namespace: argocd
 spec:
   project: ziwei-test
   source:
     repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
     targetRevision: dev
-    path: overlays/pve-test/wave-c
+    path: overlays/pve-test/apps/tianquan
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-test-tianshu
+  namespace: argocd
+spec:
+  project: ziwei-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/apps/tianshu
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-test-yuheng
+  namespace: argocd
+spec:
+  project: ziwei-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/apps/yuheng
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-test-yaoguang
+  namespace: argocd
+spec:
+  project: ziwei-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/apps/yaoguang
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-test-tianji
+  namespace: argocd
+spec:
+  project: ziwei-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/apps/tianji
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-test-tianxuan
+  namespace: argocd
+spec:
+  project: ziwei-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/apps/tianxuan
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-test-chuanshe
+  namespace: argocd
+spec:
+  project: ziwei-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/apps/chuanshe
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-test-tianshi
+  namespace: argocd
+spec:
+  project: ziwei-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/apps/tianshi
   destination:
     server: https://kubernetes.default.svc
     namespace: ziwei-test

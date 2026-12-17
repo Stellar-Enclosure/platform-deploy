@@ -1,0 +1,275 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: yaoguang-migrate
+  namespace: ziwei-test
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: yaoguang-migrate
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+          - weight: 20
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+      containers:
+      - name: migration
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:aa56676d5ee884552b1661f1a95a137582ffaa95ec3d1f236354c92936fbfd38
+        args:
+        - migrate-only
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xms64m -Xmx320m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+        - name: YAOGUANG_SINGLE_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+        - name: YAOGUANG_SHARD_0_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+        - name: YAOGUANG_SHARD_1_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-migrate-auth
+              key: username
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-migrate-auth
+              key: password
+        - name: YAOGUANG_MIGRATION_CONFIG
+          value: "/etc/stellar/migration/migration.yml"
+        - name: STELLAR_YAOGUANG_MANAGED_DDL
+          value: 'true'
+        - name: YAOGUANG_DATABASE_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yaoguang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyaoguang_owner
+        - name: YAOGUANG_DATABASE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-migrate-auth
+              key: username
+        - name: YAOGUANG_DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-migrate-auth
+              key: password
+        resources:
+          requests:
+            cpu: 120m
+            memory: 380Mi
+          limits:
+            memory: 640Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - name: trust
+          mountPath: "/etc/stellar/trust"
+          readOnly: true
+        - name: tmp
+          mountPath: "/tmp"
+          readOnly: false
+        - name: migration
+          mountPath: "/etc/stellar/migration"
+          readOnly: true
+        - name: hikari
+          mountPath: "/etc/stellar/hikari"
+          readOnly: true
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+      - name: migration
+        configMap:
+          name: wave-c-migration-config
+      - name: hikari
+        configMap:
+          name: wave-c-hikari
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: yaoguang-portal-avatar-runtime-grants
+  namespace: ziwei-test
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/sync-wave: '1'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: yaoguang-portal-avatar-runtime-grants
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+      containers:
+      - name: grant-runtime-access
+        image: harbor.k8s.internal.egon.top/bootstrap/pveprod-10/postgresql@sha256:864f6c9626b93c04f4cd2b684f95b0625b1ae54129ed4330f9f1b60f2ff8a629
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: PGHOST
+          value: pg-test-rw.data-test.svc.cluster.local
+        - name: PGPORT
+          value: '5432'
+        - name: PGDATABASE
+          value: yaoguang_shard_0_test
+        - name: PGSSLMODE
+          value: verify-full
+        - name: PGSSLROOTCERT
+          value: /etc/stellar/trust/ca.crt
+        - name: PGGSSENCMODE
+          value: disable
+        - name: PGCONNECT_TIMEOUT
+          value: '10'
+        - name: PGTARGETSESSIONATTRS
+          value: read-write
+        - name: PGAPPNAME
+          value: yaoguang-portal-avatar-runtime-grants
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-migrate-auth
+              key: username
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-migrate-auth
+              key: password
+        - name: YAOGUANG_RUNTIME_ROLE
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-pg-runtime-auth
+              key: username
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 256Mi
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        command: [/bin/sh, -ec]
+        args:
+        - |-
+          if [ "${PGUSER:-}" != 'yaoguang_migrate' ] || [ "${YAOGUANG_RUNTIME_ROLE:-}" != 'yaoguang_runtime' ]; then
+            printf '%s\n' 'Unexpected Yaoguang PostgreSQL role configuration' >&2
+            exit 1
+          fi
+          for db in yaoguang_single_test yaoguang_shard_0_test yaoguang_shard_1_test; do
+            /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password --dbname="$db" \
+              --set=ON_ERROR_STOP=1 --single-transaction --file=- <<'SQL'
+          \getenv runtime_role YAOGUANG_RUNTIME_ROLE
+          SET LOCAL ROLE yaoguang_owner;
+          SET LOCAL search_path = pg_catalog;
+          GRANT USAGE ON SCHEMA public, egon_outbox TO :"runtime_role";
+          GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public, egon_outbox TO :"runtime_role";
+          DO $avatar_grants$
+          DECLARE
+              r record;
+          BEGIN
+              FOR r IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename LIKE 'yaoguang_portal_avatar_t%' LOOP
+                  EXECUTE format('REVOKE UPDATE, DELETE, TRUNCATE ON TABLE public.%I FROM %I', r.tablename, 'yaoguang_runtime');
+              END LOOP;
+          END
+          $avatar_grants$;
+          SQL
+          done
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca
