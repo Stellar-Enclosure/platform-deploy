@@ -18,7 +18,10 @@ yaoguang:
   knowledge:
     model-client:
       base-url: https://yuheng.test.stellar.k8s.internal.egon.top
-      token-mode: MANAGED_OAUTH
+      physical-base-url: http://yuheng-model-service.ziwei-test.svc.cluster.local:8080
+      token-mode: TIANQUAN_M2M
+      m2m-audience: yuheng
+      m2m-scopes: gateway:read
       service-registration-id: yaoguang-tenant-a
       resource-uri: https://yuheng.test.stellar.k8s.internal.egon.top/llm
 egon:
