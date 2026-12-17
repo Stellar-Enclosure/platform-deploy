@@ -26,9 +26,9 @@
       "name": "tianshu-admin",
       "repo": "tianshu-service",
       "domain": "tianshu",
-      "commit": "61fe833730aae256b49b05942cb7e68f4e4092b8",
-      "pipelineId": 71,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:18f34c845f5a50d04752145422fdda09423342e933a1d39c35225d81505eb5ef",
+      "commit": "4279d1971a713be636a38007e32679e275e81085",
+      "pipelineId": 72,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:74c646a5f1ec63e176f4de22d2c6b7f1b41a92a65f53b274bd191f18794c4a75",
       "trivySummary": {
         "status": "NotObserved"
       }
