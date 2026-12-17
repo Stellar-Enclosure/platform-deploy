@@ -66,6 +66,10 @@ spec:
         env:
         - name: JAVA_TOOL_OPTIONS
           value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+        - name: SPRING_PROFILES_ACTIVE
+          value: k8s
+        - name: LOGGING_FILE_PATH
+          value: /tmp/logs
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
