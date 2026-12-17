@@ -17,7 +17,7 @@
 | 目录 | 职责与边界 |
 | --- | --- |
 | `kustomization.yaml`、`base/` | 应用层生效拓扑基线；目录治理不得改变其路径或渲染语义。 |
-| `overlays/pve-test/` | Argo CD 的现态输入；`argocd/`、`shared/`、`wave-a/`、`wave-b/`、`wave-c/` 保持原路径。 |
+| `overlays/pve-test/` | Argo CD 测试环境（`ziwei-test`）现态输入，按职责拆分为 `argocd/`、`foundation/` 与 `apps/<业务域>/`；详见 [overlays/pve-test/README.md](overlays/pve-test/README.md)。 |
 | [tools/](tools/README.md) | 可复用脚本与 `tests/`；新脚本禁止直接写入 `evidence/`，提供 `--help`、显式输入/输出及离线测试。 |
 | [docs/](docs/README.md) | `runbooks/` 现态手册、`specs/` 契约、`history/` 过程记录；已有引用路径按兼容策略逐步迁移。 |
 | [candidates/](candidates/README.md) | 活跃维护窗的候选与兼容入口；窗口结束后核查调用关系，再清理或归档。 |
@@ -45,11 +45,11 @@ make help           # 查看全部离线校验目标
 ```bash
 kubectl kustomize . >/dev/null
 kubectl kustomize overlays/pve-test/argocd >/dev/null
-kubectl kustomize overlays/pve-test/shared >/dev/null
-kubectl kustomize overlays/pve-test/wave-a >/dev/null
-kubectl kustomize overlays/pve-test/wave-b >/dev/null
-kubectl kustomize overlays/pve-test/wave-c >/dev/null
+kubectl kustomize overlays/pve-test/foundation >/dev/null
+for app in portal tianquan tianshu yuheng yaoguang tianji tianxuan chuanshe tianshi; do
+  kubectl kustomize "overlays/pve-test/apps/$app" >/dev/null
+done
 python3 -m unittest discover -s tools/tests -p 'test_*.py'
 ```
 
-测试依赖与 wrapper 验证命令见 [tools/README.md](tools/README.md)。这些命令只渲染本地输入、执行单测；不证明集群运行状态或维护窗验收通过。本次重构前后的 6 份渲染须逐字节 0 diff，临时基线位于 `/tmp/pd-baseline/`。
+测试依赖与 wrapper 验证命令见 [tools/README.md](tools/README.md)。这些命令只渲染本地输入、执行单测；不证明集群运行状态或维护窗验收通过。

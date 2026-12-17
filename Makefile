@@ -56,6 +56,8 @@ test: ## [OFFLINE] Run unit tests under tools/tests/ (PyYAML + jsonschema)
 check-links: ## [OFFLINE] Verify relative Markdown links across top-level and reorganized docs
 	@cd "$(ROOT)" && PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" -B tools/check_links.py \
 		README.md \
+		overlays/pve-test/README.md \
+		overlays/pve-prod/README.md \
 		tools/README.md \
 		docs/README.md \
 		docs/runbooks \
