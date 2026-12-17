@@ -278,9 +278,9 @@
       "name": "bodu-web",
       "repo": "bodu-web",
       "wave": "A",
-      "commit": "22dfec7df64cb6d45fb02ddbe699c3f34f22d181",
-      "pipelineId": 1,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:a47c4b8ec251e7b88ae7bab219d12bfdfa42fb49b3b55d5583721f20a45174e9",
+      "commit": "1a69ba48043e427b113e729a84b213f8a1b80910",
+      "pipelineId": 2,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:6251a4f87feba6468a27525da936108f79569b1b319f08fc3145c5f1362ad1ec",
       "trivySummary": {
         "status": "NotObserved"
       }
