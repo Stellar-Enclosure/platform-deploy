@@ -245,9 +245,9 @@
       "name": "zongren",
       "repo": "zongren-service",
       "wave": "A",
-      "commit": "bb4353816e937d77eeb14da6cbec8b38238e5e8f",
-      "pipelineId": 2,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:cf832371b2d66e480f94d43ae5922ae2ec1c2d1c82b76905d36ceadefc75c853",
+      "commit": "47f3322a7719c25e16f10b5fbab8fffe66177d9f",
+      "pipelineId": 3,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:51cf15448db1c0584c063f5b4d5b90a413f906c34b150b7db3424a86071909fe",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -256,9 +256,9 @@
       "name": "zongren-web",
       "repo": "zongren-web",
       "wave": "A",
-      "commit": "e9ca169cd4ca7a769c79746cebabb8a54e0af2ea",
-      "pipelineId": 1,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:2b644f72acf2fe84f724c66cc20d5dd52e5173a6543d2f517816f3bc18842ece",
+      "commit": "25c48a2b3c8dfe60ce62bbf5f9ac40ebf4a205d4",
+      "pipelineId": 2,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:b03552f0b6a28878ee76f17de818bc04c6e4c2d182c22b6a5e33186556c4338d",
       "trivySummary": {
         "status": "NotObserved"
       }

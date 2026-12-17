@@ -210,7 +210,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:cf832371b2d66e480f94d43ae5922ae2ec1c2d1c82b76905d36ceadefc75c853
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:51cf15448db1c0584c063f5b4d5b90a413f906c34b150b7db3424a86071909fe
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -770,7 +770,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:2b644f72acf2fe84f724c66cc20d5dd52e5173a6543d2f517816f3bc18842ece
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:b03552f0b6a28878ee76f17de818bc04c6e4c2d182c22b6a5e33186556c4338d
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
