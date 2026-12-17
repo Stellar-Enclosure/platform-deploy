@@ -157,7 +157,7 @@ spec:
         - name: CHUANSHE_SSE_ENABLED
           value: 'true'
         - name: CHUANSHE_MQ_ENABLED
-          value: 'true'
+          value: 'false'
         - name: SPRING_RABBITMQ_HOST
           value: rabbitmq-test.data-test.svc.cluster.local
         - name: SPRING_RABBITMQ_PORT
