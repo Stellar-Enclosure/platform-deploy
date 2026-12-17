@@ -210,7 +210,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:9a485240de43898364cd7b458f8100ffc01d7b02f5d83b8e064fb3eb74a1ad31
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:aa9670bb621ea60798516dc0e264c536d30232ff7cde0f26a292f1b764d2ebad
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -248,7 +248,13 @@ spec:
         - name: ZONGREN_JWT_AUDIENCE
           value: stellar-toc
         - name: ZONGREN_OTP_DEV_ECHO
+          value: 'false'
+        - name: ZONGREN_OTP_COOLDOWN_SEC
+          value: '60'
+        - name: CHUANSHE_INTEGRATION_ENABLED
           value: 'true'
+        - name: CHUANSHE_INTERNAL_BASE_URL
+          value: http://chuanshe-service.ziwei-test.svc.cluster.local:8080
         - name: ZONGREN_REDIS_SESSION_KEY_PREFIX
           value: stellar:zr:sess
         - name: ZONGREN_REDIS_OTP_KEY_PREFIX
@@ -770,7 +776,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:b03552f0b6a28878ee76f17de818bc04c6e4c2d182c22b6a5e33186556c4338d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:48fb1c76aef83c684cf32de427e8bdc6c52724f4a14e7b2065ceef3cea8cf397
         imagePullPolicy: IfNotPresent
         ports:
         - name: http

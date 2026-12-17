@@ -20,5 +20,6 @@ resources:
 - tianji-taxonomy-migration.yaml
 - tianji-workloads.yaml
 - tianquan-yaoguang-web-workloads.yaml
+- chuanshe-workloads.yaml
 - tianshi-workloads.yaml
 - stellar-website.yaml

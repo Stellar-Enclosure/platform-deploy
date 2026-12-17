@@ -1,0 +1,451 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: chuanshe-gateway-ingress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - chuanshe-service
+      - chuanshe-web-path
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: chuanshe-external-mail-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: chuanshe-service
+  egress:
+  - toCIDRSet:
+    - cidr: 0.0.0.0/0
+      except:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+      - 169.254.0.0/16
+      - 127.0.0.0/8
+    toPorts:
+    - ports:
+      - port: '465'
+        protocol: TCP
+      - port: '587'
+        protocol: TCP
+      - port: '443'
+        protocol: TCP
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chuanshe-web-path-config
+  namespace: ziwei-test
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chuanshe-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: chuanshe-service
+    stellar.io/management-port: '9090'
+spec:
+  selector:
+    app.kubernetes.io/name: chuanshe-service
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  - name: management
+    port: 9090
+    protocol: TCP
+    targetPort: management
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chuanshe-web-path
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: chuanshe-web-path
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chuanshe-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: chuanshe-service
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: chuanshe-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        access.platform-data.egon.top/rabbitmq-test: 'true'
+        app.kubernetes.io/name: chuanshe-service
+        stellar.io/management-port: '9090'
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: application
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe@sha256:735ae2c86fa6afbfc333bd3404fcd521c5b97795951fcb8f3d887962969f6c77
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: CHUANSHE_DB_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/chuanshe_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: CHUANSHE_DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-pg-runtime-auth
+              key: username
+        - name: CHUANSHE_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-pg-runtime-auth
+              key: password
+        - name: CHUANSHE_FLYWAY_ENABLED
+          value: 'true'
+        - name: CHUANSHE_EMAIL_PROVIDER
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: provider
+              optional: true
+        - name: CHUANSHE_EMAIL_FROM_ADDRESS
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: from-address
+              optional: true
+        - name: CHUANSHE_EMAIL_FROM_NAME
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: from-name
+              optional: true
+        - name: CHUANSHE_SMTP_HOST
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: smtp-host
+              optional: true
+        - name: CHUANSHE_SMTP_PORT
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: smtp-port
+              optional: true
+        - name: CHUANSHE_SMTP_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: smtp-username
+              optional: true
+        - name: CHUANSHE_SMTP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: smtp-password
+              optional: true
+        - name: CHUANSHE_SMTP_SSL
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: smtp-ssl
+              optional: true
+        - name: CHUANSHE_SMTP_STARTTLS
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: smtp-starttls
+              optional: true
+        - name: CHUANSHE_RESEND_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: chuanshe-external-mail-auth
+              key: resend-api-key
+              optional: true
+        - name: CHUANSHE_SMS_MODE
+          value: SANDBOX
+        - name: CHUANSHE_SSE_ENABLED
+          value: 'true'
+        - name: CHUANSHE_MQ_ENABLED
+          value: 'true'
+        - name: SPRING_RABBITMQ_HOST
+          value: rabbitmq-test.data-test.svc.cluster.local
+        - name: SPRING_RABBITMQ_PORT
+          value: '5671'
+        - name: SPRING_RABBITMQ_VIRTUAL_HOST
+          value: stellar-test
+        - name: SPRING_RABBITMQ_SSL_ENABLED
+          value: 'true'
+        - name: SPRING_SSL_BUNDLE_PEM_STELLAR_TRUSTSTORE_CERTIFICATE
+          value: file:/etc/stellar/trust/ca.crt
+        - name: SPRING_RABBITMQ_SSL_BUNDLE
+          value: stellar
+        - name: SPRING_RABBITMQ_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-rabbitmq-test-auth
+              key: username
+        - name: SPRING_RABBITMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-rabbitmq-test-auth
+              key: password
+        - name: ZONGREN_JWT_ISSUER
+          value: https://zongren.stellar.internal
+        - name: ZONGREN_JWKS_URI
+          value: http://zongren-service.ziwei-test.svc.cluster.local:8080/.well-known/jwks.json
+        - name: ZONGREN_JWT_AUDIENCE
+          value: stellar-toc
+        - name: ZONGREN_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_JWKS_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/jwks
+        - name: TIANQUAN_AUTH_TOKEN_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
+        - name: TIANQUAN_AUTH_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_DATA_SCOPE_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_DATA_SCOPE_APP_CODE
+          value: chuanshe
+        - name: TIANQUAN_AUTH_DATA_SCOPE_BASE_URL
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120
+        - name: TIANQUAN_AUTH_DATA_SCOPE_FAIL_CLOSED
+          value: 'false'
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
+        - name: TIANQUAN_AUTH_REDIS_CLUSTER
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_SSL
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: TIANQUAN_AUTH_REDIS_PORT
+          value: '6379'
+        - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        - name: YUHENG_OPENAPI_PUSH_ENABLED
+          value: 'false'
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 6
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 640Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        - name: hikari
+          mountPath: /etc/stellar/hikari
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: trust
+        configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+      - name: hikari
+        configMap:
+          defaultMode: 420
+          name: wave-a-hikari
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chuanshe-web-path
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: chuanshe-web-path
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: chuanshe-web-path
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: chuanshe-web-path
+        app: chuanshe-web-path
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 101
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: web
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe-web@sha256:ac03495b502459e69567ad5df97a37f167c747ca678c573248e983fe2eeba72f
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config-js
+          mountPath: /srv/app/config.js
+          subPath: config.js
+          readOnly: true
+      volumes:
+      - name: config-js
+        configMap:
+          defaultMode: 420
+          name: chuanshe-web-path-config
