@@ -958,7 +958,7 @@ spec:
           name: runtime
         - configMap:
             defaultMode: 420
-            name: wave-a-hikari
+            name: ziwei-hikari-defaults
           name: hikari
         - name: identity
           secret:
@@ -1455,7 +1455,7 @@ spec:
           name: runtime
         - configMap:
             defaultMode: 420
-            name: wave-a-hikari
+            name: ziwei-hikari-defaults
           name: hikari
         - name: identity
           secret:
@@ -1938,7 +1938,7 @@ spec:
           name: runtime
         - configMap:
             defaultMode: 420
-            name: wave-a-hikari
+            name: ziwei-hikari-defaults
           name: hikari
         - name: identity
           secret:
@@ -2428,7 +2428,7 @@ spec:
           name: runtime
         - configMap:
             defaultMode: 420
-            name: wave-a-hikari
+            name: ziwei-hikari-defaults
           name: hikari
         - name: identity
           secret:
@@ -2442,3 +2442,852 @@ spec:
             medium: Memory
             sizeLimit: '2Mi'
           name: jdk-trust
+---
+apiVersion: v1
+data:
+  application.yaml: |
+    ---
+    server:
+      ssl:
+        enabled: false
+      forward-headers-strategy: none
+      port: 18080
+    springdoc:
+      api-docs:
+        enabled: "${TIANSHU_HTTP_OPENAPI_ENABLED:false}"
+        version: OPENAPI_3_1
+      group-configs:
+      - group: tianshu
+        paths-to-match:
+        - "/api/v1/tianshu/**"
+    management:
+      tracing:
+        sampling:
+          probability: "${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:0.1}"
+        export:
+          otlp:
+            enabled: "${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}"
+      opentelemetry:
+        tracing:
+          export:
+            otlp:
+              endpoint: "${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318}/v1/traces}"
+      server:
+        port: "${MANAGEMENT_SERVER_PORT:9090}"
+        ssl:
+          enabled: false
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics,prometheus
+      info:
+        env:
+          enabled: true
+      endpoint:
+        health:
+          probes:
+            enabled: true
+    info:
+      app:
+        name: "${spring.application.name}"
+        version: "${sdk.version}"
+    spring:
+      http:
+        converters:
+          preferred-json-mapper: jackson2
+        codecs:
+          preferred-json-mapper: jackson2
+      application:
+        name: stellar-enclosure-tianshu-admin
+      datasource:
+        url: "${TIANSHU_JDBC_URL:${SPRING_DATASOURCE_URL:}}"
+        username: "${TIANSHU_DB_USERNAME:${SPRING_DATASOURCE_USERNAME:}}"
+        password: "${TIANSHU_DB_PASSWORD:${SPRING_DATASOURCE_PASSWORD:}}"
+        driver-class-name: org.postgresql.Driver
+      profiles:
+        default: local
+      autoconfigure:
+        exclude:
+        - org.redisson.spring.starter.RedissonAutoConfigurationV4
+      flyway:
+        enabled: false
+      config:
+        import:
+        - classpath:META-INF/egon-cola-tianshu.properties
+        - classpath:egon-tianshu-persistence.yml
+    mybatis-plus:
+      mapper-locations: classpath*:mybatis/mapper/tianshu/**/*.xml,classpath*:mapper/outbox/**/*.xml
+    egon:
+      cola:
+        platform:
+          tianquan:
+            shoubing:
+              usage-observation:
+                enabled: true
+                receiver: TIANSHU
+                fallback-issuer: "${TIANQUAN_SHOUBING_OAUTH_ISSUER}"
+                allow-local-plaintext: false
+              trusted-issuers:
+                tenant-a:
+                  issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+                  jwks-uri: "${TIANQUAN_SHOUBING_TENANT_A_JWKS_URI}"
+                  realm-key: "${TIANQUAN_SHOUBING_TENANT_A_REALM_KEY}"
+                  realm-type: TENANT
+                  tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+                  status: ACTIVE
+                  trust-version: "${TIANQUAN_SHOUBING_TENANT_A_TRUST_VERSION}"
+                platform:
+                  issuer: "${TIANQUAN_SHOUBING_PLATFORM_ISSUER}"
+                  jwks-uri: "${TIANQUAN_SHOUBING_PLATFORM_JWKS_URI}"
+                  realm-key: platform
+                  realm-type: PLATFORM
+                  status: ACTIVE
+                  trust-version: "${TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION}"
+              authority:
+                base-uri: "${TIANQUAN_SHOUBING_AUTHORITY_BASE_URI}"
+                timeout: PT2S
+                bindings:
+                  tenant-a:
+                    issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+                    registration-id: "${TIANSHU_IDENTITY_TENANT_A_REGISTRATION_ID}"
+                    source-resource: "${TIANSHU_RESOURCE_URI}"
+                    audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+                    context: TENANT
+                    tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+                    scopes:
+                    - tianquan-shoubing:security-state:resolve
+                    - tianquan-shoubing:audit:append
+                  platform:
+                    issuer: "${TIANQUAN_SHOUBING_PLATFORM_ISSUER}"
+                    registration-id: "${TIANSHU_IDENTITY_PLATFORM_REGISTRATION_ID}"
+                    source-resource: "${TIANSHU_RESOURCE_URI}"
+                    audience: "${TIANQUAN_SHOUBING_IDENTITY_RESOURCE_URI}"
+                    context: PLATFORM
+                    scopes:
+                    - tianquan-shoubing:security-state:resolve
+                    - tianquan-shoubing:audit:append
+              enabled: "${UNIFIED_IDENTITY_ENABLED:true}"
+              register-filter: false
+              rpc:
+                enabled: true
+                provider:
+                  enabled: true
+                  methods:
+                    "[egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource]":
+                      required: true
+                      principal-kind: SERVICE
+                      scope-context: TENANT
+                      expected-resource-uri: "${TIANSHU_RESOURCE_URI}"
+                      required-scopes: [TIANSHU_SI_READ]
+              issuer: "${TIANQUAN_SHOUBING_OAUTH_ISSUER:}"
+              jwk-set-uri: "${TIANQUAN_SHOUBING_JWK_SET_URI:}"
+              resource-server-id: "${TIANSHU_RESOURCE_SERVER_ID:}"
+              resource-uri: "${TIANSHU_RESOURCE_URI:}"
+              projection:
+                required: true
+                jwks-file: "/var/run/tianquan/identity/jwks.json"
+                service-credentials-file: "/var/run/tianquan/identity/service-credentials.json"
+              service-client:
+                app-id: tianshu
+                registration-id: tianshu-tenant-a
+                tenant-registration-ids:
+                  "[119667689788309504]": tianshu-tenant-a
+                credential-versions:
+                  tianshu-tenant-a: 1
+                  tianshu-platform: 1
+              transport:
+                bindings:
+                  tenant-a-shoubing-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: tianshu-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-jianshen-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: tianshu-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-authority-resolve:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: tianshu-tenant-a
+                    operation: AUTHORITY_RESOLVE
+                    method: POST
+                    path: "/internal/v1/identity/security-state:resolve"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-authority-audit:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: tianshu-tenant-a
+                    operation: AUTHORITY_AUDIT
+                    method: POST
+                    path: "/internal/v1/identity/audit-events"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-shoubing-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: tianshu-platform
+                    operation: TOKEN
+                    method: POST
+                    path: "/platform/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-jianshen-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: tianshu-platform
+                    operation: TOKEN
+                    method: POST
+                    path: "/platform/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-authority-resolve:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: tianshu-platform
+                    operation: AUTHORITY_RESOLVE
+                    method: POST
+                    path: "/internal/v1/identity/security-state:resolve"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-authority-audit:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: tianshu-platform
+                    operation: AUTHORITY_AUDIT
+                    method: POST
+                    path: "/internal/v1/identity/audit-events"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+            jianshen:
+              user-scope-policy:
+                enabled: true
+                permission-scopes:
+                  TIANSHU_READ:
+                  - TIANSHU_READ
+                  TIANSHU_NAMESPACE_TEMPLATE_SYSTEM:
+                  - TIANSHU_READ
+                  TIANSHU_NAMESPACE_TEMPLATE_PERSONAL:
+                  - TIANSHU_READ
+                  TIANSHU_NAMESPACE_EXPORT:
+                  - TIANSHU_READ
+                  TIANSHU_I18N_READ:
+                  - TIANSHU_I18N_READ
+                  TIANSHU_WRITE:
+                  - TIANSHU_WRITE
+                  TIANSHU_PUBLISH:
+                  - TIANSHU_PUBLISH
+                  TIANSHU_CACHE:
+                  - TIANSHU_CACHE
+                  TIANSHU_AI_READ:
+                  - TIANSHU_AI_READ
+                  TIANSHU_AI_WRITE:
+                  - TIANSHU_AI_WRITE
+                  TIANSHU_AI_PUBLISH:
+                  - TIANSHU_AI_WRITE
+                  TIANSHU_SI_READ:
+                  - TIANSHU_SI_READ
+                  TIANSHU_SI_WRITE:
+                  - TIANSHU_SI_WRITE
+                  TIANSHU_SI_PUBLISH:
+                  - TIANSHU_SI_WRITE
+                  TIANSHU_SI_PROMOTE:
+                  - TIANSHU_SI_WRITE
+                  TIANSHU_SI_ARCHIVE:
+                  - TIANSHU_SI_WRITE
+                  TIANSHU_SI_BINDING_WRITE:
+                  - TIANSHU_SI_WRITE
+                  TIANSHU_SI_INDEX_MANAGE:
+                  - TIANSHU_SI_READ
+              enabled: "${UNIFIED_IDENTITY_ENABLED:true}"
+              register-filter: false
+              system-code: tianshu
+              runtime:
+                artifact-digest: "${TIANSHU_ARTIFACT_DIGEST:}"
+                catalog-scopes:
+                - &tianshu-catalog-scope
+                  catalog-scope-id: "${TIANSHU_CATALOG_SCOPE_ID}"
+                  tenant-id: "${TIANSHU_CATALOG_TENANT_ID}"
+                  business-code: xingyuan
+                  application-code: tianshu
+                  namespace-code: "${TIANSHU_CATALOG_NAMESPACE}"
+                  environment: "${DEPLOYMENT_ENV}"
+                anonymous-resource-keys:
+                - tianshu.api.adminUiI18n.publicBundle
+                bootstrap-service-resource-keys:
+                - tianshu.api.i18nSourceImport.importSource
+                - tianshu.api.i18nSourceImport.receipt
+              authorization:
+                endpoint: "${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT:}"
+                service-token:
+                  enabled: "${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_ENABLED:true}"
+                  resource-uri: "${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI:}"
+                  scopes: "${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_SCOPES:}"
+        component:
+          cache:
+            key-prefix: "cache:tianshu"
+            redis:
+              topic: "cache:tianshu:event"
+          tianshu:
+            enabled: false
+            biz-code: "${TIANSHU_RESOURCE_BIZ_CODE:xingyuan}"
+            app-code: "${TIANSHU_RESOURCE_APP_CODE:tianshu}"
+            env: "${DEPLOYMENT_ENV:local}"
+            namespace: "${DEPLOYMENT_NAMESPACE:default}"
+            max-config-bytes: "${TIANSHU_MAX_CONFIG_BYTES:1048576}"
+            catalog-authority:
+              bindings:
+                '[81000001]':
+                  target: *tianshu-catalog-scope
+                  producer-id: tianshu-java
+                  base-uri: http://tianquan-jianshen.ziwei-test.svc.cluster.local:18124/
+                  resource-uri: "${TIANSHU_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI}"
+                  registration-id: "${TIANSHU_IDENTITY_TENANT_A_REGISTRATION_ID}"
+                  app-id: tianshu
+            si:
+              vector-dimensions: "${TIANSHU_SI_VECTOR_DIMENSIONS:1536}"
+              rrf-k: "${TIANSHU_SI_RRF_K:60}"
+              embedding-timeout: "${TIANSHU_SI_EMBEDDING_TIMEOUT:1500ms}"
+              semantic-enabled: "${TIANSHU_SI_SEMANTIC_ENABLED:true}"
+              auto-publish-on-self-register: "${TIANSHU_SI_AUTO_PUBLISH_ON_SELF_REGISTER:false}"
+              allowed-promotion-transitions:
+              - dev->test
+              - test->staging
+              - staging->prod
+              index-executor:
+                core-pool-size: "${TIANSHU_SI_INDEX_CORE_POOL_SIZE:2}"
+                max-pool-size: "${TIANSHU_SI_INDEX_MAX_POOL_SIZE:8}"
+                queue-capacity: "${TIANSHU_SI_INDEX_QUEUE_CAPACITY:256}"
+                await-termination: "${TIANSHU_SI_INDEX_AWAIT_TERMINATION:10s}"
+            admin:
+              si:
+                native-rpc:
+                  bindings:
+                  - issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+                    resource-uri: "${TIANSHU_RESOURCE_URI}"
+                    identity-tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+                    client-id: stellar-test-yuheng-mcp-service-tenant-a
+                    source-biz-code: xingyuan
+                    source-app-code: yuheng-mcp
+                    source-environment: test
+                    methods:
+                      "[egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource]": [default]
+              ai:
+                optimization:
+                  enabled: "${TIANSHU_AI_OPTIMIZATION_ENABLED:false}"
+                  scan-interval: 60s
+                  run-lease: 10m
+                  max-concurrent-runs: 2
+                  sample-limit: 20
+                judge:
+                  scan-interval: 30s
+                  batch-size: 50
+                  max-attempts: 3
+                  max-context-bytes: 16384
+                  lease: 5m
+                model:
+                  base-url: "${TIANSHU_AI_MODEL_BASE_URL:}"
+                  resource-uri: "${TIANSHU_AI_MODEL_RESOURCE_URI:}"
+                  registration-id: "${TIANSHU_AI_MODEL_REGISTRATION_ID:}"
+                  app-id: "${TIANSHU_AI_MODEL_APP_ID:}"
+                  scopes: "${TIANSHU_AI_MODEL_SCOPES:}"
+                  connect-timeout: 3s
+                  read-timeout: 120s
+                  max-output-tokens: 8192
+                  temperature: 0.2
+                feedback:
+                  retention: 30d
+                  retention-scan-interval: 1h
+                  max-batch: 100
+                  max-clock-skew: 5m
+                  max-input-excerpt-bytes: 8192
+                  max-output-excerpt-bytes: 32768
+              security:
+                local-dev: "${TIANSHU_ADMIN_SECURITY_LOCAL_DEV:false}"
+                jwt:
+                  issuer: "${TIANSHU_ADMIN_JWT_ISSUER:}"
+                  audience: "${TIANSHU_ADMIN_JWT_AUDIENCE:}"
+                  jwk-set-uri: "${TIANSHU_ADMIN_JWT_JWK_SET_URI:}"
+              transport-security:
+                mode: KUBERNETES_PLAINTEXT
+              config-publication:
+                policy-file: "/etc/stellar/runtime/tianshu-publication-policy.json"
+                policy-sha256: 8e3da1a172815bd6af9768ea1f075c1a75cef26a235c6181c22c211f693d96f4
+              service-observation:
+                bindings-file: "${TIANSHU_SERVICE_OBSERVATION_BINDINGS_FILE:}"
+                bindings-sha256: "${TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256:}"
+              config-publisher:
+                cluster-id: "${TIANSHU_CONFIG_PUBLISHER_CLUSTER_ID:}"
+                api-server: "${TIANSHU_CONFIG_PUBLISHER_API_SERVER:}"
+                api-ca-file: "${TIANSHU_CONFIG_PUBLISHER_API_CA_FILE:}"
+                api-token-file: "${TIANSHU_CONFIG_PUBLISHER_API_TOKEN_FILE:}"
+                api-timeout: "${TIANSHU_CONFIG_PUBLISHER_API_TIMEOUT:5s}"
+                api-max-response-bytes: "${TIANSHU_CONFIG_PUBLISHER_API_MAX_RESPONSE_BYTES:4194304}"
+              config-observer:
+                cluster-id: "${TIANSHU_CONFIG_OBSERVER_CLUSTER_ID:}"
+                api-server: "${TIANSHU_CONFIG_OBSERVER_API_SERVER:}"
+                api-ca-file: "${TIANSHU_CONFIG_OBSERVER_API_CA_FILE:}"
+                api-token-file: "${TIANSHU_CONFIG_OBSERVER_API_TOKEN_FILE:}"
+                api-timeout: "${TIANSHU_CONFIG_OBSERVER_API_TIMEOUT:5s}"
+                api-max-response-bytes: "${TIANSHU_CONFIG_OBSERVER_API_MAX_RESPONSE_BYTES:4194304}"
+                max-stale: "${TIANSHU_CONFIG_OBSERVER_MAX_STALE:60s}"
+                relist-interval: "${TIANSHU_CONFIG_OBSERVER_RELIST_INTERVAL:20s}"
+                watch-timeout: "${TIANSHU_CONFIG_OBSERVER_WATCH_TIMEOUT:30s}"
+                export-interval: "${TIANSHU_CONFIG_OBSERVER_EXPORT_INTERVAL:2s}"
+              config-worker:
+                test-static-machine-id-enabled: "${TIANSHU_CONFIG_WORKER_TEST_STATIC_MACHINE_ID_ENABLED:false}"
+                id-redis:
+                  nodes: []
+                  username: "${TIANSHU_CONFIG_WORKER_ID_REDIS_USERNAME:}"
+                  password-file: "${TIANSHU_CONFIG_WORKER_ID_REDIS_PASSWORD_FILE:}"
+              config-delivery:
+                enabled: "${TIANSHU_CONFIG_DELIVERY_ENABLED:false}"
+                api-server: "${TIANSHU_CONFIG_K8S_API_SERVER:https://kubernetes.default.svc}"
+                api-ca-file: "${TIANSHU_CONFIG_K8S_API_CA_FILE:/var/run/secrets/kubernetes.io/serviceaccount/ca.crt}"
+                api-token-file: "${TIANSHU_CONFIG_K8S_API_TOKEN_FILE:/var/run/secrets/kubernetes.io/serviceaccount/token}"
+                api-timeout: "${TIANSHU_CONFIG_K8S_API_TIMEOUT:2s}"
+                api-max-response-bytes: "${TIANSHU_CONFIG_K8S_API_MAX_RESPONSE_BYTES:4194304}"
+                workload-audience: "${TIANSHU_CONFIG_WORKLOAD_AUDIENCE:tianshu-config}"
+                signing-keyring-file: "${TIANSHU_CONFIG_DELIVERY_KEYRING_FILE:/var/run/tianshu/config-delivery/keys.json}"
+                delivery-token-ttl: "${TIANSHU_CONFIG_DELIVERY_TOKEN_TTL:120s}"
+                snapshot-validity: "${TIANSHU_CONFIG_SNAPSHOT_VALIDITY:5m}"
+                bindings:
+                - targetBindingId: pve-test-tianquan
+                  targetBindingRevision: 2
+                  identityTenantId: 119667689788309504
+                  clientId: stellar-test-shoubing-service-tenant-a
+                  credentialIds:
+                  - 119671376296312832:1
+                  appId: tianquan-shoubing
+                  sourceBizCode: permission
+                  sourceAppCode: tianquan-shoubing
+                  sourceEnvironment: test
+                  resourceUri: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                  scope:
+                    tenantId: 119667689788309504
+                    bizCode: permission
+                    env: test
+                    appCode: tianquan-shoubing
+                    resourceName: application.yml
+                  clusterId: pveprod
+                  k8sNamespace: ziwei-test
+                  serviceAccountName: tianquan-shoubing
+                  deploymentName: tianquan
+                  workloadUid: be3d6791-5ecb-49b9-9003-afe09202348d
+                  containerName: application
+                  podSelector:
+                    "[app.kubernetes.io/name]": tianquan
+                    release: stable
+              max-config-bytes: "${TIANSHU_MAX_CONFIG_BYTES:1048576}"
+              ui-i18n:
+                biz-code: "${TIANSHU_RESOURCE_BIZ_CODE:xingyuan}"
+                namespace-code: "${TIANSHU_CATALOG_NAMESPACE}"
+                env: "${DEPLOYMENT_ENV:local}"
+                app-code: "${TIANSHU_RESOURCE_APP_CODE:tianshu}"
+              registration:
+                resource-server-id: "${TIANSHU_RESOURCE_SERVER_ID:}"
+                resource-uri: "${TIANSHU_RESOURCE_URI:}"
+                required-scope: tianshu:registration:write
+              redis:
+                mode: CLUSTER
+                nodes:
+                - rediss://redis-test-leader.data-test.svc.cluster.local:6379
+                username: "${STELLAR_CACHE_REDIS_USER}"
+                password: "${STELLAR_CACHE_REDIS_PASSWORD}"
+                database: 0
+              publish:
+                dispatch-timeout-ms: 5000
+                default-timeout-ms: 30000
+                max-timeout-ms: 60000
+                scan-interval-ms: 1000
+                completion-poll-interval-ms: 100
+                recovery-stale-ms: 120000
+              tenancy:
+                bindings:
+                - tenant-id: 1
+                  identity-tenant-id: '1'
+                  enabled: true
+                - tenant-id: 2
+                  identity-tenant-id: '2'
+                  enabled: true
+                - tenant-id: 3
+                  identity-tenant-id: '3'
+                  enabled: true
+                - tenant-id: 119667689788309504
+                  identity-tenant-id: '119667689788309504'
+                  enabled: true
+          transactional-outbox:
+            enabled: true
+            polling:
+              enabled: true
+              fixed-delay: 1s
+              batch-size: 100
+              concurrency: 4
+            delivery:
+              timeout: 10s
+              lease-duration: 60s
+              queue-capacity: 1000
+            retry:
+              max-attempts: 10
+              initial-delay: 1s
+              multiplier: 2.0
+              max-delay: 5m
+              jitter: 0.2
+            payload:
+              max-bytes: 8MB
+              max-header-count: 64
+              max-header-bytes: 16KB
+          yuheng:
+            openapi:
+              enabled: "${TIANSHU_HTTP_OPENAPI_ENABLED:false}"
+              published-groups:
+              - tianshu
+              biz-code: "${TIANSHU_RESOURCE_BIZ_CODE:xingyuan}"
+              application-code: "${TIANSHU_RESOURCE_APP_CODE:tianshu}"
+              resource-uri: "${TIANSHU_RESOURCE_URI:}"
+              artifact-version: "${TIANSHU_ARTIFACT_VERSION:local}"
+              build-id: "${TIANSHU_BUILD_ID:local}"
+            reporting:
+              enabled: "${TIANSHU_YUHENG_REPORTING_ENABLED:true}"
+              admin-base-url: "${YUHENG_ADMIN_BASE_URL:}"
+              biz-code: "${TIANSHU_RESOURCE_BIZ_CODE:xingyuan}"
+              application-code: "${TIANSHU_RESOURCE_APP_CODE:tianshu}"
+              application-name: Tianshu Admin
+              env: "${DEPLOYMENT_ENV:local}"
+              namespace: "${DEPLOYMENT_NAMESPACE:default}"
+              artifact-version: "${TIANSHU_ARTIFACT_VERSION:local}"
+              build-id: "${TIANSHU_BUILD_ID:local}"
+              declared-hosts: "${TIANSHU_DECLARED_HOSTS:127.0.0.1}"
+              fail-fast: true
+              access-key: "${YUHENG_REPORT_ACCESS_KEY:}"
+              secret-key: "${YUHENG_REPORT_SECRET_KEY:}"
+              state-file: "${YUHENG_REPORT_STATE_FILE:}"
+          rpc:
+            enabled: true
+            transport: h2c
+            provider:
+              enabled: true
+              port: "${TIANSHU_RPC_PORT:19080}"
+            consumer:
+              enabled: false
+    management.endpoint.health.group.readiness.include:
+    - readinessState
+    - ddcAuditReadiness
+    logging:
+      structured:
+        format:
+          console: "${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}"
+  service-observation-bindings.json: "{\"schemaVersion\":\"1\",\"bindings\":[{\"tenantId\":1,\"identityTenantId\":\"1\",\"bizCode\":\"ziwei\",\"namespaceCode\":\"default\",\"env\":\"test\",\"appCode\":\"tianshu\",\"bindingId\":\"pveprod-tianshu-admin-http\",\"bindingRevision\":2,\"clusterId\":\"pveprod\",\"kubernetesNamespace\":\"ziwei-test\",\"serviceName\":\"tianshu-admin-http-stable\",\"serviceUid\":\"5d9d3d91-f013-4b5e-b409-d44b8693b111\",\"portName\":\"http\",\"servicePort\":18080,\"protocol\":\"http\",\"logicalServiceName\":\"tianshu-admin-http\",\"group\":\"default\",\"version\":\"v1\",\"workloadUids\":[\"5219cbc4-54a0-4ca1-8bff-838c1c427a51\"]},{\"tenantId\":1,\"identityTenantId\":\"1\",\"bizCode\":\"ziwei\",\"namespaceCode\":\"default\",\"env\":\"test\",\"appCode\":\"tianquan\",\"bindingId\":\"pveprod-tianquan-service-http\",\"bindingRevision\":2,\"clusterId\":\"pveprod\",\"kubernetesNamespace\":\"ziwei-test\",\"serviceName\":\"tianquan-service\",\"serviceUid\":\"8d12943f-3135-4a49-bfeb-9cb70ed73839\",\"portName\":\"http\",\"servicePort\":18120,\"protocol\":\"http\",\"logicalServiceName\":\"tianquan-service\",\"group\":\"default\",\"version\":\"v1\",\"workloadUids\":[\"0fdbbd05-98dd-4922-8c29-a3a7944cbb8a\"]},{\"tenantId\":1,\"identityTenantId\":\"1\",\"bizCode\":\"ziwei\",\"namespaceCode\":\"default\",\"env\":\"test\",\"appCode\":\"yuheng\",\"bindingId\":\"pveprod-yuheng-admin\",\"bindingRevision\":2,\"clusterId\":\"pveprod\",\"kubernetesNamespace\":\"ziwei-test\",\"serviceName\":\"yuheng-admin\",\"serviceUid\":\"1cea911b-bc80-4dfd-a1cd-b3d3f6bfb936\",\"portName\":\"https\",\"servicePort\":8080,\"protocol\":\"http\",\"logicalServiceName\":\"yuheng-admin\",\"group\":\"default\",\"version\":\"v1\",\"workloadUids\":[\"c94c74b5-4b72-4ab7-adea-75e52c3b0431\"]},{\"tenantId\":1,\"identityTenantId\":\"1\",\"bizCode\":\"ziwei\",\"namespaceCode\":\"default\",\"env\":\"test\",\"appCode\":\"tianxuan\",\"bindingId\":\"pveprod-tianxuan-service\",\"bindingRevision\":2,\"clusterId\":\"pveprod\",\"kubernetesNamespace\":\"ziwei-test\",\"serviceName\":\"tianxuan-service\",\"serviceUid\":\"89973cb4-09ce-4086-bd7d-f839d7e646e2\",\"portName\":\"http\",\"servicePort\":8080,\"protocol\":\"http\",\"logicalServiceName\":\"tianxuan-service\",\"group\":\"default\",\"version\":\"v1\",\"workloadUids\":[\"25684887-c78c-4fba-8462-724e605bc4a9\"]}]}"
+  tianshu-publication-policy.json: |
+    {
+      "schemaVersion": "1",
+      "policies": [
+        {
+          "scope": {
+            "tenantId": "119667689788309504",
+            "bizCode": "permission",
+            "env": "test",
+            "appCode": "tianquan-shoubing",
+            "resourceName": "application.yml"
+          },
+          "rules": [
+            {
+              "key": "tianquan-shoubing.token.access-ttl",
+              "mode": "RESTART",
+              "valueType": "INTEGER",
+              "schemaRef": null,
+              "nullable": false,
+              "deletionAllowed": false
+            }
+          ],
+          "targetBindings": [
+            {
+              "bindingId": "pve-test-tianquan",
+              "bindingRevision": "2",
+              "clusterId": "pveprod",
+              "kubernetesNamespace": "ziwei-test",
+              "workloadKind": "Deployment",
+              "workloadName": "tianquan",
+              "workloadUid": "be3d6791-5ecb-49b9-9003-afe09202348d",
+              "containerName": "application"
+            }
+          ],
+          "dependencySnapshotId": null,
+          "startupDependencies": {},
+          "secretReferences": {}
+        }
+      ]
+    }
+kind: ConfigMap
+metadata:
+  name: tianshu-runtime-762bfbdcd9
+  namespace: ziwei-test
+---
+apiVersion: v1
+data:
+  default.conf: |
+    server {
+        listen 18443 ssl default_server;
+        server_name tianshu-tenant-route-authority.ziwei-test.svc.cluster.local;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_certificate /etc/stellar/authority-tls/tls.crt;
+        ssl_certificate_key /etc/stellar/authority-tls/tls.key;
+        access_log off;
+        error_log /dev/stderr crit;
+        server_tokens off;
+        client_max_body_size 32m;
+        proxy_http_version 1.1;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 4s;
+        proxy_send_timeout 4s;
+        location / { return 404; }
+        location = /internal/v1/tenant-ingress/route-publications:resolve {
+            if ($request_method != POST) { return 405; }
+            if ($request_uri != "/internal/v1/tenant-ingress/route-publications:resolve") { return 400; }
+            proxy_pass http://127.0.0.1:18080/internal/v1/tenant-ingress/route-publications:resolve;
+        }
+        location = /internal/v1/tenant-ingress/route-publications:report {
+            if ($request_method != POST) { return 405; }
+            if ($request_uri != "/internal/v1/tenant-ingress/route-publications:report") { return 400; }
+            proxy_pass http://127.0.0.1:18080/internal/v1/tenant-ingress/route-publications:report;
+        }
+        location = /internal/v1/tenant-ingress/snapshot-leases:resolve {
+            if ($request_method != POST) { return 405; }
+            if ($request_uri != "/internal/v1/tenant-ingress/snapshot-leases:resolve") { return 400; }
+            proxy_pass http://127.0.0.1:18080/internal/v1/tenant-ingress/snapshot-leases:resolve;
+        }
+    }
+kind: ConfigMap
+metadata:
+  name: tianshu-tenant-route-authority
+  namespace: ziwei-test
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-tenant-route-authority
+  namespace: ziwei-test
+spec:
+  clusterIP: 192.168.20.56
+  clusterIPs:
+    - 192.168.20.56
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+    - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+    - appProtocol: https
+      name: https
+      port: 18443
+      protocol: TCP
+      targetPort: 18443
+  selector:
+    app.kubernetes.io/name: tianshu-admin
+    release: stable
+    stellar.io/entry-variant: tenant-ingress
+  sessionAffinity: None
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tianshu-admin-tenant-entry
+  namespace: ziwei-test
+spec:
+  clusterIP: 192.168.20.107
+  clusterIPs:
+    - 192.168.20.107
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+    - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+    - appProtocol: http
+      name: http-entry
+      port: 18128
+      protocol: TCP
+      targetPort: 18128
+  selector:
+    app.kubernetes.io/name: tianshu-admin
+    release: stable
+    stellar.io/entry-variant: tenant-ingress
+  sessionAffinity: None
+  type: ClusterIP
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tianshu-admin-stable
+  namespace: ziwei-test
+spec:
+  behavior:
+    scaleDown:
+      policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 120
+  maxReplicas: 1
+  metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 70
+          type: Utilization
+      type: Resource
+    - resource:
+        name: memory
+        target:
+          averageUtilization: 80
+          type: Utilization
+      type: Resource
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianshu-admin-stable
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tianshu-config
+  namespace: ziwei-test
+spec:
+  behavior:
+    scaleDown:
+      policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 120
+  maxReplicas: 1
+  metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 70
+          type: Utilization
+      type: Resource
+    - resource:
+        name: memory
+        target:
+          averageUtilization: 80
+          type: Utilization
+      type: Resource
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: tianshu-config
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianshu-admin-stable
+  namespace: ziwei-test
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-admin
+      release: stable
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianshu-config
+  namespace: ziwei-test
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-config
+      release: stable
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianshu-config-publisher
+  namespace: ziwei-test
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-config-publisher
+      release: stable
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tianshu-observer
+  namespace: ziwei-test
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tianshu-observer
+      release: stable

@@ -18,7 +18,18 @@ KUSTOMIZE_PATHS := . \
 	overlays/pve-test/apps/tianji \
 	overlays/pve-test/apps/tianxuan \
 	overlays/pve-test/apps/chuanshe \
-	overlays/pve-test/apps/tianshi
+	overlays/pve-test/apps/tianshi \
+	overlays/pve-prod/argocd \
+	overlays/pve-prod/foundation \
+	overlays/pve-prod/apps/portal \
+	overlays/pve-prod/apps/tianquan \
+	overlays/pve-prod/apps/tianshu \
+	overlays/pve-prod/apps/yuheng \
+	overlays/pve-prod/apps/yaoguang \
+	overlays/pve-prod/apps/tianji \
+	overlays/pve-prod/apps/tianxuan \
+	overlays/pve-prod/apps/chuanshe \
+	overlays/pve-prod/apps/tianshi
 
 .PHONY: help check check-kustomize lint test check-links
 

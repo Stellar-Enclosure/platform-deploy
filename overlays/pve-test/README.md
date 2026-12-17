@@ -4,7 +4,7 @@
 
 ## 目录与 Argo CD Application 映射
 
-所有 Application 声明统一位于 [`argocd/stellar-test.yaml`](argocd/stellar-test.yaml)，均开启 `ServerSideApply=true`、`FailOnSharedResource=true`、`RespectIgnoreDifferences=true` 与自动同步（`selfHeal: true`、`prune: false`）。
+所有 Application 声明统一位于 [`argocd/ziwei-test.yaml`](argocd/ziwei-test.yaml)，均开启 `ServerSideApply=true`、`FailOnSharedResource=true`、`RespectIgnoreDifferences=true` 与自动同步（`selfHeal: true`、`prune: false`）。
 
 | Argo CD Application | Overlay 路径 | 职责与纳管范围 |
 | --- | --- | --- |
@@ -23,5 +23,5 @@
 
 1. **跨 2 个及以上业务域共用的资源**必须放入 `foundation/`。
 2. **仅服务于单一业务域的资源**放入 `apps/<业务域>/`，域内按职责拆分为 `backend.yaml`、`web.yaml`、`migration.yaml`、`rbac.yaml`、`network.yaml`。
-3. 新增业务域时，在 `apps/<新域>/` 建立 `kustomization.yaml`，同步在 [`argocd/stellar-test.yaml`](argocd/stellar-test.yaml) 与仓库根目录 [`Makefile`](../../Makefile) 的 `KUSTOMIZE_PATHS` 中登记。
+3. 新增业务域时，在 `apps/<新域>/` 建立 `kustomization.yaml`，同步在 [`argocd/ziwei-test.yaml`](argocd/ziwei-test.yaml) 与仓库根目录 [`Makefile`](../../Makefile) 的 `KUSTOMIZE_PATHS` 中登记。
 4. 更新镜像摘要时，同步更新 [`images.lock.json`](images.lock.json)，推送前执行根目录 `make check` 及针对对应域目录的 `kubectl diff --server-side`。

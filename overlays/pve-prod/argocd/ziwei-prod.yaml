@@ -27,6 +27,8 @@ spec:
   - group: autoscaling
     kind: HorizontalPodAutoscaler
   - group: batch
+    kind: CronJob
+  - group: batch
     kind: Job
   - group: cilium.io
     kind: CiliumNetworkPolicy
@@ -53,14 +55,14 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ziwei-prod-platform
+  name: ziwei-prod-foundation
   namespace: argocd
 spec:
   project: ziwei-prod
   source:
     repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
     targetRevision: main
-    path: overlays/pve-prod
+    path: overlays/pve-prod/foundation
   destination:
     server: https://kubernetes.default.svc
     namespace: ziwei-prod
@@ -68,7 +70,241 @@ spec:
   - group: apps
     kind: Deployment
     jsonPointers:
-    - /spec/replicas
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-portal
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/portal
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-tianquan
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/tianquan
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-tianshu
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/tianshu
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-yuheng
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/yuheng
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-yaoguang
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/yaoguang
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-tianji
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/tianji
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-tianxuan
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/tianxuan
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-chuanshe
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/chuanshe
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ziwei-prod-tianshi
+  namespace: argocd
+spec:
+  project: ziwei-prod
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: main
+    path: overlays/pve-prod/apps/tianshi
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-prod
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
   syncPolicy:
     syncOptions:
     - RespectIgnoreDifferences=true

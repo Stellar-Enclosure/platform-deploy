@@ -665,7 +665,7 @@ spec:
         name: jdk-trust
       - configMap:
           defaultMode: 420
-          name: wave-b-hikari
+          name: ziwei-hikari-defaults
         name: hikari
       - name: identity
         secret:
@@ -677,7 +677,7 @@ spec:
         name: identity-config
       - configMap:
           defaultMode: 420
-          name: wave-b-admin-runtime-f2dh77mkcm
+          name: yuheng-admin-runtime
         name: runtime
       - configMap:
           defaultMode: 420
@@ -1183,11 +1183,11 @@ spec:
         name: jdk-trust
       - configMap:
           defaultMode: 420
-          name: wave-b-hikari
+          name: ziwei-hikari-defaults
         name: hikari
       - configMap:
           defaultMode: 420
-          name: wave-b-admin-runtime-9gf2hhd4dc
+          name: yuheng-publisher-runtime
         name: runtime
       - configMap:
           defaultMode: 420
@@ -1896,7 +1896,7 @@ spec:
           name: jdk-trust
         - configMap:
             defaultMode: 420
-            name: wave-b-hikari
+            name: ziwei-hikari-defaults
           name: hikari
         - name: identity-projected
           projected:
@@ -1922,7 +1922,7 @@ spec:
           name: persistence
         - configMap:
             defaultMode: 420
-            name: wave-b-mcp-publication-8f42529hff
+            name: yuheng-mcp-publication
           name: mcp-publication
         - emptyDir:
             sizeLimit: '512Mi'
@@ -2349,7 +2349,7 @@ spec:
           name: jdk-trust
         - configMap:
             defaultMode: 420
-            name: wave-b-hikari
+            name: ziwei-hikari-defaults
           name: hikari
         - configMap:
             defaultMode: 420
@@ -2363,3 +2363,1908 @@ spec:
             defaultMode: 420
             name: model-access-service-identity-config-5428tcb284
           name: identity-config
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: yuheng-admin
+  namespace: ziwei-test
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: mcp-access-service
+  namespace: ziwei-test
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: model-access-service
+  namespace: ziwei-test
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-access-service
+  namespace: ziwei-test
+spec:
+  clusterIP: 192.168.20.40
+  clusterIPs:
+    - 192.168.20.40
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+    - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+    - appProtocol: http
+      name: http
+      port: 18084
+      protocol: TCP
+      targetPort: 18084
+  selector:
+    app.kubernetes.io/name: mcp-access-service
+    release: stable
+  sessionAffinity: None
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-access-service
+  namespace: ziwei-test
+spec:
+  clusterIP: 192.168.20.42
+  clusterIPs:
+    - 192.168.20.42
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+    - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+    - appProtocol: http
+      name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    app.kubernetes.io/name: model-access-service
+    release: stable
+  sessionAffinity: None
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yuheng-admin-tenant-entry
+  namespace: ziwei-test
+spec:
+  clusterIP: 192.168.20.174
+  clusterIPs:
+    - 192.168.20.174
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+    - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+    - appProtocol: http
+      name: http-entry
+      port: 18128
+      protocol: TCP
+      targetPort: 18128
+  selector:
+    app.kubernetes.io/name: yuheng-admin
+    release: stable
+    stellar.io/entry-variant: tenant-ingress
+  sessionAffinity: None
+  type: ClusterIP
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: yuheng-admin
+  namespace: ziwei-test
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: yuheng-admin
+      sectionName: https
+  validation:
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: stellar-internal-ca
+    hostname: yuheng-admin.ziwei-test.svc.cluster.local
+---
+apiVersion: v1
+data:
+  application.yml: |
+    ---
+    spring:
+      http:
+        converters:
+          preferred-json-mapper: jackson2
+        codecs:
+          preferred-json-mapper: jackson2
+      application:
+        name: stellar-enclosure-yuheng-admin
+      profiles:
+        default: local
+      config: {}
+      autoconfigure:
+        exclude:
+        - org.redisson.spring.starter.RedissonAutoConfigurationV4
+      lifecycle:
+        timeout-per-shutdown-phase: 20s
+      servlet:
+        multipart:
+          max-file-size: 20MB
+          max-request-size: 21MB
+      flyway:
+        enabled: false
+    server:
+      ssl:
+        enabled: true
+      address: 0.0.0.0
+      port: "${YUHENG_ADMIN_PORT:8080}"
+      shutdown: graceful
+    springdoc:
+      api-docs:
+        enabled: "${YUHENG_ADMIN_HTTP_OPENAPI_ENABLED:false}"
+        version: OPENAPI_3_1
+      group-configs:
+      - group: stellar-enclosure-yuheng-admin
+        paths-to-match:
+        - "/api/v1/yuheng/admin/**"
+        - "/api/v1/auth/bootstrap"
+    management:
+      tracing:
+        sampling:
+          probability: "${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:0.1}"
+        export:
+          otlp:
+            enabled: "${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}"
+      opentelemetry:
+        tracing:
+          export:
+            otlp:
+              endpoint: "${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318}/v1/traces}"
+      server:
+        port: "${MANAGEMENT_SERVER_PORT:9090}"
+        ssl:
+          enabled: false
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics,prometheus
+      endpoint:
+        health:
+          probes:
+            enabled: true
+          show-details: when-authorized
+    yuheng:
+      admin:
+        mcp:
+          si-reader:
+            enabled: "${YUHENG_MCP_SI_READER_ENABLED:false}"
+        exposure:
+          role: ADMIN
+          request-timeout: "${YUHENG_PUBLISHER_REQUEST_TIMEOUT:5s}"
+          max-response-bytes: "${YUHENG_PUBLISHER_MAX_RESPONSE_BYTES:1048576}"
+        cache:
+          redis:
+            address: "${YUHENG_ADMIN_CACHE_REDIS_ADDRESS}"
+            database: "${YUHENG_ADMIN_CACHE_REDIS_DATABASE:0}"
+            password-file: "${YUHENG_ADMIN_CACHE_REDIS_PASSWORD_FILE:}"
+        transport-security:
+          mode: MTLS
+        openapi:
+          enabled: "${YUHENG_ADMIN_OPENAPI_ENABLED:false}"
+          allow-development-http: "${YUHENG_ADMIN_OPENAPI_ALLOW_DEVELOPMENT_HTTP:false}"
+          reconcile-delay: "${YUHENG_ADMIN_OPENAPI_RECONCILE_DELAY:PT30S}"
+          batch-size: "${YUHENG_ADMIN_OPENAPI_BATCH_SIZE:50}"
+          maximum-instance-attempts: "${YUHENG_ADMIN_OPENAPI_MAX_INSTANCE_ATTEMPTS:3}"
+          claim-timeout: "${YUHENG_ADMIN_OPENAPI_CLAIM_TIMEOUT:PT2M}"
+          connect-timeout: "${YUHENG_ADMIN_OPENAPI_CONNECT_TIMEOUT:PT3S}"
+          read-timeout: "${YUHENG_ADMIN_OPENAPI_READ_TIMEOUT:PT10S}"
+          maximum-document-bytes: "${YUHENG_ADMIN_OPENAPI_MAX_DOCUMENT_BYTES:5242880}"
+          maximum-operations: "${YUHENG_ADMIN_OPENAPI_MAX_OPERATIONS:5000}"
+          maximum-schema-nodes: "${YUHENG_ADMIN_OPENAPI_MAX_SCHEMA_NODES:50000}"
+          maximum-ref-depth: "${YUHENG_ADMIN_OPENAPI_MAX_REF_DEPTH:64}"
+          retry-initial-delay: "${YUHENG_ADMIN_OPENAPI_RETRY_INITIAL_DELAY:PT5S}"
+          retry-maximum-delay: "${YUHENG_ADMIN_OPENAPI_RETRY_MAXIMUM_DELAY:PT5M}"
+          retry-jitter: "${YUHENG_ADMIN_OPENAPI_RETRY_JITTER:0.20}"
+          drift-sample-interval: "${YUHENG_ADMIN_OPENAPI_DRIFT_SAMPLE_INTERVAL:PT5M}"
+          allowed-cidrs:
+          - "${YUHENG_ADMIN_OPENAPI_ALLOWED_CIDR:}"
+          required-scope: "${YUHENG_ADMIN_OPENAPI_REQUIRED_SCOPE:yuheng.openapi.read}"
+        observability:
+          retention: 168h
+          kafka:
+            enabled: false
+            topic: egon.yuheng.call.v1
+            group-id: stellar-enclosure-yuheng-admin-call-events-v1
+    egon:
+      cola:
+        platform:
+          tianquan:
+            shoubing:
+              usage-observation:
+                enabled: true
+                receiver: YUHENG_ADMIN
+                fallback-issuer: "${TIANQUAN_SHOUBING_OAUTH_ISSUER}"
+                allow-local-plaintext: false
+              authority:
+                base-uri: "${TIANQUAN_SHOUBING_AUTHORITY_BASE_URI}"
+                timeout: PT2S
+                bindings:
+                  tenant-a:
+                    issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+                    registration-id: "${YUHENG_ADMIN_AUTHORITY_TENANT_A_REGISTRATION_ID}"
+                    audience: "${TIANQUAN_SHOUBING_AUTHORITY_RESOURCE_URI}"
+                    context: TENANT
+                    tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+                    scopes:
+                    - tianquan-shoubing:security-state:resolve
+                    - tianquan-shoubing:audit:append
+                  platform:
+                    issuer: "${TIANQUAN_SHOUBING_PLATFORM_ISSUER}"
+                    registration-id: "${YUHENG_ADMIN_AUTHORITY_PLATFORM_REGISTRATION_ID}"
+                    audience: "${TIANQUAN_SHOUBING_AUTHORITY_RESOURCE_URI}"
+                    context: PLATFORM
+                    scopes:
+                    - tianquan-shoubing:security-state:resolve
+                    - tianquan-shoubing:audit:append
+              service-client:
+                app-id: "${YUHENG_ADMIN_AUTHORITY_SERVICE_APP_ID}"
+              trusted-issuers:
+                tenant-a:
+                  issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+                  jwks-uri: "${TIANQUAN_SHOUBING_TENANT_A_JWKS_URI}"
+                  realm-key: "${TIANQUAN_SHOUBING_TENANT_A_REALM_KEY}"
+                  realm-type: TENANT
+                  tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+                  status: ACTIVE
+                  trust-version: "${TIANQUAN_SHOUBING_TENANT_A_TRUST_VERSION}"
+                platform:
+                  issuer: "${TIANQUAN_SHOUBING_PLATFORM_ISSUER}"
+                  jwks-uri: "${TIANQUAN_SHOUBING_PLATFORM_JWKS_URI}"
+                  realm-key: platform
+                  realm-type: PLATFORM
+                  status: ACTIVE
+                  trust-version: "${TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION}"
+              enabled: "${UNIFIED_IDENTITY_ENABLED:true}"
+              register-filter: false
+              issuer: "${TIANQUAN_SHOUBING_OAUTH_ISSUER}"
+              jwk-set-uri: "${TIANQUAN_SHOUBING_JWK_SET_URI}"
+              resource-server-id: "${YUHENG_ADMIN_RESOURCE_SERVER_ID}"
+              resource-uri: "${YUHENG_ADMIN_RESOURCE_URI}"
+              projection:
+                required: true
+                jwks-file: "/var/run/tianquan/identity/jwks.json"
+                service-credentials-file: "/var/run/tianquan/identity/service-credentials.json"
+            jianshen:
+              user-scope-policy:
+                enabled: true
+                permission-scopes:
+                  "[yuheng:applications:write]":
+                  - yuheng:applications:write
+                  "[yuheng:catalog:write]":
+                  - yuheng:catalog:write
+                  "[yuheng:credentials:write]":
+                  - yuheng:credentials:write
+                  "[yuheng:drafts:write]":
+                  - yuheng:drafts:write
+                  "[yuheng:exposures:write]":
+                  - yuheng:exposures:write
+                  "[yuheng:exposures:reopen]":
+                  - yuheng:exposures:reopen
+                  "[yuheng:groups:write]":
+                  - yuheng:groups:write
+                  "[yuheng:llm:read]":
+                  - yuheng:llm:read
+                  "[yuheng:llm:write]":
+                  - yuheng:llm:write
+                  "[yuheng:mcp:approve]":
+                  - yuheng:mcp:approve
+                  "[yuheng:mcp:read]":
+                  - yuheng:mcp:read
+                  "[yuheng:mcp:runtime:read]":
+                  - yuheng:mcp:runtime:read
+                  "[yuheng:mcp:test]":
+                  - yuheng:mcp:test
+                  "[yuheng:mcp:write]":
+                  - yuheng:mcp:write
+                  "[yuheng:read]":
+                  - yuheng:read
+                  "[yuheng:releases:write]":
+                  - yuheng:releases:write
+              enabled: "${UNIFIED_IDENTITY_ENABLED:true}"
+              register-filter: false
+              system-code: stellar-enclosure-yuheng-admin
+              authorization:
+                endpoint: "${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT}"
+                fetch-timeout: 5s
+                service-token:
+                  enabled: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_ENABLED:true}"
+                  resource-uri: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI}"
+                  scopes: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_SCOPES}"
+        component:
+          transactional-outbox:
+            enabled: true
+            polling:
+              enabled: false
+            cleanup:
+              enabled: false
+            storage:
+              type: MYBATIS_PLUS
+              data-source-bean-name: dataSource
+              transaction-manager-bean-name: gatewayTransactionManager
+              validate-schema: true
+              mp:
+                sql-session-factory-bean-name: sqlSessionFactory
+                auto-initialize-ddl: true
+                migration-mode: false
+                manifest-resource: db/egon-outbox-mp/manifest.json
+                previous-route-fingerprints: []
+            http:
+              enabled: false
+            rabbitmq:
+              enabled: false
+          mybatis-plus:
+            tenant-id:
+              ignored-tables:
+              - egon_cola_outbox_message
+          rpc:
+            transport: h2c
+          tianshu:
+            enabled: false
+          yuheng:
+            openapi:
+              enabled: "${YUHENG_ADMIN_HTTP_OPENAPI_ENABLED:false}"
+              published-groups:
+              - stellar-enclosure-yuheng-admin
+              biz-code: "${YUHENG_ADMIN_RESOURCE_BIZ_CODE:xingyuan}"
+              application-code: "${YUHENG_ADMIN_RESOURCE_APP_CODE:stellar-enclosure-yuheng-admin}"
+              resource-uri: "${YUHENG_ADMIN_RESOURCE_URI:}"
+              artifact-version: "${YUHENG_ADMIN_VERSION:local}"
+              build-id: "${YUHENG_ADMIN_BUILD_ID:local}"
+            reporting:
+              enabled: "${YUHENG_ADMIN_YUHENG_REPORTING_ENABLED:false}"
+              admin-base-url: "${YUHENG_ADMIN_BASE_URL:}"
+              biz-code: "${YUHENG_ADMIN_RESOURCE_BIZ_CODE:xingyuan}"
+              application-code: "${YUHENG_ADMIN_RESOURCE_APP_CODE:stellar-enclosure-yuheng-admin}"
+              application-name: Yuheng Admin
+              env: "${DEPLOYMENT_ENV:local}"
+              namespace: "${DEPLOYMENT_NAMESPACE:default}"
+              artifact-version: "${YUHENG_ADMIN_VERSION:local}"
+              build-id: "${YUHENG_ADMIN_BUILD_ID:local}"
+              declared-hosts: "${YUHENG_ADMIN_DECLARED_HOSTS:127.0.0.1}"
+              fail-fast: true
+              access-key: "${YUHENG_REPORT_ACCESS_KEY:}"
+              secret-key: "${YUHENG_REPORT_SECRET_KEY:}"
+              state-file: "${YUHENG_REPORT_STATE_FILE:}"
+    management.endpoint.health.group.readiness.include:
+    - readinessState
+    - gatewayAdminAuditReadiness
+    logging:
+      structured:
+        format:
+          console: "${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}"
+  persistence.yml: |
+    ---
+    yuheng:
+      persistence:
+        tenant-id: '119667689788309504'
+        identity-tenant-id: '119667689788309504'
+        service-user-id: stellar-test-yuheng
+        expected-schema-version: '20261117_004'
+        expected-schema-sha256: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
+        managed-ddl-enabled: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+    egon:
+      cola:
+        component:
+          mybatis-plus:
+            enabled: true
+            ddl:
+              enabled: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+              auto-migrate: false
+            sharding:
+              enabled: true
+              mode: SHARDING
+              config-style: STRATEGY
+              transaction-default-type: LOCAL
+              data-sources:
+              - name: primary
+                logical-name: primary
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_JDBC_URL}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              tables:
+                gateway_group:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_application:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_application_credential:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_hmac_nonce:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_business_domain:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_entity_domain:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_interface_group:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_operation:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_definition_set:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_operation_definition:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_definition_set_operation:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_route_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_policy_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release_content:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release_attempt:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release_target:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release_publication:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_idempotency_record:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_audit_log:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_call_event_summary:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_call_metric_minute:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_call_event_consume_failure:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_server:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_app_artifact:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_remote_provider:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_remote_capability:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_remote_mount_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_resource_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_resource_template_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_prompt_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_task_policy_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_app_binding_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_remote_tool_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_approval:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_task_instance:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_managed_tool_override:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_openapi_snapshot:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_openapi_sync_state:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_llm_channel:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_llm_model:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+            tenant-id:
+              ignored-tables:
+              - egon_cola_outbox_message
+              - ddl_history
+          transactional-outbox:
+            enabled: true
+            storage:
+              type: MYBATIS_PLUS
+              data-source-bean-name: dataSource
+              transaction-manager-bean-name: gatewayTransactionManager
+              validate-schema: true
+              mp:
+                sql-session-factory-bean-name: sqlSessionFactory
+                auto-initialize-ddl: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+                migration-mode: false
+                manifest-resource: db/egon-outbox-mp/manifest.json
+                previous-route-fingerprints: []
+kind: ConfigMap
+metadata:
+  name: yuheng-admin-runtime
+  namespace: ziwei-test
+---
+apiVersion: v1
+data:
+  application-publisher.yml: |
+    # Run this profile in a separate deployment, with its own approved ServiceAccount and projected files.
+    spring:
+      main:
+        web-application-type: none
+      autoconfigure:
+        exclude:
+          - org.redisson.spring.starter.RedissonAutoConfigurationV4
+          - top.egon.cola.platform.tianquan.shoubing.starter.client.ServiceTokenWebClientConfiguration
+          - top.egon.cola.component.rpc.tianshu.autoconfigure.DdcRpcAutoConfiguration
+    server:
+      ssl:
+        enabled: false
+    springdoc:
+      api-docs:
+        enabled: false
+    management:
+      endpoint:
+        health:
+          group:
+            readiness:
+              include: [readinessState]
+      endpoints:
+        web:
+          exposure:
+            exclude: "*"
+    yuheng:
+      admin:
+        exposure:
+          role: PUBLISHER
+          api-server: ${YUHENG_PUBLISHER_API_SERVER}
+          ca-file: ${YUHENG_PUBLISHER_CA_FILE}
+          token-file: ${YUHENG_PUBLISHER_TOKEN_FILE}
+          request-timeout: ${YUHENG_PUBLISHER_REQUEST_TIMEOUT:5s}
+          max-response-bytes: ${YUHENG_PUBLISHER_MAX_RESPONSE_BYTES:1048576}
+        openapi:
+          enabled: false
+          allow-development-http: ${YUHENG_ADMIN_OPENAPI_ALLOW_DEVELOPMENT_HTTP:false}
+          reconcile-delay: ${YUHENG_ADMIN_OPENAPI_RECONCILE_DELAY:PT30S}
+          batch-size: ${YUHENG_ADMIN_OPENAPI_BATCH_SIZE:50}
+          maximum-instance-attempts: ${YUHENG_ADMIN_OPENAPI_MAX_INSTANCE_ATTEMPTS:3}
+          claim-timeout: ${YUHENG_ADMIN_OPENAPI_CLAIM_TIMEOUT:PT2M}
+          connect-timeout: ${YUHENG_ADMIN_OPENAPI_CONNECT_TIMEOUT:PT3S}
+          read-timeout: ${YUHENG_ADMIN_OPENAPI_READ_TIMEOUT:PT10S}
+          maximum-document-bytes: ${YUHENG_ADMIN_OPENAPI_MAX_DOCUMENT_BYTES:5242880}
+          maximum-operations: ${YUHENG_ADMIN_OPENAPI_MAX_OPERATIONS:5000}
+          maximum-schema-nodes: ${YUHENG_ADMIN_OPENAPI_MAX_SCHEMA_NODES:50000}
+          maximum-ref-depth: ${YUHENG_ADMIN_OPENAPI_MAX_REF_DEPTH:64}
+          retry-initial-delay: ${YUHENG_ADMIN_OPENAPI_RETRY_INITIAL_DELAY:PT5S}
+          retry-maximum-delay: ${YUHENG_ADMIN_OPENAPI_RETRY_MAXIMUM_DELAY:PT5M}
+          retry-jitter: ${YUHENG_ADMIN_OPENAPI_RETRY_JITTER:0.20}
+          drift-sample-interval: ${YUHENG_ADMIN_OPENAPI_DRIFT_SAMPLE_INTERVAL:PT5M}
+          allowed-cidrs:
+            - ${YUHENG_ADMIN_OPENAPI_ALLOWED_CIDR:}
+          required-scope: ${YUHENG_ADMIN_OPENAPI_REQUIRED_SCOPE:yuheng.openapi.read}
+        observability:
+          kafka:
+            enabled: false
+    egon:
+      cola:
+        platform:
+          tianquan:
+            shoubing:
+              enabled: false
+              usage-observation:
+                enabled: false
+            jianshen:
+              enabled: false
+        component:
+          cache:
+            enabled: false
+          rpc:
+            enabled: false
+          tianshu:
+            enabled: false
+          transactional-outbox:
+            enabled: true
+            node-id: ${YUHENG_PUBLISHER_NODE_ID}
+            polling:
+              enabled: true
+            cleanup:
+              enabled: false
+            annotation:
+              enabled: false
+            retry:
+              recover-exhausted: true
+            http:
+              enabled: false
+            rabbitmq:
+              enabled: false
+          yuheng:
+            openapi:
+              enabled: false
+            reporting:
+              enabled: false
+  application.yml: |
+    ---
+    spring:
+      http:
+        converters:
+          preferred-json-mapper: jackson2
+        codecs:
+          preferred-json-mapper: jackson2
+      application:
+        name: stellar-enclosure-yuheng-admin
+      profiles:
+        default: local
+      config: {}
+      autoconfigure:
+        exclude:
+        - org.redisson.spring.starter.RedissonAutoConfigurationV4
+      lifecycle:
+        timeout-per-shutdown-phase: 20s
+      servlet:
+        multipart:
+          max-file-size: 20MB
+          max-request-size: 21MB
+      flyway:
+        enabled: false
+    server:
+      ssl:
+        enabled: true
+      address: 0.0.0.0
+      port: "${YUHENG_ADMIN_PORT:8080}"
+      shutdown: graceful
+    springdoc:
+      api-docs:
+        enabled: "${YUHENG_ADMIN_HTTP_OPENAPI_ENABLED:false}"
+        version: OPENAPI_3_1
+      group-configs:
+      - group: stellar-enclosure-yuheng-admin
+        paths-to-match:
+        - "/api/v1/yuheng/admin/**"
+        - "/api/v1/auth/bootstrap"
+    management:
+      tracing:
+        sampling:
+          probability: "${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:0.1}"
+        export:
+          otlp:
+            enabled: "${MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED:true}"
+      opentelemetry:
+        tracing:
+          export:
+            otlp:
+              endpoint: "${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318}/v1/traces}"
+      server:
+        port: "${MANAGEMENT_SERVER_PORT:9090}"
+        ssl:
+          enabled: false
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics,prometheus
+      endpoint:
+        health:
+          probes:
+            enabled: true
+          show-details: when-authorized
+    yuheng:
+      admin:
+        mcp:
+          si-reader:
+            enabled: "${YUHENG_MCP_SI_READER_ENABLED:false}"
+        exposure:
+          role: ADMIN
+          request-timeout: "${YUHENG_PUBLISHER_REQUEST_TIMEOUT:5s}"
+          max-response-bytes: "${YUHENG_PUBLISHER_MAX_RESPONSE_BYTES:1048576}"
+        cache:
+          redis:
+            address: "${YUHENG_ADMIN_CACHE_REDIS_ADDRESS}"
+            database: "${YUHENG_ADMIN_CACHE_REDIS_DATABASE:0}"
+            password-file: "${YUHENG_ADMIN_CACHE_REDIS_PASSWORD_FILE:}"
+        transport-security:
+          mode: MTLS
+        openapi:
+          enabled: "${YUHENG_ADMIN_OPENAPI_ENABLED:false}"
+          allow-development-http: "${YUHENG_ADMIN_OPENAPI_ALLOW_DEVELOPMENT_HTTP:false}"
+          reconcile-delay: "${YUHENG_ADMIN_OPENAPI_RECONCILE_DELAY:PT30S}"
+          batch-size: "${YUHENG_ADMIN_OPENAPI_BATCH_SIZE:50}"
+          maximum-instance-attempts: "${YUHENG_ADMIN_OPENAPI_MAX_INSTANCE_ATTEMPTS:3}"
+          claim-timeout: "${YUHENG_ADMIN_OPENAPI_CLAIM_TIMEOUT:PT2M}"
+          connect-timeout: "${YUHENG_ADMIN_OPENAPI_CONNECT_TIMEOUT:PT3S}"
+          read-timeout: "${YUHENG_ADMIN_OPENAPI_READ_TIMEOUT:PT10S}"
+          maximum-document-bytes: "${YUHENG_ADMIN_OPENAPI_MAX_DOCUMENT_BYTES:5242880}"
+          maximum-operations: "${YUHENG_ADMIN_OPENAPI_MAX_OPERATIONS:5000}"
+          maximum-schema-nodes: "${YUHENG_ADMIN_OPENAPI_MAX_SCHEMA_NODES:50000}"
+          maximum-ref-depth: "${YUHENG_ADMIN_OPENAPI_MAX_REF_DEPTH:64}"
+          retry-initial-delay: "${YUHENG_ADMIN_OPENAPI_RETRY_INITIAL_DELAY:PT5S}"
+          retry-maximum-delay: "${YUHENG_ADMIN_OPENAPI_RETRY_MAXIMUM_DELAY:PT5M}"
+          retry-jitter: "${YUHENG_ADMIN_OPENAPI_RETRY_JITTER:0.20}"
+          drift-sample-interval: "${YUHENG_ADMIN_OPENAPI_DRIFT_SAMPLE_INTERVAL:PT5M}"
+          allowed-cidrs:
+          - "${YUHENG_ADMIN_OPENAPI_ALLOWED_CIDR:}"
+          required-scope: "${YUHENG_ADMIN_OPENAPI_REQUIRED_SCOPE:yuheng.openapi.read}"
+        observability:
+          retention: 168h
+          kafka:
+            enabled: false
+            topic: egon.yuheng.call.v1
+            group-id: stellar-enclosure-yuheng-admin-call-events-v1
+    egon:
+      cola:
+        platform:
+          tianquan:
+            shoubing:
+              usage-observation:
+                enabled: true
+                receiver: YUHENG_ADMIN
+                fallback-issuer: "${TIANQUAN_SHOUBING_OAUTH_ISSUER}"
+                allow-local-plaintext: false
+              authority:
+                base-uri: "${TIANQUAN_SHOUBING_AUTHORITY_BASE_URI}"
+                timeout: PT2S
+                bindings:
+                  tenant-a:
+                    issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+                    registration-id: "${YUHENG_ADMIN_AUTHORITY_TENANT_A_REGISTRATION_ID}"
+                    audience: "${TIANQUAN_SHOUBING_AUTHORITY_RESOURCE_URI}"
+                    context: TENANT
+                    tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+                    scopes:
+                    - tianquan-shoubing:security-state:resolve
+                    - tianquan-shoubing:audit:append
+                  platform:
+                    issuer: "${TIANQUAN_SHOUBING_PLATFORM_ISSUER}"
+                    registration-id: "${YUHENG_ADMIN_AUTHORITY_PLATFORM_REGISTRATION_ID}"
+                    audience: "${TIANQUAN_SHOUBING_AUTHORITY_RESOURCE_URI}"
+                    context: PLATFORM
+                    scopes:
+                    - tianquan-shoubing:security-state:resolve
+                    - tianquan-shoubing:audit:append
+              service-client:
+                app-id: "${YUHENG_ADMIN_AUTHORITY_SERVICE_APP_ID}"
+              trusted-issuers:
+                tenant-a:
+                  issuer: "${TIANQUAN_SHOUBING_TENANT_A_ISSUER}"
+                  jwks-uri: "${TIANQUAN_SHOUBING_TENANT_A_JWKS_URI}"
+                  realm-key: "${TIANQUAN_SHOUBING_TENANT_A_REALM_KEY}"
+                  realm-type: TENANT
+                  tenant-id: "${TIANQUAN_SHOUBING_TENANT_A_ID}"
+                  status: ACTIVE
+                  trust-version: "${TIANQUAN_SHOUBING_TENANT_A_TRUST_VERSION}"
+                platform:
+                  issuer: "${TIANQUAN_SHOUBING_PLATFORM_ISSUER}"
+                  jwks-uri: "${TIANQUAN_SHOUBING_PLATFORM_JWKS_URI}"
+                  realm-key: platform
+                  realm-type: PLATFORM
+                  status: ACTIVE
+                  trust-version: "${TIANQUAN_SHOUBING_PLATFORM_TRUST_VERSION}"
+              enabled: "${UNIFIED_IDENTITY_ENABLED:true}"
+              register-filter: false
+              issuer: "${TIANQUAN_SHOUBING_OAUTH_ISSUER}"
+              jwk-set-uri: "${TIANQUAN_SHOUBING_JWK_SET_URI}"
+              resource-server-id: "${YUHENG_ADMIN_RESOURCE_SERVER_ID}"
+              resource-uri: "${YUHENG_ADMIN_RESOURCE_URI}"
+              projection:
+                required: true
+                jwks-file: "/var/run/tianquan/identity/jwks.json"
+                service-credentials-file: "/var/run/tianquan/identity/service-credentials.json"
+            jianshen:
+              user-scope-policy:
+                enabled: true
+                permission-scopes:
+                  "[yuheng:applications:write]":
+                  - yuheng:applications:write
+                  "[yuheng:catalog:write]":
+                  - yuheng:catalog:write
+                  "[yuheng:credentials:write]":
+                  - yuheng:credentials:write
+                  "[yuheng:drafts:write]":
+                  - yuheng:drafts:write
+                  "[yuheng:exposures:write]":
+                  - yuheng:exposures:write
+                  "[yuheng:exposures:reopen]":
+                  - yuheng:exposures:reopen
+                  "[yuheng:groups:write]":
+                  - yuheng:groups:write
+                  "[yuheng:llm:read]":
+                  - yuheng:llm:read
+                  "[yuheng:llm:write]":
+                  - yuheng:llm:write
+                  "[yuheng:mcp:approve]":
+                  - yuheng:mcp:approve
+                  "[yuheng:mcp:read]":
+                  - yuheng:mcp:read
+                  "[yuheng:mcp:runtime:read]":
+                  - yuheng:mcp:runtime:read
+                  "[yuheng:mcp:test]":
+                  - yuheng:mcp:test
+                  "[yuheng:mcp:write]":
+                  - yuheng:mcp:write
+                  "[yuheng:read]":
+                  - yuheng:read
+                  "[yuheng:releases:write]":
+                  - yuheng:releases:write
+              enabled: "${UNIFIED_IDENTITY_ENABLED:true}"
+              register-filter: false
+              system-code: stellar-enclosure-yuheng-admin
+              authorization:
+                endpoint: "${TIANQUAN_JIANSHEN_AUTHORIZATION_ENDPOINT}"
+                fetch-timeout: 5s
+                service-token:
+                  enabled: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_ENABLED:true}"
+                  resource-uri: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_RESOURCE_URI}"
+                  scopes: "${YUHENG_TIANQUAN_JIANSHEN_SERVICE_TOKEN_SCOPES}"
+        component:
+          transactional-outbox:
+            enabled: true
+            polling:
+              enabled: false
+            cleanup:
+              enabled: false
+            storage:
+              type: MYBATIS_PLUS
+              data-source-bean-name: dataSource
+              transaction-manager-bean-name: gatewayTransactionManager
+              validate-schema: true
+              mp:
+                sql-session-factory-bean-name: sqlSessionFactory
+                auto-initialize-ddl: true
+                migration-mode: false
+                manifest-resource: db/egon-outbox-mp/manifest.json
+                previous-route-fingerprints: []
+            http:
+              enabled: false
+            rabbitmq:
+              enabled: false
+          mybatis-plus:
+            tenant-id:
+              ignored-tables:
+              - egon_cola_outbox_message
+          rpc:
+            transport: h2c
+          tianshu:
+            enabled: false
+          yuheng:
+            openapi:
+              enabled: "${YUHENG_ADMIN_HTTP_OPENAPI_ENABLED:false}"
+              published-groups:
+              - stellar-enclosure-yuheng-admin
+              biz-code: "${YUHENG_ADMIN_RESOURCE_BIZ_CODE:xingyuan}"
+              application-code: "${YUHENG_ADMIN_RESOURCE_APP_CODE:stellar-enclosure-yuheng-admin}"
+              resource-uri: "${YUHENG_ADMIN_RESOURCE_URI:}"
+              artifact-version: "${YUHENG_ADMIN_VERSION:local}"
+              build-id: "${YUHENG_ADMIN_BUILD_ID:local}"
+            reporting:
+              enabled: "${YUHENG_ADMIN_YUHENG_REPORTING_ENABLED:false}"
+              admin-base-url: "${YUHENG_ADMIN_BASE_URL:}"
+              biz-code: "${YUHENG_ADMIN_RESOURCE_BIZ_CODE:xingyuan}"
+              application-code: "${YUHENG_ADMIN_RESOURCE_APP_CODE:stellar-enclosure-yuheng-admin}"
+              application-name: Yuheng Admin
+              env: "${DEPLOYMENT_ENV:local}"
+              namespace: "${DEPLOYMENT_NAMESPACE:default}"
+              artifact-version: "${YUHENG_ADMIN_VERSION:local}"
+              build-id: "${YUHENG_ADMIN_BUILD_ID:local}"
+              declared-hosts: "${YUHENG_ADMIN_DECLARED_HOSTS:127.0.0.1}"
+              fail-fast: true
+              access-key: "${YUHENG_REPORT_ACCESS_KEY:}"
+              secret-key: "${YUHENG_REPORT_SECRET_KEY:}"
+              state-file: "${YUHENG_REPORT_STATE_FILE:}"
+    management.endpoint.health.group.readiness.include:
+    - readinessState
+    - gatewayAdminAuditReadiness
+    logging:
+      structured:
+        format:
+          console: "${LOGGING_STRUCTURED_FORMAT_CONSOLE:logstash}"
+  persistence.yml: |
+    ---
+    yuheng:
+      persistence:
+        tenant-id: '119667689788309504'
+        identity-tenant-id: '119667689788309504'
+        service-user-id: stellar-test-yuheng
+        expected-schema-version: '20261117_004'
+        expected-schema-sha256: a800d8a7cfc296851005dbbaf81cfe701ed20af69717b467716e74dd54739488
+        managed-ddl-enabled: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+    egon:
+      cola:
+        component:
+          mybatis-plus:
+            enabled: true
+            ddl:
+              enabled: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+              auto-migrate: false
+            sharding:
+              enabled: true
+              mode: SHARDING
+              config-style: STRATEGY
+              transaction-default-type: LOCAL
+              data-sources:
+              - name: primary
+                logical-name: primary
+                role: PRIMARY
+                driver-class-name: org.postgresql.Driver
+                jdbc-url: "${STELLAR_YUHENG_JDBC_URL}"
+                username: "${STELLAR_YUHENG_DB_USER}"
+                password: "${STELLAR_YUHENG_DB_PASSWORD}"
+              tables:
+                gateway_group:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_application:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_application_credential:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_hmac_nonce:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_business_domain:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_entity_domain:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_interface_group:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_operation:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_definition_set:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_operation_definition:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_definition_set_operation:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_route_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_policy_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release_content:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release_attempt:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release_target:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_release_publication:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_idempotency_record:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_audit_log:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_call_event_summary:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_call_metric_minute:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_call_event_consume_failure:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_server:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_app_artifact:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_remote_provider:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_remote_capability:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_remote_mount_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_resource_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_resource_template_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_prompt_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_task_policy_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_app_binding_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_remote_tool_draft:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_approval:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_task_instance:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_mcp_managed_tool_override:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_openapi_snapshot:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_openapi_sync_state:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_llm_channel:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+                gateway_llm_model:
+                  type: STANDARD_TENANT_ID
+                  schema: public
+                  sharding-column: tenant_id
+            tenant-id:
+              ignored-tables:
+              - egon_cola_outbox_message
+              - ddl_history
+          transactional-outbox:
+            enabled: true
+            storage:
+              type: MYBATIS_PLUS
+              data-source-bean-name: dataSource
+              transaction-manager-bean-name: gatewayTransactionManager
+              validate-schema: true
+              mp:
+                sql-session-factory-bean-name: sqlSessionFactory
+                auto-initialize-ddl: "${STELLAR_YUHENG_MANAGED_DDL:false}"
+                migration-mode: false
+                manifest-resource: db/egon-outbox-mp/manifest.json
+                previous-route-fingerprints: []
+kind: ConfigMap
+metadata:
+  name: yuheng-publisher-runtime
+  namespace: ziwei-test
+---
+apiVersion: v1
+data:
+  default.conf: |
+    server {
+        listen 8080 ssl;
+        server_name _;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_certificate /etc/stellar/edge-tls/tls.crt;
+        ssl_certificate_key /etc/stellar/edge-tls/tls.key;
+
+        location / {
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_ssl_server_name on;
+            proxy_ssl_name yuheng-admin-local.ziwei-test.svc.cluster.local;
+            proxy_ssl_trusted_certificate /etc/stellar/trust/ca.crt;
+            proxy_ssl_verify on;
+            proxy_ssl_verify_depth 2;
+            proxy_ssl_protocols TLSv1.2 TLSv1.3;
+            proxy_ssl_certificate /etc/stellar/proxy-client-tls/tls.crt;
+            proxy_ssl_certificate_key /etc/stellar/proxy-client-tls/tls.key;
+            proxy_pass https://127.0.0.1:8443;
+        }
+    }
+kind: ConfigMap
+metadata:
+  name: yuheng-admin-edge-config-5d97k5t8b9
+  namespace: ziwei-test
+---
+apiVersion: v1
+data:
+  identity.yml: |
+    ---
+    egon:
+      cola:
+        platform:
+          tianquan:
+            shoubing:
+              projection:
+                required: true
+                jwks-file: "/var/run/tianquan/identity/jwks.json"
+                service-credentials-file: "/var/run/tianquan/identity/service-credentials.json"
+              service-client:
+                app-id: yuheng
+                registration-id: yuheng-tenant-a
+                tenant-registration-ids:
+                  "[119667689788309504]": yuheng-tenant-a
+                credential-versions:
+                  yuheng-tenant-a: 1
+                  yuheng-platform: 1
+              transport:
+                bindings:
+                  tenant-a-shoubing-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-tianshu-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-jianshen-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-authority-resolve:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-tenant-a
+                    operation: AUTHORITY_RESOLVE
+                    method: POST
+                    path: "/internal/v1/identity/security-state:resolve"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-authority-audit:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-tenant-a
+                    operation: AUTHORITY_AUDIT
+                    method: POST
+                    path: "/internal/v1/identity/audit-events"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-shoubing-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-platform
+                    operation: TOKEN
+                    method: POST
+                    path: "/platform/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-tianshu-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                    resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-platform
+                    operation: TOKEN
+                    method: POST
+                    path: "/platform/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-jianshen-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-platform
+                    operation: TOKEN
+                    method: POST
+                    path: "/platform/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-authority-resolve:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-platform
+                    operation: AUTHORITY_RESOLVE
+                    method: POST
+                    path: "/internal/v1/identity/security-state:resolve"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-authority-audit:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-platform
+                    operation: AUTHORITY_AUDIT
+                    method: POST
+                    path: "/internal/v1/identity/audit-events"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-jianshen-snapshots:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-tenant-a
+                    operation: RESOURCE
+                    method: GET
+                    path: "/internal/v1/authorization/snapshots/current"
+                    namespace: ziwei-test
+                    service: tianquan-jianshen
+                    port: 18124
+                    transport: HTTP
+                  tenant-a-jianshen-policies:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-tenant-a
+                    operation: RESOURCE
+                    method: GET
+                    path: "/internal/v1/authorization/policies/current"
+                    namespace: ziwei-test
+                    service: tianquan-jianshen
+                    port: 18124
+                    transport: HTTP
+kind: ConfigMap
+metadata:
+  name: yuheng-admin-identity-config-ck66f427th
+  namespace: ziwei-test
+---
+apiVersion: v1
+data:
+  identity.yml: |
+    ---
+    egon:
+      cola:
+        platform:
+          tianquan:
+            shoubing:
+              projection:
+                required: true
+                jwks-file: "/var/run/tianquan/identity/jwks.json"
+                service-credentials-file: "/var/run/tianquan/identity/service-credentials.json"
+              service-client:
+                app-id: yuheng-mcp
+                registration-id: yuheng-mcp-tenant-a
+                tenant-registration-ids:
+                  "[119667689788309504]": yuheng-mcp-tenant-a
+                credential-versions:
+                  yuheng-mcp-tenant-a: 1
+                  yuheng-mcp-platform: 1
+              transport:
+                bindings:
+                  tenant-a-shoubing-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-tianshu-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-jianshen-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-authority-resolve:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-tenant-a
+                    operation: AUTHORITY_RESOLVE
+                    method: POST
+                    path: "/internal/v1/identity/security-state:resolve"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-authority-audit:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-tenant-a
+                    operation: AUTHORITY_AUDIT
+                    method: POST
+                    path: "/internal/v1/identity/audit-events"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-shoubing-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-platform
+                    operation: TOKEN
+                    method: POST
+                    path: "/platform/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-jianshen-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-platform
+                    operation: TOKEN
+                    method: POST
+                    path: "/platform/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-authority-resolve:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-platform
+                    operation: AUTHORITY_RESOLVE
+                    method: POST
+                    path: "/internal/v1/identity/security-state:resolve"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-authority-audit:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-platform
+                    operation: AUTHORITY_AUDIT
+                    method: POST
+                    path: "/internal/v1/identity/audit-events"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-jianshen-snapshots:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/snapshots/current
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-tenant-a
+                    operation: RESOURCE
+                    method: GET
+                    path: "/internal/v1/authorization/snapshots/current"
+                    namespace: ziwei-test
+                    service: tianquan-jianshen
+                    port: 18124
+                    transport: HTTP
+                  tenant-a-jianshen-policies:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://jianshen.test.stellar.k8s.internal.egon.top/internal/v1/authorization/policies/current
+                    resource: https://jianshen.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-mcp-tenant-a
+                    operation: RESOURCE
+                    method: GET
+                    path: "/internal/v1/authorization/policies/current"
+                    namespace: ziwei-test
+                    service: tianquan-jianshen
+                    port: 18124
+                    transport: HTTP
+              rpc:
+                enabled: true
+                consumer:
+                  enabled: true
+                  bindings:
+                    tianshu-si-resolve:
+                      service-name: egon.tianshu.v1.DdcSiResourceGrpcService
+                      full-method-name: egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource
+                      group: tianshu
+                      version: 1.0.0
+                      process-identity:
+                        "[applicationName]": stellar-enclosure-mcp-access-service
+                        env: test
+                      mode: SERVICE
+                      app-id: yuheng-mcp
+                      resource-uri: https://tianshu.test.stellar.k8s.internal.egon.top/api
+                      scope-context: TENANT
+                      scopes:
+                      - TIANSHU_SI_READ
+                      transport-binding-id: tianshu-si-catalog
+                      transport-binding-version: 1
+                      tenant-registration-ids:
+                        "[119667689788309504]": yuheng-mcp-tenant-a
+        component:
+          rpc:
+            identity:
+              env: test
+            consumer:
+              bindings:
+                tianshu-si-catalog:
+                  version: 1
+                  namespace: ziwei-test
+                  service: tianshu-si-catalog
+                  port: 19080
+                  methods:
+                  - egon.tianshu.v1.DdcSiResourceGrpcService/ResolveSiResource
+kind: ConfigMap
+metadata:
+  name: mcp-access-service-identity-config-cmkdgtgd87
+  namespace: ziwei-test
+---
+apiVersion: v1
+data:
+  mcp-active-catalog.json: "{\"schemaVersion\":\"mcp-rule-projection-v1\",\"ownerTenantId\":\"119667689788309504\",\"version\":\"1\",\"validUntil\":\"2026-12-27T00:00:00Z\",\"contentSha256\":\"b9046fa4b46efc153182c6849214e042f75de05033b09fd2d9e17835a71e400f\",\"serverScopes\":{},\"bindingPins\":[],\"content\":{\"servers\":[],\"tools\":[],\"resources\":[],\"resourceTemplates\":[],\"prompts\":[],\"taskPolicies\":[],\"apps\":[],\"remoteProviders\":[],\"remoteMounts\":[]}}"
+  mcp-execution-bindings.json: "{\"schemaVersion\":\"mcp-execution-binding-v1\",\"validUntil\":\"2026-12-27T00:00:00Z\",\"bindings\":[]}"
+kind: ConfigMap
+metadata:
+  name: yuheng-mcp-publication
+  namespace: ziwei-test
+---
+apiVersion: v1
+data:
+  identity.yml: |
+    ---
+    egon:
+      cola:
+        platform:
+          tianquan:
+            shoubing:
+              projection:
+                required: true
+                jwks-file: "/var/run/tianquan/identity/jwks.json"
+                service-credentials-file: "/var/run/tianquan/identity/service-credentials.json"
+              service-client:
+                app-id: yuheng-llm
+                registration-id: yuheng-llm-tenant-a
+                tenant-registration-ids:
+                  "[119667689788309504]": yuheng-llm-tenant-a
+                credential-versions:
+                  yuheng-llm-tenant-a: 1
+                  yuheng-llm-platform: 1
+              transport:
+                bindings:
+                  tenant-a-shoubing-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504/oauth2/token
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-llm-tenant-a
+                    operation: TOKEN
+                    method: POST
+                    path: "/tenants/119667689788309504/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-authority-resolve:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-llm-tenant-a
+                    operation: AUTHORITY_RESOLVE
+                    method: POST
+                    path: "/internal/v1/identity/security-state:resolve"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  tenant-a-authority-audit:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/tenants/119667689788309504
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-llm-tenant-a
+                    operation: AUTHORITY_AUDIT
+                    method: POST
+                    path: "/internal/v1/identity/audit-events"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-shoubing-token:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/platform/oauth2/token
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-llm-platform
+                    operation: TOKEN
+                    method: POST
+                    path: "/platform/oauth2/token"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-authority-resolve:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/security-state:resolve
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-llm-platform
+                    operation: AUTHORITY_RESOLVE
+                    method: POST
+                    path: "/internal/v1/identity/security-state:resolve"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+                  platform-authority-audit:
+                    version: 1
+                    canonical-issuer: https://shoubing.test.stellar.k8s.internal.egon.top/platform
+                    canonical-endpoint: https://shoubing.test.stellar.k8s.internal.egon.top/internal/v1/identity/audit-events
+                    resource: https://shoubing.test.stellar.k8s.internal.egon.top/api
+                    registration-id: yuheng-llm-platform
+                    operation: AUTHORITY_AUDIT
+                    method: POST
+                    path: "/internal/v1/identity/audit-events"
+                    namespace: ziwei-test
+                    service: tianquan-shoubing-token
+                    port: 18120
+                    transport: HTTP
+kind: ConfigMap
+metadata:
+  name: model-access-service-identity-config-5428tcb284
+  namespace: ziwei-test
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: yuheng-admin
+  namespace: ziwei-test
+spec:
+  behavior:
+    scaleDown:
+      policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 120
+  maxReplicas: 1
+  metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 70
+          type: Utilization
+      type: Resource
+    - resource:
+        name: memory
+        target:
+          averageUtilization: 80
+          type: Utilization
+      type: Resource
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: yuheng-admin
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: mcp-access-service
+  namespace: ziwei-test
+spec:
+  behavior:
+    scaleDown:
+      policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 120
+  maxReplicas: 1
+  metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 70
+          type: Utilization
+      type: Resource
+    - resource:
+        name: memory
+        target:
+          averageUtilization: 80
+          type: Utilization
+      type: Resource
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: mcp-access-service
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: model-access-service
+  namespace: ziwei-test
+spec:
+  behavior:
+    scaleDown:
+      policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+    scaleUp:
+      policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 120
+  maxReplicas: 1
+  metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 70
+          type: Utilization
+      type: Resource
+    - resource:
+        name: memory
+        target:
+          averageUtilization: 80
+          type: Utilization
+      type: Resource
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: model-access-service
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: yuheng-admin
+  namespace: ziwei-test
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yuheng-admin
+      release: stable
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: mcp-access-service
+  namespace: ziwei-test
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mcp-access-service
+      release: stable
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: model-access-service
+  namespace: ziwei-test
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: model-access-service
+      release: stable

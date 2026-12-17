@@ -335,7 +335,7 @@ spec:
           sizeLimit: 2Mi
       - name: hikari
         configMap:
-          name: wave-c-hikari
+          name: ziwei-hikari-defaults
       - name: identity
         secret:
           secretName: stellar-test-yaoguang-identity
@@ -671,7 +671,7 @@ spec:
           sizeLimit: 2Mi
       - name: hikari
         configMap:
-          name: wave-c-hikari
+          name: ziwei-hikari-defaults
       - name: identity
         secret:
           secretName: stellar-test-yaoguang-identity
@@ -1009,7 +1009,7 @@ spec:
           sizeLimit: 2Mi
       - name: hikari
         configMap:
-          name: wave-c-hikari
+          name: ziwei-hikari-defaults
       - name: identity
         secret:
           secretName: stellar-test-yaoguang-identity
@@ -1115,3 +1115,29 @@ spec:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 120
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yaoguang-tenant-entry
+  namespace: ziwei-test
+spec:
+  clusterIP: 192.168.20.70
+  clusterIPs:
+    - 192.168.20.70
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+    - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+    - appProtocol: http
+      name: http-entry
+      port: 18128
+      protocol: TCP
+      targetPort: 18128
+  selector:
+    app.kubernetes.io/name: yaoguang
+    release: stable
+    stellar.io/entry-variant: tenant-ingress
+  sessionAffinity: None
+  type: ClusterIP

@@ -25,7 +25,7 @@ configMapGenerator:
   - baseline.json=yaoguang-baseline.json
   options:
     immutable: true
-- name: wave-c-migration-config
+- name: yaoguang-migration-config
   namespace: ziwei-test
   files:
   - migration.yml=yaoguang-persistence.yml

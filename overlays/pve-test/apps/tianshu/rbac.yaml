@@ -118,7 +118,7 @@ automountServiceAccountToken: false
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: stellar-test-tianshu-config-verifier
+  name: ziwei-test-tianshu-config-verifier
 rules:
 - apiGroups:
   - authentication.k8s.io
@@ -130,11 +130,11 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: stellar-test-tianshu-config-verifier
+  name: ziwei-test-tianshu-config-verifier
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: stellar-test-tianshu-config-verifier
+  name: ziwei-test-tianshu-config-verifier
 subjects:
 - kind: ServiceAccount
   name: tianshu-config-verifier

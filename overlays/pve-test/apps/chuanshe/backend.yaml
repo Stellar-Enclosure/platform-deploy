@@ -304,7 +304,7 @@ spec:
       - name: hikari
         configMap:
           defaultMode: 420
-          name: wave-a-hikari
+          name: ziwei-hikari-defaults
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi

@@ -264,7 +264,7 @@ spec:
       - name: hikari
         configMap:
           defaultMode: 420
-          name: wave-a-hikari
+          name: ziwei-hikari-defaults
       - name: zongren-jwt
         secret:
           defaultMode: 292
@@ -441,7 +441,7 @@ spec:
       - name: hikari
         configMap:
           defaultMode: 420
-          name: wave-a-hikari
+          name: ziwei-hikari-defaults
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi
@@ -628,7 +628,7 @@ spec:
       - name: hikari
         configMap:
           defaultMode: 420
-          name: wave-a-hikari
+          name: ziwei-hikari-defaults
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi

@@ -16,3 +16,68 @@ spec:
     - ports:
       - port: '443'
         protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: yaoguang-tenant-entry-control
+  namespace: ziwei-test
+spec:
+  enableDefaultDeny:
+    ingress: false
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yaoguang
+      k8s:release: stable
+      k8s:stellar.io/entry-variant: tenant-ingress
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:app.kubernetes.io/name: yuheng-tenant-ingress-publisher
+            k8s:io.cilium.k8s.policy.serviceaccount: yuheng-tenant-ingress-publisher
+            k8s:io.kubernetes.pod.namespace: ziwei-test
+      toPorts:
+        - ports:
+            - port: "18129"
+              protocol: TCP
+  ingressDeny:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: NotIn
+              values:
+                - ziwei-test
+        - matchExpressions:
+            - key: k8s:io.cilium.k8s.policy.serviceaccount
+              operator: NotIn
+              values:
+                - yuheng-tenant-ingress-publisher
+          matchLabels:
+            k8s:io.kubernetes.pod.namespace: ziwei-test
+        - matchExpressions:
+            - key: k8s:app.kubernetes.io/name
+              operator: NotIn
+              values:
+                - yuheng-tenant-ingress-publisher
+          matchLabels:
+            k8s:io.cilium.k8s.policy.serviceaccount: yuheng-tenant-ingress-publisher
+            k8s:io.kubernetes.pod.namespace: ziwei-test
+      toPorts:
+        - ports:
+            - port: "18129"
+              protocol: TCP
+    - fromEntities:
+        - ingress
+        - world
+        - kube-apiserver
+        - unmanaged
+        - init
+        - health
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "18129"
+              protocol: TCP

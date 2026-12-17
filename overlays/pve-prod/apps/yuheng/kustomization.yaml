@@ -1,0 +1,12 @@
+---
+# Yuheng gateway & exposure domain production overlay (populate digest-pinned manifests before ziwei-prod go-live)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ziwei-prod
+labels:
+- pairs:
+    app.kubernetes.io/part-of: stellar-enclosure
+    stellar.io/system: ziwei
+    stellar.io/env: prod
+  includeSelectors: false
+resources: []

@@ -112,3 +112,73 @@ spec:
           defaultMode: 420
           name: tianji-web-path-config
         name: config-js
+---
+apiVersion: v1
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "oauthConfig": {
+        "activeResource": "tianji-path-v1",
+        "webOrigin": "https://control.stellar.k8s.internal.egon.top",
+        "embeddedOrigin": "https://control.stellar.k8s.internal.egon.top",
+        "resource": "https://control.stellar.k8s.internal.egon.top/tianji/api",
+        "apiBaseUrl": "https://control.stellar.k8s.internal.egon.top/tianji",
+        "registrations": [{
+          "id": "tianji-path-v1",
+          "tenantId": "119667689788309504",
+          "issuer": "https://auth-control.stellar.k8s.internal.egon.top",
+          "clientId": "stellar-test-control-tianji",
+          "resource": "https://control.stellar.k8s.internal.egon.top/tianji/api",
+          "apiBaseUrl": "https://control.stellar.k8s.internal.egon.top/tianji",
+          "authorizationEndpoint": "https://auth-control.stellar.k8s.internal.egon.top/oauth2/authorize",
+          "tokenEndpoint": "https://auth-control.stellar.k8s.internal.egon.top/oauth2/token",
+          "jwksUri": "https://auth-control.stellar.k8s.internal.egon.top/.well-known/jwks.json",
+          "redirectUri": "https://control.stellar.k8s.internal.egon.top/tianji/auth/oidc/callback/tianji-path-v1",
+          "popupRedirectUri": "https://control.stellar.k8s.internal.egon.top/tianji/auth/oidc/popup/tianji-path-v1",
+          "embeddedPopupRedirectUri": "https://control.stellar.k8s.internal.egon.top/auth/oidc/child-popup/tianji/tianji-path-v1",
+          "browserBound": false,
+          "scopes": ["openid", "profile", "tianji:entry", "tianji:process:read", "tianji:process:start", "tianji:process:publish", "tianji:process:activate", "tianji:process:release:read", "tianji:process:observe"]
+        }]
+      },
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+  default.conf: |
+    server {
+        listen 8080 default_server;
+        server_name _;
+        root /srv/app;
+        server_tokens off;
+        access_log /dev/stdout;
+        error_log /dev/stderr warn;
+
+        location = /healthz {
+            access_log off;
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+        location = /index.html {
+            add_header Cache-Control "no-cache, must-revalidate" always;
+            sub_filter_once on;
+            sub_filter '<script src="/config.js">' '<script src="/tianji/config.js">';
+            try_files $uri =404;
+        }
+        location = /config.js {
+            add_header Cache-Control "no-cache, must-revalidate" always;
+            try_files $uri =404;
+        }
+        location /assets/ {
+            add_header Cache-Control "public, max-age=31536000, immutable" always;
+            try_files $uri =404;
+        }
+        location ~ \.[^/]+$ { try_files $uri =404; }
+        location / {
+            sub_filter_once on;
+            sub_filter '<script src="/config.js">' '<script src="/tianji/config.js">';
+            try_files $uri /index.html;
+        }
+    }
+kind: ConfigMap
+metadata:
+  name: tianji-web-path-config
+  namespace: ziwei-test

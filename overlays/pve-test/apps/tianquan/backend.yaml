@@ -303,7 +303,7 @@ spec:
       - name: hikari
         configMap:
           defaultMode: 420
-          name: wave-a-hikari
+          name: ziwei-hikari-defaults
       - name: jwt-signing
         secret:
           defaultMode: 292

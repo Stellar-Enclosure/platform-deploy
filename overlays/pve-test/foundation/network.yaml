@@ -117,7 +117,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-gateway-8080
+  name: ziwei-gateway-app-http
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -145,7 +145,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-gateway-18080
+  name: ziwei-gateway-legacy-http
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -165,7 +165,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-gateway-18120
+  name: ziwei-gateway-tianquan-http
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -186,7 +186,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: stellar-gateway-18124
+  name: ziwei-gateway-tianshu-http
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -257,7 +257,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: wave-a-identity-gateway
+  name: ziwei-identity-gateway-egress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -281,7 +281,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: wave-c-test-gateway
+  name: ziwei-business-gateway-ingress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -313,7 +313,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: wave-c-worker-identity-egress
+  name: ziwei-worker-identity-egress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -331,7 +331,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: wave-c-web-gateway
+  name: ziwei-web-gateway-ingress
   namespace: ziwei-test
 spec:
   endpointSelector:
@@ -348,3 +348,236 @@ spec:
     - ports:
       - port: '8080'
         protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-entry-ingress
+  namespace: ziwei-test
+spec:
+  enableDefaultDeny:
+    ingress: false
+  endpointSelector:
+    matchExpressions:
+      - key: k8s:app.kubernetes.io/name
+        operator: In
+        values:
+          - tianshu-admin
+          - yuheng-admin
+    matchLabels:
+      k8s:release: stable
+      k8s:stellar.io/entry-variant: tenant-ingress
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+  ingressDeny:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+    - fromEntities:
+        - world
+        - host
+        - remote-node
+        - kube-apiserver
+        - unmanaged
+        - init
+        - health
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-entry-ingress-apps
+  namespace: ziwei-test
+spec:
+  enableDefaultDeny:
+    ingress: false
+  endpointSelector:
+    matchExpressions:
+      - key: k8s:app.kubernetes.io/name
+        operator: In
+        values:
+          - yaoguang
+    matchLabels:
+      k8s:release: stable
+      k8s:stellar.io/entry-variant: tenant-ingress
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+  ingressDeny:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+    - fromEntities:
+        - world
+        - host
+        - remote-node
+        - kube-apiserver
+        - unmanaged
+        - init
+        - health
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-entry-ingress-permission
+  namespace: ziwei-test
+spec:
+  enableDefaultDeny:
+    ingress: false
+  endpointSelector:
+    matchExpressions:
+      - key: k8s:app.kubernetes.io/name
+        operator: In
+        values:
+          - tianquan-jianshen
+          - tianquan-shoubing
+          - tianquan
+    matchLabels:
+      k8s:release: stable
+      k8s:stellar.io/entry-variant: tenant-ingress
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+  ingressDeny:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+    - fromEntities:
+        - world
+        - host
+        - remote-node
+        - kube-apiserver
+        - unmanaged
+        - init
+        - health
+      toPorts:
+        - ports:
+            - port: "18128"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-entry-publisher-token
+  namespace: ziwei-test
+spec:
+  enableDefaultDeny:
+    ingress: false
+  endpointSelector:
+    matchExpressions:
+      - key: k8s:app.kubernetes.io/name
+        operator: In
+        values:
+          - tianquan-shoubing
+          - tianquan
+    matchLabels:
+      k8s:release: stable
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:app.kubernetes.io/name: yuheng-tenant-ingress-publisher
+            k8s:io.cilium.k8s.policy.serviceaccount: yuheng-tenant-ingress-publisher
+            k8s:io.kubernetes.pod.namespace: ziwei-test
+      toPorts:
+        - ports:
+            - port: "18120"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-entry-web-path
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      stellar.io/entry-variant: tenant-path
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tenant-path-web-gateway
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: k8s:app.kubernetes.io/name
+        operator: In
+        values:
+          - portal-web-path
+          - tianquan-jianshen-web-path
+          - yuheng-web-path
+          - tianshu-web-path
+    matchLabels:
+      k8s:stellar.io/entry-variant: tenant-path
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: ziwei-identity-gateway-permission-egress
+  namespace: ziwei-test
+spec:
+  egress:
+    - toCIDR:
+        - 172.22.92.202/32
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+  endpointSelector:
+    matchExpressions:
+      - key: k8s:app.kubernetes.io/name
+        operator: In
+        values:
+          - tianquan-shoubing
+          - tianquan-jianshen
+          - tianquan

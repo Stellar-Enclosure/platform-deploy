@@ -472,7 +472,7 @@ spec:
       - name: hikari
         configMap:
           defaultMode: 420
-          name: wave-a-hikari
+          name: ziwei-hikari-defaults
       - name: jdk-trust
         emptyDir:
           medium: Memory
