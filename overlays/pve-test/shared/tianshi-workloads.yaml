@@ -412,7 +412,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:e2374bd64d27d1da205d4213af564915707c440d42f26aa55510cf061995c70a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:b5af6f3974ebc7fd08419d0203b7b10eb1bf4b25b6c0815da4208c82aa499935
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -854,7 +854,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:6251a4f87feba6468a27525da936108f79569b1b319f08fc3145c5f1362ad1ec
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:28ffd3f87d249ee8baf6932469732204cb4e20e1421c0392726cf1e524016125
         imagePullPolicy: IfNotPresent
         ports:
         - name: http

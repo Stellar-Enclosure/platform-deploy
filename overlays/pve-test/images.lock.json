@@ -267,9 +267,9 @@
       "name": "bodu",
       "repo": "bodu-service",
       "wave": "A",
-      "commit": "98fd8064c8faa9a06740cb65a529932f6c936e3b",
-      "pipelineId": 2,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:e2374bd64d27d1da205d4213af564915707c440d42f26aa55510cf061995c70a",
+      "commit": "3673917b52f1d277ae07947e214c9db41022e43d",
+      "pipelineId": 3,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:b5af6f3974ebc7fd08419d0203b7b10eb1bf4b25b6c0815da4208c82aa499935",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -278,9 +278,9 @@
       "name": "bodu-web",
       "repo": "bodu-web",
       "wave": "A",
-      "commit": "1a69ba48043e427b113e729a84b213f8a1b80910",
-      "pipelineId": 2,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:6251a4f87feba6468a27525da936108f79569b1b319f08fc3145c5f1362ad1ec",
+      "commit": "6a634de2f7cf91d706a11f96a3e23d0f82da6ffc",
+      "pipelineId": 3,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:28ffd3f87d249ee8baf6932469732204cb4e20e1421c0392726cf1e524016125",
       "trivySummary": {
         "status": "NotObserved"
       }
