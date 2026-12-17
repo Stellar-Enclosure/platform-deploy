@@ -210,7 +210,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:51cf15448db1c0584c063f5b4d5b90a413f906c34b150b7db3424a86071909fe
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:9a485240de43898364cd7b458f8100ffc01d7b02f5d83b8e064fb3eb74a1ad31
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -412,7 +412,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:b5af6f3974ebc7fd08419d0203b7b10eb1bf4b25b6c0815da4208c82aa499935
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:37aabc4f24ea90f9764d3a98fc3425b6d1b189e223024b50038b690d5a297a13
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -585,7 +585,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi@sha256:16845f216e40b1bdfe9a1ef617c7e57aa6fb674fbfbd42b1ef387d7982fa26c5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi@sha256:0f4d1667d04489b3c301ca453b93ce9b7017192a39c3e734aebfba51b715708f
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
