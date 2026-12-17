@@ -157,6 +157,8 @@ spec:
         - name: CHUANSHE_SSE_ENABLED
           value: 'true'
         - name: CHUANSHE_MQ_ENABLED
+          value: 'true'
+        - name: SPRING_RABBITMQ_DYNAMIC
           value: 'false'
         - name: SPRING_RABBITMQ_HOST
           value: rabbitmq-test.data-test.svc.cluster.local
@@ -173,12 +175,12 @@ spec:
         - name: SPRING_RABBITMQ_USERNAME
           valueFrom:
             secretKeyRef:
-              name: stellar-rabbitmq-test-auth
+              name: stellar-rabbitmq-test-consumer-auth
               key: username
         - name: SPRING_RABBITMQ_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: stellar-rabbitmq-test-auth
+              name: stellar-rabbitmq-test-consumer-auth
               key: password
         - name: ZONGREN_JWT_ISSUER
           value: https://zongren.stellar.internal
