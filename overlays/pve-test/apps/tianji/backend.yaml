@@ -327,7 +327,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:4e9adb587365ce2e49bf9603f19b12ae961b925beafca824fb2560d217cd86a6
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:0b5f9f0f1b4dd637dd588e028527e428ce46978fd06c580dd0c84764443869fa
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -425,7 +425,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:4e9adb587365ce2e49bf9603f19b12ae961b925beafca824fb2560d217cd86a6
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:0b5f9f0f1b4dd637dd588e028527e428ce46978fd06c580dd0c84764443869fa
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -753,7 +753,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:7aafd011846c5a357665ac254586fdda4f82e180427df80fd01494cff84dc999
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:8c2d4dd1dbf17fe66591d816b910fa5e907d28521c6d80c23c4c1dc388115ae5
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -851,7 +851,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:7aafd011846c5a357665ac254586fdda4f82e180427df80fd01494cff84dc999
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:8c2d4dd1dbf17fe66591d816b910fa5e907d28521c6d80c23c4c1dc388115ae5
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
