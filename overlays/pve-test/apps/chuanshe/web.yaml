@@ -63,7 +63,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe-web@sha256:7e78f776da0d40ebe719a72714195eb0464af754548295ea514216e60415d2c8
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe-web@sha256:f91cc7243536567e16a2898e67789df1175e9fa3d6b54807a92993c3554ac626
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
