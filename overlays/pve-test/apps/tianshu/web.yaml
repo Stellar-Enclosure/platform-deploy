@@ -101,7 +101,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:2294260e87e529f4bc59ddfb99e1b5bb7ff3da91a8bae19585508cd230514d8c
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:0ae9e67848cb47eacf83b9350a6f6442b35341211e03020f2de481474db6484a
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:

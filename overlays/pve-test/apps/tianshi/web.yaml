@@ -117,7 +117,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:ce89df5bb03bc7a462bf3bd88c3137154a54121da7a72ff6efd5817896f1861c
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren-web@sha256:1bd3f151ef26e1404bcf40573309ea2554bbc70ad9f4d9a5833f070df6b3e6bf
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
@@ -201,7 +201,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:33f437914ec33b9db36534a5f167800b1d7c29b6e29ffadda612e9130eef8185
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:de4a20d691abfa290348571e6c45139ff18e9ee6529a402b5755d0b76a54804e
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
@@ -285,7 +285,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi-web@sha256:b4f7960024c33fbee5e9e1b9b2df3fd757f6da83ea028e5d247ef68b2e14c946
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi-web@sha256:39efde59f9b6750a16ffcb02eb2ad97e7e5ee8ec2dadfb643785bf70dd37d672
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
