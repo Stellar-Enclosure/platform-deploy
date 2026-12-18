@@ -201,7 +201,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: web
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:de4a20d691abfa290348571e6c45139ff18e9ee6529a402b5755d0b76a54804e
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu-web@sha256:20aa054dd533b64b85cb159719c9a0edee3cd5e39196dd6b9ee86756bf2f81eb
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
