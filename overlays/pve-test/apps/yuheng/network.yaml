@@ -161,6 +161,7 @@ spec:
         - matchPattern: '*'
   - toFQDNs:
     - matchName: api.openai.com
+    - matchName: generativelanguage.googleapis.com
     toPorts:
     - ports:
       - port: '443'

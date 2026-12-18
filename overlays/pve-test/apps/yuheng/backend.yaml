@@ -1984,7 +1984,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:a9265989a0ed07aec9baa3de82ca712983a6f61c2c76ab0fc872f91b84d8d060
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:3bd892003be2134b23d33d9d08f86325bf69e53b037ae296f63b2cc28c75135b
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2079,7 +2079,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:a9265989a0ed07aec9baa3de82ca712983a6f61c2c76ab0fc872f91b84d8d060
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:3bd892003be2134b23d33d9d08f86325bf69e53b037ae296f63b2cc28c75135b
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:

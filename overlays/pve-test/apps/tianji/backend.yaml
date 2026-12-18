@@ -250,9 +250,11 @@ spec:
         - name: EGON_COLA_COMPONENT_LLM_CLIENT_BASE_URL
           value: http://yuheng-model-service.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_LLM_CLIENT_DEFAULT_MODEL
-          value: gpt-6-luna
+          value: gemini-3-8-flash
         - name: EGON_COLA_COMPONENT_LLM_CLIENT_ALLOWED_MODELS
-          value: gpt-6-luna
+          value: gemini-3-8-flash
+        - name: EGON_COLA_COMPONENT_LLM_CLIENT_TOOL_CALL_REASONING_EFFORT
+          value: ''
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_ENABLED
           value: 'true'
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_BASE_URL
@@ -266,9 +268,9 @@ spec:
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_YAOGUANG_BASE_URL
           value: http://yaoguang-public.ziwei-test.svc.cluster.local
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_DEFAULT_MODEL
-          value: gpt-6-luna
+          value: gemini-3-8-flash
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_ALLOWED_MODELS
-          value: gpt-6-luna
+          value: gemini-3-8-flash
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX

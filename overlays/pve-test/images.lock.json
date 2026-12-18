@@ -59,9 +59,9 @@
       "name": "model-access-service",
       "repo": "yuheng-service",
       "domain": "yuheng",
-      "commit": "484355293bee93246d77a9b825da666cf4054035",
-      "pipelineId": 51,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:a9265989a0ed07aec9baa3de82ca712983a6f61c2c76ab0fc872f91b84d8d060",
+      "commit": "694d5ce7cf9d2bba41cecfc2deae3efb6874b2f1",
+      "pipelineId": 52,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:3bd892003be2134b23d33d9d08f86325bf69e53b037ae296f63b2cc28c75135b",
       "trivySummary": {
         "status": "NotObserved"
       }
