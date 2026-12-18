@@ -26,9 +26,9 @@
       "name": "tianshu-admin",
       "repo": "tianshu-service",
       "domain": "tianshu",
-      "commit": "4aea462cb28c0874e8940b3b468b93ec66769961",
-      "pipelineId": 75,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:1fd487d1134369c8c93d02505b95715f3b6316b801f5a94d90201e141748b50e",
+      "commit": "1bf6c2440f91e49e38d70afef0a860a731aa15a6",
+      "pipelineId": 76,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:19c1d87ca7fe1081261878ea008a4bb7f473e6edb2bfe17320ae94d4f17a1337",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -37,9 +37,9 @@
       "name": "tianshu-web",
       "repo": "tianshu-web",
       "domain": "tianshu",
-      "commit": "469b84ba8663d8d40a5382c859f2cc4c2dde08b7",
-      "pipelineId": 33,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:a823f80ddec3e0e1b96c15d8c0bdc2b24e8f0425ca5409278150bf73794f8c51",
+      "commit": "19280fbbe81f22dd7eba2f98fcd902c2e04a548c",
+      "pipelineId": 34,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-web@sha256:9e9c67d2c07d02c7d847a21d7681edd022801bde780745cd94e624c10ffab834",
       "trivySummary": {
         "status": "NotObserved"
       }
