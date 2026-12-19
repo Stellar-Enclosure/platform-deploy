@@ -267,6 +267,8 @@ spec:
           value: test
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_YAOGUANG_BASE_URL
           value: http://yaoguang-public.ziwei-test.svc.cluster.local
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_MCP_BASE_URL
+          value: http://yuheng-mcp-service.ziwei-test.svc.cluster.local:18084
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_DEFAULT_MODEL
           value: gemini-3-8-flash
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_ALLOWED_MODELS
@@ -327,7 +329,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:0b5f9f0f1b4dd637dd588e028527e428ce46978fd06c580dd0c84764443869fa
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:4311046fb494458a750ec202a28898a357b3319a67bab791cbe306b1af74cc6f
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -425,7 +427,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:0b5f9f0f1b4dd637dd588e028527e428ce46978fd06c580dd0c84764443869fa
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:4311046fb494458a750ec202a28898a357b3319a67bab791cbe306b1af74cc6f
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -753,7 +755,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:8c2d4dd1dbf17fe66591d816b910fa5e907d28521c6d80c23c4c1dc388115ae5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:439845b0e87c19cd480e9e60be422567101d934af8a8c826ea0d645b8f9cfd2d
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -851,7 +853,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:8c2d4dd1dbf17fe66591d816b910fa5e907d28521c6d80c23c4c1dc388115ae5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:439845b0e87c19cd480e9e60be422567101d934af8a8c826ea0d645b8f9cfd2d
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:

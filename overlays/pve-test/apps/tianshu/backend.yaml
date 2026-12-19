@@ -221,6 +221,10 @@ spec:
         env:
         - name: TIANQUAN_SERVICE_BASE_URL
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120
+        - name: EGON_COLA_COMPONENT_TIANSHU_ADMIN_MCP_PUBLICATION_APPROVALS_FILE
+          value: "/etc/stellar/mcp/mcp-publication-approvals.json"
+        - name: EGON_COLA_COMPONENT_TIANSHU_ADMIN_MCP_PUBLICATION_APPROVALS_SHA256
+          value: 5da439fd617b867ee915630272c8c26c32c8abed3cd7af06e1aff84f43c2c07f
         - name: TIANSHU_MODELING_RABBITMQ_ENABLED
           value: 'true'
         - name: TIANSHU_MODELING_RABBITMQ_QUEUE
@@ -601,6 +605,10 @@ spec:
         - mountPath: "/etc/stellar/tenant-control-tls"
           name: tenant-control-tls
           readOnly: true
+        - mountPath: "/etc/stellar/mcp/mcp-publication-approvals.json"
+          name: mcp-publication-approvals
+          readOnly: true
+          subPath: mcp-publication-approvals.json
       - command:
         - nginx
         - "-g"
@@ -760,6 +768,10 @@ spec:
         secret:
           defaultMode: 420
           secretName: tianshu-tenant-route-authority-tls
+      - configMap:
+          defaultMode: 420
+          name: tianshu-mcp-publication-approvals
+        name: mcp-publication-approvals
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1751,6 +1763,7 @@ spec:
       annotations:
         stellar.io/id-authority-revision: '2026-11-27T07:38:23Z'
         stellar.io/sharding-rollout: 2026-12-14-2db4tbl-v2
+        stellar.io/tianquan-binding-rollout: 2026-12-19-v1
       labels:
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
@@ -2807,3 +2820,11 @@ spec:
     matchLabels:
       app.kubernetes.io/name: tianshu-observer
       release: stable
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tianshu-mcp-publication-approvals
+  namespace: ziwei-test
+data:
+  mcp-publication-approvals.json: '{"approvals":[{"apiMappingEvidence":{"artifactSha256":"57db546d52823c3cdb8e47b55989f73fd91709d95ef4b045c7a707ba285d0e8d","contentSha256":"d8922486e4b1ad19e362cc29c62878755c9fc91ece7f03438bea243fe55b61f0","frozenAt":"2026-12-19T06:00:00Z","gatewayGroupId":"125894917284712448","mappings":[{"sourceOperation":{"definitionDigest":"8a04d64b42dbaa2d964525a9ae67bfc634f2a8cf0a1d5757ed2520f62b1cc04b","operationId":"810002","operationKey":"GET /api/v1/tianshu/apps"},"tool":{"annotations":{},"description":"查询天枢注册的星垣平台应用目录（可传入 {\"query\":{\"bizCode\":\"ziwei\"}}）","enabled":true,"idempotent":true,"inputSchema":"{\"properties\":{\"query\":{\"properties\":{\"bizCode\":{\"description\":\"业务域编码，例如 ziwei 或 xingyuan\",\"type\":\"string\"},\"keyword\":{\"description\":\"应用编码或名称关键字\",\"type\":\"string\"}},\"type\":\"object\"}},\"type\":\"object\"}","name":"list_platform_apps","operationId":"810002","operationProtocol":"HTTP","outputSchema":"{\"type\":\"object\"}","remoteMountId":null,"requiredPermissions":["tianshu:app:read"],"riskLevel":"LOW","serverCode":"stellar-platform-readonly","sourceType":"LOCAL_OPERATION","toolId":"220d0962f54bc882470ce5f1f8cdc2486da820f918979e655c6a108e2d5a219e"},"toolId":"220d0962f54bc882470ce5f1f8cdc2486da820f918979e655c6a108e2d5a219e"},{"sourceOperation":{"definitionDigest":"ca39d965e5d0f4cea490a030edb399594aee73d1a55607a42937343c822e03ca","operationId":"810001","operationKey":"GET /api/v1/tianshu/si/resources"},"tool":{"annotations":{},"description":"分页查询天枢超级智能（AGENT、MCP、PROMPT、SKILL）资源目录（传入 query 参数如 {\"query\":{\"bizCode\":\"ziwei\",\"envCode\":\"test\"}}）","enabled":true,"idempotent":true,"inputSchema":"{\"properties\":{\"query\":{\"properties\":{\"bizCode\":{\"description\":\"业务域编码，例如 ziwei\",\"type\":\"string\"},\"envCode\":{\"description\":\"环境编码，例如 test\",\"type\":\"string\"},\"keyword\":{\"description\":\"关键字过滤\",\"type\":\"string\"},\"kind\":{\"description\":\"SI 资产类型：AGENT、MCP、PROMPT 或 SKILL\",\"type\":\"string\"},\"namespaceCode\":{\"description\":\"命名空间编码，默认 default\",\"type\":\"string\"}},\"type\":\"object\"}},\"type\":\"object\"}","name":"list_si_resources","operationId":"810001","operationProtocol":"HTTP","outputSchema":"{\"type\":\"object\"}","remoteMountId":null,"requiredPermissions":["tianshu:si:read"],"riskLevel":"LOW","serverCode":"stellar-platform-readonly","sourceType":"LOCAL_OPERATION","toolId":"88bc476a41ea3ac47f0c8b22be9b9a854e51986f1ba0cc507d0abd3a35a7b7b5"},"toolId":"88bc476a41ea3ac47f0c8b22be9b9a854e51986f1ba0cc507d0abd3a35a7b7b5"}],"ownerTenantId":"119667689788309504","publicationId":"910001","registeredSi":{"bizCode":"ziwei","envCode":"test","kind":"MCP","namespaceCode":"default","ownerAppCode":"yuheng","registrationDescriptorSha256":"9848045e5dd012940ff1dc2caefb70f96f98dfeb0b3b3d97d6fed23137dbe046","registrationId":"127698301622484992","registrationRevision":"1","resourceId":"127698301622484992","resourceKey":"stellar-platform-readonly"},"schemaVersion":"yuheng-mcp-mapping-seed-v1","sourceDraftRevision":"1"},"approvalId":"approval-stellar-platform-readonly-v1","canonicalSpecSha256":"85dcb47b6ae7a7ded53badaa2ceb2a443cd77d52dc2b7deea7d2f9f6026ba928","scope":{"bizCode":"ziwei","envCode":"test","namespaceCode":"default","ownerAppCode":"yuheng","resourceId":"127698301622484992","resourceKey":"stellar-platform-readonly","tenantId":"119667689788309504"},"sourceEvidence":{"capabilityFingerprint":"c41007c332f6498955b08aea98c831d74bc07169f4a82bbfb5cdd579dcdedf72","observedAt":"2026-12-19T06:00:00Z","protocolVersion":"2025-11-25","sourceDescriptorSha256":"5cc82a5cb44058079d7d3d0c0619dbc1300cf2320308920622f59d8447640130","sourceType":"COMPOSED_API"},"validUntil":"2027-12-31T00:00:00Z"}],"schemaVersion":"1"}'
