@@ -166,3 +166,60 @@ spec:
     - ports:
       - port: '443'
         protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: yuheng-prometheus-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yuheng-admin
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: prometheus
+    toPorts:
+    - ports:
+      - port: '9090'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: yuheng-loki-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yuheng-admin
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: loki
+    toPorts:
+    - ports:
+      - port: '3100'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: yuheng-tempo-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yuheng-admin
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: tempo
+    toPorts:
+    - ports:
+      - port: '3200'
+        protocol: TCP

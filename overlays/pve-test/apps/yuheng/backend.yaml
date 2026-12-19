@@ -411,7 +411,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.3
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: d85e1517-46
+          value: 73ae4211-56
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -428,7 +428,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:b92b9075818420f055d239adc7c6400fbf3242e7bc16632f943e667815c42202
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:263b162f02ef2f6e957b0d51f1d125f7a36ed175978c40e2f9718cebf9c45d9a
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -606,7 +606,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:b92b9075818420f055d239adc7c6400fbf3242e7bc16632f943e667815c42202
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:263b162f02ef2f6e957b0d51f1d125f7a36ed175978c40e2f9718cebf9c45d9a
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1019,7 +1019,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:b92b9075818420f055d239adc7c6400fbf3242e7bc16632f943e667815c42202
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:263b162f02ef2f6e957b0d51f1d125f7a36ed175978c40e2f9718cebf9c45d9a
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1112,7 +1112,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:b92b9075818420f055d239adc7c6400fbf3242e7bc16632f943e667815c42202
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:263b162f02ef2f6e957b0d51f1d125f7a36ed175978c40e2f9718cebf9c45d9a
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1553,7 +1553,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b30d1d629e497db5379a2c9dc557a8e1350d7e73da17b82dc2d11f3adc51106c
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b0210458bacddd4352dc819fda417245bc8c4b3ddad3bdf4040c7ebd6eea74a2
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1657,7 +1657,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b30d1d629e497db5379a2c9dc557a8e1350d7e73da17b82dc2d11f3adc51106c
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b0210458bacddd4352dc819fda417245bc8c4b3ddad3bdf4040c7ebd6eea74a2
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -2018,7 +2018,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:3bd892003be2134b23d33d9d08f86325bf69e53b037ae296f63b2cc28c75135b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:d0d5c7ae788f4ef748c022bdf263e2e9611575e7113fdbbfcd05460cd310c27d
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2113,7 +2113,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:3bd892003be2134b23d33d9d08f86325bf69e53b037ae296f63b2cc28c75135b
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:d0d5c7ae788f4ef748c022bdf263e2e9611575e7113fdbbfcd05460cd310c27d
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
