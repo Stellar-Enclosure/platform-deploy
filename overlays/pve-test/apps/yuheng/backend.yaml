@@ -1651,6 +1651,7 @@ spec:
         - |
           umask 077
           head -c 24 /dev/urandom | base64 > /output/store-pass
+          keytool -importkeystore -noprompt -srckeystore "$JAVA_HOME/lib/security/cacerts" -srcstorepass changeit -destkeystore /output/cacerts -deststoretype PKCS12 -deststorepass:file /output/store-pass
           keytool -importcert -noprompt -keystore /output/cacerts -storetype PKCS12 -storepass:file /output/store-pass -alias stellar-test-ca -file /etc/stellar/trust/ca.crt
         command:
         - "/bin/sh"
@@ -1660,11 +1661,11 @@ spec:
         name: prepare-jdk-trust
         resources:
           limits:
-            cpu: 100m
-            memory: 96Mi
+            cpu: 200m
+            memory: 256Mi
           requests:
             cpu: 20m
-            memory: 32Mi
+            memory: 64Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -1705,7 +1706,7 @@ spec:
         name: tmp
       - emptyDir:
           medium: Memory
-          sizeLimit: 2Mi
+          sizeLimit: 4Mi
         name: jdk-trust
       - configMap:
           defaultMode: 420
@@ -1894,7 +1895,7 @@ spec:
         - name: TIANQUAN_AUTH_TRUST_CERT_PATH
           value: "/etc/stellar/trust/ca.crt"
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":true,"yuheng.llm.allowed-local-cidrs":["llama-bge-m3.ziwei-test.svc.cluster.local"],"yuheng.llm.allowed-cloud-hosts":["api.openai.com","generativelanguage.googleapis.com"],"yuheng.llm.secrets-root":"/etc/stellar/llm-secrets","yuheng.llm.max-request-bytes":2097152,"yuheng.llm.max-frame-bytes":1048576,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":true,"yuheng.llm.allowed-local-cidrs":["llama-bge-m3.ziwei-test.svc.cluster.local"],"yuheng.llm.allowed-cloud-hosts":["api.openai.com","generativelanguage.googleapis.com"],"yuheng.llm.secrets-root":"/etc/stellar/llm-secrets","yuheng.llm.max-request-bytes":16777216,"yuheng.llm.max-frame-bytes":4194304,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
