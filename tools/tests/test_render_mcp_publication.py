@@ -204,6 +204,8 @@ class RenderMcpPublicationTest(unittest.TestCase):
         self.assertEqual(["mcp:invoke"], catalog["serverScopes"]["stellar-platform-readonly"])
         self.assertEqual(2, len(catalog["bindingPins"]))
         self.assertEqual(2, len(catalog["content"]["tools"]))
+        self.assertEqual(["STABLE_2025_11_25"], catalog["content"]["servers"][0]["dialects"])
+        self.assertEqual(60, catalog["content"]["servers"][0]["listCacheTtlSeconds"])
 
     def test_rejects_write_operations_or_invalid_expiry(self) -> None:
         bad_method = {

@@ -259,6 +259,9 @@ def _build_operation_artifacts(config: dict[str, Any]) -> list[dict[str, Any]]:
             "rpcDescriptor": None,
         }
         scopes = list(op.get("outboundScopes") or required_permissions or ["mcp:invoke"])
+        audience = str(op["audience"]).strip()
+        if not audience.startswith("https://"):
+            raise ValueError(f"Operation audience must be an https:// URI: {audience}")
         transport_node = {
             "namespace": str(op["namespace"]).strip(),
             "service": str(op["service"]).strip(),
@@ -270,7 +273,7 @@ def _build_operation_artifacts(config: dict[str, Any]) -> list[dict[str, Any]]:
                 "registrationId": str(op.get("registrationId") or "yuheng-mcp-tenant-a"),
                 "appId": str(op.get("appId") or "yuheng-mcp"),
                 "identityTenantId": str(config["ownerTenantId"]),
-                "audience": str(op["audience"]).strip(),
+                "audience": audience,
                 "scopes": scopes,
             },
         }
@@ -556,9 +559,11 @@ def render_stage2(
                     config.get("serverInstructions")
                     or "仅执行已获批的星垣平台只读查询操作，不修改任何业务状态。"
                 ),
-                "supportedDialects": ["STABLE_2025_11_25"],
+                "dialects": list(config.get("dialects") or ["STABLE_2025_11_25"]),
                 "resourceUri": str(config["resourceUri"]),
-                "defaultTimeoutSeconds": int(config.get("defaultTimeoutSeconds") or 30),
+                "listCacheTtlSeconds": int(
+                    config["listCacheTtlSeconds"] if config.get("listCacheTtlSeconds") is not None else 60
+                ),
                 "enabled": True,
             }
         ],
