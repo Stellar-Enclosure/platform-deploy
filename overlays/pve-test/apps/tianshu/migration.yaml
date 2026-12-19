@@ -249,7 +249,21 @@ spec:
           SET LOCAL ROLE tianshu_owner;
           SET LOCAL search_path = pg_catalog;
           GRANT USAGE ON SCHEMA public, egon_outbox TO :"runtime_role";
-          GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public, egon_outbox TO :"runtime_role";
+          DO $tianshu_grants$
+          DECLARE
+              r record;
+          BEGIN
+              FOR r IN
+                  SELECT schemaname, tablename
+                  FROM pg_catalog.pg_tables
+                  WHERE schemaname IN ('public', 'egon_outbox')
+                    AND tableowner = 'tianshu_owner'
+              LOOP
+                  EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE %I.%I TO %I',
+                      r.schemaname, r.tablename, 'tianshu_runtime');
+              END LOOP;
+          END
+          $tianshu_grants$;
           SQL
           done
       volumes:
