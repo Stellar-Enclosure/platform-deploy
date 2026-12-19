@@ -63,7 +63,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:5f78470b315d99b5fc6c1ac28d4ca52d480c55cee0486aa8604db7c98d19d66f
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:2148adb51bdff643b8807a6eef3f2ccbb664d5199d7079bc696ca14fa758d4de
         imagePullPolicy: IfNotPresent
         env:
         - name: SPRING_PROFILES_ACTIVE

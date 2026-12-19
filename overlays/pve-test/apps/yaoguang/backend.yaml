@@ -246,7 +246,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:4467647a3b3529a3cc2ad423c1ed098189de4ad2ab525e6e8f01debd663212d3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:f40d5f9befa75c8800a3a7edef8f7e07d41d57d76c380dfe02596cc581de7317
         startupProbe:
           httpGet:
             port: 9090
@@ -370,7 +370,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:4467647a3b3529a3cc2ad423c1ed098189de4ad2ab525e6e8f01debd663212d3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:f40d5f9befa75c8800a3a7edef8f7e07d41d57d76c380dfe02596cc581de7317
         command:
         - "/bin/sh"
         - "-ec"
@@ -593,7 +593,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:4467647a3b3529a3cc2ad423c1ed098189de4ad2ab525e6e8f01debd663212d3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:f40d5f9befa75c8800a3a7edef8f7e07d41d57d76c380dfe02596cc581de7317
         startupProbe:
           httpGet:
             port: 9090
@@ -717,7 +717,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:4467647a3b3529a3cc2ad423c1ed098189de4ad2ab525e6e8f01debd663212d3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:f40d5f9befa75c8800a3a7edef8f7e07d41d57d76c380dfe02596cc581de7317
         command:
         - "/bin/sh"
         - "-ec"
@@ -942,7 +942,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:4467647a3b3529a3cc2ad423c1ed098189de4ad2ab525e6e8f01debd663212d3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:f40d5f9befa75c8800a3a7edef8f7e07d41d57d76c380dfe02596cc581de7317
         startupProbe:
           httpGet:
             port: 9090
@@ -1066,7 +1066,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:4467647a3b3529a3cc2ad423c1ed098189de4ad2ab525e6e8f01debd663212d3
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:f40d5f9befa75c8800a3a7edef8f7e07d41d57d76c380dfe02596cc581de7317
         command:
         - "/bin/sh"
         - "-ec"
