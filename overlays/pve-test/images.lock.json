@@ -48,9 +48,9 @@
       "name": "mcp-access-service",
       "repo": "yuheng-service",
       "domain": "yuheng",
-      "commit": "9aac6baee92b90b9b737aa24048d699155e93ca2",
-      "pipelineId": 54,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:8719c6cb8264973c545d4c72b74a89912b3800d42172f4b3988c093c509768b6",
+      "commit": "05c0c27f51f08cb1ea5e99e5565074c44148b29a",
+      "pipelineId": 55,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b30d1d629e497db5379a2c9dc557a8e1350d7e73da17b82dc2d11f3adc51106c",
       "trivySummary": {
         "status": "NotObserved"
       }
