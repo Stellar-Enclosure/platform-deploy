@@ -2493,7 +2493,7 @@ data:
                       - default
               config-publication:
                 policy-file: "/etc/stellar/runtime/tianshu-publication-policy.json"
-                policy-sha256: 8e3da1a172815bd6af9768ea1f075c1a75cef26a235c6181c22c211f693d96f4
+                policy-sha256: 2657a00e3e8b65213357daed848ec10dfaa38a89eb4fa4870ec42b3ed1485dbc
               config-delivery:
                 bindings:
                 - targetBindingId: pve-test-tianquan
@@ -2515,13 +2515,12 @@ data:
                     resourceName: application.yml
                   clusterId: pveprod
                   k8sNamespace: ziwei-test
-                  serviceAccountName: tianquan-shoubing
-                  deploymentName: tianquan
-                  workloadUid: be3d6791-5ecb-49b9-9003-afe09202348d
+                  serviceAccountName: tianquan-gateway-sync
+                  deploymentName: tianquan-service
+                  workloadUid: 0fdbbd05-98dd-4922-8c29-a3a7944cbb8a
                   containerName: application
                   podSelector:
-                    "[app.kubernetes.io/name]": tianquan
-                    release: stable
+                    "[app.kubernetes.io/name]": tianquan-service
               tenancy:
                 bindings:
                 - tenant-id: 1
@@ -2566,8 +2565,8 @@ data:
               "clusterId": "pveprod",
               "kubernetesNamespace": "ziwei-test",
               "workloadKind": "Deployment",
-              "workloadName": "tianquan",
-              "workloadUid": "be3d6791-5ecb-49b9-9003-afe09202348d",
+              "workloadName": "tianquan-service",
+              "workloadUid": "0fdbbd05-98dd-4922-8c29-a3a7944cbb8a",
               "containerName": "application"
             }
           ],
