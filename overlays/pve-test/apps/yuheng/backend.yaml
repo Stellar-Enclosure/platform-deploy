@@ -423,6 +423,8 @@ spec:
             secretKeyRef:
               key: access-key
               name: yuheng-reporting-bootstrap
+        - name: YUHENG_ADMIN_TIANSHU_SCOPE_BASE_URL
+          value: http://tianshu-admin-http-stable.ziwei-test.svc.cluster.local:18080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_SECRET_KEY
           valueFrom:
             secretKeyRef:
@@ -1548,6 +1550,8 @@ spec:
             secretKeyRef:
               key: access-key
               name: yuheng-reporting-bootstrap
+        - name: YUHENG_ADMIN_TIANSHU_SCOPE_BASE_URL
+          value: http://tianshu-admin-http-stable.ziwei-test.svc.cluster.local:18080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_SECRET_KEY
           valueFrom:
             secretKeyRef:
@@ -2013,6 +2017,8 @@ spec:
             secretKeyRef:
               key: access-key
               name: yuheng-reporting-bootstrap
+        - name: YUHENG_ADMIN_TIANSHU_SCOPE_BASE_URL
+          value: http://tianshu-admin-http-stable.ziwei-test.svc.cluster.local:18080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_SECRET_KEY
           valueFrom:
             secretKeyRef:
