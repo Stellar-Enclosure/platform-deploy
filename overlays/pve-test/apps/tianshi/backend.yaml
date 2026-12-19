@@ -104,7 +104,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:e9e2ea2ecd67d04f6495d93e546ecd48ad0f709e1155d215630644a7818ec720
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:831ff6acd68c67a8c577c5d6664d82d0590e010b6267827df5730bb6643188e7
         imagePullPolicy: IfNotPresent
         env:
         - name: SPRING_PROFILES_ACTIVE
@@ -133,8 +133,6 @@ spec:
             secretKeyRef:
               name: zongren-pg-runtime-auth
               key: password
-        - name: ZONGREN_FLYWAY_ENABLED
-          value: 'true'
         - name: ZONGREN_JWT_PRIVATE_KEY_PATH
           value: "/etc/stellar/zongren-jwt/private.pem"
         - name: ZONGREN_JWT_PUBLIC_KEY_PATH
@@ -316,7 +314,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:6e21a139afbc2e64281320c3bbb764f2cfa3b9f0ef9ad262d2c838586986d213
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:1a63b758f4ed016ae52553dd9e32c8188101e9ba1b1c3de2d34f91e8494f249a
         imagePullPolicy: IfNotPresent
         env:
         - name: SPRING_PROFILES_ACTIVE
@@ -345,8 +343,6 @@ spec:
             secretKeyRef:
               name: bodu-pg-runtime-auth
               key: password
-        - name: BODU_FLYWAY_ENABLED
-          value: 'true'
         - name: ZONGREN_JWT_ISSUER
           value: https://zongren.stellar.internal
         - name: ZONGREN_JWKS_URI
@@ -493,7 +489,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi@sha256:ea6f0f0d4542b87b692a43cf38d1e9c543153a36e6ca8e40329c363d29879eed
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/liesi@sha256:c7cc74fa08d039ee16b172b60c4a774d8f38e672ea1d2f35a3270be2c4260569
         imagePullPolicy: IfNotPresent
         env:
         - name: SPRING_PROFILES_ACTIVE
@@ -522,8 +518,6 @@ spec:
             secretKeyRef:
               name: liesi-pg-runtime-auth
               key: password
-        - name: LIESI_FLYWAY_ENABLED
-          value: 'true'
         - name: ZONGREN_JWT_ISSUER
           value: https://zongren.stellar.internal
         - name: ZONGREN_JWKS_URI

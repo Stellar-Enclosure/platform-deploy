@@ -100,8 +100,6 @@ spec:
             secretKeyRef:
               name: tianquan-pg-runtime-auth
               key: password
-        - name: TIANQUAN_FLYWAY_ENABLED
-          value: 'false'
         - name: TIANQUAN_S3_ENABLED
           value: 'true'
         - name: TIANQUAN_S3_ENDPOINT
@@ -227,7 +225,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.1.0
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 544d377f-75
+          value: 2236fa26-84
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE

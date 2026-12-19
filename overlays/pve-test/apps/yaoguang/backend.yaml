@@ -107,8 +107,6 @@ spec:
           value: test
         - name: SERVER_PORT
           value: '8080'
-        - name: SPRING_FLYWAY_ENABLED
-          value: 'false'
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL
@@ -206,7 +204,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 63298b9f-46
+          value: 1aba535b-57
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -492,8 +490,6 @@ spec:
           value: test
         - name: SERVER_PORT
           value: '8080'
-        - name: SPRING_FLYWAY_ENABLED
-          value: 'false'
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL
@@ -845,8 +841,6 @@ spec:
           value: test
         - name: SERVER_PORT
           value: '8080'
-        - name: SPRING_FLYWAY_ENABLED
-          value: 'false'
         - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_AUTHORIZATION_FETCHTIMEOUT
           value: 5s
         - name: SPRING_DATASOURCE_URL

@@ -61,7 +61,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe@sha256:efa826576edc06f3f18496b93a05ecce4f2c313488924d0d4fb0e1bc27ef0ec0
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe@sha256:83923fe8ffe79ce8d82c81e8d3a1f1e6caca9fd7d78e3725153c7a5f0ded25d6
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -90,8 +90,6 @@ spec:
             secretKeyRef:
               name: chuanshe-pg-runtime-auth
               key: password
-        - name: CHUANSHE_FLYWAY_ENABLED
-          value: 'true'
         - name: CHUANSHE_EMAIL_PROVIDER
           valueFrom:
             secretKeyRef:

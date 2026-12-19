@@ -279,8 +279,6 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        - name: SPRING_FLYWAY_ENABLED
-          value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '10'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -490,7 +488,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.1
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: cb74fda6-69
+          value: 8c9d1b0b-82
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -507,7 +505,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:40e402c11be4c2130d94fad460ba263f97aa3c83ddd2f56f867103f2dc8ff0cf
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:2ba0fb7fecfd1106d3cd2933039754d5030cd2e96519a8a3fc953ae561d316b0
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -685,7 +683,7 @@ spec:
         env:
         - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
           value: 5c78afce0356d55a0ab46835520fa338335bfdf6a9fb442439b56006f872f7d4
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:40e402c11be4c2130d94fad460ba263f97aa3c83ddd2f56f867103f2dc8ff0cf
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:2ba0fb7fecfd1106d3cd2933039754d5030cd2e96519a8a3fc953ae561d316b0
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -893,8 +891,6 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        - name: SPRING_FLYWAY_ENABLED
-          value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '6'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -1070,7 +1066,7 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANSHU_MODELING_AUTO_INIT
           value: 'false'
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:40e402c11be4c2130d94fad460ba263f97aa3c83ddd2f56f867103f2dc8ff0cf
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:2ba0fb7fecfd1106d3cd2933039754d5030cd2e96519a8a3fc953ae561d316b0
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1171,7 +1167,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:40e402c11be4c2130d94fad460ba263f97aa3c83ddd2f56f867103f2dc8ff0cf
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:2ba0fb7fecfd1106d3cd2933039754d5030cd2e96519a8a3fc953ae561d316b0
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1370,8 +1366,6 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        - name: SPRING_FLYWAY_ENABLED
-          value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -1551,7 +1545,7 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANSHU_SHARD_1_JDBC_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:40e402c11be4c2130d94fad460ba263f97aa3c83ddd2f56f867103f2dc8ff0cf
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:2ba0fb7fecfd1106d3cd2933039754d5030cd2e96519a8a3fc953ae561d316b0
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1651,7 +1645,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:40e402c11be4c2130d94fad460ba263f97aa3c83ddd2f56f867103f2dc8ff0cf
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:2ba0fb7fecfd1106d3cd2933039754d5030cd2e96519a8a3fc953ae561d316b0
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1854,8 +1848,6 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: metadata.name
-        - name: SPRING_FLYWAY_ENABLED
-          value: 'false'
         - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
           value: '4'
         - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
@@ -2039,7 +2031,7 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANSHU_SHARD_1_JDBC_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:40e402c11be4c2130d94fad460ba263f97aa3c83ddd2f56f867103f2dc8ff0cf
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:2ba0fb7fecfd1106d3cd2933039754d5030cd2e96519a8a3fc953ae561d316b0
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2139,7 +2131,7 @@ spec:
         env:
         - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
           value: 5c78afce0356d55a0ab46835520fa338335bfdf6a9fb442439b56006f872f7d4
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:40e402c11be4c2130d94fad460ba263f97aa3c83ddd2f56f867103f2dc8ff0cf
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:2ba0fb7fecfd1106d3cd2933039754d5030cd2e96519a8a3fc953ae561d316b0
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
