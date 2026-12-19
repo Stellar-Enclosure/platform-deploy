@@ -4,5 +4,6 @@ kind: Kustomization
 resources:
 - network.yaml
 - rbac.yaml
+- migration.yaml
 - backend.yaml
 - web.yaml
