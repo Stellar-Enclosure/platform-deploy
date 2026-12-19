@@ -50,7 +50,7 @@ spec:
     spec:
       automountServiceAccountToken: false
       containers:
-      - image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:be400535f99d5b77e25a7b4a126ad256ca3d4c60f731af8bd48907c18c861e3f
+      - image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:f5ee5afeffd739f158e68ad3b4ae0be4fc4190f31fc9bef9cd0ccd2f34a6b9c4
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 3
