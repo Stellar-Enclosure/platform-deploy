@@ -255,6 +255,14 @@ spec:
           value: ''
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_ENABLED
           value: 'true'
+        - name: TIANJI_AGENT_OUTBOX_ENABLED
+          value: 'true'
+        - name: TIANJI_OBSERVATIONS_ENABLED
+          value: 'true'
+        - name: TIANJI_OBSERVATION_ENDPOINT
+          value: http://tianxuan-service.ziwei-test.svc.cluster.local:8080/api/v1/tianxuan/agent-observations/events
+        - name: TIANJI_CODING_ENABLED
+          value: 'true'
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_BASE_URL
           value: http://tianshu-admin-http-stable.ziwei-test.svc.cluster.local:18080
         - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_TIANSHU_BIZ_CODE
@@ -338,7 +346,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: '29b35c2e-28'
+          value: '6b745f65-30'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -355,7 +363,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:d5f4a8f1b4201df4b0debf60be484062c8bc3bf31011e83998faf975395dabf5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:6cd4cb48231b50d909286599e8851a8d4648c56772ce7a46fdb3eb915b2d3cdd
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -453,7 +461,7 @@ spec:
         - |-
           keytool -importkeystore -noprompt -srckeystore "$JAVA_HOME/lib/security/cacerts" -srcstorepass changeit -destkeystore /etc/stellar/jdk/trust.p12 -deststoretype PKCS12 -deststorepass stellar-public-ca >/dev/null
           keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:d5f4a8f1b4201df4b0debf60be484062c8bc3bf31011e83998faf975395dabf5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:6cd4cb48231b50d909286599e8851a8d4648c56772ce7a46fdb3eb915b2d3cdd
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:

@@ -117,7 +117,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: agent-migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:d5f4a8f1b4201df4b0debf60be484062c8bc3bf31011e83998faf975395dabf5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:6cd4cb48231b50d909286599e8851a8d4648c56772ce7a46fdb3eb915b2d3cdd
         args:
         - migrate-only
         env:
@@ -228,7 +228,7 @@ spec:
                 operator: Exists
       initContainers:
       - name: agent-migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:d5f4a8f1b4201df4b0debf60be484062c8bc3bf31011e83998faf975395dabf5
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:6cd4cb48231b50d909286599e8851a8d4648c56772ce7a46fdb3eb915b2d3cdd
         args:
         - migrate-only
         env:
