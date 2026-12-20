@@ -64,7 +64,7 @@ spec:
       terminationGracePeriodSeconds: 30
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:0087c3e854674ee39badb970bc2263861b0c30bc6de64115107d073a508cdb9a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:b696ec33ca19f0de19f695e36b6ccb1c7740eaf17893c7d19577255c82eb0e7d
         imagePullPolicy: IfNotPresent
         command:
         - /bin/sh
@@ -100,7 +100,7 @@ spec:
           mountPath: /output
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:0087c3e854674ee39badb970bc2263861b0c30bc6de64115107d073a508cdb9a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:b696ec33ca19f0de19f695e36b6ccb1c7740eaf17893c7d19577255c82eb0e7d
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -190,7 +190,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: '0.0.1-SNAPSHOT'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 65cd35cd-24
+          value: 1a0bae22-25
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
