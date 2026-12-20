@@ -92,9 +92,9 @@
       "name": "tianji-agent-server",
       "repo": "tianji-service",
       "domain": "tianji",
-      "commit": "61f5cf566e25d0f8ecf1789c9c2398a1b036edc9",
-      "pipelineId": 34,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:f956fd4bc314f3050f1ae5ed880b569a69a83c0537ac59c63ce0a8eeb1f09cfa",
+      "commit": "7b37091a9331aa51f50e46bb995124cb13779ec8",
+      "pipelineId": 35,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bdf71ac72265da6c7295f7beddd0931528d6620209cd7e9db64fd833cd2ac400",
       "trivySummary": {
         "status": "NotObserved"
       }
