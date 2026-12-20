@@ -55,3 +55,26 @@ class AgentObservationJobsTest(unittest.TestCase):
         self.assertEqual(2, sql.count("LIMIT 10000"))
         self.assertNotRegex(sql, r"(?i)\b(?:truncate|drop|cascade)\b")
         self.assertEqual(2, sql.count("SKIP LOCKED"))
+
+    def test_coding_and_delivery_enable_together_only_on_the_agent_api(self):
+        tianji = APP.parent / "tianji"
+        resources = list(yaml.safe_load_all((tianji / "backend.yaml").read_text()))
+        deployments = {o["metadata"]["name"]: o["spec"] for o in resources if o and o["kind"] == "Deployment"}
+        agent = deployments["tianji-agent-api"]
+        self.assertEqual(1, agent["replicas"])
+        self.assertEqual({"maxSurge": 1, "maxUnavailable": 0}, agent["strategy"]["rollingUpdate"])
+        switches = {"TIANJI_AGENT_OUTBOX_ENABLED", "TIANJI_OBSERVATIONS_ENABLED", "TIANJI_CODING_ENABLED"}
+        applications = []
+        for name, spec in deployments.items():
+            pod = spec["template"]["spec"]
+            for container in pod.get("initContainers", []) + pod["containers"]:
+                env = {e["name"]: e.get("value") for e in container.get("env", [])}
+                if (name, container["name"]) == ("tianji-agent-api", "application"):
+                    applications.append(name)
+                    self.assertTrue(all(env.get(k) == "true" for k in switches))
+                    self.assertEqual("false", env["ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS"])
+                    self.assertEqual("http://tianxuan-service.ziwei-test.svc.cluster.local:8080"
+                                     "/api/v1/tianxuan/agent-observations/events", env["TIANJI_OBSERVATION_ENDPOINT"])
+                else:
+                    self.assertFalse(switches.intersection(env))
+        self.assertEqual(["tianji-agent-api"], applications)
