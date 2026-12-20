@@ -1,0 +1,57 @@
+"""Guard the test-only Agent projection DDL and its bounded retention job."""
+import hashlib
+from pathlib import Path
+import re
+import unittest
+
+import yaml
+
+
+APP = Path(__file__).resolve().parents[2] / "overlays/pve-test/apps/tianxuan"
+# tianxuan-service's db/egon-mp/repository-manifest.json version 20261220_001.
+DDL_SHA256 = "cb5d63936c0cb4c5e23925642827d6d6814bdd5f67975b026821e5f5d5f5f10f"
+
+
+class AgentObservationJobsTest(unittest.TestCase):
+    def load(self, name, kind):
+        self.assertIn(name, yaml.safe_load((APP / "kustomization.yaml").read_text())["resources"])
+        resource = yaml.safe_load((APP / name).read_text())
+        self.assertEqual(kind, resource["kind"])
+        self.assertEqual("ziwei-test", resource["metadata"]["namespace"])
+        spec = resource["spec"]
+        if kind == "CronJob":
+            self.assertEqual("Forbid", spec["concurrencyPolicy"])
+            self.assertEqual("Etc/UTC", spec["timeZone"])
+            spec = spec["jobTemplate"]["spec"]
+        pod = spec["template"]["spec"]
+        self.assertTrue(pod["securityContext"]["runAsNonRoot"])
+        self.assertFalse(pod["automountServiceAccountToken"])
+        container, = pod["containers"]
+        self.assertRegex(container["image"], "@sha256:[a-f0-9]{64}$")
+        self.assertIn("ALL", container["securityContext"]["capabilities"]["drop"])
+        env = {e["name"]: e for e in container["env"]}
+        for key in ("PGPASSWORD", "PGUSER"):
+            self.assertEqual("tianxuan-pg-runtime-auth", env[key]["valueFrom"]["secretKeyRef"]["name"])
+        self.assertEqual("verify-full", env["PGSSLMODE"]["value"])
+        self.assertEqual("pg-test-rw.data-test.svc.cluster.local", env["PGHOST"]["value"])
+        script, = container["args"]
+        self.assertIn("--dbname=tianxuan_single_test", script)
+        self.assertIn("--single-transaction", script)
+        self.assertIn("--set=ON_ERROR_STOP=1", script)
+        self.assertIn("<<'SQL'", script)
+        return resource, script.split("<<'SQL'\n", 1)[1].split("\nSQL")[0] + "\n"
+
+    def test_ddl_is_identical_to_reviewed_master_data_migration(self):
+        job, ddl = self.load("migration.yaml", "Job")
+        self.assertEqual("PreSync", job["metadata"]["annotations"]["argocd.argoproj.io/hook"])
+        self.assertEqual(DDL_SHA256, hashlib.sha256(ddl.encode()).hexdigest())
+
+    def test_retention_only_expires_agent_projection(self):
+        _, sql = self.load("retention.yaml", "CronJob")
+        self.assertEqual({"tianxuan_agent_observation_events"}, set(re.findall(r"public\.(\w+)", sql)))
+        self.assertIn("SET content = NULL", sql)
+        self.assertIn("INTERVAL '30 days'", sql)
+        self.assertIn("INTERVAL '90 days'", sql)
+        self.assertEqual(2, sql.count("LIMIT 10000"))
+        self.assertNotRegex(sql, r"(?i)\b(?:truncate|drop|cascade)\b")
+        self.assertEqual(2, sql.count("SKIP LOCKED"))

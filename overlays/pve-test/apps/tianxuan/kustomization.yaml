@@ -6,3 +6,5 @@ resources:
 - network.yaml
 - backend.yaml
 - web.yaml
+- migration.yaml
+- retention.yaml

@@ -147,9 +147,9 @@
       "name": "tianxuan-service",
       "repo": "tianxuan-service",
       "domain": "tianxuan",
-      "commit": "61f4236eddba568018154a1865cee0d7afcf8662",
-      "pipelineId": 22,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:307fcbaea426fd73f63c93de74ecc5bf38f2a00619c531ca2a9d66e6fa8172f8",
+      "commit": "73951787f6130118d49761667a123f9d9aa7be07",
+      "pipelineId": 23,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:60997602901a91dfa97e5beb55effe57b3be58df149f0187bb98275a5a113ae7",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -158,9 +158,9 @@
       "name": "tianxuan-web",
       "repo": "tianxuan-web",
       "domain": "tianxuan",
-      "commit": "6768b3e9187184af76696c323e4adf07dd360452",
-      "pipelineId": 26,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:b2670ea369d760d45d4fda7530b3a83d1216ba7e04f77556d79eb9b1e59de879",
+      "commit": "7ff921bfd71e24e2d423885d835a9dd82f09a4d4",
+      "pipelineId": 27,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:3cb31a15f83aa567a9454cc4ba69d9a9df86c4dc5c866faa433abb25a919b4a2",
       "trivySummary": {
         "status": "NotObserved"
       }
