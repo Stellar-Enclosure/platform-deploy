@@ -12,10 +12,12 @@ yaoguang:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
     service-user-id: stellar-test-yaoguang
-    expected-schema-version: '20261220_001'
-    expected-schema-sha256: '60ce984a31248a0cc82a832da254a607661637b55c39d346864c387ae7b0b171'
+    expected-schema-version: '20261220_002'
+    expected-schema-sha256: 'c5d8cc98ae1a7b19586ed96505996bd73f37c751bb582087b7a3fb921fd29329'
     managed-ddl-enabled: false
   knowledge:
+    workspace:
+      cloud-rerank-model: gemini-rerank
     model-client:
       base-url: https://yuheng.test.stellar.k8s.internal.egon.top
       physical-base-url: http://yuheng-model-service.ziwei-test.svc.cluster.local:8080
