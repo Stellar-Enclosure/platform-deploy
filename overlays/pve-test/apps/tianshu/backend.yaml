@@ -505,7 +505,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:ed810929e4d3a5479a5250297ba8b8294da77fc533e079a63a4d94cced7590ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:e970e0d713f51eb6f32343c8a77ee91ec3c2d65e64d80749b84e088712f38aa0
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -683,7 +683,7 @@ spec:
         env:
         - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
           value: 5c78afce0356d55a0ab46835520fa338335bfdf6a9fb442439b56006f872f7d4
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:ed810929e4d3a5479a5250297ba8b8294da77fc533e079a63a4d94cced7590ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:e970e0d713f51eb6f32343c8a77ee91ec3c2d65e64d80749b84e088712f38aa0
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1066,7 +1066,7 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANSHU_MODELING_AUTO_INIT
           value: 'false'
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:ed810929e4d3a5479a5250297ba8b8294da77fc533e079a63a4d94cced7590ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:e970e0d713f51eb6f32343c8a77ee91ec3c2d65e64d80749b84e088712f38aa0
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1167,7 +1167,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:ed810929e4d3a5479a5250297ba8b8294da77fc533e079a63a4d94cced7590ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:e970e0d713f51eb6f32343c8a77ee91ec3c2d65e64d80749b84e088712f38aa0
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1545,7 +1545,7 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANSHU_SHARD_1_JDBC_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:ed810929e4d3a5479a5250297ba8b8294da77fc533e079a63a4d94cced7590ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:e970e0d713f51eb6f32343c8a77ee91ec3c2d65e64d80749b84e088712f38aa0
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1645,7 +1645,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:ed810929e4d3a5479a5250297ba8b8294da77fc533e079a63a4d94cced7590ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:e970e0d713f51eb6f32343c8a77ee91ec3c2d65e64d80749b84e088712f38aa0
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -2031,7 +2031,7 @@ spec:
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
         - name: TIANSHU_SHARD_1_JDBC_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/tianshu_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:ed810929e4d3a5479a5250297ba8b8294da77fc533e079a63a4d94cced7590ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:e970e0d713f51eb6f32343c8a77ee91ec3c2d65e64d80749b84e088712f38aa0
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2131,7 +2131,7 @@ spec:
         env:
         - name: TIANSHU_SERVICE_OBSERVATION_BINDINGS_SHA256
           value: 5c78afce0356d55a0ab46835520fa338335bfdf6a9fb442439b56006f872f7d4
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:ed810929e4d3a5479a5250297ba8b8294da77fc533e079a63a4d94cced7590ea
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:e970e0d713f51eb6f32343c8a77ee91ec3c2d65e64d80749b84e088712f38aa0
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:

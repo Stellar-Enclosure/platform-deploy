@@ -95,7 +95,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       automountServiceAccountToken: false
       containers:
-      - image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-web@sha256:aed1552ba055531c8b524bc97ed3bad5d564819840467d5f6559a6d09f34cddf
+      - image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-web@sha256:c3ece29e28554e766c642840073c1b42a174f69d41fa73bbfb2eac11550d0e92
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:

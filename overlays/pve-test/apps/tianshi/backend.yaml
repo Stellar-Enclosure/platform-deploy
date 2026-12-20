@@ -104,7 +104,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:831ff6acd68c67a8c577c5d6664d82d0590e010b6267827df5730bb6643188e7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/zongren@sha256:e626db9fd13f2ddfefcf33d099e3c2aafc668b2cf62b2a48ea71a13b61bebce9
         imagePullPolicy: IfNotPresent
         env:
         - name: SPRING_PROFILES_ACTIVE
@@ -314,7 +314,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:1a63b758f4ed016ae52553dd9e32c8188101e9ba1b1c3de2d34f91e8494f249a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/bodu@sha256:2c7a5bdf099a83a5e0f13c2fe76a4fb9cb43da0c793ef37aec3a6d89e03a47fd
         imagePullPolicy: IfNotPresent
         env:
         - name: SPRING_PROFILES_ACTIVE
