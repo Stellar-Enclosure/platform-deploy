@@ -4,8 +4,8 @@ yaoguang:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
     service-user-id: stellar-test-yaoguang
-    expected-schema-version: '20261215_001'
-    expected-schema-sha256: 'b4d755c16240d90031f91dffb53d7ce6927d5e41980bcff6abbeecc7dd2dbe27'
+    expected-schema-version: '20261220_001'
+    expected-schema-sha256: '60ce984a31248a0cc82a832da254a607661637b55c39d346864c387ae7b0b171'
     managed-ddl-enabled: "${STELLAR_YAOGUANG_MANAGED_DDL:false}"
 egon:
   cola:
@@ -116,6 +116,51 @@ egon:
               shard-groups: [yaoguang_0, yaoguang_1]
               tables-per-group: 4
             yaoguang_audit_log:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_datasource:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_catalog_table:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_catalog_column:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_dataset:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_metric:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_term:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_ask_session:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_ask_record:
+              type: STANDARD_TENANT_ID
+              sharding-column: tenant_id
+              shard-groups: [yaoguang_0, yaoguang_1]
+              tables-per-group: 4
+            yaoguang_dw_ask_eval_case:
               type: STANDARD_TENANT_ID
               sharding-column: tenant_id
               shard-groups: [yaoguang_0, yaoguang_1]

@@ -48,6 +48,7 @@ spec:
         stellar.io/exposure-tier: public
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
+        access.platform-data.egon.top/doris-test: 'true'
     spec:
       serviceAccountName: yaoguang
       automountServiceAccountToken: false
@@ -79,6 +80,48 @@ spec:
               key: secret-access-key
         - name: YAOGUANG_KNOWLEDGE_ENABLED
           value: 'true'
+        - name: YAOGUANG_LAKEHOUSE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_LAKEHOUSE_DORIS_JDBC_URL
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-jdbc-url
+        - name: YAOGUANG_LAKEHOUSE_DORIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-username
+        - name: YAOGUANG_LAKEHOUSE_DORIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-password
+        - name: YAOGUANG_LAKEHOUSE_LAKEKEEPER_URL
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: lakekeeper-url
+        - name: YAOGUANG_LAKEHOUSE_S3_ENDPOINT
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-endpoint
+        - name: YAOGUANG_LAKEHOUSE_S3_BUCKET
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-bucket
+        - name: YAOGUANG_LAKEHOUSE_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-access-key-id
+        - name: YAOGUANG_LAKEHOUSE_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-secret-access-key
         - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
           value: 'true'
         - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
@@ -204,7 +247,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: ffedf5d2-60
+          value: 29d1401c-61
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -244,7 +287,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:9d3bfe9c9ff4796c8e8f857443acc3c6db825f8d7b9271c3060f833ac0efc959
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:c509d1b95ecfd27522a02203a98ed91deaf7582536977bd95f5d02514cd6e481
         startupProbe:
           httpGet:
             port: 9090
@@ -368,7 +411,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:9d3bfe9c9ff4796c8e8f857443acc3c6db825f8d7b9271c3060f833ac0efc959
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:c509d1b95ecfd27522a02203a98ed91deaf7582536977bd95f5d02514cd6e481
         command:
         - "/bin/sh"
         - "-ec"
@@ -433,6 +476,7 @@ spec:
         stellar.io/exposure-tier: public
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
+        access.platform-data.egon.top/doris-test: 'true'
     spec:
       serviceAccountName: yaoguang
       automountServiceAccountToken: false
@@ -462,6 +506,48 @@ spec:
               key: secret-access-key
         - name: YAOGUANG_KNOWLEDGE_ENABLED
           value: 'true'
+        - name: YAOGUANG_LAKEHOUSE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_LAKEHOUSE_DORIS_JDBC_URL
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-jdbc-url
+        - name: YAOGUANG_LAKEHOUSE_DORIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-username
+        - name: YAOGUANG_LAKEHOUSE_DORIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-password
+        - name: YAOGUANG_LAKEHOUSE_LAKEKEEPER_URL
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: lakekeeper-url
+        - name: YAOGUANG_LAKEHOUSE_S3_ENDPOINT
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-endpoint
+        - name: YAOGUANG_LAKEHOUSE_S3_BUCKET
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-bucket
+        - name: YAOGUANG_LAKEHOUSE_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-access-key-id
+        - name: YAOGUANG_LAKEHOUSE_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-secret-access-key
         - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
           value: 'false'
         - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
@@ -589,7 +675,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:9d3bfe9c9ff4796c8e8f857443acc3c6db825f8d7b9271c3060f833ac0efc959
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:c509d1b95ecfd27522a02203a98ed91deaf7582536977bd95f5d02514cd6e481
         startupProbe:
           httpGet:
             port: 9090
@@ -713,7 +799,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:9d3bfe9c9ff4796c8e8f857443acc3c6db825f8d7b9271c3060f833ac0efc959
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:c509d1b95ecfd27522a02203a98ed91deaf7582536977bd95f5d02514cd6e481
         command:
         - "/bin/sh"
         - "-ec"
@@ -784,6 +870,7 @@ spec:
         stellar.io/management-port: '9090'
         access.platform-data.egon.top/pg-test: 'true'
         access.platform-data.egon.top/redis-test: 'true'
+        access.platform-data.egon.top/doris-test: 'true'
     spec:
       serviceAccountName: yaoguang-worker
       automountServiceAccountToken: false
@@ -813,6 +900,48 @@ spec:
               key: secret-access-key
         - name: YAOGUANG_KNOWLEDGE_ENABLED
           value: 'true'
+        - name: YAOGUANG_LAKEHOUSE_ENABLED
+          value: 'true'
+        - name: YAOGUANG_LAKEHOUSE_DORIS_JDBC_URL
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-jdbc-url
+        - name: YAOGUANG_LAKEHOUSE_DORIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-username
+        - name: YAOGUANG_LAKEHOUSE_DORIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: doris-password
+        - name: YAOGUANG_LAKEHOUSE_LAKEKEEPER_URL
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: lakekeeper-url
+        - name: YAOGUANG_LAKEHOUSE_S3_ENDPOINT
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-endpoint
+        - name: YAOGUANG_LAKEHOUSE_S3_BUCKET
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-bucket
+        - name: YAOGUANG_LAKEHOUSE_S3_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-access-key-id
+        - name: YAOGUANG_LAKEHOUSE_S3_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yaoguang-olap-auth
+              key: s3-secret-access-key
         - name: YAOGUANG_KNOWLEDGE_WORKER_ENABLED
           value: 'true'
         - name: YAOGUANG_ID_AUTHORITY_REDIS_CONFIG_FILE
@@ -936,7 +1065,7 @@ spec:
               - "/bin/sh"
               - "-c"
               - sleep 8
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:9d3bfe9c9ff4796c8e8f857443acc3c6db825f8d7b9271c3060f833ac0efc959
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:c509d1b95ecfd27522a02203a98ed91deaf7582536977bd95f5d02514cd6e481
         startupProbe:
           httpGet:
             port: 9090
@@ -1060,7 +1189,7 @@ spec:
           name: yaoguang-tianshu-baseline
       initContainers:
       - name: prepare-jdk-trust
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:9d3bfe9c9ff4796c8e8f857443acc3c6db825f8d7b9271c3060f833ac0efc959
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yaoguang-admin@sha256:c509d1b95ecfd27522a02203a98ed91deaf7582536977bd95f5d02514cd6e481
         command:
         - "/bin/sh"
         - "-ec"

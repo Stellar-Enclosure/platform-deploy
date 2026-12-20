@@ -117,6 +117,35 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
+  name: ziwei-olap-egress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:access.platform-data.egon.top/doris-test: 'true'
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: olap-test
+        k8s:app.kubernetes.io/name: doris-fe
+    toPorts:
+    - ports:
+      - port: '9030'
+        protocol: TCP
+      - port: '8030'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: olap-test
+        k8s:app.kubernetes.io/name: lakekeeper
+    toPorts:
+    - ports:
+      - port: '8181'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
   name: ziwei-gateway-app-http
   namespace: ziwei-test
 spec:
