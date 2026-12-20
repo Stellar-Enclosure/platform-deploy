@@ -1909,7 +1909,7 @@ spec:
               key: password
               name: stellar-redis-test-auth
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":true,"yuheng.llm.allowed-local-cidrs":["llama-bge-m3.ziwei-test.svc.cluster.local"],"yuheng.llm.allowed-cloud-hosts":["api.openai.com","generativelanguage.googleapis.com"],"yuheng.llm.secrets-root":"/etc/stellar/llm-secrets","yuheng.llm.max-request-bytes":16777216,"yuheng.llm.max-frame-bytes":4194304,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":true,"yuheng.llm.allowed-local-cidrs":["llama-bge-m3.ziwei-test.svc.cluster.local"],"yuheng.llm.allowed-cloud-hosts":["api.openai.com","generativelanguage.googleapis.com"],"yuheng.llm.secrets-root":"/etc/stellar/llm-secrets","yuheng.llm.max-request-bytes":16777216,"yuheng.llm.max-frame-bytes":4194304,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.tianquan-user-tenant.id":1,"yuheng.llm.identity.tianquan-user-tenant.code":"control","yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
@@ -2012,7 +2012,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.4
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 8bf008bb-66
+          value: 8b6e4ea3-67
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -2031,7 +2031,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:46bb7aed064ac3272db0efd8a41cc7b40433f3aba701da5ba36277aa734c955d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:eef27b64f256ebd640de96f56931dd2b7b2db08df8121e63c04bacfbe9dc3f70
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2126,7 +2126,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:46bb7aed064ac3272db0efd8a41cc7b40433f3aba701da5ba36277aa734c955d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:eef27b64f256ebd640de96f56931dd2b7b2db08df8121e63c04bacfbe9dc3f70
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
