@@ -85,6 +85,7 @@ class AgentObservationJobsTest(unittest.TestCase):
         for domain, name, image in (
             ("tianshu", "tianshu-admin-stable", "tianshu-admin"),
             ("tianji", "tianji-agent-api", "tianji-agent-server"),
+            ("yaoguang", "yaoguang-stable", "yaoguang-admin"),
             ("tianxuan", "tianxuan-service", "tianxuan-service"),
         ):
             with self.subTest(domain=domain):
