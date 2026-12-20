@@ -147,9 +147,9 @@
       "name": "tianxuan-service",
       "repo": "tianxuan-service",
       "domain": "tianxuan",
-      "commit": "73951787f6130118d49761667a123f9d9aa7be07",
-      "pipelineId": 23,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:60997602901a91dfa97e5beb55effe57b3be58df149f0187bb98275a5a113ae7",
+      "commit": "65cd35cdb8b26473f3bf3b4cc706168c07adbbbc",
+      "pipelineId": 24,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-service@sha256:0087c3e854674ee39badb970bc2263861b0c30bc6de64115107d073a508cdb9a",
       "trivySummary": {
         "status": "NotObserved"
       }
