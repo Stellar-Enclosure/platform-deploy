@@ -1,5 +1,6 @@
 """Guard the test-only Agent projection DDL and its bounded retention job."""
 import hashlib
+import json
 from pathlib import Path
 import re
 import unittest
@@ -78,3 +79,23 @@ class AgentObservationJobsTest(unittest.TestCase):
                 else:
                     self.assertFalse(switches.intersection(env))
         self.assertEqual(["tianji-agent-api"], applications)
+
+    def test_agent_catalog_and_observation_api_builds_track_their_locked_images(self):
+        lock = json.loads((APP.parents[1] / "images.lock.json").read_text())["images"]
+        for domain, name, image in (
+            ("tianshu", "tianshu-admin-stable", "tianshu-admin"),
+            ("tianji", "tianji-agent-api", "tianji-agent-server"),
+            ("tianxuan", "tianxuan-service", "tianxuan-service"),
+        ):
+            with self.subTest(domain=domain):
+                entries = yaml.safe_load_all((APP.parent / domain / "backend.yaml").read_text())
+                spec, = (entry["spec"] for entry in entries if entry and entry["kind"] == "Deployment"
+                         and entry["metadata"]["name"] == name)
+                container, = (c for c in spec["template"]["spec"]["containers"] if c["name"] == "application")
+                target, = (item for item in lock if item["name"] == image)
+                env = {e["name"]: e.get("value") for e in container["env"]}
+                self.assertEqual(target["imageRef"], container["image"])
+                self.assertEqual(target["commit"][:8] + "-" + str(target["pipelineId"]),
+                                 env["EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID"])
+                if domain == "tianshu":
+                    self.assertEqual({"maxSurge": 1, "maxUnavailable": 0}, spec["strategy"]["rollingUpdate"])
