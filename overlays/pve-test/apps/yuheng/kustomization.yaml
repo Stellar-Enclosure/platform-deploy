@@ -4,5 +4,17 @@ kind: Kustomization
 resources:
 - rbac.yaml
 - network.yaml
+- migration.yaml
 - backend.yaml
 - web.yaml
+configMapGenerator:
+- name: yuheng-migration-config
+  namespace: ziwei-test
+  files:
+  - migration.yml=yuheng-migration.yml
+  options:
+    annotations:
+      argocd.argoproj.io/hook: PreSync
+      argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+      argocd.argoproj.io/sync-wave: "-1"
+      argocd.argoproj.io/compare-options: IgnoreExtraneous
