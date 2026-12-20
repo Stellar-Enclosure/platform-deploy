@@ -58,7 +58,7 @@ spec:
                 operator: Exists
       containers:
       - name: migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:2779fc60020bbb769e39af46d898f4160fb590897bb76933280b598cd10f09cd
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:5ba36edd0ca66f53b48f8a9f6d02df48bd65efe75086bc3ed43fe97fea7af121
         args:
         - migrate-only
         env:
@@ -77,7 +77,7 @@ spec:
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_VERSION
           value: '20261220_001'
         - name: YUHENG_PERSISTENCE_EXPECTED_SCHEMA_SHA256
-          value: 0e2efa3aa279b1f9cb31f6128ae5fbbd3fb55d6682fe1bf09eef0454cca81f84
+          value: 6efb5f8f2b20ce15533355b280ec3be645e0862febc0354dd7f15c30fb985b69
         - name: STELLAR_YUHENG_SINGLE_JDBC_URL
           value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/yuheng_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&options=-c%20role%3Dyuheng_owner
         - name: STELLAR_YUHENG_SHARD_0_JDBC_URL
