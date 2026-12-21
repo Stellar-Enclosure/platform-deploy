@@ -129,7 +129,7 @@ spec:
             topologyKey: kubernetes.io/hostname
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:a3b2776143c7ecf21318e284af9e8374917749dff441528b93adeb63bdd160c2
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:ec93ca63323e70b5416ef93c2bf007559c9b23a2816000584a2bc35ec167ea91
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
