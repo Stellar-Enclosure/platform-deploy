@@ -58,7 +58,7 @@ spec:
                 operator: Exists
       containers:
       - name: migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:20caa498c1e04f159f5192b18e5fa4bd0712b6fc96f0991dbda9bad24b1a7e4d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:de50d9868e7ed37b12115007802d3fa329f38bd3552ce86d05c2468edd6d2f6d
         args:
         - migrate-only
         env:
@@ -117,7 +117,7 @@ spec:
           sizeLimit: 128Mi
       initContainers:
       - name: agent-migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bdf71ac72265da6c7295f7beddd0931528d6620209cd7e9db64fd833cd2ac400
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:e7639147d101d4d7f4583bb16ea62203d6c1c47b7760c5e8ef54a00d05760da3
         args:
         - migrate-only
         env:
@@ -228,7 +228,7 @@ spec:
                 operator: Exists
       initContainers:
       - name: agent-migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bdf71ac72265da6c7295f7beddd0931528d6620209cd7e9db64fd833cd2ac400
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:e7639147d101d4d7f4583bb16ea62203d6c1c47b7760c5e8ef54a00d05760da3
         args:
         - migrate-only
         env:
@@ -284,7 +284,7 @@ spec:
           readOnly: false
       containers:
       - name: migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:20caa498c1e04f159f5192b18e5fa4bd0712b6fc96f0991dbda9bad24b1a7e4d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:de50d9868e7ed37b12115007802d3fa329f38bd3552ce86d05c2468edd6d2f6d
         args:
         - migrate-only
         env:

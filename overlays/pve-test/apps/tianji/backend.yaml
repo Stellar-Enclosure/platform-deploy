@@ -303,6 +303,8 @@ spec:
             secretKeyRef:
               key: secret-access-key
               name: yaoguang-portal-avatar-s3
+        - name: STELLAR_TIANJI_AGENT_INTEGRATED_RUNTIME_CONTEXT_ENCRYPTION_KEY_FILE
+          value: /var/run/stellar/context-encryption/master-key
         - name: SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE
           value: 20MB
         - name: SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE
@@ -346,7 +348,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: '7b37091a-35'
+          value: '1dccf01c-36'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -363,7 +365,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bdf71ac72265da6c7295f7beddd0931528d6620209cd7e9db64fd833cd2ac400
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:e7639147d101d4d7f4583bb16ea62203d6c1c47b7760c5e8ef54a00d05760da3
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -444,6 +446,9 @@ spec:
         - mountPath: "/etc/stellar/runtime"
           name: runtime
           readOnly: true
+        - mountPath: "/var/run/stellar/context-encryption"
+          name: context-encryption
+          readOnly: true
         - mountPath: "/tmp"
           name: tmp
       dnsPolicy: ClusterFirst
@@ -461,7 +466,7 @@ spec:
         - |-
           keytool -importkeystore -noprompt -srckeystore "$JAVA_HOME/lib/security/cacerts" -srcstorepass changeit -destkeystore /etc/stellar/jdk/trust.p12 -deststoretype PKCS12 -deststorepass stellar-public-ca >/dev/null
           keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:bdf71ac72265da6c7295f7beddd0931528d6620209cd7e9db64fd833cd2ac400
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:e7639147d101d4d7f4583bb16ea62203d6c1c47b7760c5e8ef54a00d05760da3
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -522,6 +527,10 @@ spec:
           defaultMode: 420
           name: tianji-agent-runtime
         name: runtime
+      - name: context-encryption
+        secret:
+          defaultMode: 288
+          secretName: tianji-context-encryption
       - emptyDir:
           sizeLimit: 128Mi
         name: tmp
@@ -770,7 +779,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: '29b35c2e-28'
+          value: '1dccf01c-36'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -787,7 +796,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:20caa498c1e04f159f5192b18e5fa4bd0712b6fc96f0991dbda9bad24b1a7e4d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:de50d9868e7ed37b12115007802d3fa329f38bd3552ce86d05c2468edd6d2f6d
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -885,7 +894,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:20caa498c1e04f159f5192b18e5fa4bd0712b6fc96f0991dbda9bad24b1a7e4d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:de50d9868e7ed37b12115007802d3fa329f38bd3552ce86d05c2468edd6d2f6d
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
