@@ -158,9 +158,9 @@
       "name": "tianxuan-web",
       "repo": "tianxuan-web",
       "domain": "tianxuan",
-      "commit": "5bbb7b1a337b3c1b22229e4e63f292ab05570cec",
-      "pipelineId": 30,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:9831a238442962ba9cbce367a525be98ce58792645c5cdd3e67132b623121721",
+      "commit": "58da4e2fd9701ab7e903b938a4c3ce6b0e7d3744",
+      "pipelineId": 31,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianxuan-web@sha256:5633812d90cfa5e59f82cfc8888406d1318192b7eee415b1e2ed5e35e6ed0bee",
       "trivySummary": {
         "status": "NotObserved"
       }
