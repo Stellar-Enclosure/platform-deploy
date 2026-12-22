@@ -161,6 +161,7 @@ spec:
     metadata:
       annotations:
         stellar.io/id-authority-revision: '2026-11-27T07:38:23Z'
+        stellar.io/openapi-receiver-build: "32b3cea6-68"
         stellar.io/sharding-rollout: 2026-12-14-2db4tbl-v2
       labels:
         access.platform-data.egon.top/pg-test: 'true'
