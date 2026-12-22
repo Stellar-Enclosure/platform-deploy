@@ -4,9 +4,9 @@
       "name": "portal-web",
       "repo": "portal",
       "domain": "portal",
-      "commit": "c5c39c9c8d45b7636df2eb8102e5ca79691addef",
-      "pipelineId": 77,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:ec93ca63323e70b5416ef93c2bf007559c9b23a2816000584a2bc35ec167ea91",
+      "commit": "ea1b73b4d4eb5a3a55266b3991307f542d520e57",
+      "pipelineId": 78,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/portal-web@sha256:293287441a072bf904f4c3321ea1b418b0ebf81fabd272e405c79b321f44fe8c",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -114,9 +114,9 @@
       "name": "tianji-web",
       "repo": "tianji-web",
       "domain": "tianji",
-      "commit": "f32b871be457ec8f5c84cbdf375509bec2b971da",
-      "pipelineId": 46,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:206264859dccd1cad3aed583473ca966a4596e2382093f2df5737223b040fdf1",
+      "commit": "0c48f03193d3bcaca767ba07b90bf047d3f711a6",
+      "pipelineId": 47,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianji-web@sha256:1a1d9445ae6edfe348a3665be1b43b36df333934be606ffc8382895e012e062b",
       "trivySummary": {
         "status": "NotObserved"
       }
