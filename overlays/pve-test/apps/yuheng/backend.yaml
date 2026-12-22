@@ -434,7 +434,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:3dbb25d91548b9aedf97ac6bf5458803cfe4e59a431a0d5a8ff1ece77bc5cff8
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:003f09fd9399da7a3c207f2bbce5561cbc6d7bc5ee6937a1c7528c3b51cf27ca
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -612,7 +612,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:3dbb25d91548b9aedf97ac6bf5458803cfe4e59a431a0d5a8ff1ece77bc5cff8
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:003f09fd9399da7a3c207f2bbce5561cbc6d7bc5ee6937a1c7528c3b51cf27ca
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1023,7 +1023,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:3dbb25d91548b9aedf97ac6bf5458803cfe4e59a431a0d5a8ff1ece77bc5cff8
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:003f09fd9399da7a3c207f2bbce5561cbc6d7bc5ee6937a1c7528c3b51cf27ca
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1116,7 +1116,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:3dbb25d91548b9aedf97ac6bf5458803cfe4e59a431a0d5a8ff1ece77bc5cff8
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:003f09fd9399da7a3c207f2bbce5561cbc6d7bc5ee6937a1c7528c3b51cf27ca
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1563,7 +1563,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b210ad109751ab5f325ba40caaa81126677b051b1a8ab62ed0f95cfaaa244fd9
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:563ba0157d3e9809f4bbd644824e3340a655d32a60e6e1fc713e8b41a786cb85
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1668,7 +1668,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:b210ad109751ab5f325ba40caaa81126677b051b1a8ab62ed0f95cfaaa244fd9
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:563ba0157d3e9809f4bbd644824e3340a655d32a60e6e1fc713e8b41a786cb85
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1923,7 +1923,7 @@ spec:
               key: password
               name: stellar-redis-test-auth
         - name: SPRING_APPLICATION_JSON
-          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":true,"yuheng.llm.allowed-local-cidrs":["llama-bge-m3.ziwei-test.svc.cluster.local"],"yuheng.llm.allowed-cloud-hosts":["api.openai.com","generativelanguage.googleapis.com"],"yuheng.llm.secrets-root":"/etc/stellar/llm-secrets","yuheng.llm.max-request-bytes":16777216,"yuheng.llm.max-frame-bytes":4194304,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":4,"yuheng.llm.identity.tianquan-user-tenant.id":1,"yuheng.llm.identity.tianquan-user-tenant.code":"control","yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
+          value: '{"egon.cola.component.mybatis-plus.ddl.enabled":false,"egon.cola.component.transactional-outbox.storage.mp.auto-initialize-ddl":false,"egon.cola.component.cache.enabled":false,"yuheng.persistence.managed-ddl-enabled":false,"yuheng.llm.enabled":true,"yuheng.llm.allowed-local-cidrs":["llama-bge-m3.ziwei-test.svc.cluster.local"],"yuheng.llm.allowed-cloud-hosts":["api.openai.com","generativelanguage.googleapis.com"],"yuheng.llm.secrets-root":"/etc/stellar/llm-secrets","yuheng.llm.max-request-bytes":16777216,"yuheng.llm.max-frame-bytes":4194304,"yuheng.llm.maximum-attempts":2,"yuheng.llm.streaming-threads":256,"yuheng.llm.identity.tianquan-user-tenant.id":1,"yuheng.llm.identity.tianquan-user-tenant.code":"control","yuheng.llm.identity.resource-uri":"https://yuheng.test.stellar.k8s.internal.egon.top/llm","yuheng.llm.identity.service-token-audience":"https://yuheng.test.stellar.k8s.internal.egon.top/llm"}'
         - name: STELLAR_YUHENG_DB_USER
           valueFrom:
             secretKeyRef:
@@ -2045,7 +2045,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:eef27b64f256ebd640de96f56931dd2b7b2db08df8121e63c04bacfbe9dc3f70
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:391c8cb1388545710336cbb73bed1ece00c4cc10771f43333d06e07e82985276
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2140,7 +2140,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:eef27b64f256ebd640de96f56931dd2b7b2db08df8121e63c04bacfbe9dc3f70
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:391c8cb1388545710336cbb73bed1ece00c4cc10771f43333d06e07e82985276
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:

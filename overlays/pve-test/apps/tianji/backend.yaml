@@ -369,7 +369,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:61ac444f14c415d2fa8745604629838a771825ace1224782360ebd2ce6675b20
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:292a9709229829ecc7020f98e9c7ba672460e2b56b998de903ee71dc7917a05a
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -470,7 +470,7 @@ spec:
         - |-
           keytool -importkeystore -noprompt -srckeystore "$JAVA_HOME/lib/security/cacerts" -srcstorepass changeit -destkeystore /etc/stellar/jdk/trust.p12 -deststoretype PKCS12 -deststorepass stellar-public-ca >/dev/null
           keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:61ac444f14c415d2fa8745604629838a771825ace1224782360ebd2ce6675b20
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:292a9709229829ecc7020f98e9c7ba672460e2b56b998de903ee71dc7917a05a
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -804,7 +804,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:ce8b3e0732c79c1c7ae7e949dc2683ba3a22222b50d81d27801b6cda225543e7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:00c9d1d936aed8e34324ec6266198870a4a75b5fb530d9e7c134d0c854912cb1
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -902,7 +902,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:ce8b3e0732c79c1c7ae7e949dc2683ba3a22222b50d81d27801b6cda225543e7
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:00c9d1d936aed8e34324ec6266198870a4a75b5fb530d9e7c134d0c854912cb1
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
