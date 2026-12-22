@@ -415,7 +415,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.4
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: f5d956d9-70
+          value: 2e42531f-71
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -1544,7 +1544,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.4
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 8bf008bb-66
+          value: 2e42531f-71
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -2026,7 +2026,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.4
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 8b6e4ea3-67
+          value: 2e42531f-71
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE

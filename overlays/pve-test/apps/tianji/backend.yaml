@@ -313,6 +313,8 @@ spec:
           value: 20MB
         - name: SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE
           value: 25MB
+        - name: TIANJI_STREAM_WAL_REDIS_ENABLED
+          value: 'true'
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
@@ -352,7 +354,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: '3511bb06-44'
+          value: '26c0c8ce-46'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -369,7 +371,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:292a9709229829ecc7020f98e9c7ba672460e2b56b998de903ee71dc7917a05a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:55e8c4b7a05cc8dbd8ffa589f2fe61457716ea8a0627e67e5dba0efbfffdff24
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -470,7 +472,7 @@ spec:
         - |-
           keytool -importkeystore -noprompt -srckeystore "$JAVA_HOME/lib/security/cacerts" -srcstorepass changeit -destkeystore /etc/stellar/jdk/trust.p12 -deststoretype PKCS12 -deststorepass stellar-public-ca >/dev/null
           keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:292a9709229829ecc7020f98e9c7ba672460e2b56b998de903ee71dc7917a05a
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-agent-server@sha256:55e8c4b7a05cc8dbd8ffa589f2fe61457716ea8a0627e67e5dba0efbfffdff24
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -787,7 +789,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.1-SNAPSHOT
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: '3511bb06-44'
+          value: '26c0c8ce-46'
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -804,7 +806,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:00c9d1d936aed8e34324ec6266198870a4a75b5fb530d9e7c134d0c854912cb1
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:566922492914d94a0dbf22c4dd7bb507505889d10cadf07aaa083ea4b9e4455b
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -902,7 +904,7 @@ spec:
         - keytool -importcert -noprompt -alias stellar-internal -file /etc/stellar/trust/ca.crt
           -keystore /etc/stellar/jdk/trust.p12 -storepass stellar-public-ca -storetype
           PKCS12 >/dev/null
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:00c9d1d936aed8e34324ec6266198870a4a75b5fb530d9e7c134d0c854912cb1
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianji-process-server@sha256:566922492914d94a0dbf22c4dd7bb507505889d10cadf07aaa083ea4b9e4455b
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
