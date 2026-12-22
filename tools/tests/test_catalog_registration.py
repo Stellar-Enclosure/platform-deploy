@@ -76,3 +76,8 @@ class CatalogRegistrationTest(unittest.TestCase):
                           "yaoguang-canary", "tianji-agent-api", "tianji-process-api"}, legacy_clients)
         self.assertEqual({"tianshu-admin-stable", "yaoguang-stable", "tianji-agent-api", "tianji-process-api",
                           "tianquan-service", "tianxuan-service"}, reporters)
+
+    def test_tianquan_registers_reviewed_resources_without_replaying_bootstrap(self):
+        service, = (env for name, _, _, env in deployments("tianquan") if name == "tianquan-service")
+        self.assertEqual("true", service.get("TIANQUAN_CATALOG_REGISTRATION_ENABLED"))
+        self.assertEqual("false", service.get("TIANQUAN_SCHEMA_INIT_ENABLED"))

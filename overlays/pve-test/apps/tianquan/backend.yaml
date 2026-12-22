@@ -68,6 +68,10 @@ spec:
         env:
         - name: SPRING_PROFILES_ACTIVE
           value: k8s
+        - name: TIANQUAN_CATALOG_REGISTRATION_ENABLED
+          value: 'true'
+        - name: TIANQUAN_SCHEMA_INIT_ENABLED
+          value: 'false'
         - name: JAVA_TOOL_OPTIONS
           value: "-Duser.timezone=UTC -Xms192m -Xmx512m -XX:MaxMetaspaceSize=256m
             -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties
