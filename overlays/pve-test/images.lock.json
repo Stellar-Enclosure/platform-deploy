@@ -70,9 +70,9 @@
       "name": "yuheng-admin",
       "repo": "yuheng-service",
       "domain": "yuheng",
-      "commit": "26524419386be48f1a5c2adba7987be10239e8af",
-      "pipelineId": 69,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:097500f484cb13aa9376bef8a7b6040575aca82f8b2d0abbf79f2333aaf07de8",
+      "commit": "f5d956d973742d09c98d143ba92e7c8b0001726c",
+      "pipelineId": 70,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:3dbb25d91548b9aedf97ac6bf5458803cfe4e59a431a0d5a8ff1ece77bc5cff8",
       "trivySummary": {
         "status": "NotObserved"
       }
