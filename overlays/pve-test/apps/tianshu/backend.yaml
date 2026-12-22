@@ -219,6 +219,12 @@ spec:
           -jar /app/app.jar "$@"
         - stellar-java
         env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE
+          value: 'readinessState,ddcAuditReadiness,commonIdLease'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE
+          value: 'livenessState,commonIdLease'
         - name: TIANQUAN_SERVICE_BASE_URL
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120
         - name: EGON_COLA_COMPONENT_TIANSHU_ADMIN_MCP_PUBLICATION_APPROVALS_FILE
@@ -780,7 +786,7 @@ metadata:
     stellar.io/api-projection: tianshu-verifier
     stellar.io/id-lease: required
     stellar.io/probe-mode: http
-    stellar.io/readiness-members: readinessState,ddcAuditReadiness
+    stellar.io/readiness-members: readinessState,ddcAuditReadiness,commonIdLease
 spec:
   progressDeadlineSeconds: 600
   replicas: 1
@@ -853,6 +859,12 @@ spec:
           -jar /app/app.jar "$@"
         - stellar-java
         env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE
+          value: 'readinessState,ddcAuditReadiness,commonIdLease'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE
+          value: 'livenessState,commonIdLease'
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms128m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties -Djavax.net.ssl.trustStore=/etc/stellar/jdk-trust/cacerts

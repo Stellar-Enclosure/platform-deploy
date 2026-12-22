@@ -123,6 +123,8 @@ spec:
       automountServiceAccountToken: false
       containers:
       - env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
         - name: SPRING_PROFILES_ACTIVE
           value: k8s
         - name: JAVA_TOOL_OPTIONS
@@ -610,6 +612,8 @@ spec:
       automountServiceAccountToken: false
       containers:
       - env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
         - name: SPRING_PROFILES_ACTIVE
           value: k8s
         - name: JAVA_TOOL_OPTIONS

@@ -42,6 +42,7 @@ spec:
   template:
     metadata:
       annotations:
+        stellar.io/openapi-receiver-build: "32b3cea6-68"
         stellar.io/runtime-config-rev: '2026-12-15-loki-system-logs-v1'
       labels:
         access.platform-data.egon.top/pg-test: 'true'

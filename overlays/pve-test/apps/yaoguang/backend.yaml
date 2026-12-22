@@ -30,7 +30,7 @@ metadata:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
     stellar.io/config-delivery: yaoguang
-    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness,commonIdLease
     argocd.argoproj.io/sync-wave: '1'
 spec:
   replicas: 1
@@ -60,6 +60,12 @@ spec:
         - name: management
           containerPort: 9090
         env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE
+          value: 'readinessState,gatewayAdminAuditReadiness,commonIdLease'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE
+          value: 'livenessState,commonIdLease'
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Djava.awt.headless=true -Duser.timezone=UTC -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12
@@ -458,7 +464,7 @@ metadata:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
     stellar.io/config-delivery: yaoguang
-    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness,commonIdLease
     argocd.argoproj.io/sync-wave: '1'
 spec:
   replicas: 0
@@ -488,6 +494,12 @@ spec:
         - name: management
           containerPort: 9090
         env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE
+          value: 'readinessState,gatewayAdminAuditReadiness,commonIdLease'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE
+          value: 'livenessState,commonIdLease'
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Djava.awt.headless=true -Duser.timezone=UTC -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12
@@ -853,7 +865,7 @@ metadata:
     stellar.io/probe-mode: http
     stellar.io/id-lease: required
     stellar.io/config-delivery: yaoguang
-    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness,commonIdLease
     argocd.argoproj.io/sync-wave: '1'
 spec:
   replicas: 1
@@ -882,6 +894,12 @@ spec:
         - name: management
           containerPort: 9090
         env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE
+          value: 'readinessState,gatewayAdminAuditReadiness,commonIdLease'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE
+          value: 'livenessState,commonIdLease'
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx576m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Djava.awt.headless=true -Duser.timezone=UTC -Djavax.net.ssl.trustStore=/etc/stellar/jdk/trust.p12

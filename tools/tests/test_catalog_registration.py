@@ -53,3 +53,26 @@ class CatalogRegistrationTest(unittest.TestCase):
                     self.assert_lease_probes(obj, env, "gatewayAdminAuditReadiness" if name == "yuheng-admin"
                                              else "mcpGatewayAuditReadiness,gatewayMcpRuntime")
         self.assertEqual({"yuheng-admin", "yuheng-model-service", "yuheng-mcp-service"}, names)
+
+    def test_central_catalog_does_not_turn_off_openapi(self):
+        legacy_clients = set()
+        reporters = set()
+        for domain in ("tianshu", "yaoguang", "tianji", "tianquan", "tianxuan"):
+            for name, obj, app, env in deployments(domain):
+                with self.subTest(name=name):
+                    if "httpGet" not in app["readinessProbe"]:
+                        continue
+                    if domain in ("tianshu", "yaoguang", "tianji"):
+                        legacy_clients.add(name)
+                        self.assertEqual("false", env.get(LEGACY))
+                    if domain in ("tianshu", "yaoguang"):
+                        member = "ddcAuditReadiness" if domain == "tianshu" else "gatewayAdminAuditReadiness"
+                        self.assert_lease_probes(obj, env, member)
+                    if env.get("YUHENG_OPENAPI_REPORTING_ENABLED") == "true":
+                        image = "tianquan" if domain == "tianquan" else env[OPENAPI + "APPLICATION_CODE"]
+                        self.assert_report(app, env, image)
+                        reporters.add(name)
+        self.assertEqual({"tianshu-admin-stable", "tianshu-config", "yaoguang-stable", "yaoguang-worker",
+                          "yaoguang-canary", "tianji-agent-api", "tianji-process-api"}, legacy_clients)
+        self.assertEqual({"tianshu-admin-stable", "yaoguang-stable", "tianji-agent-api", "tianji-process-api",
+                          "tianquan-service", "tianxuan-service"}, reporters)
