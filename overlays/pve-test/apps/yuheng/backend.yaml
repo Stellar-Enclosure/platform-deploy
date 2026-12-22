@@ -27,7 +27,7 @@ metadata:
   annotations:
     stellar.io/id-lease: required
     stellar.io/probe-mode: http
-    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness
+    stellar.io/readiness-members: readinessState,gatewayAdminAuditReadiness,commonIdLease
   name: yuheng-admin
   namespace: ziwei-test
 spec:
@@ -103,6 +103,12 @@ spec:
           -jar /app/app.jar "$@"
         - stellar-java
         env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE
+          value: 'readinessState,gatewayAdminAuditReadiness,commonIdLease'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE
+          value: 'livenessState,commonIdLease'
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-4.properties"
@@ -409,7 +415,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.4
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 8bf008bb-66
+          value: 32b3cea6-68
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -428,7 +434,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:5a94038c1ed4852c307fa2704cc0a9a34b193598276028b938dcfefcb89b7320
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:6932751e75b6289557329f70cbec5deac43157a8c3fc3f740f01ac32bc95f90e
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -606,7 +612,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:5a94038c1ed4852c307fa2704cc0a9a34b193598276028b938dcfefcb89b7320
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:6932751e75b6289557329f70cbec5deac43157a8c3fc3f740f01ac32bc95f90e
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1017,7 +1023,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:5a94038c1ed4852c307fa2704cc0a9a34b193598276028b938dcfefcb89b7320
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:6932751e75b6289557329f70cbec5deac43157a8c3fc3f740f01ac32bc95f90e
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1110,7 +1116,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:5a94038c1ed4852c307fa2704cc0a9a34b193598276028b938dcfefcb89b7320
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:6932751e75b6289557329f70cbec5deac43157a8c3fc3f740f01ac32bc95f90e
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1202,7 +1208,7 @@ metadata:
   name: yuheng-mcp-service
   namespace: ziwei-test
   annotations:
-    stellar.io/id-lease: disabled
+    stellar.io/id-lease: required
     stellar.io/probe-mode: http
 spec:
   progressDeadlineSeconds: 600
@@ -1275,6 +1281,12 @@ spec:
           -jar /app/app.jar "$@"
         - stellar-java
         env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE
+          value: 'readinessState,mcpGatewayAuditReadiness,gatewayMcpRuntime,commonIdLease'
+        - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE
+          value: 'livenessState,commonIdLease'
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
@@ -1817,6 +1829,8 @@ spec:
           -jar /app/app.jar "$@"
         - stellar-java
         env:
+        - name: EGON_COLA_PLATFORM_TIANQUAN_JIANSHEN_CATALOG_SYNC_ON_STARTUP
+          value: 'false'
         - name: JAVA_TOOL_OPTIONS
           value: "-Xms96m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError
             -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-3.properties"
