@@ -59,7 +59,7 @@ spec:
                 operator: Exists
       containers:
       - name: migration
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:d89a9d6382e79c833c560c70bcaa3dca234c6f0258778e43352b5b6bee7496d6
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianshu-admin@sha256:dcdcf0a3e1e0ac74e1412ebf9d91b093a5ba6d5d17cb16860fc96686c0c33b19
         args:
         - migrate-only
         env:

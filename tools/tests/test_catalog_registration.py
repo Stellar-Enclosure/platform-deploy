@@ -81,3 +81,18 @@ class CatalogRegistrationTest(unittest.TestCase):
         service, = (env for name, _, _, env in deployments("tianquan") if name == "tianquan-service")
         self.assertEqual("true", service.get("TIANQUAN_CATALOG_REGISTRATION_ENABLED"))
         self.assertEqual("false", service.get("TIANQUAN_SCHEMA_INIT_ENABLED"))
+
+    def test_tianshu_reports_admin_artifact_and_runs_one_digest(self):
+        image, = (i for i in json.loads((OVERLAY / "images.lock.json").read_text())["images"]
+                  if i["name"] == "tianshu-admin")
+        for name, obj, app, env in deployments("tianshu"):
+            pod = obj["spec"]["template"]["spec"]
+            self.assertEqual(image["imageRef"], app["image"])
+            for init in pod.get("initContainers", []):
+                if "/tianshu-admin@" in init["image"]:
+                    self.assertEqual(image["imageRef"], init["image"])
+            if name == "tianshu-admin-stable":
+                self.assertEqual("0.0.3", env[OPENAPI + "ARTIFACT_VERSION"])
+        jobs = yaml.safe_load_all((OVERLAY / "apps/tianshu/migration.yaml").read_text())
+        migration, = (job for job in jobs if job and job["metadata"]["name"] == "tianshu-migrate")
+        self.assertEqual(image["imageRef"], migration["spec"]["template"]["spec"]["containers"][0]["image"])
