@@ -61,7 +61,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe@sha256:5c6059be5663d7883897ad2e4633ab86c3ac010d88ee510f21b7fb7aa7ef7a4c
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/chuanshe@sha256:947d03c0db641855f02ad69a5d632def194b87e0b70f0abd52f804e8c2b760a6
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
@@ -156,6 +156,10 @@ spec:
           value: 'true'
         - name: CHUANSHE_MQ_ENABLED
           value: 'true'
+        - name: CHUANSHE_SHORTLINK_DEFAULT_DOMAIN
+          value: s.stellar.test
+        - name: CHUANSHE_SHORTLINK_CNAME_TARGET
+          value: shortlink.stellar.k8s.internal.egon.top
         - name: SPRING_RABBITMQ_DYNAMIC
           value: 'false'
         - name: SPRING_RABBITMQ_HOST

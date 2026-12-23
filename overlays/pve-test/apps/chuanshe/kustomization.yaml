@@ -6,3 +6,4 @@ resources:
 - backend.yaml
 - web.yaml
 - mailpit.yaml
+- shortlink-route.yaml

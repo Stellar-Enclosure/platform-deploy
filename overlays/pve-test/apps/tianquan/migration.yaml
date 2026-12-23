@@ -123,3 +123,176 @@ spec:
       - name: trust
         configMap:
           name: stellar-internal-ca
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tianquan-v23-chuanshe-shortlink-migrate
+  namespace: ziwei-test
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/sync-wave: '1'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianquan-v23-chuanshe-shortlink-migrate
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+      containers:
+      - name: migrate-tianquan-single
+        image: harbor.k8s.internal.egon.top/bootstrap/pveprod-10/postgresql@sha256:864f6c9626b93c04f4cd2b684f95b0625b1ae54129ed4330f9f1b60f2ff8a629
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: PGHOST
+          value: pg-test-rw.data-test.svc.cluster.local
+        - name: PGPORT
+          value: '5432'
+        - name: PGSSLMODE
+          value: verify-full
+        - name: PGSSLROOTCERT
+          value: /etc/stellar/trust/ca.crt
+        - name: PGGSSENCMODE
+          value: disable
+        - name: PGCONNECT_TIMEOUT
+          value: '10'
+        - name: PGTARGETSESSIONATTRS
+          value: read-write
+        - name: PGAPPNAME
+          value: tianquan-v23-chuanshe-shortlink-migrate
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: username
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: password
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 256Mi
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        command: [/bin/sh, -ec]
+        args:
+        - |-
+          /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password --dbname="tianquan_single_test" \
+            --set=ON_ERROR_STOP=1 --single-transaction <<'SQL'
+          UPDATE tq_resource_menu
+          SET group_name = '消息中心', name = '消息运营概览', route = '/workbench', sort_order = 5, deleted = FALSE, update_time = CURRENT_TIMESTAMP
+          WHERE id = 2401 AND app_code = 'chuanshe';
+
+          UPDATE tq_resource_menu
+          SET group_name = '消息中心', name = '消息模板', route = '/templates', sort_order = 20, deleted = FALSE, update_time = CURRENT_TIMESTAMP
+          WHERE id = 2402 AND app_code = 'chuanshe';
+
+          UPDATE tq_resource_menu
+          SET group_name = '消息中心', name = '投递与日志', route = '/dispatches', sort_order = 30, deleted = FALSE, update_time = CURRENT_TIMESTAMP
+          WHERE id = 2403 AND app_code = 'chuanshe';
+
+          UPDATE tq_resource_menu
+          SET group_name = '消息中心', name = '模拟与沙箱收件箱', route = '/sandbox', sort_order = 40, deleted = FALSE, update_time = CURRENT_TIMESTAMP
+          WHERE id = 2404 AND app_code = 'chuanshe';
+
+          INSERT INTO tq_resource_menu (id, app_code, group_name, code, name, route, super_only, sort_order) VALUES
+          (2405, 'chuanshe', '短链中心', 'chuanshe.page.shortLinkOverview', '短链运营概览', '/short-links/overview', FALSE, 50),
+          (2406, 'chuanshe', '短链中心', 'chuanshe.page.shortLinks',        '短链管理',     '/short-links',          FALSE, 60),
+          (2407, 'chuanshe', '短链中心', 'chuanshe.page.shortLinkDomains',  '短链域名',     '/short-links/domains',  FALSE, 70)
+          ON CONFLICT DO NOTHING;
+
+          UPDATE tq_resource_menu
+          SET group_name = '短链中心', code = 'chuanshe.page.shortLinkOverview', name = '短链运营概览', route = '/short-links/overview',
+              super_only = FALSE, sort_order = 50, deleted = FALSE, update_time = CURRENT_TIMESTAMP
+          WHERE id = 2405 AND app_code = 'chuanshe';
+
+          UPDATE tq_resource_menu
+          SET group_name = '短链中心', code = 'chuanshe.page.shortLinks', name = '短链管理', route = '/short-links',
+              super_only = FALSE, sort_order = 60, deleted = FALSE, update_time = CURRENT_TIMESTAMP
+          WHERE id = 2406 AND app_code = 'chuanshe';
+
+          UPDATE tq_resource_menu
+          SET group_name = '短链中心', code = 'chuanshe.page.shortLinkDomains', name = '短链域名', route = '/short-links/domains',
+              super_only = FALSE, sort_order = 70, deleted = FALSE, update_time = CURRENT_TIMESTAMP
+          WHERE id = 2407 AND app_code = 'chuanshe';
+
+          INSERT INTO tq_resource_action (id, menu_id, code, name) VALUES
+          (24061, 2406, 'chuanshe:shortlink:write',        '创建 / 编辑 / 启停 / 删除短链'),
+          (24071, 2407, 'chuanshe:shortlink:domain:write', '接入 / 配置 / 校验 / 删除短链域名')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_role_menu_grant (role_id, menu_id, data_scope, scope_targets) VALUES
+          (24, 2405, 'ALL', '[]'),
+          (24, 2406, 'ALL', '[]'),
+          (24, 2407, 'ALL', '[]')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_role_action_grant (role_id, action_id, data_scope, scope_targets) VALUES
+          (24, 24061, 'FOLLOW_PAGE', '[]'),
+          (24, 24071, 'FOLLOW_PAGE', '[]')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_role_menu_grant (role_id, menu_id, data_scope, scope_targets)
+          SELECT g.role_id, m.id, g.data_scope, g.scope_targets
+          FROM tq_role_menu_grant g
+          CROSS JOIN tq_resource_menu m
+          WHERE g.menu_id = 2401
+            AND m.id IN (2405, 2406, 2407)
+            AND NOT EXISTS (
+                SELECT 1 FROM tq_role_menu_grant existing
+                WHERE existing.role_id = g.role_id AND existing.menu_id = m.id
+            );
+          SQL
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca

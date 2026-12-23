@@ -1,0 +1,38 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: chuanshe-shortlink-redirect
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: chuanshe-service
+    stellar.io/plane: shortlink-redirect
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: stellar-test-gw
+    namespace: ziwei-test
+    sectionName: shortlink-entry-http
+  rules:
+  - matches:
+    - method: GET
+      path:
+        type: PathPrefix
+        value: /
+    - method: HEAD
+      path:
+        type: PathPrefix
+        value: /
+    filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        set:
+        - name: X-Chuanshe-Shortlink-Edge
+          value: '1'
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: chuanshe-service
+      namespace: ziwei-test
+      port: 8080
