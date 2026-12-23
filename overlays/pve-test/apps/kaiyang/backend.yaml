@@ -61,23 +61,29 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang@sha256:2770c080caf10ae96449dcd16d29886840ba0698b3f69f140030d1f7a6712fb1
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang@sha256:40495bdb541df2cb9de5b2951b87ee65dfa00a20e30cd97b7699fd973062e114
         imagePullPolicy: IfNotPresent
         env:
         - name: JAVA_TOOL_OPTIONS
-          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+          value: -Duser.timezone=UTC -Xms192m -Xmx512m -XX:MaxMetaspaceSize=224m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
         - name: SPRING_PROFILES_ACTIVE
           value: k8s
         - name: SERVER_PORT
           value: '8080'
         - name: MANAGEMENT_SERVER_PORT
           value: '9090'
-        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        - name: KAIYANG_ID_MACHINE_ID
+          value: '6'
+        - name: KAIYANG_DDL_AUTO_MIGRATE
+          value: 'true'
+        - name: KAIYANG_SHARDING_TABLES_PER_GROUP
           value: '4'
-        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
-          value: '1'
-        - name: KAIYANG_DB_URL
-          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/kaiyang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: KAIYANG_SINGLE_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/kaiyang_single_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: KAIYANG_SHARD_0_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/kaiyang_shard_0_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: KAIYANG_SHARD_1_JDBC_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/kaiyang_shard_1_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
         - name: KAIYANG_DB_USERNAME
           valueFrom:
             secretKeyRef:
@@ -178,10 +184,10 @@ spec:
         resources:
           requests:
             cpu: 100m
-            memory: 256Mi
+            memory: 320Mi
           limits:
             cpu: '1'
-            memory: 640Mi
+            memory: 768Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

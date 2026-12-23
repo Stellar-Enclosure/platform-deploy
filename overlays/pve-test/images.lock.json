@@ -279,9 +279,9 @@
       "name": "kaiyang",
       "repo": "kaiyang-service",
       "domain": "kaiyang",
-      "commit": "36bfc86825cef7a7374c853eda1eea150c2880d8",
-      "pipelineId": 1,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang@sha256:2770c080caf10ae96449dcd16d29886840ba0698b3f69f140030d1f7a6712fb1",
+      "commit": "09297ad8d036b6dc15e123f762d8dd1a41358299",
+      "pipelineId": 3,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang@sha256:40495bdb541df2cb9de5b2951b87ee65dfa00a20e30cd97b7699fd973062e114",
       "trivySummary": {
         "status": "NotObserved"
       }
@@ -290,9 +290,9 @@
       "name": "kaiyang-web",
       "repo": "kaiyang-web",
       "domain": "kaiyang",
-      "commit": "eb03b31a195d6a4f31497b9e73079111cac2bf2a",
-      "pipelineId": 2,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang-web@sha256:82365ddb51b34ef9de175eb0f0d175e0337fee9ff0076113794e05fab9244247",
+      "commit": "d7a2ba70733537c76a3d3dd75e5fb73c94eba7cf",
+      "pipelineId": 3,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang-web@sha256:848047b1041828f0926f158d498987238cbe35e97b162aeda8622d9a3516e6d0",
       "trivySummary": {
         "status": "NotObserved"
       }
