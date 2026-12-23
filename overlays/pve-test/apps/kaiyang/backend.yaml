@@ -1,0 +1,226 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kaiyang-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: kaiyang-service
+    stellar.io/management-port: '9090'
+spec:
+  selector:
+    app.kubernetes.io/name: kaiyang-service
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  - name: management
+    port: 9090
+    protocol: TCP
+    targetPort: management
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kaiyang-service
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: kaiyang-service
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kaiyang-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        access.platform-data.egon.top/pg-test: 'true'
+        access.platform-data.egon.top/redis-test: 'true'
+        app.kubernetes.io/name: kaiyang-service
+        stellar.io/management-port: '9090'
+    spec:
+      automountServiceAccountToken: false
+      serviceAccountName: kaiyang-service
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: application
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang@sha256:2770c080caf10ae96449dcd16d29886840ba0698b3f69f140030d1f7a6712fb1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: -Duser.timezone=UTC -Xms160m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError -Dhikaricp.configurationFile=/etc/stellar/hikari/pool-2.properties -Djava.io.tmpdir=/tmp
+        - name: SPRING_PROFILES_ACTIVE
+          value: k8s
+        - name: SERVER_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+          value: '4'
+        - name: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+          value: '1'
+        - name: KAIYANG_DB_URL
+          value: jdbc:postgresql://pg-test-rw.data-test.svc.cluster.local:5432/kaiyang_test?sslmode=verify-full&sslrootcert=/etc/stellar/trust/ca.crt&stringtype=unspecified
+        - name: KAIYANG_DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: kaiyang-pg-runtime-auth
+              key: username
+        - name: KAIYANG_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: kaiyang-pg-runtime-auth
+              key: password
+        - name: KAIYANG_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: KAIYANG_GITLAB_BASE_URL
+          value: https://gitlab.svc.internal.egon.top
+        - name: KAIYANG_GITLAB_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: kaiyang-gitlab-auth
+              key: token
+              optional: true
+        - name: KAIYANG_K8S_NAMESPACE
+          value: ziwei-test
+        - name: KAIYANG_K8S_TOKEN_PATH
+          value: /var/run/stellar/kube/token
+        - name: KAIYANG_K8S_CA_PATH
+          value: /var/run/stellar/kube/ca.crt
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_JWKS_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/jwks
+        - name: TIANQUAN_AUTH_TOKEN_URI
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/token
+        - name: TIANQUAN_AUTH_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_DATA_SCOPE_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_DATA_SCOPE_APP_CODE
+          value: kaiyang
+        - name: TIANQUAN_AUTH_DATA_SCOPE_BASE_URL
+          value: http://tianquan-service.ziwei-test.svc.cluster.local:18120
+        - name: TIANQUAN_AUTH_DATA_SCOPE_FAIL_CLOSED
+          value: 'false'
+        - name: TIANQUAN_AUTH_REDIS_ENABLED
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
+          value: stellar:tq:sess
+        - name: TIANQUAN_AUTH_REDIS_CLUSTER
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_SSL
+          value: 'true'
+        - name: TIANQUAN_AUTH_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: TIANQUAN_AUTH_REDIS_PORT
+          value: '6379'
+        - name: TIANQUAN_AUTH_REDIS_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: TIANQUAN_AUTH_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: TIANQUAN_AUTH_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 6
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: management
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 640Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        - name: hikari
+          mountPath: /etc/stellar/hikari
+          readOnly: true
+        - name: kube-api
+          mountPath: /var/run/stellar/kube
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: trust
+        configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+      - name: hikari
+        configMap:
+          defaultMode: 420
+          name: ziwei-hikari-defaults
+      - name: kube-api
+        projected:
+          defaultMode: 288
+          sources:
+          - serviceAccountToken:
+              expirationSeconds: 3600
+              path: token
+          - configMap:
+              name: kube-root-ca.crt
+              items:
+              - key: ca.crt
+                path: ca.crt
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi

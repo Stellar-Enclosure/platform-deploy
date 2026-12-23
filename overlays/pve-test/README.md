@@ -1,6 +1,6 @@
 # Stellar Enclosure — PVE Test Overlay (`ziwei-test`)
 
-本目录定义 **Stellar Enclosure 紫微体系（`ziwei`）** 在 `pveprod-07-04` 集群测试环境（单一命名空间 `ziwei-test`）的现态 GitOps 声明，由 Argo CD `AppProject/ziwei-test` 下的 **1 个底座应用 + 9 个业务域应用**自动跟踪 `dev` 分支并同步。
+本目录定义 **Stellar Enclosure 紫微体系（`ziwei`）** 在 `pveprod-07-04` 集群测试环境（单一命名空间 `ziwei-test`）的现态 GitOps 声明，由 Argo CD `AppProject/ziwei-test` 下的 **1 个底座应用 + 10 个业务域应用**自动跟踪 `dev` 分支并同步。
 
 所有资源命名严格遵循 [星垣紫微体系 K8s 与运维命名规范](../../docs/specs/ziwei-naming-standard.md)。
 
@@ -18,6 +18,7 @@
 | `ziwei-test-yaoguang` | `apps/yaoguang/` | 瑶光（知识库/检索问答/Wiki）：`yaoguang-stable`、`yaoguang-worker`、`yaoguang-canary`、`yaoguang-web`、S3 头像网络策略与 PreSync 迁移 Job |
 | `ziwei-test-tianji` | `apps/tianji/` | 天机（流程/任务/Agent 会话）：`tianji-agent-api`、`tianji-process-api`、`tianji-web` 及迁移 Job |
 | `ziwei-test-tianxuan` | `apps/tianxuan/` | 天璇（动态线程池监控与治理）：`tianxuan-service`、`tianxuan-web`、观测出口策略与控制台只读 RBAC |
+| `ziwei-test-kaiyang` | `apps/kaiyang/` | 开阳（AI 质量与自动化测试平台）：`kaiyang-service`、`kaiyang-web`、沙箱 Job RBAC 与观测/GitLab 出口策略 |
 | `ziwei-test-chuanshe` | `apps/chuanshe/` | 传舍（通知与外部邮件投递）：`chuanshe-service`、`chuanshe-web`、`mailpit` 及外发邮件网络策略 |
 | `ziwei-test-tianshi` | `apps/tianshi/` | 天市套件（宗人 `zongren`、帛度 `bodu`、列肆 `liesi` 前后端 `*-service`/`*-web` 与网关入站策略） |
 

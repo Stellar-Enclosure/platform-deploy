@@ -283,6 +283,35 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
+  name: ziwei-test-kaiyang
+  namespace: argocd
+spec:
+  project: ziwei-test
+  source:
+    repoURL: https://gitlab.svc.internal.egon.top/stellar-enclosure/foundation/platform-deploy.git
+    targetRevision: dev
+    path: overlays/pve-test/apps/kaiyang
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ziwei-test
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - "/spec/replicas"
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+    - RespectIgnoreDifferences=true
+    - CreateNamespace=false
+    - ServerSideApply=true
+    - FailOnSharedResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
   name: ziwei-test-chuanshe
   namespace: argocd
 spec:

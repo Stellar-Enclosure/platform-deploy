@@ -296,3 +296,186 @@ spec:
       - name: trust
         configMap:
           name: stellar-internal-ca
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tianquan-v24-kaiyang-catalog-migrate
+  namespace: ziwei-test
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/sync-wave: '0'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianquan-v24-kaiyang-catalog-migrate
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+      containers:
+      - name: migrate-tianquan-single
+        image: harbor.k8s.internal.egon.top/bootstrap/pveprod-10/postgresql@sha256:864f6c9626b93c04f4cd2b684f95b0625b1ae54129ed4330f9f1b60f2ff8a629
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: PGHOST
+          value: pg-test-rw.data-test.svc.cluster.local
+        - name: PGPORT
+          value: '5432'
+        - name: PGSSLMODE
+          value: verify-full
+        - name: PGSSLROOTCERT
+          value: /etc/stellar/trust/ca.crt
+        - name: PGGSSENCMODE
+          value: disable
+        - name: PGCONNECT_TIMEOUT
+          value: '10'
+        - name: PGTARGETSESSIONATTRS
+          value: read-write
+        - name: PGAPPNAME
+          value: tianquan-v24-kaiyang-catalog-migrate
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: username
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: password
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 256Mi
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        command: [/bin/sh, -ec]
+        args:
+        - |-
+          /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password --dbname="tianquan_single_test" \
+            --set=ON_ERROR_STOP=1 --single-transaction <<'SQL'
+          INSERT INTO tq_app (app_code, app_name, domain_name, default_path, status, sort_order) VALUES
+          ('kaiyang', '开阳 · AI 质量与自动化测试平台', 'ziwei', '/workbench', 'ACTIVE', 72)
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_tenant_app_subscription (tenant_id, app_code, effective_from, effective_to, create_time, update_time)
+          SELECT t.id, 'kaiyang', CURRENT_TIMESTAMP - INTERVAL '1' DAY, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+          FROM tq_tenant t
+          WHERE t.id IN (1, 2, 3) AND t.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_tenant_app_subscription s WHERE s.tenant_id = t.id AND s.app_code = 'kaiyang');
+
+          UPDATE tq_tenant
+          SET subscribed_apps = '["tianquan","tianshu","yuheng","yaoguang","tianji","tianxuan","kaiyang","chuanshe","zongren","bodu","liesi"]'
+          WHERE id = 1
+            AND REPLACE(CAST(subscribed_apps AS VARCHAR), '\"', '"') NOT LIKE '%"kaiyang"%';
+
+          INSERT INTO tq_resource_menu (id, app_code, group_name, code, name, route, super_only, sort_order) VALUES
+          (2501, 'kaiyang', '质量总览',   'kaiyang.page.overview',     '质量与测试总览',       '/workbench',     FALSE, 5),
+          (2502, 'kaiyang', '左移与用例', 'kaiyang.page.requirements', '需求左移解析',         '/requirements',  FALSE, 20),
+          (2503, 'kaiyang', '左移与用例', 'kaiyang.page.cases',        '测试用例工作坊',       '/cases',         FALSE, 30),
+          (2504, 'kaiyang', '质量工程',   'kaiyang.page.whitebox',     '代码白盒与 MR 评审',   '/whitebox',      FALSE, 40),
+          (2505, 'kaiyang', '质量工程',   'kaiyang.page.uiAutomation', 'UI 自动化协同',        '/ui-automation', FALSE, 50),
+          (2506, 'kaiyang', '质量工程',   'kaiyang.page.loadTests',    '受控压测与诊断',       '/load-tests',    FALSE, 60),
+          (2507, 'kaiyang', '缺陷与治理', 'kaiyang.page.defects',      '缺陷闭环与工作空间',   '/defects',       FALSE, 70)
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_resource_action (id, menu_id, code, name) VALUES
+          (25021, 2502, 'kaiyang:requirement:write', '需求导入与左移解析'),
+          (25031, 2503, 'kaiyang:case:write',        '用例生成、评审与导出'),
+          (25041, 2504, 'kaiyang:whitebox:write',    '触发代码白盒扫描与转化'),
+          (25051, 2505, 'kaiyang:uiauto:write',      '生成 UI 自动化脚本、提 MR 与调度'),
+          (25061, 2506, 'kaiyang:loadtest:write',    '编写压测场景、审批、执行与熔断'),
+          (25071, 2507, 'kaiyang:defect:write',      '提交 GitLab 缺陷与配置工作空间')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_role (id, tenant_id, group_id, app_code, code, name, is_platform_admin, status, note) VALUES
+          (25, 0, 2, 'kaiyang', 'KAIYANG_ADMIN', '开阳质量与自动化测试管理员', FALSE, 'ACTIVE', '需求左移、AI 用例评审、COLA 白盒、UI 自动化、k6 受控压测与缺陷闭环')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_role_inheritance (role_id, parent_role_id) VALUES
+          (1, 25), (2, 25), (25, 13)
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_role_menu_grant (role_id, menu_id, data_scope, scope_targets) VALUES
+          (25, 2501, 'ALL', '[]'),
+          (25, 2502, 'ALL', '[]'),
+          (25, 2503, 'ALL', '[]'),
+          (25, 2504, 'ALL', '[]'),
+          (25, 2505, 'ALL', '[]'),
+          (25, 2506, 'ALL', '[]'),
+          (25, 2507, 'ALL', '[]')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_role_action_grant (role_id, action_id, data_scope, scope_targets) VALUES
+          (25, 25021, 'FOLLOW_PAGE', '[]'),
+          (25, 25031, 'FOLLOW_PAGE', '[]'),
+          (25, 25041, 'FOLLOW_PAGE', '[]'),
+          (25, 25051, 'FOLLOW_PAGE', '[]'),
+          (25, 25061, 'FOLLOW_PAGE', '[]'),
+          (25, 25071, 'FOLLOW_PAGE', '[]')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_oauth_resource_server (id, code, name, audience, scopes, status, note) VALUES
+          (25, 'kaiyang', '开阳 · AI 质量与自动化测试 API', 'https://control.stellar.k8s.internal.egon.top/kaiyang/api', 'kaiyang:read, kaiyang:write', 'ACTIVE', '紫微技术域质量与自动化测试平台服务')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_oauth_client (id, tenant_id, client_id, name, client_type, secret_hash, secret_version, grant_types, redirect_uris, scopes, access_token_ttl, status) VALUES
+          (28, 0, 'kaiyang-web', '开阳质量与自动化测试前端', 'PUBLIC_PKCE', '', 1, '["authorization_code","refresh_token"]', 'https://*.stellar.k8s.internal.egon.top/kaiyang/', 'openid profile kaiyang:read kaiyang:write', '900s', 'ACTIVE')
+          ON CONFLICT DO NOTHING;
+
+          INSERT INTO tq_oauth_client_grant (id, oauth_client_id, resource_server_code, scopes) VALUES
+          (222, 1,  'kaiyang', '["kaiyang:read"]'),
+          (223, 28, 'kaiyang', '["kaiyang:read","kaiyang:write"]')
+          ON CONFLICT DO NOTHING;
+          SQL
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca

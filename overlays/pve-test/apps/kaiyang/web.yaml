@@ -1,0 +1,112 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaiyang-web-config
+  namespace: ziwei-test
+data:
+  config.js: |
+    window.__STELLAR_CONFIG__ = Object.freeze({
+      "permissionEnvironment": "test",
+      "permissionNamespace": "default"
+    });
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kaiyang-web
+  namespace: ziwei-test
+spec:
+  selector:
+    app.kubernetes.io/name: kaiyang-web
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kaiyang-web
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: kaiyang-web
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kaiyang-web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      annotations:
+        stellar.io/runtime-config-rev: '2026-12-23-workbench-v1'
+      labels:
+        app.kubernetes.io/name: kaiyang-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      securityContext:
+        fsGroup: 101
+        runAsGroup: 101
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: web
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang-web@sha256:32a5a1db98d2e0c214ad97d926a488b899c8c9dd495134b7fe8ffc91eefc2415
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 1
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config-js
+          mountPath: /srv/app/config.js
+          subPath: config.js
+          readOnly: true
+      volumes:
+      - name: config-js
+        configMap:
+          defaultMode: 420
+          name: kaiyang-web-config

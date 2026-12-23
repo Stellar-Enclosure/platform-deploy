@@ -17,6 +17,7 @@ KUSTOMIZE_PATHS := . \
 	overlays/pve-test/apps/yaoguang \
 	overlays/pve-test/apps/tianji \
 	overlays/pve-test/apps/tianxuan \
+	overlays/pve-test/apps/kaiyang \
 	overlays/pve-test/apps/chuanshe \
 	overlays/pve-test/apps/tianshi \
 	overlays/pve-prod/argocd \
