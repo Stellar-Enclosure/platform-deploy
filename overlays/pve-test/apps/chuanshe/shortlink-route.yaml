@@ -13,6 +13,11 @@ spec:
     kind: Gateway
     name: stellar-test-gw
     namespace: ziwei-test
+    sectionName: shortlink-entry-https
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: stellar-test-gw
+    namespace: ziwei-test
     sectionName: shortlink-entry-http
   rules:
   - matches:
