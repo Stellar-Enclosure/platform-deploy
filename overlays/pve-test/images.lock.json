@@ -279,9 +279,9 @@
       "name": "kaiyang",
       "repo": "kaiyang-service",
       "domain": "kaiyang",
-      "commit": "09297ad8d036b6dc15e123f762d8dd1a41358299",
-      "pipelineId": 3,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang@sha256:40495bdb541df2cb9de5b2951b87ee65dfa00a20e30cd97b7699fd973062e114",
+      "commit": "c73e81e75da247e10ae47e40287ab76e5490d3d9",
+      "pipelineId": 4,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/kaiyang@sha256:406c800f40c2f8cf130baf1a25b0641743c6c56b6d35193cbcfdf9c453ffd3d5",
       "trivySummary": {
         "status": "NotObserved"
       }
