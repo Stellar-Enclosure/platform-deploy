@@ -12,8 +12,8 @@ yaoguang:
     tenant-id: '119667689788309504'
     identity-tenant-id: '119667689788309504'
     service-user-id: stellar-test-yaoguang
-    expected-schema-version: '20261220_002'
-    expected-schema-sha256: 'c5d8cc98ae1a7b19586ed96505996bd73f37c751bb582087b7a3fb921fd29329'
+    expected-schema-version: '20261223_001'
+    expected-schema-sha256: 'bc30778b69dcf6b4a0c819b6899d74f7bd5127127febe57ec570d3dcac33ba4f'
     managed-ddl-enabled: false
   knowledge:
     workspace:
