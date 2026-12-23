@@ -229,7 +229,7 @@ spec:
           /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password --dbname="tianquan_single_test" \
             --set=ON_ERROR_STOP=1 --single-transaction <<'SQL'
           UPDATE tq_resource_menu
-          SET group_name = '消息中心', name = '消息运营概览', route = '/workbench', sort_order = 5, deleted = FALSE, update_time = CURRENT_TIMESTAMP
+          SET group_name = '运行概览', name = '触达总览报表', route = '/workbench', sort_order = 5, deleted = FALSE, update_time = CURRENT_TIMESTAMP
           WHERE id = 2401 AND app_code = 'chuanshe';
 
           UPDATE tq_resource_menu
@@ -244,16 +244,16 @@ spec:
           SET group_name = '消息中心', name = '模拟与沙箱收件箱', route = '/sandbox', sort_order = 40, deleted = FALSE, update_time = CURRENT_TIMESTAMP
           WHERE id = 2404 AND app_code = 'chuanshe';
 
+          DELETE FROM tq_role_menu_grant WHERE menu_id = 2405;
+
+          UPDATE tq_resource_menu
+          SET deleted = TRUE, update_time = CURRENT_TIMESTAMP
+          WHERE id = 2405 AND app_code = 'chuanshe';
+
           INSERT INTO tq_resource_menu (id, app_code, group_name, code, name, route, super_only, sort_order) VALUES
-          (2405, 'chuanshe', '短链中心', 'chuanshe.page.shortLinkOverview', '短链运营概览', '/short-links/overview', FALSE, 50),
           (2406, 'chuanshe', '短链中心', 'chuanshe.page.shortLinks',        '短链管理',     '/short-links',          FALSE, 60),
           (2407, 'chuanshe', '短链中心', 'chuanshe.page.shortLinkDomains',  '短链域名',     '/short-links/domains',  FALSE, 70)
           ON CONFLICT DO NOTHING;
-
-          UPDATE tq_resource_menu
-          SET group_name = '短链中心', code = 'chuanshe.page.shortLinkOverview', name = '短链运营概览', route = '/short-links/overview',
-              super_only = FALSE, sort_order = 50, deleted = FALSE, update_time = CURRENT_TIMESTAMP
-          WHERE id = 2405 AND app_code = 'chuanshe';
 
           UPDATE tq_resource_menu
           SET group_name = '短链中心', code = 'chuanshe.page.shortLinks', name = '短链管理', route = '/short-links',
@@ -271,7 +271,6 @@ spec:
           ON CONFLICT DO NOTHING;
 
           INSERT INTO tq_role_menu_grant (role_id, menu_id, data_scope, scope_targets) VALUES
-          (24, 2405, 'ALL', '[]'),
           (24, 2406, 'ALL', '[]'),
           (24, 2407, 'ALL', '[]')
           ON CONFLICT DO NOTHING;
@@ -286,7 +285,7 @@ spec:
           FROM tq_role_menu_grant g
           CROSS JOIN tq_resource_menu m
           WHERE g.menu_id = 2401
-            AND m.id IN (2405, 2406, 2407)
+            AND m.id IN (2406, 2407)
             AND NOT EXISTS (
                 SELECT 1 FROM tq_role_menu_grant existing
                 WHERE existing.role_id = g.role_id AND existing.menu_id = m.id
@@ -402,8 +401,10 @@ spec:
           /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password --dbname="tianquan_single_test" \
             --set=ON_ERROR_STOP=1 --single-transaction <<'SQL'
           INSERT INTO tq_app (app_code, app_name, domain_name, default_path, status, sort_order) VALUES
-          ('kaiyang', '开阳 · AI 质量与自动化测试平台', 'ziwei', '/workbench', 'ACTIVE', 72)
+          ('kaiyang', '开阳 · 项目管理与研发交付', 'ziwei', '/workbench', 'ACTIVE', 72)
           ON CONFLICT DO NOTHING;
+
+          UPDATE tq_app SET app_name = '开阳 · 项目管理与研发交付' WHERE app_code = 'kaiyang';
 
           INSERT INTO tq_tenant_app_subscription (tenant_id, app_code, effective_from, effective_to, create_time, update_time)
           SELECT t.id, 'kaiyang', CURRENT_TIMESTAMP - INTERVAL '1' DAY, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP

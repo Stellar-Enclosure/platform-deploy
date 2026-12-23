@@ -18,7 +18,7 @@
 | `ziwei-test-yaoguang` | `apps/yaoguang/` | 瑶光（知识库/检索问答/Wiki）：`yaoguang-stable`、`yaoguang-worker`、`yaoguang-canary`、`yaoguang-web`、S3 头像网络策略与 PreSync 迁移 Job |
 | `ziwei-test-tianji` | `apps/tianji/` | 天机（流程/任务/Agent 会话）：`tianji-agent-api`、`tianji-process-api`、`tianji-web` 及迁移 Job |
 | `ziwei-test-tianxuan` | `apps/tianxuan/` | 天璇（动态线程池监控与治理）：`tianxuan-service`、`tianxuan-web`、观测出口策略与控制台只读 RBAC |
-| `ziwei-test-kaiyang` | `apps/kaiyang/` | 开阳（AI 质量与自动化测试平台）：`kaiyang-service`、`kaiyang-web`、沙箱 Job RBAC 与观测/GitLab 出口策略 |
+| `ziwei-test-kaiyang` | `apps/kaiyang/` | 开阳（项目管理与研发交付平台）：`kaiyang-service`、`kaiyang-web`、沙箱 Job RBAC 与观测/GitLab 出口策略 |
 | `ziwei-test-chuanshe` | `apps/chuanshe/` | 传舍（通知与外部邮件投递）：`chuanshe-service`、`chuanshe-web`、`mailpit` 及外发邮件网络策略 |
 | `ziwei-test-tianshi` | `apps/tianshi/` | 天市套件（宗人 `zongren`、帛度 `bodu`、列肆 `liesi` 前后端 `*-service`/`*-web` 与网关入站策略） |
 
