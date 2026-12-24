@@ -63,7 +63,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: application
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:7361e0020ea07a5c2c9577723ab2e6dc4d135d4372f17e3f885e5836aaf8d57d
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:06b04e8ae1011c98453eb54c2302241ec416b1b983a0d283bdea6c5e14b9b6f6
         imagePullPolicy: IfNotPresent
         env:
         - name: SPRING_PROFILES_ACTIVE
@@ -229,7 +229,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.1.0
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: d214ed66-98
+          value: 514b4eae-99
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE

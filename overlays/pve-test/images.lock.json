@@ -15,9 +15,9 @@
       "name": "tianquan",
       "repo": "tianquan-service",
       "domain": "tianquan",
-      "commit": "d214ed66c116b7ab8411bdd0a187cc93c6941bb7",
-      "pipelineId": 98,
-      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:7361e0020ea07a5c2c9577723ab2e6dc4d135d4372f17e3f885e5836aaf8d57d",
+      "commit": "514b4eaee0da4749f6cd9f741d7b2db20d20e316",
+      "pipelineId": 99,
+      "imageRef": "harbor.k8s.internal.egon.top/stellar-ziwei/tianquan@sha256:06b04e8ae1011c98453eb54c2302241ec416b1b983a0d283bdea6c5e14b9b6f6",
       "trivySummary": {
         "status": "NotObserved"
       }
