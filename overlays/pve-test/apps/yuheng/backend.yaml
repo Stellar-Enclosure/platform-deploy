@@ -415,7 +415,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.4
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 2e42531f-71
+          value: aaf5f99f-73
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -434,7 +434,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:18dd43f33061ebe53ff648a5a6d981fba2bcbaf5831ea651c18d4552c9a41347
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:4aee660771f391ed331b35c7a4203ba0fec91706baf08fa5eb05efb46fde909c
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -612,7 +612,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:18dd43f33061ebe53ff648a5a6d981fba2bcbaf5831ea651c18d4552c9a41347
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:4aee660771f391ed331b35c7a4203ba0fec91706baf08fa5eb05efb46fde909c
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1023,7 +1023,7 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:18dd43f33061ebe53ff648a5a6d981fba2bcbaf5831ea651c18d4552c9a41347
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:4aee660771f391ed331b35c7a4203ba0fec91706baf08fa5eb05efb46fde909c
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1116,7 +1116,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:18dd43f33061ebe53ff648a5a6d981fba2bcbaf5831ea651c18d4552c9a41347
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-admin@sha256:4aee660771f391ed331b35c7a4203ba0fec91706baf08fa5eb05efb46fde909c
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -1544,7 +1544,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.4
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 2e42531f-71
+          value: aaf5f99f-73
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -1563,7 +1563,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:384ee6277fbb34a9c85f2cae42efbf77d7a78bd985761079adc54dcaaf2369c0
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:020b6bdc10314d8dfe227670ce8c2d8afabccde1f0e4885fec68b6bf75a8685c
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1668,7 +1668,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:384ee6277fbb34a9c85f2cae42efbf77d7a78bd985761079adc54dcaaf2369c0
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/mcp-access-service@sha256:020b6bdc10314d8dfe227670ce8c2d8afabccde1f0e4885fec68b6bf75a8685c
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
@@ -2026,7 +2026,7 @@ spec:
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_ARTIFACT_VERSION
           value: 0.0.4
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_BUILD_ID
-          value: 2e42531f-71
+          value: aaf5f99f-73
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_ADMIN_BASE_URL
           value: https://yuheng-admin.ziwei-test.svc.cluster.local:8080
         - name: EGON_COLA_COMPONENT_YUHENG_OPENAPI_REPORTING_CA_CERT_FILE
@@ -2045,7 +2045,7 @@ spec:
             secretKeyRef:
               key: secret-key
               name: yuheng-reporting-bootstrap
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:562af3dd907bb818d93001ea24440a9087248a0cb979ba13b828e5d5f326b2e0
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:ccbbdea104baadca53e792969696dccb47f2793adf560a063fc3af5169c17f4d
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -2140,7 +2140,7 @@ spec:
         command:
         - "/bin/sh"
         - "-ec"
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:562af3dd907bb818d93001ea24440a9087248a0cb979ba13b828e5d5f326b2e0
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/model-access-service@sha256:ccbbdea104baadca53e792969696dccb47f2793adf560a063fc3af5169c17f4d
         imagePullPolicy: IfNotPresent
         name: prepare-jdk-trust
         resources:
