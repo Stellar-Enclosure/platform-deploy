@@ -51,7 +51,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: nginx
-        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-web@sha256:e1f68f417ec023fc9dceb8a31c028edb57e1becf2334155aa4270bee81021ef2
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/tianquan-web@sha256:f712bb68d2b074bc707a00e8e4f117027326a1a25f87ef5059e91f8da3b62863
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
