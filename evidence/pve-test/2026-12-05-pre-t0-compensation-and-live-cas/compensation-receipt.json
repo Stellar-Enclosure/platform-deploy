@@ -1,0 +1,16 @@
+{
+  "archivedOldMarkers": {
+    "b15-catalog-close": "668e7085b51975e3a44d260b16ccd1f8ca81a37e4c95ac2689fbcb366205c4f1",
+    "b15-catalog-open": "30eaee2ab424589f49f96ff2d1fbb32f754cadc3d9cb57fdd87f49f39deaa96e",
+    "fix-owner-add-tianshu": "9c6d65929a0593e7b4c64b8501c3dbe12bb5d71c96a6172985bb20502188e39d"
+  },
+  "catalogOperation": "210ab66a-4f5a-40c9-a6d9-64729b8fcd09",
+  "completedAtUtc": "2026-12-05T01:17:42.541703+00:00",
+  "failedFixOperation": "14142c15-ecf7-4386-b9de-9482578a4c98",
+  "ingressGrantsPreserved": 9,
+  "ingressOpenMarkerRetained": true,
+  "oldWindowT0": "2026-12-04T13:30:10.806111+00:00",
+  "originalStateSha256": "e8e8b869f4cb4783079b84309136e9397f184646bd84c7d94209e3cd66d8e8dd",
+  "permitSha256": "df4c27ad99d2755680a30d570874003520439a1e4c069169616fb59dd82d2d6e",
+  "scope": "PRE_T0_COMPENSATION"
+}

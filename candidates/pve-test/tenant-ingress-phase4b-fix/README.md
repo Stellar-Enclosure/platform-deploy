@@ -45,6 +45,14 @@ python3 candidates/pve-test/tenant-ingress-phase4b-fix/preview.py --server-dry-r
 
 后续 rollout 与原生 owner 入口见 [新维护窗放行单](../../../evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/b2-confirmation.md) 和 [原生授权增补](../../../evidence/pve-test/2026-12-03-tenant-ingress-phase4b-fix/owner-grant-plan.md)。
 
+## Stage 1 控制入口例外
+
+保护参数的 `fix.controlEntry` 缺省或为 `null` 时使用两租户配置。经本窗复核已有 ACTIVE 控制身份 `119667689788309504` 与其控制目录 scope `81000001`、确认 `control` 的绑定／客户端／路由尚未建立后，使用这两个实际值分别填写 `identityTenantId` 和 `catalogScopeId`。初次发布使用渲染出的 `60-three-tenant-desired.yaml`，一个工单包含 `test1`、`test2` 的两条 CREATE 和 `control` 的一条 ADOPT。ADOPT 只启用 Portal 和天枢，沿用既有控制身份和权限，不需要初始主体。此后完整期望文档保留永久 `control` 条目。两个 QA 的同工单目录闸门、四目标 scope 和六份资格证据继续使用原流程。
+
+DNS 只添加 `control.stellar.k8s.internal.egon.top` 与 `auth-control.stellar.k8s.internal.egon.top` 两条精确记录。更新既有路由 VAP 时保留资源版本 CAS、发布器账号、父 Gateway、三 Header 覆写、固定路径／后端及 revision／fence 规则。`control` 只接受 `entry`、`portal`、`tianshu`、`auth` 四种路由名和控制身份，未启用的剑身和玉衡子弹窗仍被拒绝。真实更新前做 exact VAP server dry-run，安装后核对 CEL type checking，再以发布器身份预检控制入口正例以及其它 slug、主机名、身份、子应用和伪造 Header 的拒绝。独立守卫仍要求证书覆盖两个精确主机名。
+
+在工作区外，对守柄原生保护配置的 test 环境天枢 USER 应用模板调用 `project_control_runtime`。`openid`、`profile`、`tianshu:entry` 保持，业务 scope 精确为 `TIANSHU_READ`、`TIANSHU_WRITE`、`TIANSHU_PUBLISH`、`TIANSHU_CACHE`、`TIANSHU_I18N_READ`、`TIANSHU_AI_READ`、`TIANSHU_AI_WRITE`、`TIANSHU_SI_READ`、`TIANSHU_SI_WRITE`。这是 USER 委派上限，两个 QA 的天枢基础 RBAC 仍仅为 `TIANSHU_READ`。其它应用模板、旧 SERVICE issuer／client／grants 与 18120 路径沿用原值。候选清单只包含 Secret 引用，实际保护配置仍走原生校验、读回与受控发布。本窗新增的三条临时入口业务权限在验收后撤回并做读回。
+
 ## 复用的天枢 Admin FULL 权限制品
 
 两个天枢生产者输入必须在 repository、commit、buildId 和 producer artifact version 上一致。原 Nexus Starter 0.0.2 的运行 JAR 已封存并继续嵌入 Admin，其所带旧编译 fragment 使用原 buildId、原 commit 和 artifact version 0.0.1。此前封存从**同一个已验证 GitLab commit** 的未变 Starter `src` 单独编译聚合材料，只有 `permission.producerArtifactVersion` 覆盖为最终 Admin 的 0.0.3，Starter POM 的默认仍沿用 parent version。此前构建只发布 Admin GAV，本轮直接复用该封存制品。

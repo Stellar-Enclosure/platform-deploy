@@ -1,0 +1,19 @@
+{
+  "atUtc": "2026-12-04T10:22:55.088569+00:00",
+  "buckets": {
+    "migrate": 0,
+    "ops": 1,
+    "other": 0,
+    "runtime": 33
+  },
+  "budget": 122,
+  "emptyRoleRequired": false,
+  "expectedPrimaryWithVerifyFull": true,
+  "nativeProofSha256": "2fa708e3ac3f93335137f4f2b9924ae24b879e085a17d3044d4f2a07290067b2",
+  "ordinarySlots": 191,
+  "ordinaryUsed": 34,
+  "peerCount": 0,
+  "role": "yuheng_runtime",
+  "targetRoleSessions": 8,
+  "unrecognizedRetiredPeers": 0
+}

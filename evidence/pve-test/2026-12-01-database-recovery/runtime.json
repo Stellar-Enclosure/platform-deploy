@@ -1,0 +1,368 @@
+{
+  "checkedAtUtc": "2026-12-01T10:54:53.751855+00:00",
+  "database": {
+    "uid": "07ee9b10-8a0b-42db-aad3-e0e5602c353c",
+    "storage": {
+      "resizeInUseVolumes": true,
+      "size": "6Gi",
+      "storageClass": "ceph-rbd"
+    },
+    "phase": "Cluster in healthy state",
+    "readyInstances": 3,
+    "primary": "pg-test-1",
+    "timeline": 4,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-01T10:41:02Z",
+        "message": "Cluster is Ready",
+        "reason": "ClusterIsReady",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-11-26T05:00:47Z",
+        "message": "Cluster has been bootstrapped",
+        "reason": "BootstrapCompleted",
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastTransitionTime": "2026-11-26T05:01:15Z",
+        "message": "A single, unique system ID was found across reporting instances.",
+        "reason": "Unique",
+        "status": "True",
+        "type": "ConsistentSystemID"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T10:36:26Z",
+        "message": "Continuous archiving is working",
+        "reason": "ContinuousArchivingSuccess",
+        "status": "True",
+        "type": "ContinuousArchiving"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T10:52:37Z",
+        "message": "Backup was successful",
+        "reason": "LastBackupSucceeded",
+        "status": "True",
+        "type": "LastBackupSucceeded"
+      }
+    ]
+  },
+  "volumes": [
+    {
+      "name": "pg-test-1",
+      "uid": "3b8583fc-8be1-478d-a963-679ca4ecb8f9",
+      "volume": "pvc-3b8583fc-8be1-478d-a963-679ca4ecb8f9",
+      "uidPreserved": true,
+      "volumePreserved": true,
+      "requested": "6Gi",
+      "capacity": "6Gi"
+    },
+    {
+      "name": "pg-test-2",
+      "uid": "148d29ae-86a8-4b53-a73b-0a7e386f4e03",
+      "volume": "pvc-148d29ae-86a8-4b53-a73b-0a7e386f4e03",
+      "uidPreserved": true,
+      "volumePreserved": true,
+      "requested": "6Gi",
+      "capacity": "6Gi"
+    },
+    {
+      "name": "pg-test-3",
+      "uid": "ded01cb8-4dc9-4518-8e45-eea54651b822",
+      "volume": "pvc-ded01cb8-4dc9-4518-8e45-eea54651b822",
+      "uidPreserved": true,
+      "volumePreserved": true,
+      "requested": "6Gi",
+      "capacity": "6Gi"
+    }
+  ],
+  "filesystem": [
+    {
+      "pod": "pg-test-1",
+      "sizeBytes": 6265864192,
+      "usedBytes": 1299288064,
+      "availableBytes": 4949798912,
+      "usedPercent": "21%",
+      "pendingWalFiles": 0
+    },
+    {
+      "pod": "pg-test-2",
+      "sizeBytes": 6265864192,
+      "usedBytes": 1499332608,
+      "availableBytes": 4749754368,
+      "usedPercent": "24%",
+      "pendingWalFiles": 0
+    },
+    {
+      "pod": "pg-test-3",
+      "sizeBytes": 6265864192,
+      "usedBytes": 1264623616,
+      "availableBytes": 4984463360,
+      "usedPercent": "21%",
+      "pendingWalFiles": 0
+    }
+  ],
+  "postgres": {
+    "inRecovery": false,
+    "readOnly": "off",
+    "archive": {
+      "archived_count": 145,
+      "last_archived_wal": "000000040000000600000058",
+      "last_archived_time": "2026-12-01T10:51:27.085193+00:00",
+      "failed_count": 0,
+      "last_failed_wal": null,
+      "last_failed_time": null,
+      "stats_reset": "2026-12-01T10:36:25.139512+00:00"
+    },
+    "replicas": [
+      {
+        "application_name": "pg-test-2",
+        "state": "streaming",
+        "sync_state": "quorum",
+        "flush_bytes_behind": 0,
+        "replay_bytes_behind": 0
+      },
+      {
+        "application_name": "pg-test-3",
+        "state": "streaming",
+        "sync_state": "quorum",
+        "flush_bytes_behind": 0,
+        "replay_bytes_behind": 0
+      }
+    ]
+  },
+  "retention": {
+    "policy": "7d",
+    "recoveryWindow": {
+      "pg-test": {
+        "firstRecoverabilityPoint": "2026-11-26T05:03:15Z",
+        "lastFailedBackupTime": "2026-12-01T02:11:16Z",
+        "lastSuccessfulBackupTime": "2026-12-01T10:52:34Z"
+      }
+    }
+  },
+  "backup": {
+    "name": "pg-test-recovery-20261201",
+    "backupId": "20261201T104601",
+    "beginWal": "000000040000000600000057",
+    "endWal": "000000040000000600000059",
+    "instanceID": {
+      "ContainerID": "containerd://22c5e983e7f5b8c2b351eeedddc62ba0c7c297fa19991773478ec69a9d2c0664",
+      "podName": "pg-test-2",
+      "sessionID": "9b415ac7-a5b0-4739-980e-f20725d2da8a"
+    },
+    "phase": "completed",
+    "startedAt": "2026-12-01T10:46:01Z",
+    "stoppedAt": "2026-12-01T10:52:34Z"
+  },
+  "archiveBucket": {
+    "name": "cnpl-10-pg-test",
+    "quota": {
+      "enabled": true,
+      "check_on_raw": false,
+      "max_size": 21474836480,
+      "max_size_kb": 20971520,
+      "max_objects": -1
+    },
+    "usage": {
+      "rgw.main": {
+        "size": 5151602435,
+        "size_actual": 5154959360,
+        "size_utilized": 5151602435,
+        "size_kb": 5030862,
+        "size_kb_actual": 5034140,
+        "size_kb_utilized": 5030862,
+        "num_objects": 1646
+      },
+      "rgw.multimeta": {
+        "size": 0,
+        "size_actual": 0,
+        "size_utilized": 69,
+        "size_kb": 0,
+        "size_kb_actual": 0,
+        "size_kb_utilized": 1,
+        "num_objects": 1
+      }
+    }
+  },
+  "ceph": {
+    "health": {
+      "status": "HEALTH_OK",
+      "checks": {},
+      "mutes": []
+    },
+    "osds": {
+      "epoch": 359,
+      "num_osds": 3,
+      "num_up_osds": 3,
+      "osd_up_since": 1796121881,
+      "num_in_osds": 3,
+      "osd_in_since": 1795597976,
+      "num_remapped_pgs": 0
+    },
+    "placementGroups": [
+      {
+        "state_name": "active+clean",
+        "count": 88
+      }
+    ],
+    "noMaintenanceFlags": true,
+    "capacity": [
+      {
+        "id": 0,
+        "sizeBytes": 225481588736,
+        "usedBytes": 36480618496,
+        "weight": 0.205078125,
+        "status": "up"
+      },
+      {
+        "id": 1,
+        "sizeBytes": 225481588736,
+        "usedBytes": 36362784768,
+        "weight": 0.205078125,
+        "status": "up"
+      },
+      {
+        "id": 2,
+        "sizeBytes": 225481588736,
+        "usedBytes": 36391620608,
+        "weight": 0.205078125,
+        "status": "up"
+      }
+    ]
+  },
+  "identityServices": [
+    {
+      "name": "tianquan-jianshen-57788d978-6m8hm",
+      "uid": "9f02f441-1461-4860-86ab-02cc6008ce28",
+      "ready": true,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "deleting": null
+    },
+    {
+      "name": "tianquan-jianshen-57788d978-98jhq",
+      "uid": "3a02257d-0892-4af9-984e-2bb21eeac10b",
+      "ready": true,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "deleting": null
+    },
+    {
+      "name": "tianquan-jianshen-57788d978-9w5zs",
+      "uid": "22f07c44-2053-4669-8331-2aa879e2b76f",
+      "ready": true,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "deleting": null
+    },
+    {
+      "name": "tianquan-jianshen-57788d978-x646t",
+      "uid": "93a9677b-a210-41c5-b451-06f8272934a6",
+      "ready": true,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "deleting": null
+    },
+    {
+      "name": "tianquan-shoubing-stable-5bd965df7d-f7kbn",
+      "uid": "23883a5a-50f5-4f76-8c2a-8cded0a78f09",
+      "ready": true,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+      "deleting": null
+    },
+    {
+      "name": "tianquan-shoubing-stable-5bd965df7d-ltvsp",
+      "uid": "92651dd2-31a1-4b26-a456-dc269701ef59",
+      "ready": true,
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:261a36fd12296a5fb8c84fb4c3b196ec68b1ef984c269626a88128990cba575a",
+      "deleting": null
+    }
+  ],
+  "firstReplacedPod": {
+    "name": "tianquan-jianshen-57788d978-m4wg9",
+    "uid": "662fb1e6-e20a-4cf6-81a5-9147b9ae0693",
+    "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-30T11:37:06Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-30T11:37:17Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-30T18:46:33Z",
+        "message": "containers with unready status: [application]",
+        "observedGeneration": 1,
+        "reason": "ContainersNotReady",
+        "status": "False",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-30T18:46:33Z",
+        "message": "containers with unready status: [application]",
+        "observedGeneration": 1,
+        "reason": "ContainersNotReady",
+        "status": "False",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-30T11:37:05Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ]
+  },
+  "remainingReplacements": [
+    {
+      "oldPod": "tianquan-jianshen-57788d978-d9hf6",
+      "oldUid": "0a58c375-7a0a-4505-bcc3-bd0244c55fa7",
+      "newPod": "tianquan-jianshen-57788d978-98jhq",
+      "newUid": "3a02257d-0892-4af9-984e-2bb21eeac10b",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "ready": true,
+      "elapsedSeconds": 129
+    },
+    {
+      "oldPod": "tianquan-jianshen-57788d978-r9kws",
+      "oldUid": "68593ef7-62b9-4f08-aff2-aa66ce0e6d61",
+      "newPod": "tianquan-jianshen-57788d978-9w5zs",
+      "newUid": "22f07c44-2053-4669-8331-2aa879e2b76f",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "ready": true,
+      "elapsedSeconds": 124
+    },
+    {
+      "oldPod": "tianquan-jianshen-57788d978-w6dfk",
+      "oldUid": "5fd01810-592e-4858-8e53-303eaccc650c",
+      "newPod": "tianquan-jianshen-57788d978-x646t",
+      "newUid": "93a9677b-a210-41c5-b451-06f8272934a6",
+      "image": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-jianshen-admin@sha256:3719ad7521d1cfb5c2f72a47b2afdf0ecc83f5e1f3aa2d5353779832afff88f1",
+      "ready": true,
+      "elapsedSeconds": 124
+    }
+  ],
+  "backupReadback": {
+    "checkedAtUtc": "2026-12-01T10:54:07.581953+00:00",
+    "backupId": "20261201T104601",
+    "backupStatus": "completed",
+    "readerSecretRef": "pg-test-restore-s3",
+    "backupInfoStatus": "DONE",
+    "compressedBytes": 173433305,
+    "uncompressedBytes": 700948480,
+    "sha256": "5a860f9dfbcd7fa5910f6687a203fe83b465842c6d75a0b84daebc64857265a4",
+    "gzipIntegrityVerified": true,
+    "fullObjectRead": true,
+    "isolatedPitrExecuted": false
+  }
+}

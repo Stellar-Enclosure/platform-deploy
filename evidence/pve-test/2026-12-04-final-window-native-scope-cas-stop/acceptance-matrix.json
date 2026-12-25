@@ -1,0 +1,65 @@
+[
+  {
+    "case": "T01",
+    "description": "Gateway/Route/三头与固定目标",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": null
+  },
+  {
+    "case": "T02",
+    "description": "路径、深链、assets/config.js 与回源",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": null
+  },
+  {
+    "case": "T03",
+    "description": "双租户、双 tab 会话/storage 隔离",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": null
+  },
+  {
+    "case": "T04",
+    "description": "React登录、Wujie、IAM拒绝、S3头像、退出",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": null
+  },
+  {
+    "case": "T05",
+    "description": "18128/旧口/重复头/伪造来源拒绝",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": null
+  },
+  {
+    "case": "T06",
+    "description": "跨租户/issuer/audience/业务越权拒绝",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": null
+  },
+  {
+    "case": "T07",
+    "description": "ACK/epoch/租约/乱序与隔离恢复",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": null
+  },
+  {
+    "case": "T08",
+    "description": "双CREATE+WAITING_CATALOG同工单续跑及独立ADOPT",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": null
+  },
+  {
+    "case": "T09",
+    "description": "新旧并行、旧浏览器/API/SERVICE与控制管理入口",
+    "test1": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "test2": "NOT_EXECUTED_BLOCKED_BEFORE_TENANT_CREATION",
+    "partialEvidence": "Old seven TLS/static 14/14 and exact objects only; no full T09 pass"
+  }
+]

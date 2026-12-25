@@ -1,0 +1,133 @@
+{
+  "classification": "EXPIRED_ENVIRONMENT_PUBLIC_KEY_PROJECTION",
+  "errorCode": "IDP_PROJECTED_JWKS_UNAVAILABLE",
+  "startupFailurePath": [
+    "tenantIssuerAuthenticationManagerComponent.initialize:103",
+    "ProjectedJwksTrustStore.resolve:101",
+    "ProjectedJwksTrustStore.requireFresh:148"
+  ],
+  "condition": "current UTC instant >= validUntil",
+  "validUntilUtc": "2026-12-04T05:31:43Z",
+  "deployedProjectionGeneration": 1,
+  "nativeRealmTrustVersion": 0,
+  "actualConfiguredTrustFloor": 0,
+  "affectedConsumerSecretCount": 10,
+  "allProjectionSha256": "4c2d25196e243004865ef9db53f5de03ce2788263a1da439aca2d48570ead856",
+  "shoubingSecret": {
+    "name": "stellar-test-shoubing-identity",
+    "uid": "74cd1f65-c801-4bfb-87c3-37b5e55cc3c8",
+    "resourceVersion": "1305499",
+    "creationTimestamp": "2026-11-27T05:31:44Z",
+    "type": "Opaque",
+    "dataKeyNames": [
+      "jwks.json",
+      "service-credentials.json"
+    ],
+    "managers": []
+  },
+  "consumerSecrets": [
+    {
+      "namespace": "stellar-permission-test",
+      "name": "stellar-test-jianshen-identity",
+      "uid": "9c808ce1-b100-48ec-84aa-e2d8837cf8e6",
+      "resourceVersion": "1305501"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "stellar-test-shoubing-identity",
+      "uid": "74cd1f65-c801-4bfb-87c3-37b5e55cc3c8",
+      "resourceVersion": "1305499"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "stellar-test-tianshu-identity",
+      "uid": "2298aa0c-20c0-422b-86b2-9d33317fe5f1",
+      "resourceVersion": "1305495"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "stellar-test-yuheng-identity",
+      "uid": "7d681419-4fa0-4eeb-8a04-831016d42acf",
+      "resourceVersion": "1534272"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "name": "stellar-test-tianshu-identity",
+      "uid": "28d97abc-d715-4774-ab83-ddef07d7c7d6",
+      "resourceVersion": "1305498"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-yuheng-mcp-identity",
+      "uid": "59d5351a-7785-41e7-a461-2a4a69758eac",
+      "resourceVersion": "1534281"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-yuheng-llm-identity",
+      "uid": "40c41d8b-1253-4581-959c-b70160ecb46e",
+      "resourceVersion": "1534277"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-tianji-agent-identity",
+      "uid": "93f53c1f-6387-461e-88b2-f59572b48245",
+      "resourceVersion": "1643197"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-tianji-process-identity",
+      "uid": "6547c829-91d3-4bf4-b8b7-b8965d763302",
+      "resourceVersion": "1643198"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-yaoguang-identity",
+      "uid": "6b65dfa6-6b31-4b70-8ca4-ac28c341db71",
+      "resourceVersion": "1643196"
+    }
+  ],
+  "nativeAuthorityReadOnlyComparison": {
+    "status": "READ_ONLY_NATIVE_AUTHORITY_PUBLIC_KEYS_AND_TRUST_FLOOR_MATCH",
+    "readOnlyRollback": true,
+    "privateKeyColumnsSelected": false,
+    "atUtc": "2026-12-04T08:00:28.484404+00:00",
+    "rows": [
+      {
+        "issuerKind": "PLATFORM",
+        "nativeTrustVersion": 0,
+        "realmActive": true,
+        "exactPartitionAndTenant": true,
+        "activeKidMatchesProjection": true,
+        "publicKeyMatchesProjection": true,
+        "publicKeySha256": "6c72836222871e841265a23b5d1ed466710db10925db317796829f1e33b1e97d",
+        "kidSha256": "efdb492a2aeff4b7f8c81283608b132bf4eba7a946b10bbae9fd3020f9f1c63b",
+        "keyStatus": "ACTIVE",
+        "noOtherPublishedOrVerifyOnlyKeys": true
+      },
+      {
+        "issuerKind": "TENANT",
+        "nativeTrustVersion": 0,
+        "realmActive": true,
+        "exactPartitionAndTenant": true,
+        "activeKidMatchesProjection": true,
+        "publicKeyMatchesProjection": true,
+        "publicKeySha256": "49f2984da5acdf9eea8d9bd299feea6a9b2f1c4dee3d01afe1335355b0cc16ff",
+        "kidSha256": "f7156086f56da0582d92c5b40d7c949f27aaa8e0c0685dbc01ef54f511d23b71",
+        "keyStatus": "ACTIVE",
+        "noOtherPublishedOrVerifyOnlyKeys": true
+      }
+    ],
+    "actualConfiguredNativeTrustFloors": {
+      "PLATFORM": 0,
+      "TENANT": 0
+    },
+    "deployedProjectionGeneration": 1,
+    "nativeTrustAndProjectionAreIndependent": true
+  },
+  "sealedShoubingStarterSha256": "9d00aad51e1bf1ffa4f53b53e76d203e30071a7f84faaa5075cee3b14f3f8c63",
+  "sameStarterBytesInPreviousAndCurrentAdminImages": true,
+  "projectionRefreshed": false,
+  "privateKeyColumnsRead": false,
+  "rawPrivateLogsCommitted": false
+}

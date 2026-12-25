@@ -1,0 +1,117 @@
+{
+  "status": "PASS_10_OF_10",
+  "generation": 2,
+  "authorityAtUtc": "2026-12-04T08:35:36.809923Z",
+  "validUntilUtc": "2026-12-11T08:35:35Z",
+  "newJwksSha256": "de03b591225c658e1a2434489470415d37ecbce108abc6b6cae9d3d6026f2f98",
+  "dryRunCount": 10,
+  "serverDryRunsAllPassed": true,
+  "publicationCompletedAtUtc": "2026-12-04T08:38:41.437453Z",
+  "publishedReceiptSha256": "780a9234f00b5472020f989f19cd9379ea93b41b3cd7b83e0c6b150abd9f090b",
+  "nativeTrustVersionUnchanged": 0,
+  "configuredTrustFloorUnchanged": 0,
+  "noPrivateKeyRead": true,
+  "rawSecretObjectsOrCredentialsCommitted": false,
+  "targets": [
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-tianji-agent-identity",
+      "uid": "93f53c1f-6387-461e-88b2-f59572b48245",
+      "oldResourceVersion": "1643197",
+      "newResourceVersion": "7969149",
+      "fieldManager": "stellar-identity-bootstrap",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-tianji-process-identity",
+      "uid": "6547c829-91d3-4bf4-b8b7-b8965d763302",
+      "oldResourceVersion": "1643198",
+      "newResourceVersion": "7969156",
+      "fieldManager": "stellar-identity-bootstrap",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-yaoguang-identity",
+      "uid": "6b65dfa6-6b31-4b70-8ca4-ac28c341db71",
+      "oldResourceVersion": "1643196",
+      "newResourceVersion": "7969160",
+      "fieldManager": "stellar-identity-bootstrap",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-yuheng-llm-identity",
+      "uid": "40c41d8b-1253-4581-959c-b70160ecb46e",
+      "oldResourceVersion": "1534277",
+      "newResourceVersion": "7969176",
+      "fieldManager": "stellar-identity-wave-b",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-apps-test",
+      "name": "stellar-test-yuheng-mcp-identity",
+      "uid": "59d5351a-7785-41e7-a461-2a4a69758eac",
+      "oldResourceVersion": "1534281",
+      "newResourceVersion": "7969181",
+      "fieldManager": "stellar-identity-wave-b",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "stellar-test-jianshen-identity",
+      "uid": "9c808ce1-b100-48ec-84aa-e2d8837cf8e6",
+      "oldResourceVersion": "1305501",
+      "newResourceVersion": "7969193",
+      "fieldManager": "stellar-identity-bootstrap",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-permission-test",
+      "name": "stellar-test-shoubing-identity",
+      "uid": "74cd1f65-c801-4bfb-87c3-37b5e55cc3c8",
+      "oldResourceVersion": "1305499",
+      "newResourceVersion": "7969202",
+      "fieldManager": "stellar-identity-bootstrap",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "stellar-test-tianshu-identity",
+      "uid": "2298aa0c-20c0-422b-86b2-9d33317fe5f1",
+      "oldResourceVersion": "1305495",
+      "newResourceVersion": "7969211",
+      "fieldManager": "stellar-identity-bootstrap",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-platform-test",
+      "name": "stellar-test-yuheng-identity",
+      "uid": "7d681419-4fa0-4eeb-8a04-831016d42acf",
+      "oldResourceVersion": "1534272",
+      "newResourceVersion": "7969223",
+      "fieldManager": "stellar-identity-wave-b",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    },
+    {
+      "namespace": "stellar-system-test",
+      "name": "stellar-test-tianshu-identity",
+      "uid": "28d97abc-d715-4774-ab83-ddef07d7c7d6",
+      "oldResourceVersion": "1305498",
+      "newResourceVersion": "7969233",
+      "fieldManager": "stellar-identity-bootstrap",
+      "otherKeysAndOwnerBoundariesUnchanged": true,
+      "status": "PUBLISHED_READBACK_OK"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "phase": 1,
+  "status": "COMPLETED_AWAITING_USER_PHASE_CONFIRMATION",
+  "authorization": "User approved tenant-ingress-phase0-v1 and S02 minimum fix; Phase 2-4 remain gated",
+  "sdkVersions": {
+    "shared": "0.1.10",
+    "jianshenReact": "0.1.4"
+  },
+  "packageDelivery": {
+    "selected": "Published and verified internal Nexus 0.1.10/0.1.4; controlled packages retained only as preparation evidence",
+    "formalLocksChanged": true,
+    "primaryCleanNpmCi": "PASS for four frontend repositories",
+    "isolatedFormalBuilds": "PASS for four frontends",
+    "futureRegistryUrlsFabricated": false,
+    "bunLockUsed": false
+  },
+  "primaryGitCommitsOrPushes": {
+    "sdkInternalDev": "7c7ace349a40903b41d3693360dbae1d872a6a7a",
+    "frontends": false,
+    "platformDeploy": false,
+    "githubPushes": false
+  },
+  "onlineKubernetesChanges": {
+    "temporarySdkCiPodsOnly": true,
+    "jobs": [
+      637,
+      636
+    ],
+    "runnerChanged": false,
+    "businessWorkloadsOrRoutesChanged": false
+  },
+  "nextPhaseStarted": false,
+  "phase2Findings": [
+    "Exact standalone login paths for Jianshen and Yuheng missing from approved auth exception routes; confirm exact allowlist amendment before gateway integration.",
+    "Permission snapshot issuer canonicalization currently rejects https origin without trailing slash; Phase 2 must align host issuer contract across producer and consumers.",
+    "Yaoguang avatar URL and issuer validation still use old root path/tenant issuer; Phase 2 must adapt backend returned URL before real avatar acceptance.",
+    "Tianshu SPA /apps conflicts with approved /tianshu/apps Java forwarding rule; confirm a precise API-only route before live deep-link acceptance."
+  ],
+  "internalNexusPublicationAuthorizedByUser": true,
+  "publicNpmPublicationAuthorized": false,
+  "sdkInternalDevPush": {
+    "commit": "7c7ace349a40903b41d3693360dbae1d872a6a7a",
+    "result": "fast-forward",
+    "authorizedBy": "explicit user approval in this chat"
+  },
+  "primarySdkHead": "7c7ace349a40903b41d3693360dbae1d872a6a7a",
+  "primarySdkCommitRecorded": true,
+  "ciSchedulingWorkaround": "Only exact SDK temporary Pod build request 2Gi -> 1536Mi using UID/RV-guarded pods/resize after successful server dry-run; limit6Gi and helper64Mi unchanged. No shared Runner changes.",
+  "completedAt": "2026-12-02T03:12:00.509642-04:00",
+  "newCandidateImagesBuilt": false,
+  "candidateStaticManifestsApplied": false,
+  "onlineAppOrRouteChanges": false,
+  "phase2ContractStatus": "BLOCKED_PENDING_ISSUER_COMPATIBILITY_AMENDMENT",
+  "artifactLinkChecks": {
+    "checked": 37,
+    "missing": 0
+  },
+  "sdkChecks": {
+    "s02Focused": 90,
+    "sharedFull": 179,
+    "reactSdkFull": 49,
+    "permissionTools": 153,
+    "layoutAndRoute": 23,
+    "allPassed": true
+  },
+  "staticBrowserChecks": "PASS with explicit Phase 2 origin-only issuer blocker",
+  "sameOriginIframeChecks": "PASS for persistent storage boundaries",
+  "sourceChanges": {
+    "backendJava": false,
+    "legacyDeploymentManifests": false,
+    "publicRoutes": false,
+    "newStaticCandidateManifestsOnly": true
+  }
+}

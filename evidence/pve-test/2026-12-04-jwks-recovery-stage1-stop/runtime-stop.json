@@ -1,0 +1,78 @@
+{
+  "T0Utc": "2026-12-04T07:24:02.706935+00:00",
+  "stoppedAtUtc": "2026-12-04T08:45:22.881056+00:00",
+  "action": "start-shou",
+  "errorCode": "OAUTH_SECURITY_RECOVERY_REPLICA_INCOMPLETE",
+  "casAccepted": true,
+  "latestObservationAtUtc": "2026-12-04T08:53:06.768820+00:00",
+  "bothShoubingReady": true,
+  "podRestarts": [
+    {
+      "name": "tianquan-shoubing-stable-bd8fc64cc-jzwk7",
+      "restartCount": 0,
+      "uid": "e5c7243c-d92a-4bf6-a434-bf19bb208807"
+    },
+    {
+      "name": "tianquan-shoubing-stable-bd8fc64cc-q9877",
+      "restartCount": 1,
+      "uid": "6952ce96-beaa-43e2-971e-e7de35ef063e"
+    }
+  ],
+  "runningExecutableSha256ByPod": {
+    "6952ce96-beaa-43e2-971e-e7de35ef063e": "f4237e7054267ce880b658a26607dbb994ec95f273d0a55dec99cc4dc163e2a5",
+    "e5c7243c-d92a-4bf6-a434-bf19bb208807": "f4237e7054267ce880b658a26607dbb994ec95f273d0a55dec99cc4dc163e2a5"
+  },
+  "legacyShouServiceEndpoints": {
+    "tianquan-shoubing": {
+      "readyPods": [
+        "6952ce96-beaa-43e2-971e-e7de35ef063e",
+        "e5c7243c-d92a-4bf6-a434-bf19bb208807"
+      ],
+      "serviceUid": "5ea78826-b765-4142-ae05-768329873a85"
+    },
+    "tianquan-shoubing-rpc": {
+      "readyPods": [
+        "6952ce96-beaa-43e2-971e-e7de35ef063e",
+        "e5c7243c-d92a-4bf6-a434-bf19bb208807"
+      ],
+      "serviceUid": "8e0d4eae-7ef3-4ed0-b158-e6144ce80b89"
+    },
+    "tianquan-shoubing-rpc-stable": {
+      "readyPods": [
+        "6952ce96-beaa-43e2-971e-e7de35ef063e",
+        "e5c7243c-d92a-4bf6-a434-bf19bb208807"
+      ],
+      "serviceUid": "887fb00d-c0d4-4479-8be6-2ed41182882a"
+    },
+    "tianquan-shoubing-token": {
+      "readyPods": [
+        "6952ce96-beaa-43e2-971e-e7de35ef063e",
+        "e5c7243c-d92a-4bf6-a434-bf19bb208807"
+      ],
+      "serviceUid": "98bec431-8e29-467d-ac00-499cafe2a016"
+    }
+  },
+  "otherSevenWriterDeploymentsRemainZero": true,
+  "oldSevenStaticTls": "14/14 PASS",
+  "gatewayRoutesDnsTlsUnchanged": true,
+  "fourArgoPaused": true,
+  "seventeenHpaUnchanged": true,
+  "pool": {
+    "completeVisibility": true,
+    "ordinarySlots": 191,
+    "ordinaryUsed": 18,
+    "section": "pool",
+    "targetDatabases": [
+      {
+        "datname": "tianquan_shoubing_test",
+        "idle_in_transaction": 0,
+        "lock_waiters": 0,
+        "sessions": 6,
+        "usename": "shoubing_runtime"
+      }
+    ]
+  },
+  "stage2Started": false,
+  "stage3Started": false,
+  "specAudit": "BLOCKED_STARTUP_ANOMALY_NOT_SIGNED_OFF"
+}

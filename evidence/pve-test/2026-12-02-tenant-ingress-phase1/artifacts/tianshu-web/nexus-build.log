@@ -1,0 +1,21 @@
+
+> @stellar-enclosure/stellar-enclosure-tianshu-web@0.0.1 build
+> node scripts/build.mjs
+
+vite v8.1.5 building client environment for production...
+[2Ktransforming...✓ 3230 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.64 kB │ gzip:   0.39 kB
+dist/permission-build.json          1.01 kB │ gzip:   0.64 kB
+dist/favicon.png                  865.34 kB
+dist/assets/index-B5h4HRUd.css      4.01 kB │ gzip:   1.50 kB
+dist/assets/index-DFLk96sx.js   1,768.42 kB │ gzip: 537.15 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 583ms
+{"status":"BUILT","mode":"PINNED_COMMIT","buildId":"tenant-path-phase1-nexus-logo-tianshu-web","manifestDigest":"f256a5fc59038f0b7f3700590861a2e697c7a8b82a22c2381522c8f332c7b927","artifactDigest":"0bd8d27ca88d70f3ec427fd77562a8b07242d2c07ef6749fd384d4c7b3c878d5"}

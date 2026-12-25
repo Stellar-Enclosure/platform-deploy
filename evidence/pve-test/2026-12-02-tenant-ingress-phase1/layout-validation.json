@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "mode": "NEXUS_LOCKED",
+  "scope": "Existing layout and router tests on clean isolated Nexus consumer checkouts containing the updated base-aware logo sources.",
+  "runStartedAtUtc": "2026-12-02T07:06:38Z",
+  "nodeVersion": "v24.22.3",
+  "vitestVersion": "4.1.10",
+  "testFilesPassed": 3,
+  "testsPassed": 23,
+  "testsFailed": 0,
+  "apps": [
+    {
+      "app": "jianshen",
+      "repository": "tianquan-jianshen-web",
+      "checkout": "/private/tmp/stellar-tenant-phase1.K1GkYVkW/src/tianquan-jianshen-web",
+      "checkoutCommit": "3d94c37d9deffe5a42679fa0a07a264c2b295eaf",
+      "layoutSource": "src/app/router.tsx",
+      "layoutSourceSha256": "0baa77a561ffb3a18a8deee464c079cc883e50ff14adc34056bb8f29947f8410",
+      "testFile": "src/app/App.integration.test.tsx",
+      "command": [
+        "/private/tmp/stellar-idle-verify.CVpfhT9s/node24/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/app/App.integration.test.tsx"
+      ],
+      "testFilesPassed": 1,
+      "testsPassed": 9,
+      "testsFailed": 0
+    },
+    {
+      "app": "yuheng",
+      "repository": "yuheng-web",
+      "checkout": "/private/tmp/stellar-tenant-phase1.K1GkYVkW/src/yuheng-web",
+      "checkoutCommit": "b5a182a0903d6d94254606639693732281744c2d",
+      "layoutSource": "src/layouts/AdminLayout.tsx",
+      "layoutSourceSha256": "c15a7518cb3dd79dfce3c45283896afb3f622e0c6b41d6bec0ca0f4019ee0820",
+      "testFile": "src/layouts/AdminLayout.test.tsx",
+      "command": [
+        "/private/tmp/stellar-idle-verify.CVpfhT9s/node24/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/layouts/AdminLayout.test.tsx"
+      ],
+      "testFilesPassed": 1,
+      "testsPassed": 6,
+      "testsFailed": 0
+    },
+    {
+      "app": "tianshu",
+      "repository": "tianshu-web",
+      "checkout": "/private/tmp/stellar-tenant-phase1.K1GkYVkW/src/tianshu-web",
+      "checkoutCommit": "fbb8d65d99d2be363a6b6112b708180ce5cb6e13",
+      "layoutSource": "src/layouts/AdminLayout.tsx",
+      "layoutSourceSha256": "4cf1371459b933ca4ed52fd14c770bbeb9826d476c7a517de42dacf2c11eff0c",
+      "testFile": "src/layouts/AdminLayout.test.tsx",
+      "command": [
+        "/private/tmp/stellar-idle-verify.CVpfhT9s/node24/bin/node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/layouts/AdminLayout.test.tsx"
+      ],
+      "testFilesPassed": 1,
+      "testsPassed": 8,
+      "testsFailed": 0
+    }
+  ]
+}

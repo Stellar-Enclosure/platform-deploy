@@ -1,0 +1,81 @@
+{
+  "status": "PARTIAL_STOPPED_BEFORE_NEW_B2_T0",
+  "reportedAtUtc": "2026-12-05T01:35:12.675607+00:00",
+  "requestedTask1Compensation": "COMPLETED_LIVE_NATIVE_RECEIPTS_VERIFIED",
+  "requestedTask2FreshCas": "IMPLEMENTED_ISOLATED_CHECKS_PASS_NOT_RUN_ON_CLUSTER",
+  "requestedTask3ThreeStageCloseout": "NOT_STARTED_PRE_T0_CONFIG_METASPACE_OOM",
+  "newB2T0": null,
+  "newBusinessWindowRecorded": false,
+  "newBackupsOrValidateExecuted": false,
+  "ddlExecuted": false,
+  "applicationCodeChanged": false,
+  "businessImagesResealed": false,
+  "existingTenImagesRetained": true,
+  "temporaryCatalogGroups": {
+    "count": 8,
+    "originalDisabledRestored": 4,
+    "originalActivePreservedAndTemporaryCredentialsRotated": 4,
+    "localCredentialsRemaining": 0,
+    "nativeCloseSha256": "6da55ec4f7540b40ec19f452ecb97578ff9c587b447f1b27fa5cc9ab8afc0b9e"
+  },
+  "ingressGrantsPreserved": 9,
+  "failedFixJobAndSecretDeletedWithUidPreconditions": true,
+  "resolvedMarkersArchived": 3,
+  "oldAuditsAndReceiptsPreserved": true,
+  "liveCasOperatorHelperSha256": "a54d051a7e94b995deaeec4fd2d5278d482f9ad9ac0f8d0a084b693100ac4176",
+  "liveCasMaxRetries": 3,
+  "liveCasMaxAttempts": 4,
+  "liveCasBackoffMilliseconds": [
+    100,
+    200,
+    300
+  ],
+  "liveCasPerStepBudgetSeconds": 45,
+  "verification": {
+    "javaSemantics": 14,
+    "pythonContracts": 5,
+    "sealedShouBootLoaderPlan": "PASS",
+    "liveNewScopeMutations": 0
+  },
+  "configIncident": {
+    "previousCause": "java.lang.OutOfMemoryError: Metaspace",
+    "metaspaceLimitMiB": 160,
+    "heapMaxMiB": 384,
+    "memoryRequestMiB": 900,
+    "memoryLimitMiB": 1024,
+    "restartCounts": [
+      1,
+      1
+    ],
+    "previousExitCode": 3,
+    "currentlyReady": true,
+    "configurationImageAndPodUidsUnchanged": true,
+    "metaspaceTrendUnavailable": true,
+    "classloaderLeakNotProven": true,
+    "noJvmParametersChanged": true
+  },
+  "legacyHttpsStaticChecksPassed": 14,
+  "oldRoutesAndListenersRetained": 7,
+  "gatewayHealthy": true,
+  "argoApplicationsPaused": 4,
+  "hpaSpecsRetainedFrozen": 17,
+  "stage2Started": false,
+  "stage3Started": false,
+  "humanColdHotGateSamples": 0,
+  "test1AndTest2Created": false,
+  "qaSubjectsCreated": 0,
+  "adoptSamplesCreated": 0,
+  "tenantEntryNamespaceCreated": false,
+  "publisherSixPostNamespaceDryRunsExecuted": false,
+  "newListenerAdded": false,
+  "narrowSocketCidrsMeasured": false,
+  "specAudit": "PARTIAL_RUNTIME_REQUIREMENTS_UNVERIFIED",
+  "remainingOwnerPlaintextFiles": {
+    "temporaryCatalog": 0,
+    "longTermIngressPendingProtectedSecretProjection": 5
+  },
+  "backupCredentialProjectionsDeleted": true,
+  "storageSshTunnelClosed": true,
+  "localControlSocketAbsent": true,
+  "finalGitopsCommitOrPushPerformed": false
+}

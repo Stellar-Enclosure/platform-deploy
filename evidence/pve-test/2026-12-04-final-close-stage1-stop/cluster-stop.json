@@ -1,0 +1,123 @@
+{
+  "atUtc": "2026-12-04T07:55:52.875924+00:00",
+  "knownSpecMutationsOnly": true,
+  "gatewayAndOldRoutesUnchanged": true,
+  "oldSevenStaticTls": "14/14 PASS",
+  "fourArgoPaused": true,
+  "seventeenHpaUnchanged": true,
+  "dnsAndTlsUnchanged": true,
+  "dedicatedNamespaceCreated": false,
+  "writerDeployments": {
+    "stellar-apps-test/yaoguang-worker": {
+      "noControllerReplicas": true,
+      "observedGenerationMatches": true,
+      "pods": [],
+      "readyReplicas": 0,
+      "replicas": 0,
+      "resourceVersion": "7734233",
+      "specSha256": "6245040fabe0e10ea1e5359d58e936754affcfce84ef9f49dd3a70c3da2265bb",
+      "uid": "f092e8d4-188f-4b5c-be63-42e3e019f818"
+    },
+    "stellar-permission-test/tianquan-jianshen": {
+      "noControllerReplicas": true,
+      "observedGenerationMatches": true,
+      "pods": [],
+      "readyReplicas": 0,
+      "replicas": 0,
+      "resourceVersion": "7734270",
+      "specSha256": "1fa30bce131fdcb5f6279eb0f576d77be275a0e293605b2607a0806541f7ef1f",
+      "uid": "b9481d8b-e8c5-4c68-b39d-7e43d31b9bd0"
+    },
+    "stellar-permission-test/tianquan-shoubing-stable": {
+      "noControllerReplicas": false,
+      "observedGenerationMatches": true,
+      "pods": [
+        {
+          "deleting": false,
+          "images": {
+            "application": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:5237da42b2ca41c4ca35dddcd7ed520b2cc282e88683151f4d5f0470a717e6b4"
+          },
+          "name": "tianquan-shoubing-stable-bd8fc64cc-wc8lv",
+          "uid": "07878728-9cec-4e94-9464-7999a13054f9"
+        },
+        {
+          "deleting": false,
+          "images": {
+            "application": "harbor.k8s.internal.egon.top/stellar-enclosure/tianquan-shoubing-admin@sha256:5237da42b2ca41c4ca35dddcd7ed520b2cc282e88683151f4d5f0470a717e6b4"
+          },
+          "name": "tianquan-shoubing-stable-bd8fc64cc-qf6s4",
+          "uid": "7a9ca371-edc2-4d92-b15b-038ef9f36983"
+        }
+      ],
+      "readyReplicas": 0,
+      "replicas": 2,
+      "resourceVersion": "7935961",
+      "specSha256": "b5d6839980d3e02d1e55f07e9977f39093c7ead9bd0a2ea685231ea30b7fc58e",
+      "uid": "990aac93-61fb-482d-86d1-4f7d263b0eec"
+    },
+    "stellar-platform-test/tianshu-admin-stable": {
+      "noControllerReplicas": true,
+      "observedGenerationMatches": true,
+      "pods": [],
+      "readyReplicas": 0,
+      "replicas": 0,
+      "resourceVersion": "7734397",
+      "specSha256": "61bc7af72558c47e27d3ce5843bfb82c0b21b614d2033f64d22b506a2de435cd",
+      "uid": "03c0f47c-a78a-4e9d-8dcc-3523ecec783b"
+    },
+    "stellar-system-test/tianshu-config": {
+      "noControllerReplicas": true,
+      "observedGenerationMatches": true,
+      "pods": [],
+      "readyReplicas": 0,
+      "replicas": 0,
+      "resourceVersion": "7734440",
+      "specSha256": "7dc421fcabbae015501d836b287c9b4ec18ec00e96b96795d27d9f5d66ee1025",
+      "uid": "30f80c7d-3bf0-4871-a0ab-27b634af43a0"
+    },
+    "stellar-system-test/tianshu-config-publisher": {
+      "noControllerReplicas": true,
+      "observedGenerationMatches": true,
+      "pods": [],
+      "readyReplicas": 0,
+      "replicas": 0,
+      "resourceVersion": "7734483",
+      "specSha256": "0dc3661adf0baa44354e0243a8dcd3bfdedbdb7663f0f073e01363368cd24047",
+      "uid": "64a79c5e-b5dc-4f71-8d9e-3e263ae2bf38"
+    },
+    "stellar-system-test/tianshu-observer": {
+      "noControllerReplicas": true,
+      "observedGenerationMatches": true,
+      "pods": [],
+      "readyReplicas": 0,
+      "replicas": 0,
+      "resourceVersion": "7734528",
+      "specSha256": "81e7639fd05bf35f72c47c6b786fed15856d84368ef03c0e42403152fa79c485",
+      "uid": "554c9505-51ef-4dd3-ba16-db7b91763313"
+    },
+    "stellar-system-test/yuheng-publisher": {
+      "noControllerReplicas": true,
+      "observedGenerationMatches": true,
+      "pods": [],
+      "readyReplicas": 0,
+      "replicas": 0,
+      "resourceVersion": "7708510",
+      "specSha256": "fd787448a20c73e5db11926669e31d2fa3fe3d1a1fc38645d298a7cdd2b2b196",
+      "uid": "eeda2299-781d-4e54-83a3-82ca8f2232e1"
+    }
+  },
+  "appliedActions": [
+    "source-wave-a",
+    "source-wave-b",
+    "source-wave-c",
+    "shou-template",
+    "start-shou replicas 0->2 accepted; 0 Ready, startup failed"
+  ],
+  "threeWaveSourceRevision": "9cb819438ffe10f035791e70a079b51e927c1f2e",
+  "autoSyncTriggered": false,
+  "dynamicApiRestored": false,
+  "humanFiveRequestGate": "NOT_RUN",
+  "gatewayWildcardCas": "NOT_RUN",
+  "measured18128Or18129Cidrs": null,
+  "oldEntryRetired": false
+}

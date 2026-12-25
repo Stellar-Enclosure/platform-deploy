@@ -1,0 +1,42 @@
+{
+  "nativeClose": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/catalog-prep/operator-batch/current-1530/catalog/catalog.close.json",
+    "sha256": "6da55ec4f7540b40ec19f452ecb97578ff9c587b447f1b27fa5cc9ab8afc0b9e"
+  },
+  "compensationComplete": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/pre-window/authorized-recovery-20261205T010703Z/catalog-compensation/COMPENSATION-COMPLETE.json",
+    "sha256": "5530950f9a22d8ecaef844f1835a95aed80bcf77dc708a135952482286b702f3"
+  },
+  "ingressBefore": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/pre-window/authorized-recovery-20261205T010703Z/catalog-compensation/ingress-before.json",
+    "sha256": "0d2594e40b4b8f8021087f1cfc9f6358d2be3e4e6abaa13dabe9341be76801cd"
+  },
+  "ingressAfter": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/pre-window/authorized-recovery-20261205T010703Z/catalog-compensation/ingress-after.json",
+    "sha256": "bfedc414467d1e8fabfc5d7060968ecb609a5da638356b4d4d9645baa959738a"
+  },
+  "liveCasJar": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/catalog-prep/fix-owner-live-cas/FixOwnerScopeLiveCas.jar",
+    "sha256": "a54d051a7e94b995deaeec4fd2d5278d482f9ad9ac0f8d0a084b693100ac4176"
+  },
+  "configDiagnostics": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/pre-window/authorized-recovery-20261205T010703Z/readonly-preflight/current-physical-v3-core/stellar-system-test--tianshu-config.json",
+    "sha256": "2e259395069662ac5e5543c533e154e1331599303ce1043c5245359dbfd60554"
+  },
+  "protectedPlatformAndOldStatic": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/pre-window/authorized-recovery-20261205T010703Z/readonly-preflight/current-physical-v3.platform-old-static.json",
+    "sha256": "ab1bb82af4fa5bab28452bed6a4393ef35da2e25e0d2694eda3d8ada273bd29e"
+  },
+  "dnsTlsConfigmaps": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/pre-window/authorized-recovery-20261205T010703Z/readonly-preflight/current-physical-v3.existing-infra.json",
+    "sha256": "e33f167d463ba6112c0102c6b033d3f4947b82b557a89c7a9b736699b48d1096"
+  },
+  "prometheusReadback": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/pre-window/authorized-recovery-20261205T010703Z/config-exit-tail-readonly/metaspace-prometheus.json",
+    "sha256": "8e16f004110685b81cbe083ebf2f02816fdc8a1b58cbca58615c125eac72164c"
+  },
+  "failedCleanup": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/pre-window/authorized-recovery-20261205T010703Z/catalog-compensation/fix-cleanup-complete.json",
+    "sha256": "abceb9503220a0ffdd8ae03c349622a9aa8811622531ad60b0b9d01327ddaa91"
+  }
+}

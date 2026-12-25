@@ -1,0 +1,154 @@
+{
+  "checkedAt": "2026-12-02T06:47:58.483666+00:00",
+  "project": 11,
+  "pipeline": 272,
+  "job": 637,
+  "namespace": "ci-build",
+  "pod": "runner-ozc64ygl0-project-11-concurrent-0-8g0mqjnq",
+  "mode": "server dry-run only",
+  "workers": [
+    {
+      "name": "worker01",
+      "allocatableMi": 12223.1,
+      "scheduledRequestsMi": 10706.0,
+      "schedulerHeadroomMi": 1517.1,
+      "workingSetMi": 8269.6,
+      "allocatableMinusWorkingSetMi": 3953.5,
+      "afterReserving1600MiFromWorkingSetMi": 2353.5,
+      "metricsTimestamp": "2026-12-02T06:47:44Z",
+      "metricsWindow": "20.081s",
+      "conditions": {
+        "MemoryPressure": "False",
+        "Ready": "True"
+      }
+    },
+    {
+      "name": "worker02",
+      "allocatableMi": 12223.1,
+      "scheduledRequestsMi": 10484.0,
+      "schedulerHeadroomMi": 1739.1,
+      "workingSetMi": 8972.8,
+      "allocatableMinusWorkingSetMi": 3250.3,
+      "afterReserving1600MiFromWorkingSetMi": 1650.3,
+      "metricsTimestamp": "2026-12-02T06:47:39Z",
+      "metricsWindow": "10.059s",
+      "conditions": {
+        "MemoryPressure": "False",
+        "Ready": "True"
+      }
+    }
+  ],
+  "observed": {
+    "targetUid": "dfd3b84a-f669-4de6-9662-993f8c23dfc5",
+    "phase": "Pending",
+    "node": null,
+    "resourceVersion": "6045326",
+    "resources": {
+      "build": {
+        "limits": {
+          "cpu": "4",
+          "ephemeral-storage": "8Gi",
+          "memory": "6Gi"
+        },
+        "requests": {
+          "cpu": "1",
+          "ephemeral-storage": "256Mi",
+          "memory": "2Gi"
+        }
+      },
+      "helper": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "50m",
+          "memory": "64Mi"
+        }
+      }
+    },
+    "annotations": {
+      "job.runner.gitlab.com/id": "637",
+      "job.runner.gitlab.com/name": "stellar-ci-files",
+      "job.runner.gitlab.com/sha": "7c7ace349a40903b41d3693360dbae1d872a6a7a",
+      "project.runner.gitlab.com/id": "11"
+    }
+  },
+  "patch": [
+    {
+      "op": "test",
+      "path": "/metadata/uid",
+      "value": "dfd3b84a-f669-4de6-9662-993f8c23dfc5"
+    },
+    {
+      "op": "test",
+      "path": "/metadata/resourceVersion",
+      "value": "6045326"
+    },
+    {
+      "op": "test",
+      "path": "/spec/containers/0/name",
+      "value": "build"
+    },
+    {
+      "op": "test",
+      "path": "/spec/containers/0/resources/requests/memory",
+      "value": "2Gi"
+    },
+    {
+      "op": "replace",
+      "path": "/spec/containers/0/resources/requests/memory",
+      "value": "1536Mi"
+    }
+  ],
+  "admittedDryRun": {
+    "build": {
+      "limits": {
+        "cpu": "4",
+        "ephemeral-storage": "8Gi",
+        "memory": "6Gi"
+      },
+      "requests": {
+        "cpu": "1",
+        "ephemeral-storage": "256Mi",
+        "memory": "1536Mi"
+      }
+    },
+    "helper": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "50m",
+        "memory": "64Mi"
+      }
+    }
+  },
+  "result": "DRY_RUN_ADMITTED_REQUEST_UNCHANGED",
+  "persistedResources": {
+    "build": {
+      "limits": {
+        "cpu": "4",
+        "ephemeral-storage": "8Gi",
+        "memory": "6Gi"
+      },
+      "requests": {
+        "cpu": "1",
+        "ephemeral-storage": "256Mi",
+        "memory": "2Gi"
+      }
+    },
+    "helper": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "50m",
+        "memory": "64Mi"
+      }
+    }
+  },
+  "targetStillUnscheduled": true
+}

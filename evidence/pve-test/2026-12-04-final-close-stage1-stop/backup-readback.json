@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "dataTransport": "PostgreSQL 18 native pg_dump with TLS verify-full over pinned storage02 SSH, not API:6443 exec stream",
+  "prefix": "tenant-ingress-b2/phase4b2-rerun-20261204T072402Z/",
+  "independentIdentity": true,
+  "objectsVerified": 9,
+  "fullChecksumsVerified": true,
+  "manifestSha256": "fae05fb032fa62298f158ea7065e0c5a904a6748ddbf24dde761a08a4cdb7f91",
+  "completedAtUtc": "2026-12-04T07:34:25.688323+00:00",
+  "elapsedSeconds": 622.981388,
+  "oneTransportRetryBudgetUsed": false,
+  "priorIncomplete154243072ByteDumpRemoved": true,
+  "completedPriorGenerationsPreserved": true,
+  "dockerUsed": false
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "offline candidate templates; no images built, no Kubernetes API calls",
+  "objects": 10,
+  "deployments": 4,
+  "services": 4,
+  "gatewayOrRouteObjects": 0,
+  "rendererCases": 4,
+  "legacyOverlayFilesUnchanged": 69,
+  "phase2BackendRepositoriesUnchanged": 4,
+  "podReadinessObserved": false,
+  "imageDigestFixtureOnly": true
+}

@@ -1,0 +1,269 @@
+{
+  "status": "POD_EXECUTED_AND_CLEANED_UP",
+  "pipeline": 272,
+  "project": 11,
+  "commit": "7c7ace349a40903b41d3693360dbae1d872a6a7a",
+  "podSummaries": {
+    "637": {
+      "worker": "worker02",
+      "started": {
+        "init-permissions": "2026-12-02T06:49:05Z",
+        "build": "2026-12-02T06:49:05Z",
+        "helper": "2026-12-02T06:49:06Z"
+      },
+      "normalCleanupEvents": 2,
+      "warningsFollowingScheduling": []
+    },
+    "636": {
+      "worker": "worker02",
+      "started": {
+        "init-permissions": "2026-12-02T06:50:49Z",
+        "build": "2026-12-02T06:50:49Z",
+        "helper": "2026-12-02T06:50:49Z"
+      },
+      "normalCleanupEvents": 2,
+      "warningsFollowingScheduling": []
+    }
+  },
+  "filteredEvents": {
+    "checkedAt": "2026-12-02T06:53:10.530955+00:00",
+    "jobs": {
+      "637": {
+        "pod": "runner-ozc64ygl0-project-11-concurrent-0-8g0mqjnq",
+        "uid": "dfd3b84a-f669-4de6-9662-993f8c23dfc5",
+        "events": [
+          {
+            "reason": "FailedScheduling",
+            "type": "Warning",
+            "observedAt": "2026-12-02T06:47:34.032206Z",
+            "count": 1,
+            "insufficientMemory": true
+          },
+          {
+            "reason": "Scheduled",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:04.309635Z",
+            "count": 1,
+            "worker": "worker02"
+          },
+          {
+            "reason": "Pulled",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:05Z",
+            "count": 1,
+            "container": "init-permissions"
+          },
+          {
+            "reason": "Created",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:05Z",
+            "count": 1,
+            "container": "init-permissions"
+          },
+          {
+            "reason": "Started",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:05Z",
+            "count": 1,
+            "container": "init-permissions"
+          },
+          {
+            "reason": "Pulled",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:05Z",
+            "count": 1,
+            "container": "build"
+          },
+          {
+            "reason": "Created",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:05Z",
+            "count": 1,
+            "container": "build"
+          },
+          {
+            "reason": "Started",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:05Z",
+            "count": 1,
+            "container": "build"
+          },
+          {
+            "reason": "Pulled",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:05Z",
+            "count": 1,
+            "container": "helper"
+          },
+          {
+            "reason": "Created",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:05Z",
+            "count": 1,
+            "container": "helper"
+          },
+          {
+            "reason": "Started",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:06Z",
+            "count": 1,
+            "container": "helper"
+          },
+          {
+            "reason": "Killing",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:11Z",
+            "count": 1,
+            "container": "build"
+          },
+          {
+            "reason": "Killing",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:49:11Z",
+            "count": 1,
+            "container": "helper"
+          }
+        ]
+      },
+      "636": {
+        "pod": "runner-ozc64ygl0-project-11-concurrent-0-3ys0w89v",
+        "uid": "f7dca4b0-7826-4d01-909e-65b6cb91278b",
+        "events": [
+          {
+            "reason": "FailedScheduling",
+            "type": "Warning",
+            "observedAt": "2026-12-02T06:49:15.491924Z",
+            "count": 1,
+            "insufficientMemory": true
+          },
+          {
+            "reason": "Scheduled",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:48.214934Z",
+            "count": 1,
+            "worker": "worker02"
+          },
+          {
+            "reason": "Pulled",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "init-permissions"
+          },
+          {
+            "reason": "Created",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "init-permissions"
+          },
+          {
+            "reason": "Started",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "init-permissions"
+          },
+          {
+            "reason": "Pulled",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "build"
+          },
+          {
+            "reason": "Created",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "build"
+          },
+          {
+            "reason": "Started",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "build"
+          },
+          {
+            "reason": "Pulled",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "helper"
+          },
+          {
+            "reason": "Created",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "helper"
+          },
+          {
+            "reason": "Started",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:50:49Z",
+            "count": 1,
+            "container": "helper"
+          },
+          {
+            "reason": "Killing",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:51:53Z",
+            "count": 1,
+            "container": "build"
+          },
+          {
+            "reason": "Killing",
+            "type": "Normal",
+            "observedAt": "2026-12-02T06:51:53Z",
+            "count": 1,
+            "container": "helper"
+          }
+        ]
+      }
+    }
+  },
+  "workerObservations": [
+    {
+      "checkedAt": "2026-12-02T06:52:27.401467+00:00",
+      "workers": {
+        "worker01": {
+          "MemoryPressure": "False",
+          "Ready": "True"
+        },
+        "worker02": {
+          "MemoryPressure": "False",
+          "Ready": "True"
+        }
+      },
+      "publishPodPresent": false
+    },
+    {
+      "checkedAt": "2026-12-02T06:52:45.131992+00:00",
+      "workers": {
+        "worker01": {
+          "MemoryPressure": "False",
+          "Ready": "True"
+        },
+        "worker02": {
+          "MemoryPressure": "False",
+          "Ready": "True"
+        }
+      },
+      "publishPodPresent": false
+    }
+  ],
+  "podRestartCount": null,
+  "podRestartCountReason": "Pod was already absent before this observation; no repeated start or restart warning events observed",
+  "pipelineExitStatusProvenByThisEvidence": false,
+  "sharedRunner": {
+    "cpu_request": "1000m",
+    "memory_request": "2Gi",
+    "memory_limit": "6Gi",
+    "helper_memory_request": "64Mi",
+    "memory_request_overwrite_max_allowed": null,
+    "poll_timeout": "480"
+  },
+  "sharedRunnerBaselineVerified": true
+}

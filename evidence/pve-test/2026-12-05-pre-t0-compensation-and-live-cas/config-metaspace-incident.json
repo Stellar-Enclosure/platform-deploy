@@ -1,0 +1,48 @@
+{
+  "status": "STOP_BEFORE_NEW_B2_T0_CONFIG_METASPACE_OOM",
+  "observedAtUtc": "2026-12-05T01:28:31.679568+00:00",
+  "newWindowT0": null,
+  "businessFreezeStarted": false,
+  "preT0CompensationCompleted": true,
+  "applicationCodeChanged": false,
+  "sealedImagesChanged": false,
+  "deploymentUidAndGenerationAndSpecAndImageUnchanged": true,
+  "configJvmMetaspaceLimitMiB": 160,
+  "configJvmHeapMaximumMiB": 384,
+  "exitOnOutOfMemoryErrorPreserved": true,
+  "containerMemoryRequestMiB": 900,
+  "containerMemoryLimitMiB": 1024,
+  "pods": [
+    {
+      "pod": "tianshu-config-6b7cb9d945-49mmr",
+      "uid": "759d0072-a7b2-49df-aa29-6f86894e7090",
+      "restartCount": 1,
+      "currentlyReady": true,
+      "priorExit": {
+        "exitCode": 3,
+        "finishedAt": "2026-12-04T22:58:26Z",
+        "reason": "Error",
+        "startedAt": "2026-12-04T14:26:23Z"
+      },
+      "confirmedPreviousLogCause": "java.lang.OutOfMemoryError: Metaspace",
+      "previousTailSha256": "4a13f8f21ef2e6372164e02a9368f6c6bf93551d7ea3df60b95f5b43dc2a7911"
+    },
+    {
+      "pod": "tianshu-config-6b7cb9d945-xsvf9",
+      "uid": "a89fce70-61e4-4e53-9785-c3427503c160",
+      "restartCount": 1,
+      "currentlyReady": true,
+      "priorExit": {
+        "exitCode": 3,
+        "finishedAt": "2026-12-04T22:55:55Z",
+        "reason": "Error",
+        "startedAt": "2026-12-04T14:26:23Z"
+      },
+      "confirmedPreviousLogCause": "java.lang.OutOfMemoryError: Metaspace",
+      "previousTailSha256": "1823c06ec34503c1c982086444625d0a47911de6c2e659fdde43c91b1c7f3fac"
+    }
+  ],
+  "oldSevenEntriesMustRemain": true,
+  "argoAndHpaRemainFrozen": true,
+  "unresolved": "Cause of metaspace exhaustion and safe long-term bound require verification; do not infer classloader leak solely from OOM"
+}

@@ -1,0 +1,13 @@
+{
+  "checkedAtUtc": "2026-12-01T10:54:53.177553+00:00",
+  "flow": "Fresh Authorization Code + PKCE request to login page; no user credentials submitted",
+  "tlsVerification": true,
+  "httpStatus": 200,
+  "totalSeconds": 0.5119,
+  "redirects": 1,
+  "finalPath": "/tenants/119667689788309504/login",
+  "title": [
+    "Sign in · Stellar Enclosure"
+  ],
+  "temporarilyUnavailable": false
+}

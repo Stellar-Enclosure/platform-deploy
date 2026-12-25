@@ -1,0 +1,236 @@
+
+> @stellar-enclosure/stellar-enclosure-web-sdk-workspace@0.0.1 test
+> npm run build && npm run test --workspaces && npm run permissions:test
+
+
+> @stellar-enclosure/stellar-enclosure-web-sdk-workspace@0.0.1 build
+> npm run permissions:verify && npm run build --workspace @stellar-enclosure/stellar-enclosure-web-shared && npm run build --workspace @stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk
+
+
+> @stellar-enclosure/stellar-enclosure-web-sdk-workspace@0.0.1 permissions:verify
+> node scripts/permission-manifest.mjs verify
+
+{"status":"VERIFIED","mode":"LOCAL_UNCOMMITTED","contractSha256":"57b2e69d04e4f73680e0cb39f1cbb5626a49eac651ef982209aedb58f1e9eb65"}
+
+> @stellar-enclosure/stellar-enclosure-web-shared@0.1.10 build
+> rm -rf dist && tsc -b --emitDeclarationOnly && vite build
+
+vite v8.2.0 building client environment for production...
+[2Ktransforming...✓ 48 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/react-permissions.js                  0.15 kB │ gzip:  0.11 kB
+dist/permissions.js                        0.91 kB │ gzip:  0.40 kB
+dist/permissions-vj7AK5oP.js               0.99 kB │ gzip:  0.56 kB
+dist/PermissionGate-DHRaaMJX.js            1.78 kB │ gzip:  0.88 kB
+dist/vite-plugin.js                        1.80 kB │ gzip:  0.89 kB
+dist/permissionSnapshotCache-Bj7lQPYz.js   8.63 kB │ gzip:  3.01 kB
+dist/admin-web-shared.js                  91.56 kB │ gzip: 29.22 kB
+
+✓ built in 32ms
+
+> @stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk@0.1.4 build
+> vite build && tsc --emitDeclarationOnly
+
+vite v8.2.0 building client environment for production...
+[2Ktransforming...✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.js  21.05 kB │ gzip: 6.22 kB
+
+✓ built in 14ms
+
+> @stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk@0.1.4 test
+> tsc --noEmit --pretty false && vitest run
+
+
+ RUN  v4.1.10 /private/tmp/stellar-tenant-phase1.K1GkYVkW/src/web-sdk/packages/stellar-enclosure-tianquan-jianshen-react-sdk
+
+
+ Test Files  9 passed (9)
+      Tests  49 passed (49)
+   Start at  22:31:56
+   Duration  10.00s (transform 2.40s, setup 0ms, import 46.41s, tests 1.35s, environment 12.32s)
+
+
+> @stellar-enclosure/stellar-enclosure-web-shared@0.1.10 test
+> vitest run
+
+
+ RUN  v4.1.10 /private/tmp/stellar-tenant-phase1.K1GkYVkW/src/web-sdk/packages/stellar-enclosure-web-shared
+
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+Not implemented: Window's getComputedStyle() method: with pseudo-elements
+
+ Test Files  17 passed (17)
+      Tests  179 passed (179)
+   Start at  22:32:06
+   Duration  5.02s (transform 1.31s, setup 1.72s, import 10.67s, tests 5.56s, environment 11.82s)
+
+
+> @stellar-enclosure/stellar-enclosure-web-sdk-workspace@0.0.1 permissions:test
+> node --test scripts/permissions/*.test.mjs
+
+✔ backend references are deterministic and retain the fixed manifest ownership (2.6565ms)
+✔ a failed generation removes the old output and never overwrites its input (298.061917ms)
+✔ consumer preparation fails closed and removes stale generated references (6.99225ms)
+✔ consumer scan resolves explicit frontend uses from the pinned backend and fails closed on a changed pin (504.5455ms)
+✔ a failed consumer build invalidates prior manifest and deployment evidence before requiring credentials-free configuration (15.312125ms)
+✔ Vite requires this invocation digest and embeds exactly the reviewed evidence (7.792583ms)
+✔ RC JAR canonical bytes and three SHA-256 projections match Java fixtures (1.302834ms)
+✔ metadata-only changes do not change the policy digest (1.292875ms)
+✔ canonical JSON has deterministic escaping and rejects unsafe numbers, Unicode and depth (0.330292ms)
+✔ CI binds one embedded FULL manifest, final bytes and actual producer commit (300.296125ms)
+✔ two competing root and Boot manifests are rejected even when the archive digest matches (82.365166ms)
+✔ CI register and activate reject LOCAL tools before reading targets or credentials (32.101708ms)
+✔ LOCAL source can prepare dry-run intents but cannot execute any online command (430.772417ms)
+✔ RC/JDK25 locale: en (4.009834ms)
+✔ RC/JDK25 locale: en-US (0.118708ms)
+✔ RC/JDK25 locale: zh-CN (0.058625ms)
+✔ RC/JDK25 locale: zh-Hans-CN (0.056584ms)
+✔ RC/JDK25 locale: es-419 (0.057333ms)
+✔ RC/JDK25 locale: sr-Latn-RS (0.04375ms)
+✔ RC/JDK25 locale: en-SU (0.042ms)
+✔ RC/JDK25 locale: sh (0.039458ms)
+✔ RC/JDK25 locale: tl (0.049709ms)
+✔ RC/JDK25 locale: eng (0.092791ms)
+✔ RC/JDK25 locale: iw-IL (0.053708ms)
+✔ RC/JDK25 locale: in-ID (0.042084ms)
+✔ RC/JDK25 locale: ji (0.033ms)
+✔ RC/JDK25 locale: he-IL (0.032125ms)
+✔ RC/JDK25 locale: id-ID (0.051875ms)
+✔ RC/JDK25 locale: yi (0.049459ms)
+✔ RC/JDK25 locale: EN-us (0.030917ms)
+✔ RC/JDK25 locale: en-us (0.028542ms)
+✔ RC/JDK25 locale: zh-hans-CN (0.029541ms)
+✔ RC/JDK25 locale: zh-HANS-cn (0.037ms)
+✔ RC/JDK25 locale: und (0.028583ms)
+✔ RC/JDK25 locale: und-US (0.040375ms)
+✔ RC/JDK25 locale: und-x-foo (0.031625ms)
+✔ RC/JDK25 locale: UND-x-foo (0.027875ms)
+✔ RC/JDK25 locale: x-foo (0.103958ms)
+✔ RC/JDK25 locale: x-lvariant-posix (0.030875ms)
+✔ RC/JDK25 locale: en_US (0.025292ms)
+✔ RC/JDK25 locale: en--US (0.029ms)
+✔ RC/JDK25 locale: en- (0.025333ms)
+✔ RC/JDK25 locale: e-US (0.024959ms)
+✔ RC/JDK25 locale: abcdefghi (0.031959ms)
+✔ RC/JDK25 locale: en-1234 (0.03825ms)
+✔ RC/JDK25 locale: en-abcde (0.029375ms)
+✔ RC/JDK25 locale: en-ABCD (0.036ms)
+✔ RC/JDK25 locale: zh-cmn-Hans-CN (0.03025ms)
+✔ RC/JDK25 locale: cmn-Hans-CN (0.028416ms)
+✔ RC/JDK25 locale: zh-yue-Hant-HK (0.028541ms)
+✔ RC/JDK25 locale: yue-Hant-HK (0.029167ms)
+✔ RC/JDK25 locale: en-abc-def-US (0.029125ms)
+✔ RC/JDK25 locale: abcde-cmn (0.02875ms)
+✔ RC/JDK25 locale: en-US-posix (0.027458ms)
+✔ RC/JDK25 locale: en-US-POSIX (0.038708ms)
+✔ RC/JDK25 locale: en-US-Posix (0.027417ms)
+✔ RC/JDK25 locale: en-US-posix-posix (0.052041ms)
+✔ RC/JDK25 locale: sl-rozaj-biske-1994 (0.034084ms)
+✔ RC/JDK25 locale: de-DE-1901 (0.026792ms)
+✔ RC/JDK25 locale: en-abc (0.028125ms)
+✔ RC/JDK25 locale: en-a-foo-b-bar (0.034042ms)
+✔ RC/JDK25 locale: en-b-bar-a-foo (0.027917ms)
+✔ RC/JDK25 locale: en-A-foo (0.0255ms)
+✔ RC/JDK25 locale: en-a-FOO (0.02425ms)
+✔ RC/JDK25 locale: en-a-foo-a-bar (0.027792ms)
+✔ RC/JDK25 locale: en-a (0.021792ms)
+✔ RC/JDK25 locale: en-0-foo (0.02125ms)
+✔ RC/JDK25 locale: en-x-FOO (0.039833ms)
+✔ RC/JDK25 locale: en-x-foo (0.024291ms)
+✔ RC/JDK25 locale: en-x-a-B (0.021958ms)
+✔ RC/JDK25 locale: en-x-a-b (0.037792ms)
+✔ RC/JDK25 locale: en-u-ca-gregory-nu-latn (0.031708ms)
+✔ RC/JDK25 locale: en-u-nu-latn-ca-gregory (0.03075ms)
+✔ RC/JDK25 locale: en-u-CA-gregory (0.024208ms)
+✔ RC/JDK25 locale: en-u-ca-GREGORY (0.022291ms)
+✔ RC/JDK25 locale: en-u-kn-true (0.0215ms)
+✔ RC/JDK25 locale: en-u-kn (0.033167ms)
+✔ RC/JDK25 locale: en-u-ca (0.024666ms)
+✔ RC/JDK25 locale: en-u-foo-bar-ca-gregory (0.023833ms)
+✔ RC/JDK25 locale: en-u-bar-foo-ca-gregory (0.023ms)
+✔ RC/JDK25 locale: en-u-foo-foo (0.021ms)
+✔ RC/JDK25 locale: en-u-ca-gregory-ca-buddhist (0.026875ms)
+✔ RC/JDK25 locale: en-x-lvariant-POSIX (0.020708ms)
+✔ RC/JDK25 locale: en-x-lvariant-abc (0.020375ms)
+✔ RC/JDK25 locale: en-x-foo-lvariant-abc (0.018917ms)
+✔ RC/JDK25 locale: en-x-LVARIANT-abc (0.020125ms)
+✔ RC/JDK25 locale: en-x-lvariant-ABC (0.019292ms)
+✔ RC/JDK25 locale: en-x-lvariant-posix-abc (0.019084ms)
+✔ RC/JDK25 locale: en-x-lvariant-foo-bar (0.018458ms)
+✔ RC/JDK25 locale: en-x-lvariant (0.017708ms)
+✔ RC/JDK25 locale: en-x-foo-lvariant (0.020083ms)
+✔ RC/JDK25 locale: ja-JP-x-lvariant-JP (0.021458ms)
+✔ RC/JDK25 locale: ja-Latn-JP-x-lvariant-JP (0.028792ms)
+✔ RC/JDK25 locale: th-TH-x-lvariant-TH (0.030083ms)
+✔ RC/JDK25 locale: no-NO-x-lvariant-NY (0.021709ms)
+✔ RC/JDK25 locale: ja-JP-u-ca-japanese-x-lvariant-JP (0.021041ms)
+✔ RC/JDK25 locale: en-x-foo-lvariant-1234-abc (0.019792ms)
+✔ RC/JDK25 locale: art-lojban (0.017167ms)
+✔ RC/JDK25 locale: cel-gaulish (0.023917ms)
+✔ RC/JDK25 locale: en-GB-oed (0.018084ms)
+✔ RC/JDK25 locale: i-ami (0.015833ms)
+✔ RC/JDK25 locale: i-bnn (0.015917ms)
+✔ RC/JDK25 locale: i-default (0.018ms)
+✔ RC/JDK25 locale: i-enochian (0.017792ms)
+✔ RC/JDK25 locale: i-hak (0.015875ms)
+✔ RC/JDK25 locale: i-klingon (0.015917ms)
+✔ RC/JDK25 locale: i-lux (0.016209ms)
+✔ RC/JDK25 locale: i-mingo (0.017709ms)
+✔ RC/JDK25 locale: i-navajo (0.01975ms)
+✔ RC/JDK25 locale: i-pwn (0.0155ms)
+✔ RC/JDK25 locale: i-tao (0.015417ms)
+✔ RC/JDK25 locale: i-tay (0.015417ms)
+✔ RC/JDK25 locale: i-tsu (0.015375ms)
+✔ RC/JDK25 locale: no-bok (0.017458ms)
+✔ RC/JDK25 locale: no-nyn (0.016167ms)
+✔ RC/JDK25 locale: sgn-BE-FR (0.016041ms)
+✔ RC/JDK25 locale: sgn-BE-NL (0.01575ms)
+✔ RC/JDK25 locale: sgn-CH-DE (0.01525ms)
+✔ RC/JDK25 locale: zh-guoyu (0.015417ms)
+✔ RC/JDK25 locale: zh-hakka (0.018167ms)
+✔ RC/JDK25 locale: zh-min (0.016625ms)
+✔ RC/JDK25 locale: zh-min-nan (0.0165ms)
+✔ RC/JDK25 locale: zh-xiang (0.015125ms)
+✔ manifest locales follow the JDK contract without ICU preferred-alias folding (2.700083ms)
+✔ Java whitespace rules preserve nonbreaking source text (1.820042ms)
+✔ fixed artifact/schema/fixture hashes verify and local tools cannot distribute or register (190.644541ms)
+✔ source, dependency and extracted contract tampering fails closed (123.362833ms)
+✔ CC and registration bind the fixed resource, full scope, reviewed digests and one operation id (28.378ms)
+✔ ambiguous mutation failures never retry or replace the operation id (18.838959ms)
+✔ CAS and authorization failures have separate exit classes and no retry (36.787084ms)
+✔ original-outcome lookup keeps producer ids in query and distinguishes missing operations (7.982666ms)
+✔ status waits read the same operation and pending never becomes a completed result (1.15625ms)
+✔ activation accepts only existing qualification ids and verifies the returned complete set (16.596458ms)
+✔ credential files must be owner-only and their contents never appear in errors (8.122375ms)
+✔ target profiles reject inline credentials, unsafe targets and misleading environment names (16.1155ms)
+✔ frontend-only deployment retains the backend version while requiring server review (7.520583ms)
+✔ backend-only deployment retains the frontend and expired qualifications block activation planning (11.253167ms)
+✔ incomplete producer sets, missing field references and stale active manifests cannot pass (5.567167ms)
+✔ file inventory derives producer versions from descriptor and registration receipts (27.498875ms)
+✔ a reported authorization expansion blocks the plan (3.039708ms)
+✔ optional role impact compares API and field expressions without claiming a full authorization decision (2.645167ms)
+✔ CLI produces no activation for an unchanged set and removes stale output on invalid inventory (250.856167ms)
+✔ const/import aliases, static members and arrays are parsed without loading application modules (90.857209ms)
+✔ dynamic expressions, missing imports, side effects and spoofed markers fail without execution (55.821125ms)
+✔ missing expected modules and empty declaration output fail instead of producing FULL (26.179375ms)
+✔ CLI writes a local evidence report, invalidates stale output on failure and forbids online use (165.759375ms)
+✔ strict JSON parsing rejects duplicate keys, invalid numbers and malformed Unicode (0.872625ms)
+✔ schema and semantic rules reject unknown fields, missing modules, collisions and unowned keys (4.391167ms)
+✔ empty FULL requires deliberate clear intent and PARTIAL never becomes FULL (0.337792ms)
+✔ Java PUBLIC and INTERNAL FIELD classifications need no policy and never become frontend-owned (1.274084ms)
+✔ multiple null-prototype AST objects obey JSON uniqueItems without invoking object methods (1.361208ms)
+✔ verify-consumers accepts tianji-web as a known consumer and rejects unknown consumers (1.017584ms)
+✔ reconcileConsumerLock rejects version mismatch and tampered integrity in verify mode (0.439791ms)
+ℹ tests 153
+ℹ suites 0
+ℹ pass 153
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1448.185667

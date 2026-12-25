@@ -1,0 +1,25 @@
+{
+  "observations": [
+    {
+      "pod": "tianshu-config-6b7cb9d945-49mmr",
+      "hourBeforeOOMPoints": 60,
+      "hourBeforeOOMMaxWorkingSetMiB": 631.758,
+      "lastBeforeOOMWorkingSetMiB": 631.059,
+      "lastBeforeOOMAtUtc": "2026-12-04T22:58:00+00:00",
+      "latestWorkingSetMiB": 672.059,
+      "containerMemoryLimitMiB": 1024
+    },
+    {
+      "pod": "tianshu-config-6b7cb9d945-xsvf9",
+      "hourBeforeOOMPoints": 60,
+      "hourBeforeOOMMaxWorkingSetMiB": 674.414,
+      "lastBeforeOOMWorkingSetMiB": 674.414,
+      "lastBeforeOOMAtUtc": "2026-12-04T22:55:00+00:00",
+      "latestWorkingSetMiB": 684.98,
+      "containerMemoryLimitMiB": 1024
+    }
+  ],
+  "metaspaceJvmSeriesAvailable": false,
+  "causeFromPreviousContainerLog": "OutOfMemoryError: Metaspace",
+  "notProven": "classloader growth source or steady-state bound"
+}

@@ -1,0 +1,114 @@
+{
+  "web-sdk": {
+    "head": "ea97edf94db388062989813af4a046b5283c77e3",
+    "status": " M package-lock.json\n M packages/stellar-enclosure-tianquan-jianshen-react-sdk/package.json\n M packages/stellar-enclosure-web-shared/package.json\n M scripts/release-shared-internal.sh\n"
+  },
+  "portal": {
+    "head": "2eef8e3eeab66b731af690f9d7fed2327e208068",
+    "status": " M .gitignore\n M index.html\n M vite.config.ts\n?? .superdesign/\n?? docs/\n"
+  },
+  "tianquan-jianshen-web": {
+    "head": "243591507721bf10990d4ca045f10c58d7626266",
+    "status": " M index.html\n M vite.config.ts\n"
+  },
+  "yuheng-web": {
+    "head": "95adf95ea4d553cdf6b55b2b25c4805afff6664a",
+    "status": " M index.html\n M vite.config.ts\n?? public/\n"
+  },
+  "tianshu-web": {
+    "head": "12addc114a1ae4a479aa612cc6c942b7710598fd",
+    "status": " M index.html\n M vite.config.ts\n"
+  },
+  "platform-deploy": {
+    "head": "bf59ef191f7ff80d1c2bac38bef1cd5ee5a4d157",
+    "status": "?? docs/egon/\n?? evidence/pve-test/2026-12-01-database-recovery/\n?? evidence/pve-test/2026-12-02-shoubing-retention-release/\n"
+  },
+  "tianquan-shoubing-service": {
+    "head": "f409315bceb6a153e981739ce811d73494a52927",
+    "status": ""
+  },
+  "tianquan-jianshen-service": {
+    "head": "5824a7b70e76fca359175319aa6ffad7c6b3e971",
+    "status": ""
+  },
+  "tianshu-service": {
+    "head": "67825811319e1e6807a69f2e41e9b71ccf0b53cc",
+    "status": ""
+  },
+  "yuheng-service": {
+    "head": "735fe0c3dc284983e0dadcffebc46227c9d679b0",
+    "status": ""
+  },
+  "protectedFiles": {
+    "platform-deploy/overlays/pve-test/secrets-contract.json": "8819f6b995d29b2051db09b9b71edae36dea4c5f4db0431954ebb9318bfa5486",
+    "platform-deploy/overlays/pve-test/images.lock.json": "1aeace1457b8aa5d5e4e4544d3ffe5076f8bcc2ee7beff77e2af456e34f7b645",
+    "platform-deploy/overlays/pve-test/argocd/kustomization.yaml": "c9e97cb9ee184cb2b9ebb415c8537d7a9827c542594560d6b093d28aa03c8a7f",
+    "platform-deploy/overlays/pve-test/argocd/stellar-test.yaml": "d675f012911bc2ae6e2a035744a1581cfee4e8e0d1767458a7851fc6bb8f354b",
+    "platform-deploy/overlays/pve-test/wave-b/model-access-service-identity.yml": "43e55e8fd3fddd736fa325cb26f395ec6c9321b45ed4d214306d6d0d71da03e7",
+    "platform-deploy/overlays/pve-test/wave-b/services.yaml": "7fea39d812b9d37d60a959ca7d99df0f4fc9c7610ae221e1e0cb54363e044833",
+    "platform-deploy/overlays/pve-test/wave-b/mcp-active-catalog.json": "9077a9d56cc8fca1ad77b527f1e6cde644674d14129ace56f6f63e65fbaed020",
+    "platform-deploy/overlays/pve-test/wave-b/admin-backend-tls.yaml": "ea07079e87e051b247fc07b5b8122e73250a132a19d58943ee2b079c1614ebda",
+    "platform-deploy/overlays/pve-test/wave-b/java.yaml": "8111c60553e887e68d16bf454616cf343a1ee3aae0cca6593aff30a8f447d63a",
+    "platform-deploy/overlays/pve-test/wave-b/model-persistence.yml": "535568e631ab0ce1d211daa141cb5a1ca83e315b2c25482bc007308167d2bef8",
+    "platform-deploy/overlays/pve-test/wave-b/yuheng-admin-identity.yml": "0724d82657da674856c1c8d14d744902d6577a91e1eca42d9812d9b16cdfa39a",
+    "platform-deploy/overlays/pve-test/wave-b/publisher.yaml": "8a0d1c35dc705d9b9b4fe1869e5f7542a75ad59461521b8f6b863f3eb63529ff",
+    "platform-deploy/overlays/pve-test/wave-b/kustomization.yaml": "e8e28f687e047d513644cf82e44b51f929e85a2a16066fe5ab42d68b827b7c74",
+    "platform-deploy/overlays/pve-test/wave-b/admin-application.yml": "1c72b873b6bf2f88529ee336f6190db33a9268517524196386b25b3a9c32f783",
+    "platform-deploy/overlays/pve-test/wave-b/persistence.yml": "61e4d9fd8078b614eb29109d2615792fc19a2ea4beb1d3f31a1c75584837b829",
+    "platform-deploy/overlays/pve-test/wave-b/migration.yaml": "8dfa683e73dd8fdd86d4eb80fb85a6012822494f6d6c32ee168e9338171d2dfc",
+    "platform-deploy/overlays/pve-test/wave-b/publication-inventory.json": "cb22a4b714e54066441accddc3bba20cd9f78ffa40e7ade639f743c9d79fa081",
+    "platform-deploy/overlays/pve-test/wave-b/wave-b-spa-nginx.conf": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+    "platform-deploy/overlays/pve-test/wave-b/web.yaml": "39e74a3c3a7b6a778e6f9b0c3adeac7189c7f70d73c65ae5a42b688f526c4daa",
+    "platform-deploy/overlays/pve-test/wave-b/application-publisher.yml": "686eff7a4c16851ec019c935cefbe7bcecaaa6cb43e5e251414ce6c377e77431",
+    "platform-deploy/overlays/pve-test/wave-b/admin-edge-nginx.conf": "a13ef26cb058304c57bd65bc1dd0443a4009b241fc85d642a0a370b8b3bd632b",
+    "platform-deploy/overlays/pve-test/wave-b/mcp-execution-bindings.json": "73ba0928636807fc8c49614dbeddaa3829d1b6c46f64f1bbd026db2503ee0d52",
+    "platform-deploy/overlays/pve-test/wave-b/mcp-access-service-identity.yml": "3a04b49ac61325b54d8ecda029adbf6de916779b5197ce8aafe4d793d4bd5ad6",
+    "platform-deploy/overlays/pve-test/wave-b/hikari.yaml": "a8014f05e6e4f58815029429c8d9906384f57be4681b65187458787425131a68",
+    "platform-deploy/overlays/pve-test/wave-b/mcp-persistence.yml": "d2f376bfbb0f9145ceaf45f5fd72baf80d318e5da5cc995d7bc9aad4fd1b2a6d",
+    "platform-deploy/overlays/pve-test/wave-c/autoscaling.yaml": "84c9e4a0c8eaedd045c7934a75e3ee602977e76e50620b3f4c9cf9642eda9da9",
+    "platform-deploy/overlays/pve-test/wave-c/services.yaml": "d3795809b262c32f9e8919cd41f91866978ee0805d16ce26c3e2cf70f4711dbe",
+    "platform-deploy/overlays/pve-test/wave-c/tianji-agent-application.yml": "e271159af3b8de52569558885d5018dcebe1c0c664533a539223b38f122de68e",
+    "platform-deploy/overlays/pve-test/wave-c/tianji-process-identity.yml": "5ff3bda80ecd26fdfe5bfaae1058344e3c7622f4c54cbbd3d7d2f2c672e2efff",
+    "platform-deploy/overlays/pve-test/wave-c/java.yaml": "bd3a990214ce6d89abcadd9b26c23b52cbfe2cebfaba41ec8d37086faa34b58e",
+    "platform-deploy/overlays/pve-test/wave-c/yaoguang-identity.yml": "16d2030d608afea060d95351c61b4b15d53f02c93ac289d7de018b9c33db02e0",
+    "platform-deploy/overlays/pve-test/wave-c/kustomization.yaml": "a8e1ba1fadfadf27e2d383f0a9bd609e8381270038775fcac2f78dd0dd440e5c",
+    "platform-deploy/overlays/pve-test/wave-c/tianji-process-application.yml": "566ffd5ff3610770891af3c9fa677340bbda9b9e723765522f726c824a78352d",
+    "platform-deploy/overlays/pve-test/wave-c/yaoguang-baseline.json": "3cc11f13356bc9bcb2ca7089a67b7ed835a5b9aa0d4e75ab7e2385a311aaf97b",
+    "platform-deploy/overlays/pve-test/wave-c/yaoguang-persistence.yml": "7996c653dee4f254428021525ca36d064d6e701b9a623d48bc9ac52587f8c046",
+    "platform-deploy/overlays/pve-test/wave-c/migration.yaml": "64f6fdf8226c06f9e284d1f8a7c070d93503b0fdf6d9140dd535c07768039168",
+    "platform-deploy/overlays/pve-test/wave-c/tianji-agent-persistence.yml": "0a9affdc23e1d33a8e0c3c8e38d8f7bd4f5d0b00db2d47533ba78eea47314d5d",
+    "platform-deploy/overlays/pve-test/wave-c/web.yaml": "c9fb59aa21775c1cd66d389668c49285a822eac6afa95694f8bc449affca91dc",
+    "platform-deploy/overlays/pve-test/wave-c/tianji-agent-identity.yml": "27e3d32919082e7f66bad6f13e1537baa1375e52e2bd4c52fdee1139ef585c02",
+    "platform-deploy/overlays/pve-test/wave-c/wave-c-spa-nginx.conf": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+    "platform-deploy/overlays/pve-test/wave-c/yaoguang-application.yml": "cfbdfb419f633c9cd5ca2bc44f4a6a96083114ee9b0ec0d8122c171482e4ba18",
+    "platform-deploy/overlays/pve-test/wave-c/hikari.yaml": "eb932c4104bcd3350bc8e4008c7b5a0231f4988fb1d6759125be76f2d2a67e38",
+    "platform-deploy/overlays/pve-test/wave-c/yaoguang-runtime-grants.yaml": "bc5b2bf9c027e715fddf000146a63ec0c4978aaa81e36bd39515ac5a611063c5",
+    "platform-deploy/overlays/pve-test/wave-c/tianji-process-persistence.yml": "6b87cd2b3798c692ea4925630a483a89d5e4b7f5d0b77ffcc81a2ff1903db6fa",
+    "platform-deploy/overlays/pve-test/shared/mesh.yaml": "cf793e97fb9916b90e9793bca49a7fe56c00ff96cf961cf4b2d627d7c059ba9f",
+    "platform-deploy/overlays/pve-test/shared/reference-grants.yaml": "48688da3c16541df161e1ef8b06c0aebdcfe3a6d49e14eb29934e8d82dcf077c",
+    "platform-deploy/overlays/pve-test/shared/kustomization.yaml": "dc1825b159aadebdbf33c16fa9354df6312e19093dcd1c113f750170bb9f6a16",
+    "platform-deploy/overlays/pve-test/shared/rbac.yaml": "e322db55740a025cf309269fe341465dd8be2bd626ae01d018448b7bf90e24de",
+    "platform-deploy/overlays/pve-test/shared/network.yaml": "580a27e6d954a4dda7092ce8f143ff81c886890c190436509ee747f5de0ad5d1",
+    "platform-deploy/overlays/pve-test/shared/wave-b-network.yaml": "08986e4ccfb046735e09ae791d5409b190afcc2d1d1e02fba0ae3157342f46a6",
+    "platform-deploy/overlays/pve-test/shared/portal-avatar-s3-egress.yaml": "88f4a854b18a3b38124e49047e98b08ebb521b1077c58f9fa9a8157d2815348b",
+    "platform-deploy/overlays/pve-test/shared/wave-a-identity-egress.yaml": "96be1f67af431743a467fe99f5f321b072165220bbf220f3293665c18c1346e7",
+    "platform-deploy/overlays/pve-test/shared/wave-c-network.yaml": "0fc0b3bbe43c61e893f28df6f129bbd096fc4d47110a96342932a3094cdbb9d1",
+    "platform-deploy/overlays/pve-test/shared/backend-services.yaml": "b653e0644de2546dbcdf17c1ef6f59f3f6f0cd13c167a386d5dbedd9ee382764",
+    "platform-deploy/overlays/pve-test/wave-a/shoubing-runtime.yml": "37501fe24ea9a976ff049cc372e9f954725cddfad47b314c90bde740bf811edf",
+    "platform-deploy/overlays/pve-test/wave-a/java-ha.yaml": "38255ef4ff2bbe931e3b386b584a0e2770d51ba8e701c31ffc6678730940872e",
+    "platform-deploy/overlays/pve-test/wave-a/jianshen-runtime.yml": "91912cf5462acd7c30cb13a400121a24e30a270cdc517db230d7c9eb2876aba0",
+    "platform-deploy/overlays/pve-test/wave-a/permission-migrations.yaml": "83a3ddab525aa57a18da6e2b302bf27977590b159b8691e20ddc59cabe547027",
+    "platform-deploy/overlays/pve-test/wave-a/java.yaml": "6b307a4b840a04a9c4ce25d65aeb892d4254fd59074b9beed83bc9cf4bf38a93",
+    "platform-deploy/overlays/pve-test/wave-a/shoubing-migration-target.json": "9e98ec929ffd6789fab738d182088b1d40a0a7ee127c36be138331d4956d2a95",
+    "platform-deploy/overlays/pve-test/wave-a/kustomization.yaml": "f7d786aa31425ab45ce6bc91b86ca0eee4dd7d31a6dfe77e69542f30cfbe9db8",
+    "platform-deploy/overlays/pve-test/wave-a/java-runtime-infra.yaml": "e7438bf385496a561258e4940bc2cb17f5e64ca78cebed7c9bd52c7df26e1757",
+    "platform-deploy/overlays/pve-test/wave-a/tianshu-persistence.yaml": "50abc1de79959f2379dce7bbd6e7e46785756d65dcf52af37c817f463254f98e",
+    "platform-deploy/overlays/pve-test/wave-a/web.yaml": "7ca8ec84c863e8f987963967f5c0df5791072cb565741f3345a4f64ce2022541",
+    "platform-deploy/overlays/pve-test/wave-a/wave-a-spa-nginx.conf": "cc9486acbabeb9e02fd4257c827a4ab482980fc526f09043eb92f75ed4d586db",
+    "platform-deploy/overlays/pve-test/wave-a/tianshu-runtime.yml": "83bb2acb3d7a025139cadf2fb7b760d79e16c3537a2ef14940b7e578dc758151",
+    "platform-deploy/overlays/pve-test/wave-a/shoubing-spa-nginx.conf": "ba3958c979f26273dfe7a76a5ac3c9e62296b72f485a9d6da5e07cfa74d1d502",
+    "platform-deploy/overlays/pve-test/wave-a/tianshu-migrate.yaml": "9be9cec74d7c4f7f69357140ec0e5b12b300cc5d0876dd086a3e177c290aec4e",
+    "platform-deploy/overlays/pve-test/wave-a/tianshu-publication-policy.json": "402a46bbb881256f3a794bbbef6de10b31a0329b325dd8f2ed24de68026ceff7"
+  },
+  "captureNote": "HEAD and protected legacy overlay hashes captured during preflight; status strings include initial authorized Phase 1 edits, not a pristine worktree assertion."
+}

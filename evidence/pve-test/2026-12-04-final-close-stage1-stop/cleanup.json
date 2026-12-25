@@ -1,0 +1,19 @@
+{
+  "atUtc": "2026-12-04T08:02:51.491451+00:00",
+  "ownedPlaintextFilesDeleted": [
+    "database-prep/auth/pgpass",
+    "database-prep/auth/pg_service.conf"
+  ],
+  "ownedLocalSshSocketAbsent": true,
+  "ownedLocalPgForwardClosed": true,
+  "ownedStorageNodeMasterClosed": true,
+  "remoteClosureEvidence": "cleanup-owned-transport.py completed the guarded remote close and assertion before reaching the local asynchronous socket assertion",
+  "localAsynchronousClosureReconciled": true,
+  "masterForegroundExitCode": 255,
+  "qaSubjectsCreated": 0,
+  "qaTemporarySecretsCreated": 0,
+  "humanTokensIssued": 0,
+  "sourceCredentialsPreserved": true,
+  "completedBackupsPreserved": true,
+  "clusterOrDatabaseChangesDuringCleanup": false
+}

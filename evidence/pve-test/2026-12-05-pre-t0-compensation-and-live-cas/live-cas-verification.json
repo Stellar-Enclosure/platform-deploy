@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "helperSha256": "a54d051a7e94b995deaeec4fd2d5278d482f9ad9ac0f8d0a084b693100ac4176",
+  "checks": [
+    {
+      "check": "java-semantics",
+      "exitCode": 0,
+      "logSha256": "59e999c98fb953ba01533c5e81ef63c95af7832e9cc11f8a419fdcab9d90490b"
+    },
+    {
+      "check": "python-contracts",
+      "exitCode": 0,
+      "logSha256": "e7601f08c18b6239fba23c6ef0eb4e7f6941c5c98185e4798e0fe8101d5ebc87"
+    },
+    {
+      "check": "formal-boot-plan",
+      "exitCode": 0,
+      "logSha256": "dd8feeb5fca9c360d392a1d7960ecc9b718a6d907d44e79ed81f51ccad47d2df"
+    }
+  ],
+  "liveDatabaseOrClusterExecution": false
+}

@@ -1,0 +1,22 @@
+
+> @stellar-enclosure/stellar-enclosure-tianquan-jianshen-web@0.0.1 build
+> node scripts/build.mjs
+
+vite v8.1.5 building client environment for production...
+[2Ktransforming...✓ 3213 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/permission-build.json                     1.05 kB │ gzip:   0.65 kB
+dist/index.html                                1.32 kB │ gzip:   0.57 kB
+dist/favicon.png                             865.34 kB
+dist/assets/index-B5BXDqMa.css                 2.98 kB │ gzip:   1.13 kB
+dist/assets/rolldown-runtime-Bh1tDfsg.js       0.56 kB │ gzip:   0.36 kB
+dist/assets/vendor-query-CQ0zbCIC.js          40.34 kB │ gzip:  11.82 kB
+dist/assets/vendor-antd-overlay-CUc5MdwP.js   42.67 kB │ gzip:  13.88 kB
+dist/assets/vendor-react-BUfE7u-0.js         101.55 kB │ gzip:  33.97 kB
+dist/assets/vendor-antd-data-B1NyEfj9.js     137.90 kB │ gzip:  46.24 kB
+dist/assets/index-C41U7WNX.js                403.80 kB │ gzip: 104.83 kB
+dist/assets/vendor-antd-core-DMkzXjjr.js     879.70 kB │ gzip: 279.34 kB
+
+✓ built in 785ms
+{"status":"BUILT","mode":"PINNED_COMMIT","buildId":"tenant-path-phase1-nexus-logo-tianquan-jianshen-web","manifestDigest":"7ff816bfde88a8426e2d00bf32b5500f2e74f57b49f6082a322815ea7703eead","artifactDigest":"3d490325edf5ac99e5ddb8d0a7a0afc6adeedfe83e238d789b3b7013fa3f227e"}

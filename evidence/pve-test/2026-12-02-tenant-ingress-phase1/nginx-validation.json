@@ -1,0 +1,66 @@
+{
+  "scope": "Local Nginx with candidate ConfigMap and dummy assets. Kubernetes is outside this check.",
+  "nginx": "nginx version: nginx/1.31.10",
+  "template": "candidates/pve-test/tenant-entry-web/web-path.template.yaml",
+  "templateSha256": "911c61bd2b187d0cb8bdbf63f1cef2ade2883fe21b757da57d905bab36fd04d3",
+  "syntaxValid": true,
+  "cases": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/healthz",
+      "status": 200,
+      "cacheControl": null
+    },
+    {
+      "name": "missing dynamic config",
+      "method": "GET",
+      "path": "/config.js",
+      "status": 503,
+      "cacheControl": "no-store"
+    },
+    {
+      "name": "missing dynamic config HEAD",
+      "method": "HEAD",
+      "path": "/config.js",
+      "status": 503,
+      "cacheControl": "no-store"
+    },
+    {
+      "name": "API isolated from SPA",
+      "method": "GET",
+      "path": "/api/v1/probe",
+      "status": 404,
+      "cacheControl": null
+    },
+    {
+      "name": "hashed asset",
+      "method": "GET",
+      "path": "/assets/fixture-a1316e8f.js",
+      "status": 200,
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "name": "missing asset",
+      "method": "GET",
+      "path": "/assets/missing.js",
+      "status": 404,
+      "cacheControl": null
+    },
+    {
+      "name": "hidden asset",
+      "method": "GET",
+      "path": "/assets/.hidden",
+      "status": 404,
+      "cacheControl": null
+    },
+    {
+      "name": "OAuth callback SPA",
+      "method": "GET",
+      "path": "/auth/oidc/callback/portal-path-v1",
+      "status": 200,
+      "cacheControl": "no-store"
+    }
+  ],
+  "callbackQueryAbsentFromAccessLog": true
+}

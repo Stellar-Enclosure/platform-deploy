@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "mode": "NEXUS_LOCKED",
+  "checkedAtUtc": "2026-12-02T06:59:57.030Z",
+  "browser": "Chromium 158.0.8127.91",
+  "sdk": {
+    "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+    "version": "0.1.10",
+    "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.10.tgz",
+    "integrity": "sha512-hZPGGk3+f7ABf4JJsS1D+S7DgfiYtS8Fl3xEfdEFZAJ7r188Nrj5zPea2e96bC1fnRXAr8wHwVkiD8ZaU6BQHA=="
+  },
+  "scope": "Two independently evaluated same-origin iframe contexts. Public SDK loader and logout API, locally signed OAuth fixture. Production identity and Wujie lifecycle are outside this test.",
+  "separateIframeRealms": true,
+  "sharedOrigin": "https://phase1-sdk-frames.example.invalid",
+  "verifiedLogoutMethods": [
+    "GET",
+    "POST"
+  ],
+  "seeded": [
+    "Alice A",
+    "Alice B",
+    "Bob B"
+  ],
+  "afterScopedInvalidate": [
+    "Alice B",
+    "Bob B"
+  ],
+  "afterVerifiedLogout": [
+    "Bob B"
+  ],
+  "lateResponse": {
+    "source": "remote",
+    "title": "Alice late write"
+  },
+  "lateSessionWriteRejected": true,
+  "freshLoaderAfterLateResponseFetchedRemote": true
+}

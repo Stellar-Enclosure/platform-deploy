@@ -1,0 +1,34 @@
+{
+  "status": "NATIVE_SERVICE_FENCE_DRIFT_FULLY_ACCOUNTED_FOR",
+  "windowT0": "2026-12-04T13:30:10.806111+00:00",
+  "observedAtUtc": "2026-12-04T15:37:02.807268+00:00",
+  "clients": [
+    {
+      "client": "jianshen",
+      "baselineVersion": 20586,
+      "currentVersion": 20610,
+      "versionDelta": 24,
+      "successfulNativeServiceTokenAudits": 12,
+      "incrementsPerIssuance": 2,
+      "scopesAndCredentialVersionUnchanged": true
+    },
+    {
+      "client": "tianshu",
+      "baselineVersion": 22992,
+      "currentVersion": 23024,
+      "versionDelta": 32,
+      "successfulNativeServiceTokenAudits": 16,
+      "incrementsPerIssuance": 2,
+      "scopesAndCredentialVersionUnchanged": true
+    }
+  ],
+  "configurationChangeAuditCountWithinAttempt": 0,
+  "newScopeCommitObserved": false,
+  "nativeStepDoneReceiptAvailable": false,
+  "originalAttemptMarkerRetained": true,
+  "automaticResubmissionAllowed": false,
+  "sealedShouExecutableSha256": "f4237e7054267ce880b658a26607dbb994ec95f273d0a55dec99cc4dc163e2a5",
+  "sealedMapperMatchesCurrentSource": true,
+  "sealedMapperSha256": "933c6a26ae1e6c7d5eb9c5cebcdb4f0ab6de3ade4b23b52b722306432f0254c4",
+  "ledgerSha256": "9da67a17d8cc3e07d7074398ae54919ce6e1fb1df4b51cd3543274bd3770f315"
+}

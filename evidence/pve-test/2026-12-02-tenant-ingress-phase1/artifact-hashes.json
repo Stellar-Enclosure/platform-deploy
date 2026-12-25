@@ -1,0 +1,262 @@
+[
+  {
+    "path": "README.md",
+    "sha256": "5052f90c997ac1b4991c8e5d1c4bf77d4809c052f728063aabdbc2081d258056"
+  },
+  {
+    "path": "artifacts/portal/artifact-record.json",
+    "sha256": "514d829574a4a7c58eacfc69886ef975528ceb769848bee2469a1e0bb8c693b7"
+  },
+  {
+    "path": "artifacts/portal/config.js",
+    "sha256": "d2cea2674455a495adaf2ce64c5ba155c8b382c4d9614d8c86c9689fdc284352"
+  },
+  {
+    "path": "artifacts/portal/index.html",
+    "sha256": "13464458c65c787806fda2f954f3d090bdc856705558aff780e8d504dc94e21c"
+  },
+  {
+    "path": "artifacts/portal/manifest-v1.json",
+    "sha256": "3e1786684eb1964c4a6ccd0d3ba4a2fa4a7690f285824007542ac744a3b1ffeb"
+  },
+  {
+    "path": "artifacts/portal/nexus-build.log",
+    "sha256": "91116e55d949761168f953b355e15ee606348ee2d8701758a5ea119e013645a2"
+  },
+  {
+    "path": "artifacts/portal/nexus-npm-ci.log",
+    "sha256": "a19ab290cf516033be58fc474242bb5c0ec85dc820ef6e8fc5669522434abd7b"
+  },
+  {
+    "path": "artifacts/portal/package-lock.json",
+    "sha256": "24b6734aab0556c8aecfd67f98b7a473b8e94908ea4b87bda0c71b139bd0f536"
+  },
+  {
+    "path": "artifacts/portal/primary-npm-ci.log",
+    "sha256": "4f2c66ce673c8d262369844fe5215ad1565d8de721b038175c8751b3b4880bae"
+  },
+  {
+    "path": "artifacts/tianquan-jianshen-web/artifact-record.json",
+    "sha256": "d857b38620fde434664b8bfa42f83479f665ec2c2dc06a83fb70d695e6eb271d"
+  },
+  {
+    "path": "artifacts/tianquan-jianshen-web/config.js",
+    "sha256": "d2cea2674455a495adaf2ce64c5ba155c8b382c4d9614d8c86c9689fdc284352"
+  },
+  {
+    "path": "artifacts/tianquan-jianshen-web/index.html",
+    "sha256": "187b91531f1a3fbb77d36c3189e8aeb43d2435328622c3098fb05cf2cfcd5b78"
+  },
+  {
+    "path": "artifacts/tianquan-jianshen-web/manifest-v1.json",
+    "sha256": "478f677a0f91556451326050636b549177bc684f21a71313e8e5b6b4445be603"
+  },
+  {
+    "path": "artifacts/tianquan-jianshen-web/nexus-build.log",
+    "sha256": "0d030a6586b740f19d7198b8e778ddc133b42194c1caa4602a8715d484c342b7"
+  },
+  {
+    "path": "artifacts/tianquan-jianshen-web/nexus-npm-ci.log",
+    "sha256": "95fdc794ae129178f80de245278b13612289b48732e09d0899ee66c7b8365966"
+  },
+  {
+    "path": "artifacts/tianquan-jianshen-web/package-lock.json",
+    "sha256": "56b45c37f116b29da7747d0ba3cc1217e260108704f800669b6016c84ee653cd"
+  },
+  {
+    "path": "artifacts/tianquan-jianshen-web/primary-npm-ci.log",
+    "sha256": "4d2edeb58d9cdf38a00acaf365c8d58d579dbeaec62dca68a533e199dd2dbf3a"
+  },
+  {
+    "path": "artifacts/tianshu-web/artifact-record.json",
+    "sha256": "f29c56128d42265b038724cd28b172767d2b298d2d3242e42f057cc48f675f86"
+  },
+  {
+    "path": "artifacts/tianshu-web/config.js",
+    "sha256": "d2cea2674455a495adaf2ce64c5ba155c8b382c4d9614d8c86c9689fdc284352"
+  },
+  {
+    "path": "artifacts/tianshu-web/index.html",
+    "sha256": "0fb452b7632cfa86dc89ebf2b3bd3116d5ccaac9d3b678fe8512e0623d134e16"
+  },
+  {
+    "path": "artifacts/tianshu-web/manifest-v1.json",
+    "sha256": "99c7eb4801425bbaa5e25f8c146b1df6fe0bbc4a086a4066043f08889fc70c8f"
+  },
+  {
+    "path": "artifacts/tianshu-web/nexus-build.log",
+    "sha256": "bdeb839524c9d0ed3b4d02f97b2e409f0f1c3d67f1e1e55da929381e741062ae"
+  },
+  {
+    "path": "artifacts/tianshu-web/nexus-npm-ci.log",
+    "sha256": "99d71a1d89f0cc9636c05588dd81173da098ccf895b8321f815a0a3a5ee9e61a"
+  },
+  {
+    "path": "artifacts/tianshu-web/package-lock.json",
+    "sha256": "650ef479bb1ce11f6226d3f52385bf8fad5ed12c5ae3b3a3974d9cf6e6599b41"
+  },
+  {
+    "path": "artifacts/tianshu-web/primary-npm-ci.log",
+    "sha256": "742d73414c1a21c855cdd83255de2afe4b0d84af8683221e546a9e85795b0780"
+  },
+  {
+    "path": "artifacts/yuheng-web/artifact-record.json",
+    "sha256": "ead61506bfd431728ae5014795184b0c22946b974f100518da0d18d570b0ae60"
+  },
+  {
+    "path": "artifacts/yuheng-web/config.js",
+    "sha256": "06586a389ce854404e1fd292f60d1aa1cdd3272b9ed8645ac2d75be63cdec434"
+  },
+  {
+    "path": "artifacts/yuheng-web/index.html",
+    "sha256": "a2eda82786ae73b6edfe4fee1273fb4b9d9136e0de34461645ee49278da547bd"
+  },
+  {
+    "path": "artifacts/yuheng-web/manifest-v1.json",
+    "sha256": "84e9d1bcd413fe68d8ebda4496bee5cf93a9b1e1a502535a3ce3273db7d82a0d"
+  },
+  {
+    "path": "artifacts/yuheng-web/nexus-build.log",
+    "sha256": "7680a1cc5f953b184c2d25d7714226dd3b46f6ff3aaff2cfdd0aa9eb30ff2293"
+  },
+  {
+    "path": "artifacts/yuheng-web/nexus-npm-ci.log",
+    "sha256": "0857e71606516698d66fd5d6b5cf7825eaf49502a1c781b63eb406d2dc6c7f0b"
+  },
+  {
+    "path": "artifacts/yuheng-web/package-lock.json",
+    "sha256": "f4e25d4714bf18fd6406e8ce531e756b9d578881cf7c343c526f81542cf57203"
+  },
+  {
+    "path": "artifacts/yuheng-web/primary-npm-ci.log",
+    "sha256": "8a34abe40c6c8299530442dd4c5bb8eceab6be3886e7823637c98a2e7ae94c6a"
+  },
+  {
+    "path": "baseline.json",
+    "sha256": "d552337e4c72bbc578b9cfc2d54545758bdec0af7cab5fa5282465d37722b623"
+  },
+  {
+    "path": "browser-validation.controlled.json",
+    "sha256": "3bc99b69f3de6e8e01636b2640c1cd3ae31662c736bb56dbe595b8a4f23e2948"
+  },
+  {
+    "path": "browser-validation.json",
+    "sha256": "f414289beb92a134a20f1aeaee626c7f5278b65268be5afcd59a4f3c62a25f81"
+  },
+  {
+    "path": "candidate-validation.json",
+    "sha256": "7e3b228774d8b4c3bf518efc6f71a9d9b4d95f2a5d8f395a68043d867252725c"
+  },
+  {
+    "path": "ci-pod-resize-636.json",
+    "sha256": "1c27a566ef93582aae5c5a5f209f4979bc26b43d5354dd10d6628088475db09f"
+  },
+  {
+    "path": "ci-pod-resize-637.json",
+    "sha256": "59f4c7045909a39e324cda99ce71f773135510a76f3c156349ea603079a8777e"
+  },
+  {
+    "path": "ci-pod-resize-prepare-636.json",
+    "sha256": "952118c7ea2b57d96aef433fb0a7e797a0e0319ef3b84c314b389b800eceddda"
+  },
+  {
+    "path": "ci-pod-resize-prepare-637.json",
+    "sha256": "1c83d0c0d6528a8d0189f6703fd4eec755d057615776296dc267671e41c8c8c8"
+  },
+  {
+    "path": "ci-runtime-final.json",
+    "sha256": "5e49dfe2c79c96fb6f553aba1c2157b2006b2979b2b91aed1088fc8f10f389ae"
+  },
+  {
+    "path": "collect-dist.py",
+    "sha256": "62df373919b70c177619820c792d0e8a81a9f359d50ce01029cc13a33f79a347"
+  },
+  {
+    "path": "dist-validation.json",
+    "sha256": "b4d9ee63a621f14bd8886039498aa2352e3cb2a7a098d3da059bde560a9ed552"
+  },
+  {
+    "path": "execution.json",
+    "sha256": "83407f7fde1b5072af6bad719f6eb5199c8093813b07fdacd7a55b74d9df8f8f"
+  },
+  {
+    "path": "layout-validation.json",
+    "sha256": "b6973d2e3dd1f4c1a5af3a618694159f1aefc2fe629eb63ea57c6aa9d40d4f83"
+  },
+  {
+    "path": "nexus-packages/npm-public-stellar-enclosure-tianquan-jianshen-react-sdk-0.1.4.tgz",
+    "sha256": "d21b9da12555c214ce433e61866cc6c862177518997c4a28071e7eaeba6b532b"
+  },
+  {
+    "path": "nexus-packages/npm-public-stellar-enclosure-web-shared-0.1.10.tgz",
+    "sha256": "ab47d3d6555c60c3a6d915d687815f9752da32cb51185dff6b2169f21745f45d"
+  },
+  {
+    "path": "nexus-payload-comparison.json",
+    "sha256": "0aaa2ea490068a7657297d45d7ea724af752ee8d325b29bd218285bf112fab5d"
+  },
+  {
+    "path": "nginx-validation.json",
+    "sha256": "36f333ae7b07098b7a3383674423ef91b2ea6b28ddc183dd4a95d0f28f398bb3"
+  },
+  {
+    "path": "packages/stellar-enclosure-stellar-enclosure-tianquan-jianshen-react-sdk-0.1.4.tgz",
+    "sha256": "0fc887dcadfe8d4fedbd7c0a4d8d640846483dba988e63cdeb865a27d6fe01ca"
+  },
+  {
+    "path": "packages/stellar-enclosure-stellar-enclosure-web-shared-0.1.10.tgz",
+    "sha256": "1e2f1691cbc8442f569effec2b91a10fc53bec6d11557fdbf7903b9186272d28"
+  },
+  {
+    "path": "read-sdk-nexus.py",
+    "sha256": "75d2e37725a9b5daac1d8b6ad036c4da895aa9be5787da9274e8f2dafb9d4fee"
+  },
+  {
+    "path": "sdk-ci.json",
+    "sha256": "94fbc8b9a1e86ba80ed58da7989de7330db249ec52aa2312b9604174d59a0841"
+  },
+  {
+    "path": "sdk-frames-validation.json",
+    "sha256": "5878f44dfd2d1a9d36aa9f3d4a22b37f3c49979540dc122c19e10e639cb12465"
+  },
+  {
+    "path": "sdk-full-test.log",
+    "sha256": "a5b6390763826ccfe1ff6cf2b8a2d0e4d6865b3be60b61ef6e32445e032c803a"
+  },
+  {
+    "path": "sdk-nexus.json",
+    "sha256": "02d2004d2d1749109ca2a454463a5dda81e4001fd607395ba94860cea6cc66b7"
+  },
+  {
+    "path": "sdk-package-receipt.json",
+    "sha256": "d1359aa284052a591be5dac967e2e8a4f0e9dacc842abbe209dada873d6b2e35"
+  },
+  {
+    "path": "sdk-retry.json",
+    "sha256": "df43f4cf6c97506459cd15ca3f1fd0c0102591b92d91325403d1847814d272cf"
+  },
+  {
+    "path": "sdk-source.patch",
+    "sha256": "7bc5c41d6372f15982c5f8d353e9cb0da265ea81381fd3989e12db7c4f25b3e2"
+  },
+  {
+    "path": "update-formal-dependencies.py",
+    "sha256": "bcbd40aa746e6c6ba7f0b7582184224e4220f543e058e155721edaab816f9d9f"
+  },
+  {
+    "path": "verify-candidate-nginx.py",
+    "sha256": "220f03fe34ebef84e8554630031e9d5bd0d8f9a0ba6f509a4c024b7897a7ada5"
+  },
+  {
+    "path": "verify-candidates.py",
+    "sha256": "8d5f8ade9f075d19ba2d738969e396b58de11f25e28e8b305430d94036d0abfb"
+  },
+  {
+    "path": "verify-dist-browser.mjs",
+    "sha256": "02d2d448c8c63624c57cb669985c0c0022ec8ef0d9229ce789c0572e65cad741"
+  },
+  {
+    "path": "verify-sdk-frames.mjs",
+    "sha256": "e385ca0f709b4b1f956294a2d71246a97afdedcaef7e4b436f4b635229e4b7d5"
+  }
+]

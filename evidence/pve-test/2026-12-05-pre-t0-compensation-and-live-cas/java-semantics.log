@@ -1,0 +1,15 @@
+PASS five-step prefix and actor plus grant native deltas
+PASS normal ticket race three bounded retries
+PASS fourth native conflict terminal
+PASS real native grant conflict only with ticket proof
+PASS unproved native conflict never resubmits
+PASS unrecognized realm conflict never retries
+PASS possible committed transport failure never retries
+PASS failed post-commit readback never retries
+PASS configuration-shaped even delta without audits is rejected
+PASS security projection mismatch is rejected
+PASS native security audit exact event and reason precedes receipt
+PASS configured scope and credential, source and native grant drift
+PASS read-only verification protects command and anchor identity
+PASS deadline before attempt
+OWNER_LIVE_CAS_FIXTURES_PASSED 14

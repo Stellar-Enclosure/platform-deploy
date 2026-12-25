@@ -119,6 +119,7 @@
     "provisioningPhase": "STRUCTURAL_ONLY",
     "catalogGateExpiresAt": null,
     "catalogProfile": null,
+    "controlEntry": null,
     "tianshuConfigPublisherRuntimeSecret": "tianshu-tenant-entry-config-publisher-runtime"
   }
 }

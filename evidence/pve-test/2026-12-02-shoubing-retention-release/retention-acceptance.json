@@ -1,0 +1,105 @@
+{
+  "component": "tianquan-shoubing-admin",
+  "environment": "pveprod-07-04 / stellar-permission-test",
+  "interpretation": "The new release completed both cleanup jobs and committed 593 deleted rows within the sampled window. Brief row lock contention remained. The former tens-of-seconds blocking chain was absent. One naturally occurring token grant was observed, which does not establish a service-wide latency percentile.",
+  "measurementLimits": "Database ages are point-in-time sampling maxima rather than exact durations for every transaction. TraceQL returned one natural grant and zero matching slow HTTP SERVER traces in the post-release window.",
+  "method": {
+    "database": "pg-test-1 / tianquan_shoubing_test",
+    "databasePrimaryMatchedBeforeAndAfter": true,
+    "databaseSessionReadOnly": true,
+    "publishedPodUidsMatchedBeforeAndAfter": true,
+    "samplingIntervalMs": 500,
+    "statementTimeoutMs": 1500,
+    "syntheticBusinessTraffic": false
+  },
+  "newWindow": {
+    "configuredWindowEndUtc": "2026-12-02T05:00:50Z",
+    "configuredWindowStartUtc": "2026-12-02T04:59:55Z",
+    "database": {
+      "blockedSampleRows": 52,
+      "blockedSignatureCount": 12,
+      "distinctSampledOAuthTransactions": 70,
+      "longestWaitObservedBlockerState": "commit / IO / WalSync",
+      "maxSampledOAuthTransactionAgeSeconds": 0.994,
+      "maxSampledRealmLockWaiterStatementAgeSeconds": 0.993,
+      "maxSampledRetentionWriteTransactionAgeSeconds": 0.069,
+      "oauthTransactionSnapshotRows": 71,
+      "observedLongCleanupThenIssuanceLockChain": false,
+      "sampledRetentionWriteTransactions": 4
+    },
+    "databaseSessionStartedUtc": "2026-12-02T04:59:55.204542Z",
+    "pods": [
+      {
+        "cleanupCompletedUtc": "2026-12-02T05:00:30.259760876Z",
+        "deletedRows": 592,
+        "name": "tianquan-shoubing-stable-59ccd77457-2lqnw",
+        "retentionFailureEvents": 0,
+        "uid": "b9477214-80e9-40aa-9d89-a2b2914155ef"
+      },
+      {
+        "cleanupCompletedUtc": "2026-12-02T05:00:30.302959568Z",
+        "deletedRows": 1,
+        "name": "tianquan-shoubing-stable-59ccd77457-k6djd",
+        "retentionFailureEvents": 0,
+        "uid": "c35d579c-deae-4146-83dd-ac3ffecc90b6"
+      }
+    ],
+    "tempo": {
+      "cleanupTraces": [
+        {
+          "id": "be97ef9317b252e0f6c3bfa67a940655",
+          "seconds": 30.261066
+        },
+        {
+          "id": "7012dc68c941735ddf964f09f154e320",
+          "seconds": 30.304347
+        }
+      ],
+      "httpServerSpansOverOneSecond": 0,
+      "naturalCredentialIssuanceTraces": [
+        {
+          "clientAuthenticationSeconds": 0.458327,
+          "grantAuthenticationSeconds": 0.336741,
+          "httpServerSeconds": 0.808021,
+          "id": "aa0a5b32c85c48501ddd110f3490eeea",
+          "startedUtc": "2026-12-02T05:00:00.561636Z"
+        }
+      ],
+      "searchEndUtc": "2026-12-02T05:00:55Z",
+      "searchStartUtc": "2026-12-02T04:59:55Z",
+      "traceQueryErrors": 0
+    }
+  },
+  "oldBaseline": {
+    "cleanupTraces": [
+      {
+        "id": "d68fc5d46a63f7538d69d4212efd0cc7",
+        "seconds": 24.359629
+      },
+      {
+        "id": "7e57e3d5a3059aba0427c32cca16a660",
+        "seconds": 30.139857
+      }
+    ],
+    "configuredWindowEndUtc": "2026-12-02T04:00:45Z",
+    "configuredWindowStartUtc": "2026-12-02T03:59:55Z",
+    "databaseSessionStartedUtc": "2026-12-02T03:59:55.306418Z",
+    "naturalCredentialIssuanceTrace": {
+      "grantAuthenticationSeconds": 23.031258,
+      "httpServerSeconds": 23.374967,
+      "id": "db4c2cfcdba6c4ed187eaaf10fe28bf4",
+      "startedUtc": "2026-12-02T04:00:06.941587Z"
+    },
+    "realmLockSamples": {
+      "blockerTransactionAgeSecondsAtLastIssuanceWaitSample": 29.677,
+      "cleanupStatementAgeSeconds": 23.902,
+      "credentialIssuanceStatementAgeSeconds": 22.513,
+      "observedCleanupThenIssuanceLockChain": true
+    }
+  },
+  "release": {
+    "gitopsCommit": "bf59ef1",
+    "imageDigest": "sha256:21995b3a0a6a2e726cb6bd09c5bc43f5b2e62f9658650032c77c5adc66d1285b",
+    "sourceCommit": "f409315"
+  }
+}

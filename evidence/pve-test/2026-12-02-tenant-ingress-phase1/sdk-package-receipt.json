@@ -1,0 +1,48 @@
+{
+  "source": "/Users/mario/SelfProject/Stellar-Enclosure/web-sdk",
+  "baseline": "ea97edf94db388062989813af4a046b5283c77e3",
+  "candidateCommit": "7c7ace349a40903b41d3693360dbae1d872a6a7a",
+  "checkout": "/private/tmp/stellar-tenant-phase1.K1GkYVkW/src/web-sdk",
+  "primaryHistoryChanged": true,
+  "packages": [
+    {
+      "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+      "version": "0.1.10",
+      "filename": "stellar-enclosure-stellar-enclosure-web-shared-0.1.10.tgz",
+      "integrity": "sha512-OQ+1fm7b630vtV9r0onqCy697JngiOltGBNF7AYs6CpmUKooaAqZbsKrcv/Nx9d9C6ApxEii4BGlA4Y1I5kooQ==",
+      "shasum": "ab418af96b78adf2c899048c4ba978a41cc27e56",
+      "size": 926161,
+      "unpackedSize": 1108643,
+      "sha256": "1e2f1691cbc8442f569effec2b91a10fc53bec6d11557fdbf7903b9186272d28"
+    },
+    {
+      "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+      "version": "0.1.4",
+      "filename": "stellar-enclosure-stellar-enclosure-tianquan-jianshen-react-sdk-0.1.4.tgz",
+      "integrity": "sha512-F+KzqREPjfDs4El4y7hj00grHGJl/031iUmdncf72WfCLHUzuF76BvmTO2euJJgM4aIhCz5fuFnPeIx7Xo01JA==",
+      "shasum": "229b44d8db002b50d4da392aef5db9895b2e8373",
+      "size": 31319,
+      "unpackedSize": 116658,
+      "sha256": "0fc887dcadfe8d4fedbd7c0a4d8d640846483dba988e63cdeb865a27d6fe01ca"
+    }
+  ],
+  "status": "CONTROLLED_CANDIDATE",
+  "nexusPublished": true,
+  "publicRegistryPublished": false,
+  "fullSdkTests": {
+    "shared": 179,
+    "reactSdk": 49,
+    "permissionTooling": 153,
+    "failed": 0
+  },
+  "s02FocusedTests": 90,
+  "pinnedDistributionVerification": "PASS for exact release commit; protected dev pipeline 272 also passed",
+  "node": "v24.22.3",
+  "dependencyLockSha256": "a35ea7443297adf1f6ff3b5baaacf8f3e1de0565203815d76358d1d49a001524",
+  "sourcePatchSha256": "7bc5c41d6372f15982c5f8d353e9cb0da265ea81381fd3989e12db7c4f25b3e2",
+  "internalGitlabDevPushed": true,
+  "protectedDevCommit": "7c7ace349a40903b41d3693360dbae1d872a6a7a",
+  "publicationStatus": "PUBLISHED_AND_VERIFIED",
+  "officialReceipt": "sdk-nexus.json",
+  "protectedPipelineVerified": 272
+}

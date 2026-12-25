@@ -1,0 +1,15 @@
+{
+  "jwks-publication.json": "a402e6086601fdf15b249761bee77da63a85f678eb6415f9e7128d7a78aff73e",
+  "runtime.json": "6e2ac5203ab74a6393ed6817cdc1a5c617d9bc664f56662b7e304723de86c523",
+  "pg-budget.json": "8fee382ef67d567d3f4f5a4f6ef7eded822045d9f7927f4e670c815c436a6046",
+  "database-validate.json": "5eeed641c60d7bbf7c6f79d685b4256b7ca8168c8162efa07e0a4491843a463b",
+  "sealed-artifacts.json": "05b102c8b67799bd3efbae3b27d3c799d4cdbb6328323a73e15860f2a2626029",
+  "backup-readback.json": "7d82786aab0937237976243f95831040827e2cad13f28b9e1dda7a4ee206cc0a",
+  "README.md": "75898705d82d2c1cb9c12e22ef27264ba875429606afbebd995a84e255d2abe3",
+  "cleanup.json": "59f10dbb4719a0659c7162e291321da46aa7c81a3a42534f9a95108ae310f014",
+  "action-receipts.json": "da37144673017edc4fdbf8f2af5a444e25f397c1db78973c9a116b62ba23827e",
+  "backup-SHA256SUMS": "fae05fb032fa62298f158ea7065e0c5a904a6748ddbf24dde761a08a4cdb7f91",
+  "window.json": "9d8fa52d9786fd1a72170a4f005bb36641f6907082e930031af93d25f7fd541a",
+  "backup-reuse.json": "55306cb6e77f6fda0b1131dd848eda99c74febea7344e0e424ac9fa44f763bce",
+  "acceptance.md": "e0a7aaa1c67174c2b4f9db139afe2e6ce54e31341f40455bfac34002dd794c05"
+}

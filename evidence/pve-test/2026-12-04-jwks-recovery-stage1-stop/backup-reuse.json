@@ -1,0 +1,36 @@
+{
+  "status": "PASS_BEFORE_BACKEND_START",
+  "originalBackupDirectory": "2026-12-04-final-close-stage1-stop",
+  "originalBackupManifestSha256": "fae05fb032fa62298f158ea7065e0c5a904a6748ddbf24dde761a08a4cdb7f91",
+  "objectsIndependentlyVerified": 9,
+  "databaseBaseline": {
+    "shoubing": 3,
+    "jianshen": 2,
+    "tianshu": 15
+  },
+  "originalValidateConclusionReused": true,
+  "noNewDdl": true,
+  "physicalAndOutboxExactMatch": true,
+  "allEightWritersZeroAtVerification": true,
+  "unloggedForeignMaterializedLargeObjectCount": 0,
+  "continuousWal": {
+    "captureSha256": "d7ad2dc53a38e5b0fb1f438252ca1c6226ff6873bd807909c5b88482c60ca812",
+    "cutoffSha256": "f03645d038da048c34e2a1ea8302d654e02dd8de0b12d818c5ee90b5b27d5e6c",
+    "earliestUnresolvedLsn": null,
+    "endLsn": "9/65000000",
+    "firstRecord": "9/63000028",
+    "recordCounts": {
+      "Heap2": 1,
+      "Standby": 6,
+      "XLOG": 25
+    },
+    "serverAddress": "10.244.6.229",
+    "startLsn": "9/63000000",
+    "status": "WAL_REVIEW_PASS",
+    "timelineHex": "00000004",
+    "unresolvedCounts": {},
+    "waldumpSha256": "28752370215b440d78f29e977e596cc67bb81bbc2edc6955bd7b1f11acc15732",
+    "windowT0": "2026-12-04T07:24:02.706935+00:00"
+  },
+  "scopeOfZeroWriteClaim": "From the common backup start through the pre-start guarded cutoff; does not claim zero runtime writes after the approved backend start."
+}

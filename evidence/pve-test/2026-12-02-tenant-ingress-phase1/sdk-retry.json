@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-02T06:47:34Z",
+  "pipelineId": 272,
+  "commit": "7c7ace349a40903b41d3693360dbae1d872a6a7a",
+  "priorJobId": 635,
+  "newJobId": 637,
+  "status": "running"
+}

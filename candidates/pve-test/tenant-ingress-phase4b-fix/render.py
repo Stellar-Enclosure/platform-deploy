@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a protected Phase 4B-Fix candidate from the accepted stable renderer."""
 import argparse
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
@@ -27,6 +28,24 @@ SCHEDULING = {
 APPS = {"tianshu": "TIANSHU_READ", "yuheng": "yuheng:read"}
 SKIP = ["portal", "tianquan-jianshen"]
 TWO_TENANTS = ["test1", "test2"]
+CONTROL_DOMAIN = "stellar.k8s.internal.egon.top"
+CONTROL_ENTRY = {"identityTenantId": "119667689788309504", "catalogScopeId": "81000001"}
+CONTROL_HOSTS = (f"control.{CONTROL_DOMAIN}", f"auth-control.{CONTROL_DOMAIN}")
+CONTROL_APPS = ("portal", "tianshu")
+TIANSHU_PROTOCOL_SCOPES = ("openid", "profile", "tianshu:entry")
+TIANSHU_USER_SCOPES = (
+    "TIANSHU_READ", "TIANSHU_WRITE", "TIANSHU_PUBLISH", "TIANSHU_CACHE", "TIANSHU_I18N_READ",
+    "TIANSHU_AI_READ", "TIANSHU_AI_WRITE", "TIANSHU_SI_READ", "TIANSHU_SI_WRITE",
+)
+ROUTE_POLICY = "stellar-pve-test-tenant-entry-routes"
+TWO_TENANT_ROUTE_NAME = "^(test1|test2)-(entry|portal|jianshen|yuheng|tianshu|auth)$"
+CONTROL_ROUTE_NAME = "^((test1|test2)-(entry|portal|jianshen|yuheng|tianshu|auth)|control-(entry|portal|tianshu|auth))$"
+CONTROL_UNPUBLISHED_POPUPS = (
+    "/auth/oidc/child-popup/tianquan-jianshen/jianshen-path-v1",
+    "/auth/oidc/child-popup/yuheng/yuheng-path-v1",
+    "/portal/auth/oidc/child-popup/tianquan-jianshen/jianshen-path-v1",
+    "/portal/auth/oidc/child-popup/yuheng/yuheng-path-v1",
+)
 TARGET_PRODUCERS = {"tianshu": {"tianshu-java"}, "yuheng": {"yuheng-admin-java", "yuheng-web"}}
 NS_KEY = "k8s:io.kubernetes.pod.namespace"
 SA_KEY = "k8s:io.cilium.k8s.policy.serviceaccount"
@@ -57,6 +76,83 @@ def sha(value):
 
 def positive_decimal(value):
     return isinstance(value, str) and bool(re.fullmatch(r"[1-9][0-9]{0,18}", value)) and int(value) <= 2**63 - 1
+
+
+def project_control_runtime(runtime):
+    """Update only the known test-environment USER scope template in the protected Shoubing YAML."""
+    egon = runtime["egon"]
+    shoubing = egon["tianquan-shoubing"]
+    identity = shoubing["tenant-ingress-identity"]
+    environments = identity["environments"]
+    test_index = CORE["unique"]([i for i, item in enumerate(environments) if item["environment"] == "test"],
+                               "Shoubing test environment")
+    target = environments[test_index]
+    reject(target["domain-suffix"] != CONTROL_DOMAIN,
+           "The Shoubing USER template requires the exact test environment")
+    apps = target["applications"]
+    reject(len(apps) != 4 or {item["app"] for item in apps} != {*SKIP, *APPS},
+           "The Shoubing USER template requires the four approved application entries")
+    app_index = next(i for i, item in enumerate(apps) if item["app"] == "tianshu")
+    tianshu = apps[app_index]
+    baseline_scopes = {*TIANSHU_PROTOCOL_SCOPES, "TIANSHU_READ"}
+    scopes = tianshu["scopes"]
+    reject(not isinstance(scopes, list) or len(scopes) != len(baseline_scopes) or set(scopes) != baseline_scopes,
+           "The Shoubing Tianshu USER template does not match the approved starting scopes")
+    apps = list(apps)
+    apps[app_index] = tianshu | {"scopes": sorted((*TIANSHU_PROTOCOL_SCOPES, *TIANSHU_USER_SCOPES))}
+    environments = list(environments)
+    environments[test_index] = target | {"applications": apps}
+    identity = identity | {"environments": environments}
+    shoubing = shoubing | {"tenant-ingress-identity": identity}
+    egon = egon | {"tianquan-shoubing": shoubing}
+    return deepcopy(runtime | {"egon": egon})
+
+
+def project_control_admission(policy):
+    """Add only the adopted identity's four exact route names to the original fail-closed policy."""
+    updated = deepcopy(policy)
+    spec = updated["spec"]
+    reject(updated["apiVersion"] != "admissionregistration.k8s.io/v1"
+           or updated["kind"] != "ValidatingAdmissionPolicy"
+           or updated["metadata"]["name"] != ROUTE_POLICY or spec["failurePolicy"] != "Fail",
+           "Control requires the approved route admission policy")
+    original_match = f"variables.route.metadata.name.matches('{TWO_TENANT_ROUTE_NAME}')"
+    row = CORE["unique"]([row for row in spec["validations"] if original_match in row["expression"]],
+                         "two-tenant route admission condition")
+    expression = row["expression"]
+    reject(expression.count(original_match) != 1 or "variables.identity.matches(" not in expression
+           or "variables.route.spec.hostnames[0] ==" not in expression,
+           "Control requires the original exact hostname and identity conditions")
+    identity = CONTROL_ENTRY["identityTenantId"]
+    row["expression"] = expression.replace(original_match,
+        f"variables.route.metadata.name.matches('{CONTROL_ROUTE_NAME}')") + (
+        f" && (variables.code == 'control' ? variables.identity == '{identity}' : variables.identity != '{identity}')")
+    unavailable = json.dumps(CONTROL_UNPUBLISHED_POPUPS)
+    spec["validations"].append({
+        "expression": "request.operation == 'DELETE' || variables.code != 'control' || "
+                      "(has(object.spec.rules) && object.spec.rules.all(r, has(r.matches) && "
+                      "r.matches.all(m, has(m.path) && has(m.path.value) && "
+                      f"!(m.path.value in {unavailable}))))",
+        "message": "Control does not publish JianShen or Yuheng child popup routes.",
+    })
+    return updated
+
+
+def project_control_desired(desired):
+    updated = deepcopy(desired)
+    ingress = updated["tenantIngress"]
+    tenants = ingress["tenants"]
+    reject(len(tenants) != len(TWO_TENANTS) or {item["code"] for item in tenants} != set(TWO_TENANTS)
+           or any(item["provisioning"]["mode"] != "create" or item["hostname"] != f"{item['code']}.{CONTROL_DOMAIN}"
+                  or set(item["applications"]) != {*SKIP, *APPS} for item in tenants),
+           "The control candidate requires the two reviewed CREATE entries")
+    tenants.append({"code": "control", "name": "Tianshu Control", "hostname": CONTROL_HOSTS[0], "enabled": True,
+                    "provisioning": {"mode": "adopt", "identityTenantId": CONTROL_ENTRY["identityTenantId"]},
+                    "applications": list(CONTROL_APPS)})
+    schema = json.loads((CORE["SPEC"] / "tenant-ingress.schema.json").read_text())
+    reject(not CORE["Draft7Validator"](schema).is_valid(updated),
+           "The control desired document violates the frozen tenant ingress schema")
+    return updated
 
 
 def profile_digest(templates):
@@ -179,7 +275,11 @@ def validate_parameters(parameters, now=None):
     base = {k: v for k, v in parameters.items() if k != "fix"}
     B15["validate_parameters"](base)
     fix = parameters.get("fix")
-    exact_keys(fix, "provisioningPhase catalogGateExpiresAt catalogProfile tianshuConfigPublisherRuntimeSecret legacyPermissionReadTimeout", "Fix")
+    required_fix = "provisioningPhase catalogGateExpiresAt catalogProfile tianshuConfigPublisherRuntimeSecret legacyPermissionReadTimeout"
+    exact_keys(fix, required_fix + (" controlEntry" if isinstance(fix, dict) and "controlEntry" in fix else ""), "Fix")
+    control = fix.get("controlEntry")
+    reject(control is not None and control != CONTROL_ENTRY,
+           "Control must adopt the reviewed existing identity tenant and catalog scope")
     reject(fix["legacyPermissionReadTimeout"] != "12s", "The legacy Tian Admin target read budget is exactly 12s")
     reject(parameters["maintenance"]["artifactsRef"] != ARTIFACTS_REF, "The protected release reference must match the sealed candidate receipt")
     validate_sealed_release(parameters)
@@ -359,6 +459,19 @@ def render_bundle(parameters, baseline, scratch):
         keys = {(obj["kind"], B15["object_key"](obj)) for obj in prior}
         reject(any((obj["kind"], B15["object_key"](obj)) in keys for obj in objects), "The new owner resource identity overlaps existing candidate")
         files[filename] = B15["yaml_file"](prior + objects)
+    control_review = None
+    if fix.get("controlEntry") is not None:
+        access_file = "10-access-and-policy.yaml"
+        access = B15["documents"](files[access_file])
+        policy_index = CORE["unique"]([i for i, item in enumerate(access)
+            if item["kind"] == "ValidatingAdmissionPolicy" and item["metadata"]["name"] == ROUTE_POLICY],
+            "tenant entry ValidatingAdmissionPolicy")
+        access[policy_index] = project_control_admission(access[policy_index])
+        files[access_file] = B15["yaml_file"](access)
+        desired = CORE["unique"](B15["documents"](files.pop("60-two-tenant-desired.yaml")), "two-tenant desired document")
+        files["60-three-tenant-desired.yaml"] = B15["yaml_file"]([project_control_desired(desired)])
+        control_review = {**CONTROL_ENTRY, "exactDnsNames": list(CONTROL_HOSTS), "applications": list(CONTROL_APPS),
+                          "tianshuProtocolScopes": list(TIANSHU_PROTOCOL_SCOPES), "tianshuUserScopes": list(TIANSHU_USER_SCOPES)}
     files["62-fix-review.json"] = json.dumps({
         "phase": fix["provisioningPhase"], "serverDryRunOnly": fix["provisioningPhase"] == "STRUCTURAL_ONLY",
         "provisioningGateIsOperationalRuntimeFact": False,
@@ -371,6 +484,7 @@ def render_bundle(parameters, baseline, scratch):
                                  "budget": fix["legacyPermissionReadTimeout"]},
         "catalogGateExpiresAt": fix["catalogGateExpiresAt"],
         "reviewedAuthorizationProfileDigest": (fix["catalogProfile"] or {}).get("profileDigest"),
+        **({"controlEntry": control_review} if control_review is not None else {}),
     }, indent=2) + "\n"
     return files
 

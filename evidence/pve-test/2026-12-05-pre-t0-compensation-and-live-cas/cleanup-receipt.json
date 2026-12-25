@@ -1,0 +1,11 @@
+{
+  "ownedBackupStorageTunnelClosed": true,
+  "noClusterOrDatabaseMutation": true,
+  "storageControlSocketAbsent": true,
+  "removedOwnedLocalBackupCredentialProjections": [
+    "pgpass",
+    "pg_service.conf"
+  ],
+  "eightCatalogCredentialsDestroyedAfterNativeClose": true,
+  "fiveLongTermIngressCredentialsProtectedPendingRuntimeProjection": true
+}

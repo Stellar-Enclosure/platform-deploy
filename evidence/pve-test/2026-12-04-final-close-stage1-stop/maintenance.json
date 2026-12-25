@@ -1,0 +1,20 @@
+{
+  "status": "STOPPED_REAL_SHOUBING_STARTUP_FAILURE_STAGE1",
+  "stage": 1,
+  "T0Utc": "2026-12-04T07:24:02.706935+00:00",
+  "stoppedAtUtc": "2026-12-04T07:47:33.912638+00:00",
+  "T0ClientTime": "2026-12-03T23:24:02.706935-08:00",
+  "stopClientTime": "2026-12-03T23:47:33.912638-08:00",
+  "activeExecutionSeconds": 1411.205703,
+  "backupReadbackElapsedSeconds": 622.981388,
+  "ddlExecutedThisWindow": false,
+  "databaseBaseline": {
+    "shoubing": 3,
+    "jianshen": 2,
+    "tianshu": 15
+  },
+  "allMigrationsValidatedAt": "2026-12-04T07:38:55.779026+00:00",
+  "stage2Started": false,
+  "stage3Started": false,
+  "specAudit": "BLOCKED_RUNTIME_JWKS_EXPIRED"
+}

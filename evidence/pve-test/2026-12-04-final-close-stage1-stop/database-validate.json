@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "mode": "VALIDATE_ONLY_NO_DDL",
+  "validatedAtUtc": "2026-12-04T07:38:55.779026+00:00",
+  "postStopReadOnlyRecheck": [
+    {
+      "at": "2026-12-04T07:57:18.735978+00:00",
+      "counts": {
+        "egon_outbox": 3,
+        "tianquan_oauth": 3
+      },
+      "fresh_raw_sha256": "24f3cda8da6c148a4ec57c0043a38541614a38ab68425f6e3ba9e3c3d27965cf",
+      "identity": {
+        "database": "tianquan_shoubing_test",
+        "oid": "17153",
+        "owner": "shoubing_owner"
+      },
+      "raw": "post-jwks-startup-stop-shoubing-3.json",
+      "stage": "shoubing-3",
+      "timeline": "00000004",
+      "topology": "08c863d9ebe66bed824dd9b790b664503ebff7f370477e79e76c8a66f52e60c6",
+      "wal_lsn": "9/65000000"
+    },
+    {
+      "at": "2026-12-04T07:57:21.204115+00:00",
+      "counts": {
+        "egon_outbox": 3,
+        "jianshen_iam": 2
+      },
+      "fresh_raw_sha256": "26614ff91897fa674596a4768a530e009c17747556b2ca52efec38f3a04e293d",
+      "identity": {
+        "database": "tianquan_jianshen_test",
+        "oid": "17164",
+        "owner": "jianshen_owner"
+      },
+      "raw": "post-jwks-startup-stop-jianshen-2.json",
+      "stage": "jianshen-2",
+      "timeline": "00000004",
+      "topology": "2dcb565ffa8b851ac39fe3f318b5f0201ea034654bd1fa5e4c06c71f097b2859",
+      "wal_lsn": "9/65000000"
+    },
+    {
+      "at": "2026-12-04T07:57:23.144963+00:00",
+      "counts": {
+        "egon_outbox": 3,
+        "public": 12
+      },
+      "fresh_raw_sha256": "13ac9a6c67f5e6e70211c1ff6e1022751739d01ead0f5ae5da3d6afd531f5026",
+      "identity": {
+        "database": "tianshu_test",
+        "oid": "16814",
+        "owner": "tianshu_owner"
+      },
+      "raw": "post-jwks-startup-stop-tianshu-15.json",
+      "stage": "tianshu-15",
+      "timeline": "00000004",
+      "topology": "aeb2c515fe3d6e4794b4d8bac8224e9c3c323b83957c23217953fe981743e999",
+      "wal_lsn": "9/65000000"
+    }
+  ],
+  "poolAfterStop": {
+    "completeVisibility": true,
+    "ordinarySlots": 191,
+    "ordinaryUsed": 12,
+    "section": "pool",
+    "targetDatabases": []
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "memoryAccounting": "allocatable minus declared effective requests; not measured physical RSS",
+  "snapshotAtUtc": "2026-12-04T15:43:53.607660+00:00",
+  "candidateFootprints": "original four path frontends+publisher+Ti TLS; extra proposed Jian private sidecar not included",
+  "nodes": {
+    "infra01": {
+      "allocatable": {
+        "cpu_m": 7500.0,
+        "memory_MiB": 8291.121,
+        "podSlots": 110
+      },
+      "currentFree": {
+        "cpu_m": 4560.0,
+        "memory_MiB": 1203.121,
+        "podSlots": 79
+      },
+      "currentRequests": {
+        "cpu_m": 2940.0,
+        "memory_MiB": 7088.0,
+        "podSlots": 31
+      },
+      "finalFree": {
+        "cpu_m": 4540.0,
+        "memory_MiB": 1139.121,
+        "podSlots": 79
+      },
+      "finalRequests": {
+        "cpu_m": 2960.0,
+        "memory_MiB": 7152.0,
+        "podSlots": 31
+      },
+      "legacyRestoredFree": {
+        "cpu_m": 4560.0,
+        "memory_MiB": 1203.121,
+        "podSlots": 79
+      },
+      "legacyRestoredRequests": {
+        "cpu_m": 2940.0,
+        "memory_MiB": 7088.0,
+        "podSlots": 31
+      }
+    },
+    "infra02": {
+      "allocatable": {
+        "cpu_m": 7500.0,
+        "memory_MiB": 8291.105,
+        "podSlots": 110
+      },
+      "currentFree": {
+        "cpu_m": 4575.0,
+        "memory_MiB": 1587.105,
+        "podSlots": 72
+      },
+      "currentRequests": {
+        "cpu_m": 2925.0,
+        "memory_MiB": 6704.0,
+        "podSlots": 38
+      },
+      "finalFree": {
+        "cpu_m": 4375.0,
+        "memory_MiB": 1139.105,
+        "podSlots": 67
+      },
+      "finalRequests": {
+        "cpu_m": 3125.0,
+        "memory_MiB": 7152.0,
+        "podSlots": 43
+      },
+      "legacyRestoredFree": {
+        "cpu_m": 4575.0,
+        "memory_MiB": 1587.105,
+        "podSlots": 72
+      },
+      "legacyRestoredRequests": {
+        "cpu_m": 2925.0,
+        "memory_MiB": 6704.0,
+        "podSlots": 38
+      }
+    },
+    "worker01": {
+      "allocatable": {
+        "cpu_m": 7500.0,
+        "memory_MiB": 12223.121,
+        "podSlots": 110
+      },
+      "currentFree": {
+        "cpu_m": 3205.0,
+        "memory_MiB": 1389.121,
+        "podSlots": 86
+      },
+      "currentRequests": {
+        "cpu_m": 4295.0,
+        "memory_MiB": 10834.0,
+        "podSlots": 24
+      },
+      "finalFree": {
+        "cpu_m": 3085.0,
+        "memory_MiB": 525.121,
+        "podSlots": 85
+      },
+      "finalRequests": {
+        "cpu_m": 4415.0,
+        "memory_MiB": 11698.0,
+        "podSlots": 25
+      },
+      "legacyRestoredFree": {
+        "cpu_m": 3105.0,
+        "memory_MiB": 589.121,
+        "podSlots": 85
+      },
+      "legacyRestoredRequests": {
+        "cpu_m": 4395.0,
+        "memory_MiB": 11634.0,
+        "podSlots": 25
+      }
+    },
+    "worker02": {
+      "allocatable": {
+        "cpu_m": 7500.0,
+        "memory_MiB": 12223.109,
+        "podSlots": 110
+      },
+      "currentFree": {
+        "cpu_m": 2870.0,
+        "memory_MiB": 1511.109,
+        "podSlots": 77
+      },
+      "currentRequests": {
+        "cpu_m": 4630.0,
+        "memory_MiB": 10712.0,
+        "podSlots": 33
+      },
+      "finalFree": {
+        "cpu_m": 2600.0,
+        "memory_MiB": 623.109,
+        "podSlots": 71
+      },
+      "finalRequests": {
+        "cpu_m": 4900.0,
+        "memory_MiB": 11600.0,
+        "podSlots": 39
+      },
+      "legacyRestoredFree": {
+        "cpu_m": 2700.0,
+        "memory_MiB": 815.109,
+        "podSlots": 75
+      },
+      "legacyRestoredRequests": {
+        "cpu_m": 4800.0,
+        "memory_MiB": 11408.0,
+        "podSlots": 35
+      }
+    }
+  },
+  "pg": {
+    "atUtc": "2026-12-04T15:44:00.572299+00:00",
+    "buckets": {
+      "migrate": 0,
+      "ops": 1,
+      "other": 0,
+      "runtime": 34
+    },
+    "budget": 122,
+    "emptyRoleRequired": false,
+    "expectedPrimaryWithVerifyFull": true,
+    "nativeProofSha256": "d8ce1687fbc320f78221a5ea56bf0e5ac93c012da8ec1686512efe6f20aef838",
+    "ordinarySlots": 191,
+    "ordinaryUsed": 35,
+    "peerCount": 2,
+    "role": "shoubing_runtime",
+    "targetRoleSessions": 6,
+    "unrecognizedRetiredPeers": 0
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "scope": "Repair pg-test archive-quota and WAL-disk exhaustion, then recover existing identity workloads. No tenant-domain migration or application performance changes.",
+  "cause": {
+    "archiveBucketQuotaBeforeGiB": 4,
+    "databasePvcBeforeGiB": 3,
+    "archiveFailure": "S3 PutObject QuotaExceeded",
+    "databaseFailure": "Not enough WAL disk space; read-write PostgreSQL endpoint unavailable",
+    "oauthBefore": {
+      "httpStatus": 503,
+      "totalSeconds": 30.259977,
+      "body": "Request temporarily unavailable"
+    }
+  },
+  "changes": {
+    "archiveBucketQuotaGiB": 20,
+    "databasePvcGiB": 6,
+    "databaseInstances": 3,
+    "walAndBackupDeletionPerformed": false,
+    "retentionPolicy": "7d",
+    "osdDiskGiBBefore": 180,
+    "osdDiskGiBAfter": 210,
+    "osdCount": 3,
+    "osdSequence": [
+      0,
+      2,
+      1
+    ],
+    "osdOfflineFsckResults": [
+      "success",
+      "success",
+      "success"
+    ],
+    "virtualMachineReboots": 0,
+    "temporaryNooutFlagsRemoved": true,
+    "firstRecoveryStage": {
+      "archiveBucketGiB": 5,
+      "databasePvcGiB": 4
+    },
+    "identityServiceRecovery": "Replaced four unready Jianshen pods one at a time using the same ReplicaSet and exact image; Shoubing recovered without a restart.",
+    "performanceCodeChanges": false,
+    "databaseMigrationChanges": false
+  },
+  "source": {
+    "repository": "git@gitlab.svc.internal.egon.top:root/platform-data.git",
+    "commit": "bfb3064c0a2c5c056a74e84627db959048729872",
+    "branch": "main",
+    "remoteShaVerified": true,
+    "paths": [
+      "bootstrap/rgw-backups.py",
+      "data-test/pg-test/cluster.yaml"
+    ],
+    "applyBoundary": "Applied only capacity fields; did not reapply the older full cluster manifest.",
+    "inventoryUpdated": [
+      "infra-sre/pveprod/inventory/vms.yaml",
+      "infra-sre/pveprod/ansible/inventories/pveprod/group_vars/storage_nodes.yml"
+    ],
+    "adminInventoryUpdated": true
+  },
+  "validation": {
+    "checkedAtUtc": "2026-12-01T10:54:53.751855+00:00",
+    "databaseReadyReplicas": 3,
+    "volumeUidsPreserved": true,
+    "allIdentityPodsReady": true,
+    "cephHealthy": true,
+    "archivePendingFiles": [
+      0,
+      0,
+      0
+    ],
+    "newBackup": "pg-test-recovery-20261201",
+    "newBackupId": "20261201T104601",
+    "backupFullReadbackAndGzipVerified": true,
+    "isolatedPitrExecuted": false,
+    "oauthLoginPage": {
+      "checkedAtUtc": "2026-12-01T10:54:53.177553+00:00",
+      "flow": "Fresh Authorization Code + PKCE request to login page; no user credentials submitted",
+      "tlsVerification": true,
+      "httpStatus": 200,
+      "totalSeconds": 0.5119,
+      "redirects": 1,
+      "finalPath": "/tenants/119667689788309504/login",
+      "title": [
+        "Sign in · Stellar Enclosure"
+      ],
+      "temporarilyUnavailable": false
+    }
+  },
+  "capacityEvidence": {
+    "allBucketsAndRbdProvisionedCapacityIncluded": true,
+    "recoveryReserveGiB": 6,
+    "projectedGiBPerOsdBeforeFinalChange": 172.90092115383595,
+    "nearfullGiBPerOsd": 178.49668469419703,
+    "pveThinPoolGiB": 757.79,
+    "pveThinPoolDataUsedPercentAfter": 56.36,
+    "pveThinPoolMetadataUsedPercentAfter": 2.05,
+    "highestObservedHistoricalDailyCompressedWalBytes": 2176490034
+  }
+}

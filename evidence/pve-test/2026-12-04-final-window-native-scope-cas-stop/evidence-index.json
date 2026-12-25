@@ -1,0 +1,38 @@
+{
+  "backupValidated": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/windows/final-close-20261204T132153Z-j3rqcvdf/backup-validated.json",
+    "sha256": "b02b3e95e7b3edb406d5e8850e252b1f13f4096f3c5f9b2a6b57c572518ad3b4"
+  },
+  "backupSHA256SUMS": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/windows/final-close-20261204T132153Z-j3rqcvdf/read-only/database-readback.y69evcy0/SHA256SUMS",
+    "sha256": "d54ef0a5a18d201b48b7eb81be1e13754f27f4a33fe2e4a9dc2a85311d266904"
+  },
+  "stableComplete": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/windows/final-close-20261204T132153Z-j3rqcvdf/read-only/stable-complete-checkpoint.json",
+    "sha256": "3c464abffcc8f603af53092f0919f0682b315b9a911b50b134497923d3eb19f3"
+  },
+  "postStopCore": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/windows/final-close-20261204T132153Z-j3rqcvdf/read-only/post-stop-core-guard.json",
+    "sha256": "54b6543056c01d3535f18fdff7dcad5ebfeb26091c414bcf2b82ee65468e9d73"
+  },
+  "nativeJobFailure": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/windows/final-close-20261204T132153Z-j3rqcvdf/native-fix-stop/STOP.json",
+    "sha256": "946620208f4911ad50d54e16d8155d7ad38155720eefb1dab9b468d8dea376e4"
+  },
+  "nativeLedgerCausality": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/windows/final-close-20261204T132153Z-j3rqcvdf/native-fix-stop/causal-readback.json",
+    "sha256": "908c0d5fadeee416f43b84248c6d8db299501dd7d1de514e2cf3dc307e8ab90a"
+  },
+  "fixAttempt": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/catalog-prep/operator-batch/current-1530/tianshu.attempt.json",
+    "sha256": "994a2cf869b7f4a782e35fa25902eed94ad9c5521d6a27f8f22f20165fa06474"
+  },
+  "catalogOpen": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/catalog-prep/operator-batch/current-1530/catalog/catalog.open.json",
+    "sha256": "ec93fe054d2285fc6c0c7ada8c71ff88ec5ad87adbdfb43bd877beebadd6363b"
+  },
+  "ingressOpen": {
+    "protectedFile": "/private/tmp/stellar-final-close-d8vbw23_/catalog-prep/operator-batch/current-1530/ingress/ingress.open.json",
+    "sha256": "b3ec5478e5c80574bedd6be22a8c380154d3a891822a70ea2fe0ee0f0571747c"
+  }
+}

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import tempfile
 import unittest
@@ -390,6 +391,103 @@ class FixRenderTest(unittest.TestCase):
         errors = {name: {"accepted": False, "object": None, "diagnostic": 'namespaces "stellar-tenant-entry-test" not found'}}
         absent = preview["evaluate"](errors, [(name, verb, body)], baseline, baseline)
         self.assertEqual(absent["totals"], {"create/namespaceNotFound": 1})
+
+    def test_control_exact_adopt_stays_outside_the_two_qa_catalog_gate(self):
+        parameters = ready_fixture()
+        parameters["fix"]["controlEntry"] = {"identityTenantId": "119667689788309504", "catalogScopeId": "81000001"}
+        result = self.render(parameters)
+        baseline = self.render(ready_fixture())
+        self.assertEqual(set(result) - set(baseline), {"60-three-tenant-desired.yaml"})
+        self.assertEqual(set(baseline) - set(result), {"60-two-tenant-desired.yaml"})
+        self.assertEqual({path for path in result.keys() & baseline.keys() if result[path] != baseline[path]},
+                         {"10-access-and-policy.yaml", "62-fix-review.json"})
+        self.assertNotIn("60-two-tenant-desired.yaml", result)
+        desired, = self.docs(result["60-three-tenant-desired.yaml"])
+        old = self.fix["CORE"]["render_desired"](parameters)
+        entries = desired["tenantIngress"]["tenants"]
+        self.assertEqual(entries[:2], old["tenantIngress"]["tenants"])
+        self.assertEqual(entries[2], {"code": "control", "name": "Tianshu Control",
+            "hostname": "control.stellar.k8s.internal.egon.top", "enabled": True,
+            "provisioning": {"mode": "adopt", "identityTenantId": "119667689788309504"},
+            "applications": ["portal", "tianshu"]})
+        review = json.loads(result["62-fix-review.json"])
+        self.assertEqual(review["reviewedAuthorizationProfileDigest"], FIXTURE_SHA)
+        self.assertEqual((review["scopeCount"], review["qualificationCount"]), (4, 6))
+        self.assertEqual(review["controlEntry"]["exactDnsNames"], [
+            "control.stellar.k8s.internal.egon.top", "auth-control.stellar.k8s.internal.egon.top"])
+        settings = self.fix["grow_provisioning_settings"](parameters["fix"])
+        self.assertEqual(settings[f"{self.fix['PROVISIONING']}.catalog-gated-bindings"], ["test1", "test2"])
+        self.assertEqual(parameters["fix"]["catalogProfile"]["templates"]["tianshu"]["permissionCodes"], ["TIANSHU_READ"])
+        for value in ({"identityTenantId": "81000001", "catalogScopeId": "81000001"},
+                      {"identityTenantId": "119667689788309504", "catalogScopeId": "81000002"},
+                      parameters["fix"]["controlEntry"] | {"hostname": "other.stellar.k8s.internal.egon.top"},
+                      {}, True):
+            bad = copy.deepcopy(parameters)
+            bad["fix"]["controlEntry"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(self.fix["Refusal"], "Control must adopt"):
+                self.fix["validate_parameters"](bad, now=NOW)
+
+    def test_control_admission_keeps_frozen_profiles_headers_and_two_qa_names(self):
+        core = self.fix["CORE"]
+        original, binding = core["admission"]("stellar-tenant-entry-test", core["frozen_routes"]())
+        result = self.fix["project_control_admission"](original)
+        before = original["spec"]["validations"]
+        after = result["spec"]["validations"]
+        self.assertEqual(result["spec"] | {"validations": before}, original["spec"])
+        self.assertEqual(after[0], before[0])
+        self.assertEqual(after[2:-1], before[2:])
+        self.assertEqual(binding["spec"]["validationActions"], ["Deny"])
+        old_name = self.fix["TWO_TENANT_ROUTE_NAME"]
+        new_name = self.fix["CONTROL_ROUTE_NAME"]
+        identity_guard = " && (variables.code == 'control' ? variables.identity == '119667689788309504' : " \
+                         "variables.identity != '119667689788309504')"
+        self.assertEqual(after[1]["expression"], before[1]["expression"].replace(old_name, new_name) + identity_guard)
+        name_pattern = re.compile(new_name)
+        for prefix, profiles in (("test1", ("entry", "portal", "jianshen", "yuheng", "tianshu", "auth")),
+                                 ("test2", ("entry", "portal", "jianshen", "yuheng", "tianshu", "auth")),
+                                 ("control", ("entry", "portal", "tianshu", "auth"))):
+            for profile in profiles:
+                self.assertIsNotNone(name_pattern.fullmatch(f"{prefix}-{profile}"))
+        for name in ("control-jianshen", "control-yuheng", "auth-control", "control-auth-extra", "test3-auth", "xcontrol-auth"):
+            self.assertIsNone(name_pattern.fullmatch(name))
+        paths = {match["path"]["value"] for route in core["frozen_routes"]() for rule in route["spec"]["rules"]
+                 for match in rule["matches"] if "/auth/oidc/child-popup/" in match["path"]["value"]}
+        self.assertTrue(all(json.dumps(path) in after[-1]["expression"] for path in paths if "/tianshu/" not in path))
+        self.assertTrue(all(json.dumps(path) not in after[-1]["expression"] for path in paths if "/tianshu/" in path))
+        drift = copy.deepcopy(original)
+        drift["spec"]["validations"][1]["expression"] = "true"
+        with self.assertRaisesRegex(self.fix["Refusal"], "two-tenant route admission"):
+            self.fix["project_control_admission"](drift)
+
+    def test_control_shoubing_user_scope_projection_preserves_service_and_other_apps(self):
+        apps = [{"app": name, "scopes": ["openid", "profile", f"{name}:entry"] + business,
+                 "resource-uri": f"https://resources.example.invalid/{name}/api"}
+                for name, business in (("portal", []), ("tianshu", ["TIANSHU_READ"]),
+                                       ("tianquan-jianshen", []), ("yuheng", ["yuheng:read"]))]
+        service = {"issuer": "https://service.example.invalid", "client-id": "existing-service", "scopes": ["existing-scope"]}
+        test = {"environment": "test", "domain-suffix": "stellar.k8s.internal.egon.top", "applications": apps,
+                "provisioning-callers": [service], "verification-callers": [service]}
+        evergreen = {"environment": "example", "domain-suffix": "example.invalid", "applications": apps}
+        runtime = {"egon": {"tianquan-shoubing": {"tenant-ingress-identity": {"environments": [evergreen, test]},
+                    "oauth": {"token-service": {"port": 18120, "clients": [service]}}}}}
+        baseline = copy.deepcopy(runtime)
+        path = self.fix["project_control_runtime"]
+        actual = path(runtime)
+        self.assertEqual(runtime, baseline)
+        expected = copy.deepcopy(runtime)
+        test_entry = expected["egon"]["tianquan-shoubing"]["tenant-ingress-identity"]["environments"][1]
+        actual_apps = test_entry["applications"] = copy.deepcopy(test_entry["applications"])
+        actual_apps[1]["scopes"] = sorted([
+            "openid", "profile", "tianshu:entry", "TIANSHU_READ", "TIANSHU_WRITE", "TIANSHU_PUBLISH", "TIANSHU_CACHE",
+            "TIANSHU_I18N_READ", "TIANSHU_AI_READ", "TIANSHU_AI_WRITE", "TIANSHU_SI_READ", "TIANSHU_SI_WRITE"])
+        self.assertEqual(actual, expected)
+        for deviation in ([], ["openid", "profile", "tianshu:entry"], ["openid", "profile", "tianshu:entry", "*"],
+                          ["openid", "profile", "tianshu:entry", "TIANSHU_READ", "TIANSHU_TENANT_INGRESS_PUBLISH"]):
+            bad = copy.deepcopy(runtime)
+            bad_test = bad["egon"]["tianquan-shoubing"]["tenant-ingress-identity"]["environments"][1]
+            bad_test["applications"][1]["scopes"] = deviation
+            with self.subTest(scopes=deviation), self.assertRaisesRegex(self.fix["Refusal"], "starting scopes"):
+                path(bad)
 
 
 if __name__ == "__main__":

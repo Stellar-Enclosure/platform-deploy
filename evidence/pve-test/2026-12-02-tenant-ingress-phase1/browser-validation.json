@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "staticPathStatus": "PASS",
+  "mode": "NEXUS_LOCKED",
+  "checkedAtUtc": "2026-12-02T07:07:14.923Z",
+  "browser": "Chromium 158.0.8127.91",
+  "scope": "Compiled static dist in Chromium. Runtime configuration, issuer and API responses were intercepted locally.",
+  "outcomes": [
+    {
+      "app": "portal",
+      "routerBase": "/portal/",
+      "directEntry": "/portal/profile",
+      "finalRouterPath": "/portal/profile",
+      "authorizationRedirect": "/portal/auth/oidc/callback/portal-path-v1",
+      "api": [
+        "/portal/api/v1/portal/profile",
+        "/portal/api/v1/portal/applications"
+      ],
+      "config": [
+        "/portal/config.js"
+      ],
+      "loadedAssets": 3,
+      "artifactIndexSha256": "13464458c65c787806fda2f954f3d090bdc856705558aff780e8d504dc94e21c",
+      "configPlaceholderSha256": "d2cea2674455a495adaf2ce64c5ba155c8b382c4d9614d8c86c9689fdc284352",
+      "defaultIconProbes": [],
+      "nexusLock": {
+        "sha256": "24b6734aab0556c8aecfd67f98b7a473b8e94908ea4b87bda0c71b139bd0f536",
+        "packages": [
+          {
+            "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.10",
+            "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.10.tgz",
+            "integrity": "sha512-hZPGGk3+f7ABf4JJsS1D+S7DgfiYtS8Fl3xEfdEFZAJ7r188Nrj5zPea2e96bC1fnRXAr8wHwVkiD8ZaU6BQHA=="
+          }
+        ]
+      }
+    },
+    {
+      "app": "jianshen",
+      "routerBase": "/jianshen/",
+      "directEntry": "/jianshen/iam/roles",
+      "finalRouterPath": "/jianshen/iam/roles",
+      "authorizationRedirect": "/jianshen/auth/oidc/callback/jianshen-path-v1",
+      "api": [
+        "/jianshen/api/v1/authorization/effective-permissions",
+        "/jianshen/api/v1/auth/about"
+      ],
+      "config": [
+        "/jianshen/config.js"
+      ],
+      "loadedAssets": 9,
+      "artifactIndexSha256": "187b91531f1a3fbb77d36c3189e8aeb43d2435328622c3098fb05cf2cfcd5b78",
+      "configPlaceholderSha256": "d2cea2674455a495adaf2ce64c5ba155c8b382c4d9614d8c86c9689fdc284352",
+      "defaultIconProbes": [],
+      "nexusLock": {
+        "sha256": "56b45c37f116b29da7747d0ba3cc1217e260108704f800669b6016c84ee653cd",
+        "packages": [
+          {
+            "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.10",
+            "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.10.tgz",
+            "integrity": "sha512-hZPGGk3+f7ABf4JJsS1D+S7DgfiYtS8Fl3xEfdEFZAJ7r188Nrj5zPea2e96bC1fnRXAr8wHwVkiD8ZaU6BQHA=="
+          },
+          {
+            "name": "@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk",
+            "version": "0.1.4",
+            "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-tianquan-jianshen-react-sdk/-/stellar-enclosure-tianquan-jianshen-react-sdk-0.1.4.tgz",
+            "integrity": "sha512-yDKgLannNaqKeEz3+kxpq33b+Y2KCG4PQv13cOx4zpnkSThKVcnGH8L6f8dmuwWhuwgEH4ATfhgYX0vT4u16oQ=="
+          }
+        ]
+      }
+    },
+    {
+      "app": "yuheng",
+      "routerBase": "/yuheng/",
+      "directEntry": "/yuheng/dashboard",
+      "finalRouterPath": "/yuheng/dashboard",
+      "authorizationRedirect": "/yuheng/auth/oidc/callback/yuheng-path-v1",
+      "api": [
+        "/yuheng/api/v1/authorization/effective-permissions"
+      ],
+      "config": [
+        "/yuheng/config.js"
+      ],
+      "loadedAssets": 5,
+      "artifactIndexSha256": "a2eda82786ae73b6edfe4fee1273fb4b9d9136e0de34461645ee49278da547bd",
+      "configPlaceholderSha256": "06586a389ce854404e1fd292f60d1aa1cdd3272b9ed8645ac2d75be63cdec434",
+      "defaultIconProbes": [],
+      "nexusLock": {
+        "sha256": "f4e25d4714bf18fd6406e8ce531e756b9d578881cf7c343c526f81542cf57203",
+        "packages": [
+          {
+            "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.10",
+            "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.10.tgz",
+            "integrity": "sha512-hZPGGk3+f7ABf4JJsS1D+S7DgfiYtS8Fl3xEfdEFZAJ7r188Nrj5zPea2e96bC1fnRXAr8wHwVkiD8ZaU6BQHA=="
+          }
+        ]
+      }
+    },
+    {
+      "app": "tianshu",
+      "routerBase": "/tianshu/",
+      "directEntry": "/tianshu/apps",
+      "finalRouterPath": "/tianshu/apps",
+      "authorizationRedirect": "/tianshu/auth/oidc/callback/tianshu-path-v1",
+      "api": [
+        "/tianshu/api/v1/tianshu/i18n/public/bundle",
+        "/tianshu/api/v1/authorization/effective-permissions"
+      ],
+      "config": [
+        "/tianshu/config.js"
+      ],
+      "loadedAssets": 3,
+      "artifactIndexSha256": "0fb452b7632cfa86dc89ebf2b3bd3116d5ccaac9d3b678fe8512e0623d134e16",
+      "configPlaceholderSha256": "d2cea2674455a495adaf2ce64c5ba155c8b382c4d9614d8c86c9689fdc284352",
+      "defaultIconProbes": [],
+      "nexusLock": {
+        "sha256": "650ef479bb1ce11f6226d3f52385bf8fad5ed12c5ae3b3a3974d9cf6e6599b41",
+        "packages": [
+          {
+            "name": "@stellar-enclosure/stellar-enclosure-web-shared",
+            "version": "0.1.10",
+            "resolved": "https://nexus.svc.internal.egon.top/repository/npm-public/@stellar-enclosure/stellar-enclosure-web-shared/-/stellar-enclosure-web-shared-0.1.10.tgz",
+            "integrity": "sha512-hZPGGk3+f7ABf4JJsS1D+S7DgfiYtS8Fl3xEfdEFZAJ7r188Nrj5zPea2e96bC1fnRXAr8wHwVkiD8ZaU6BQHA=="
+          }
+        ]
+      }
+    }
+  ],
+  "authenticatedLayoutChecks": [
+    {
+      "app": "jianshen",
+      "fixtureIssuer": "https://auth-test1.stellar.k8s.internal.egon.top/fixture-issuer",
+      "logo": "/jianshen/favicon.png",
+      "decoded": true,
+      "renderedImages": [
+        "/jianshen/favicon.png"
+      ]
+    },
+    {
+      "app": "yuheng",
+      "fixtureIssuer": "https://auth-test1.stellar.k8s.internal.egon.top/fixture-issuer",
+      "logo": "/yuheng/favicon.png",
+      "decoded": true,
+      "renderedImages": [
+        "/yuheng/favicon.png"
+      ]
+    },
+    {
+      "app": "tianshu",
+      "fixtureIssuer": "https://auth-test1.stellar.k8s.internal.egon.top/fixture-issuer",
+      "logo": "/tianshu/favicon.png",
+      "decoded": true,
+      "renderedImages": [
+        "/tianshu/favicon.png"
+      ]
+    }
+  ],
+  "layoutFixtureIssuerOnlyForStaticAssets": true,
+  "phase2ContractStatus": "BLOCKED",
+  "phase2ContractBlockers": [
+    {
+      "id": "PERMISSION_SNAPSHOT_ORIGIN_ONLY_ISSUER",
+      "status": "BLOCKED",
+      "configuredIssuer": "https://auth-test1.stellar.k8s.internal.egon.top",
+      "validatorNormalizedIssuer": "https://auth-test1.stellar.k8s.internal.egon.top/",
+      "originOnlySnapshotAccepted": false,
+      "pathIssuerSnapshotAccepted": true,
+      "effect": "The published SDK rejects the contract issuer in PermissionSnapshot. This blocks protected layouts that compare the snapshot issuer to the signed OAuth identity."
+    }
+  ],
+  "sharedTransactionCheck": {
+    "before": [
+      "stellar.public-oauth.v1.jianshen-path-v1",
+      "stellar.public-oauth.v1.portal-path-v1",
+      "stellar.public-oauth.v1.tianshu-path-v1",
+      "stellar.public-oauth.v1.yuheng-path-v1"
+    ],
+    "after": [
+      "stellar.public-oauth.v1.jianshen-path-v1",
+      "stellar.public-oauth.v1.tianshu-path-v1",
+      "stellar.public-oauth.v1.yuheng-path-v1"
+    ],
+    "callback": "Portal rejected callback consumed only the Portal transaction"
+  }
+}

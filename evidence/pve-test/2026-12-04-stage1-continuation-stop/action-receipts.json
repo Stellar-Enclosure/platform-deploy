@@ -1,0 +1,86 @@
+[
+  {
+    "action": "drain-yu",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T09:51:27.218300+00:00",
+    "receiptSha256": "79380ea76bba2d29be5090d67981b0bd5c2e16e4b0899cd73e81dae4b6f55866",
+    "replicas": 0
+  },
+  {
+    "action": "shou-template",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T07:46:32.250234+00:00",
+    "receiptSha256": "33288e6a0a2f2184136ee39b9096b3279e28a3b9cdffedd3297e40ff7b817cdc",
+    "replicas": 0
+  },
+  {
+    "action": "source-wave-a",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T07:45:48.069281+00:00",
+    "receiptSha256": "ea9bc554bad9fdcbff89dd61d6c4b2a11fa7e20cbd7dc7c7a38e74177c59df0b",
+    "replicas": null
+  },
+  {
+    "action": "source-wave-b",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T07:45:58.212521+00:00",
+    "receiptSha256": "cd34ceb7987d46d980698d1ab053ef567b061a64ae7afe2bd1f4419c0e2fa9bb",
+    "replicas": null
+  },
+  {
+    "action": "source-wave-c",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T07:46:08.505042+00:00",
+    "receiptSha256": "fdb551a7f3bbc6192ae7f41a6bd3016d4c3ac4afc37ac146fbfe912370785de2",
+    "replicas": null
+  },
+  {
+    "action": "start-config",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T09:04:42.448710+00:00",
+    "receiptSha256": "150c7f3af07678af1dcb00e3e0616f0e2d34e7b15d18685884affcecd07f0571",
+    "replicas": 2
+  },
+  {
+    "action": "start-jian",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T09:08:40.556312+00:00",
+    "receiptSha256": "02d09156017f51dd6b9f1dc7a94c57aba3fa3e24593981694e5fd0dee2aab776",
+    "replicas": 3
+  },
+  {
+    "action": "start-observer",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T09:39:11.523198+00:00",
+    "receiptSha256": "d54502e68dea2fee0a39a7967d83fb5ed4b98fd18726ca0e9ecd20b7f4d1c5a3",
+    "replicas": 1
+  },
+  {
+    "action": "start-shou",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T09:00:19.100769+00:00",
+    "receiptSha256": "f93171b9512c137b808ef641d3ac859d4265236644bd06ac9999edf173183207",
+    "replicas": 2
+  },
+  {
+    "action": "start-tian",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T09:23:46.314547+00:00",
+    "receiptSha256": "ecc7beff4768185bf703eb4211b4a8dcf4aa21421430918fc4770db91112815f",
+    "replicas": 4
+  },
+  {
+    "action": "start-yu",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T09:57:22.251171+00:00",
+    "receiptSha256": "50ca3e5fc47d0f0603c63aa74db82e1974cbbf6e5c18d3af036298effb78dd48",
+    "replicas": 2
+  },
+  {
+    "action": "template-yu",
+    "status": "PASS",
+    "finishedAtUtc": "2026-12-04T09:55:52.751570+00:00",
+    "receiptSha256": "39a661282f5736bb4ec8a8c737df4771414c010c2750892246b54287b7309140",
+    "replicas": 0
+  }
+]

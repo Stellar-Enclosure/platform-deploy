@@ -1,0 +1,10 @@
+test_anchor_exact_two_actor_versions (__main__.Guards.test_anchor_exact_two_actor_versions) ... ok
+test_canonical_sql_stages_only_one_rollback (__main__.Guards.test_canonical_sql_stages_only_one_rollback) ... ok
+test_credential_source_or_audience_grant_drift (__main__.Guards.test_credential_source_or_audience_grant_drift) ... ok
+test_done_receipt_checked_against_actual_cas_and_anchor (__main__.Guards.test_done_receipt_checked_against_actual_cas_and_anchor) ... ok
+test_mutating_or_stale_anchor_is_rejected (__main__.Guards.test_mutating_or_stale_anchor_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
