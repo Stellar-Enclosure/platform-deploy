@@ -196,14 +196,6 @@ spec:
             secretKeyRef:
               name: stellar-rabbitmq-test-auth
               key: password
-        - name: ZONGREN_JWT_ISSUER
-          value: https://zongren.stellar.internal
-        - name: ZONGREN_JWKS_URI
-          value: http://zongren-service.ziwei-test.svc.cluster.local:8080/.well-known/jwks.json
-        - name: ZONGREN_JWT_AUDIENCE
-          value: stellar-toc
-        - name: ZONGREN_TRUST_CERT_PATH
-          value: /etc/stellar/trust/ca.crt
         - name: TIANQUAN_AUTH_ISSUER
           value: https://tianquan.stellar.internal
         - name: TIANQUAN_AUTH_JWKS_URI

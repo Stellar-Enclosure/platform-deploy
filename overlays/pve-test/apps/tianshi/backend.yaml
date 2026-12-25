@@ -133,16 +133,6 @@ spec:
             secretKeyRef:
               name: zongren-pg-runtime-auth
               key: password
-        - name: ZONGREN_JWT_PRIVATE_KEY_PATH
-          value: "/etc/stellar/zongren-jwt/private.pem"
-        - name: ZONGREN_JWT_PUBLIC_KEY_PATH
-          value: "/etc/stellar/zongren-jwt/public.pem"
-        - name: ZONGREN_JWT_KID
-          value: zongren-rs256-202612
-        - name: ZONGREN_JWT_ISSUER
-          value: https://zongren.stellar.internal
-        - name: ZONGREN_JWT_AUDIENCE
-          value: stellar-toc
         - name: ZONGREN_OTP_DEV_ECHO
           value: 'false'
         - name: ZONGREN_OTP_COOLDOWN_SEC
@@ -253,9 +243,6 @@ spec:
         - name: hikari
           mountPath: "/etc/stellar/hikari"
           readOnly: true
-        - name: zongren-jwt
-          mountPath: "/etc/stellar/zongren-jwt"
-          readOnly: true
         - name: tmp
           mountPath: "/tmp"
       volumes:
@@ -267,10 +254,6 @@ spec:
         configMap:
           defaultMode: 420
           name: ziwei-hikari-defaults
-      - name: zongren-jwt
-        secret:
-          defaultMode: 292
-          secretName: zongren-jwt-signing-key
       - name: tmp
         emptyDir:
           sizeLimit: 128Mi
@@ -343,14 +326,6 @@ spec:
             secretKeyRef:
               name: bodu-pg-runtime-auth
               key: password
-        - name: ZONGREN_JWT_ISSUER
-          value: https://zongren.stellar.internal
-        - name: ZONGREN_JWKS_URI
-          value: http://zongren-service.ziwei-test.svc.cluster.local:8080/.well-known/jwks.json
-        - name: ZONGREN_JWT_AUDIENCE
-          value: stellar-toc
-        - name: ZONGREN_TRUST_CERT_PATH
-          value: "/etc/stellar/trust/ca.crt"
         - name: TIANQUAN_AUTH_ISSUER
           value: https://tianquan.stellar.internal
         - name: TIANQUAN_AUTH_JWKS_URI
@@ -518,14 +493,6 @@ spec:
             secretKeyRef:
               name: liesi-pg-runtime-auth
               key: password
-        - name: ZONGREN_JWT_ISSUER
-          value: https://zongren.stellar.internal
-        - name: ZONGREN_JWKS_URI
-          value: http://zongren-service.ziwei-test.svc.cluster.local:8080/.well-known/jwks.json
-        - name: ZONGREN_JWT_AUDIENCE
-          value: stellar-toc
-        - name: ZONGREN_SESSION_REDIS_KEY_PREFIX
-          value: stellar:zr:sess
         - name: BODU_INTERNAL_BASE_URL
           value: http://bodu-service.ziwei-test.svc.cluster.local:8080
         - name: BODU_OAUTH_AUDIENCE
