@@ -4,8 +4,10 @@ kind: Kustomization
 resources:
 - rbac.yaml
 - network.yaml
+- bff-network.yaml
 - migration.yaml
 - backend.yaml
+- bff-gateway.yaml
 - web.yaml
 configMapGenerator:
 - name: yuheng-migration-config

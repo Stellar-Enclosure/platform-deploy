@@ -448,6 +448,14 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://control.stellar.k8s.internal.egon.top/tianquan
+        - name: TIANQUAN_AUTH_ISSUERS
+          value: https://control.stellar.k8s.internal.egon.top/tianquan,https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_AUDIENCE
+          value: tianshu
+        - name: TIANQUAN_AUTH_ALLOW_LEGACY_USER_AUDIENCE
+          value: 'true'
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
@@ -1057,6 +1065,14 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://control.stellar.k8s.internal.egon.top/tianquan
+        - name: TIANQUAN_AUTH_ISSUERS
+          value: https://control.stellar.k8s.internal.egon.top/tianquan,https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_AUDIENCE
+          value: tianshu
+        - name: TIANQUAN_AUTH_ALLOW_LEGACY_USER_AUDIENCE
+          value: 'true'
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
@@ -1538,6 +1554,14 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://control.stellar.k8s.internal.egon.top/tianquan
+        - name: TIANQUAN_AUTH_ISSUERS
+          value: https://control.stellar.k8s.internal.egon.top/tianquan,https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_AUDIENCE
+          value: tianshu
+        - name: TIANQUAN_AUTH_ALLOW_LEGACY_USER_AUDIENCE
+          value: 'true'
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
@@ -2024,6 +2048,14 @@ spec:
             secretKeyRef:
               key: password
               name: stellar-redis-test-auth
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://control.stellar.k8s.internal.egon.top/tianquan
+        - name: TIANQUAN_AUTH_ISSUERS
+          value: https://control.stellar.k8s.internal.egon.top/tianquan,https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_AUDIENCE
+          value: tianshu
+        - name: TIANQUAN_AUTH_ALLOW_LEGACY_USER_AUDIENCE
+          value: 'true'
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX

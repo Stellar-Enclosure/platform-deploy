@@ -1,0 +1,44 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: control-chuanshe-native
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: chuanshe-service
+    stellar.io/plane: native-toc
+    stellar.io/tenant-code: control
+spec:
+  hostnames:
+  - control.stellar.k8s.internal.egon.top
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: stellar-test-gw
+    namespace: ziwei-test
+    sectionName: tenant-entry-https
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /native/chuanshe/api/v1/chuanshe/app
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          type: ReplacePrefixMatch
+          replacePrefixMatch: /api/v1/chuanshe/app
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - Cookie
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - Set-Cookie
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: chuanshe-service
+      namespace: ziwei-test
+      port: 8080

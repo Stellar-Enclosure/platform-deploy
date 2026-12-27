@@ -1,0 +1,92 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: control-tianshi-native
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/part-of: tianshi
+    stellar.io/plane: native-toc
+    stellar.io/tenant-code: control
+spec:
+  hostnames:
+  - control.stellar.k8s.internal.egon.top
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: stellar-test-gw
+    namespace: ziwei-test
+    sectionName: tenant-entry-https
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /native/zongren/api/v1/zongren/app
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          type: ReplacePrefixMatch
+          replacePrefixMatch: /api/v1/zongren/app
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - Cookie
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - Set-Cookie
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: zongren-service
+      namespace: ziwei-test
+      port: 8080
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /native/bodu/api/v1/bodu/app
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          type: ReplacePrefixMatch
+          replacePrefixMatch: /api/v1/bodu/app
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - Cookie
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - Set-Cookie
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: bodu-service
+      namespace: ziwei-test
+      port: 8080
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /native/liesi/api/v1/liesi/app
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          type: ReplacePrefixMatch
+          replacePrefixMatch: /api/v1/liesi/app
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        remove:
+        - Cookie
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        remove:
+        - Set-Cookie
+    backendRefs:
+    - group: ''
+      kind: Service
+      name: liesi-service
+      namespace: ziwei-test
+      port: 8080

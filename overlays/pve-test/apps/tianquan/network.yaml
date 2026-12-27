@@ -17,6 +17,14 @@ spec:
         - ports:
             - port: "18120"
               protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: ziwei-test
+            k8s:app.kubernetes.io/name: yuheng-bff-gateway
+      toPorts:
+        - ports:
+            - port: "18120"
+              protocol: TCP
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy

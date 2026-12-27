@@ -23,6 +23,25 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
+  name: chuanshe-bff-ingress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: chuanshe-service
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: ziwei-test
+        k8s:app.kubernetes.io/name: yuheng-bff-gateway
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
   name: mailpit-gateway-ingress
   namespace: ziwei-test
 spec:

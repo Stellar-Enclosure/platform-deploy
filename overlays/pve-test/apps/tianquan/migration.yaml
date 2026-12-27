@@ -609,3 +609,300 @@ spec:
       - name: trust
         configMap:
           name: stellar-internal-ca
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tianquan-v28-web-bff-client-migrate
+  namespace: ziwei-test
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/sync-wave: '2'
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tianquan-v28-web-bff-client-migrate
+        access.platform-data.egon.top/pg-test: 'true'
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+      containers:
+      - name: migrate-tianquan-single
+        image: harbor.k8s.internal.egon.top/bootstrap/pveprod-10/postgresql@sha256:864f6c9626b93c04f4cd2b684f95b0625b1ae54129ed4330f9f1b60f2ff8a629
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: PGHOST
+          value: pg-test-rw.data-test.svc.cluster.local
+        - name: PGPORT
+          value: '5432'
+        - name: PGSSLMODE
+          value: verify-full
+        - name: PGSSLROOTCERT
+          value: /etc/stellar/trust/ca.crt
+        - name: PGGSSENCMODE
+          value: disable
+        - name: PGCONNECT_TIMEOUT
+          value: '10'
+        - name: PGTARGETSESSIONATTRS
+          value: read-write
+        - name: PGAPPNAME
+          value: tianquan-v28-web-bff-client-migrate
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: username
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tianquan-pg-runtime-auth
+              key: password
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 256Mi
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        command: [/bin/sh, -ec]
+        args:
+        - |-
+          /usr/lib/postgresql/18/bin/psql --no-psqlrc --no-password --dbname="tianquan_single_test" \
+            --set=ON_ERROR_STOP=1 --single-transaction <<'SQL'
+          -- V28: Register stellar-web-bff CONFIDENTIAL_BFF OAuth 2.1 client and ensure all 11 Workforce resource servers are granted.
+          -- Idempotent and compatible with PostgreSQL, ShardingSphere, and H2 (MODE=PostgreSQL).
+
+          -- 1. Ensure all 11 Workforce resource servers exist in tq_oauth_resource_server
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'tianquan', '天权 · 身份与权限 API', 'https://control.stellar.k8s.internal.egon.top/tianquan/api', 'openid, profile, email, iam:read, iam:write', 'ACTIVE', '统一身份认证、目录与 RBAC3 服务'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'tianquan');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'tianshu', '天枢 · 配置与注册 API', 'https://control.stellar.k8s.internal.egon.top/tianshu/api', 'config:read, config:write, registry:read', 'ACTIVE', '配置管理与服务注册中心'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'tianshu');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'yuheng', '玉衡 · API 网关 API', 'https://control.stellar.k8s.internal.egon.top/yuheng/api', 'gateway:read, gateway:write', 'ACTIVE', 'API 网关与模型渠道治理'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'yuheng');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'yaoguang', '瑶光 · 知识库与 Wiki API', 'https://control.stellar.k8s.internal.egon.top/yaoguang/api', 'knowledge:read, knowledge:write', 'ACTIVE', '企业知识库与 Wiki 服务'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'yaoguang');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'tianji', '天机 · 流程编排 API', 'https://control.stellar.k8s.internal.egon.top/tianji/api', 'process:read, process:write, tianji:process:read, tianji:process:observe, tianji:process:publish, tianji:agent:read, tianji:agent:write', 'ACTIVE', '流程设计与 Agent 运行引擎'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'tianji');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'tianxuan', '天璇 · 动态线程池 API', 'https://control.stellar.k8s.internal.egon.top/tianxuan/api', 'dtp:read, dtp:tune', 'ACTIVE', '动态线程池与运行治理服务'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'tianxuan');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'kaiyang', '开阳 · 项目管理与研发交付 API', 'https://control.stellar.k8s.internal.egon.top/kaiyang/api', 'kaiyang:read, kaiyang:write', 'ACTIVE', '紫微技术域项目管理与研发交付平台服务'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'kaiyang');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'chuanshe', '传舍 · 统一消息与通知 API', 'https://control.stellar.k8s.internal.egon.top/chuanshe/api', 'chuanshe:read, chuanshe:write, chuanshe:send', 'ACTIVE', '紫微技术域统一消息中心服务'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'chuanshe');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'zongren', '宗人 · C 端用户与认证 API', 'https://control.stellar.k8s.internal.egon.top/zongren/api', 'zongren:read, zongren:write', 'ACTIVE', '天市经营域 C 端用户中心服务'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'zongren');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'bodu', '帛度 · 会员与权益配额 API', 'https://control.stellar.k8s.internal.egon.top/bodu/api', 'bodu:read, bodu:write, bodu:grant, bodu:quota', 'ACTIVE', '天市经营域 C 端会员与权益账本服务'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'bodu');
+
+          INSERT INTO tq_oauth_resource_server (code, name, audience, scopes, status, note)
+          SELECT 'liesi', '列肆 · 活动与营销 API', 'https://control.stellar.k8s.internal.egon.top/liesi/api', 'liesi:read, liesi:write', 'ACTIVE', '天市经营域 C 端活动营销与兑换裂变服务'
+          WHERE NOT EXISTS (SELECT 1 FROM tq_oauth_resource_server WHERE code = 'liesi');
+
+          -- 2. Register stellar-web-bff CONFIDENTIAL_BFF OAuth 2.1 client (runtime overrides secret_hash via tianquan.bff.client-secret-hash)
+          INSERT INTO tq_oauth_client (
+              id,
+              tenant_id,
+              client_id,
+              name,
+              client_type,
+              secret_hash,
+              secret_version,
+              grant_types,
+              redirect_uris,
+              scopes,
+              access_token_ttl,
+              status,
+              principal_realm,
+              app_code,
+              default_max_devices
+          )
+          SELECT
+              30,
+              0,
+              'stellar-web-bff',
+              '星垣统一 Web BFF 机密客户端',
+              'CONFIDENTIAL_BFF',
+              '{sha256-v2}0000000000000000000000000000000000000000000000000000000000000000',
+              1,
+              '["authorization_code","refresh_token"]',
+              'https://control.stellar.k8s.internal.egon.top/bff/auth/callback,https://test1.stellar.k8s.internal.egon.top/bff/auth/callback,https://test2.stellar.k8s.internal.egon.top/bff/auth/callback',
+              'openid profile email iam:read',
+              '600s',
+              'ACTIVE',
+              'WORKFORCE',
+              'portal',
+              4
+          WHERE NOT EXISTS (
+              SELECT 1 FROM tq_oauth_client WHERE client_id = 'stellar-web-bff' OR id = 30
+          );
+
+          INSERT INTO tq_oauth_client (
+              tenant_id,
+              client_id,
+              name,
+              client_type,
+              secret_hash,
+              secret_version,
+              grant_types,
+              redirect_uris,
+              scopes,
+              access_token_ttl,
+              status,
+              principal_realm,
+              app_code,
+              default_max_devices
+          )
+          SELECT
+              0,
+              'stellar-web-bff',
+              '星垣统一 Web BFF 机密客户端',
+              'CONFIDENTIAL_BFF',
+              '{sha256-v2}0000000000000000000000000000000000000000000000000000000000000000',
+              1,
+              '["authorization_code","refresh_token"]',
+              'https://control.stellar.k8s.internal.egon.top/bff/auth/callback,https://test1.stellar.k8s.internal.egon.top/bff/auth/callback,https://test2.stellar.k8s.internal.egon.top/bff/auth/callback',
+              'openid profile email iam:read',
+              '600s',
+              'ACTIVE',
+              'WORKFORCE',
+              'portal',
+              4
+          WHERE NOT EXISTS (
+              SELECT 1 FROM tq_oauth_client WHERE client_id = 'stellar-web-bff'
+          );
+
+          -- 3. Grant stellar-web-bff access to all 11 Workforce resource servers
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'tianquan', '["openid","profile","email","iam:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'tianquan');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'tianshu', '["config:read","registry:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'tianshu');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'yuheng', '["gateway:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'yuheng');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'yaoguang', '["knowledge:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'yaoguang');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'tianji', '["process:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'tianji');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'tianxuan', '["dtp:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'tianxuan');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'kaiyang', '["kaiyang:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'kaiyang');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'chuanshe', '["chuanshe:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'chuanshe');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'zongren', '["zongren:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'zongren');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'bodu', '["bodu:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'bodu');
+
+          INSERT INTO tq_oauth_client_grant (oauth_client_id, resource_server_code, scopes)
+          SELECT c.id, 'liesi', '["liesi:read"]'
+          FROM tq_oauth_client c
+          WHERE c.client_id = 'stellar-web-bff' AND c.deleted = FALSE
+            AND NOT EXISTS (SELECT 1 FROM tq_oauth_client_grant g WHERE g.oauth_client_id = c.id AND g.resource_server_code = 'liesi');
+          SQL
+      volumes:
+      - name: trust
+        configMap:
+          name: stellar-internal-ca

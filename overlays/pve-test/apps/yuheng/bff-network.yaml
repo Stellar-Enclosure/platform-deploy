@@ -1,0 +1,110 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: yuheng-bff-gateway-network
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: yuheng-bff-gateway
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: prometheus
+    toPorts:
+    - ports:
+      - port: '9090'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: '53'
+        protocol: TCP
+      - port: '53'
+        protocol: UDP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-leader
+        k8s:redis_setup_type: cluster
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: data-test
+        k8s:app: redis-test-follower
+        k8s:redis_setup_type: cluster
+    toPorts:
+    - ports:
+      - port: '6379'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: observability
+        k8s:observability.egon.top/component: alloy-cluster
+    toPorts:
+    - ports:
+      - port: '4318'
+        protocol: TCP
+  # tianquan-service:18120
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: ziwei-test
+        k8s:app.kubernetes.io/name: tianquan-service
+    toPorts:
+    - ports:
+      - port: '18120'
+        protocol: TCP
+  # tianshu-admin-http:18080 (pods labeled tianshu-admin)
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: ziwei-test
+        k8s:app.kubernetes.io/name: tianshu-admin
+    toPorts:
+    - ports:
+      - port: '18080'
+        protocol: TCP
+  # yaoguang-public:80 -> containerPort 8080 (pods labeled yaoguang)
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: ziwei-test
+        k8s:app.kubernetes.io/name: yaoguang
+    toPorts:
+    - ports:
+      - port: '80'
+        protocol: TCP
+      - port: '8080'
+        protocol: TCP
+  # Whitelisted upstream services on port 8080/TCP
+  - toEndpoints:
+    - matchExpressions:
+      - key: k8s:app.kubernetes.io/name
+        operator: In
+        values:
+        - yuheng-admin
+        - tianji-agent-api
+        - tianji-process-api
+        - tianxuan-service
+        - kaiyang-service
+        - chuanshe-service
+        - zongren-service
+        - bodu-service
+        - liesi-service
+      matchLabels:
+        k8s:io.kubernetes.pod.namespace: ziwei-test
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP

@@ -47,3 +47,26 @@ spec:
     - ports:
       - port: '443'
         protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tianji-bff-ingress
+  namespace: ziwei-test
+spec:
+  endpointSelector:
+    matchExpressions:
+    - key: k8s:app.kubernetes.io/name
+      operator: In
+      values:
+      - tianji-agent-api
+      - tianji-process-api
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: ziwei-test
+        k8s:app.kubernetes.io/name: yuheng-bff-gateway
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP

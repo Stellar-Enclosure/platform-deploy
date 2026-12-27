@@ -14,6 +14,14 @@ spec:
     - ports:
       - port: '8080'
         protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: ziwei-test
+        k8s:app.kubernetes.io/name: yuheng-bff-gateway
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
   egress:
   - toCIDR: [172.22.92.202/32]
     toPorts:

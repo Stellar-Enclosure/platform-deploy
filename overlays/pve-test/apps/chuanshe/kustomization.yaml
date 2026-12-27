@@ -7,3 +7,4 @@ resources:
 - web.yaml
 - mailpit.yaml
 - shortlink-route.yaml
+- native-routes.yaml

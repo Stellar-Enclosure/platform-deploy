@@ -1,0 +1,218 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yuheng-bff-gateway
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: yuheng-bff-gateway
+    stellar.io/management-port: '9090'
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: yuheng-bff-gateway
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  - name: management
+    port: 9090
+    protocol: TCP
+    targetPort: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yuheng-bff-gateway
+  namespace: ziwei-test
+  labels:
+    app.kubernetes.io/name: yuheng-bff-gateway
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: yuheng-bff-gateway
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: yuheng-bff-gateway
+        access.platform-data.egon.top/redis-test: 'true'
+        stellar.io/management-port: '9090'
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: stellar-harbor-pull
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+            weight: 80
+          - preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+            weight: 20
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/worker
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+            - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
+              - key: node-role.kubernetes.io/storage
+                operator: DoesNotExist
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: yuheng-bff-gateway
+              topologyKey: kubernetes.io/hostname
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: application
+        # Placeholder digest (matches existing yuheng model-access-service digest); updated by CI build-image-yuheng-bff-gateway and images.lock.json post-maintenance.
+        image: harbor.k8s.internal.egon.top/stellar-ziwei/yuheng-bff-gateway@sha256:367594a2fd2f4e00034cdb219ecdab766daead72a1c568dbe4f38af94108f50e
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Duser.timezone=UTC -Xms128m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp"
+        - name: YUHENG_BFF_PORT
+          value: '8080'
+        - name: MANAGEMENT_SERVER_PORT
+          value: '9090'
+        - name: STELLAR_BFF_CLIENT_ID
+          value: stellar-web-bff
+        - name: STELLAR_BFF_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yuheng-bff-gateway-secrets
+              key: client-secret
+        - name: STELLAR_BFF_COOKIE_KEY_BASE64
+          valueFrom:
+            secretKeyRef:
+              name: yuheng-bff-gateway-secrets
+              key: cookie-key-base64
+        - name: STELLAR_BFF_SESSION_KEY_BASE64
+          valueFrom:
+            secretKeyRef:
+              name: yuheng-bff-gateway-secrets
+              key: session-key-base64
+        - name: STELLAR_BFF_REQUIRE_EXPLICIT_KEYS
+          value: 'true'
+        - name: STELLAR_BFF_ISSUER
+          value: https://control.stellar.k8s.internal.egon.top/tianquan
+        - name: STELLAR_BFF_COOKIE_SAME_SITE
+          value: Strict
+        - name: STELLAR_BFF_UPSTREAM_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: STELLAR_BFF_REDIS_ENABLED
+          value: 'true'
+        - name: STELLAR_BFF_REDIS_CLUSTER
+          value: 'true'
+        - name: STELLAR_BFF_REDIS_SSL
+          value: 'true'
+        - name: STELLAR_BFF_REDIS_HOST
+          value: redis-test-leader.data-test.svc.cluster.local
+        - name: STELLAR_BFF_REDIS_PORT
+          value: '6379'
+        - name: STELLAR_BFF_REDIS_TRUST_CERT_PATH
+          value: /etc/stellar/trust/ca.crt
+        - name: STELLAR_BFF_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: username
+        - name: STELLAR_BFF_REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stellar-redis-test-auth
+              key: password
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        - name: management
+          containerPort: 9090
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 9090
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 9090
+            scheme: HTTP
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 9090
+            scheme: HTTP
+          periodSeconds: 10
+          timeoutSeconds: 2
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 768Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+          runAsGroup: 10001
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: trust
+          mountPath: /etc/stellar/trust
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: trust
+        configMap:
+          defaultMode: 420
+          name: stellar-internal-ca
+      - name: tmp
+        emptyDir:
+          sizeLimit: 128Mi

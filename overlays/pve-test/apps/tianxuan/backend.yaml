@@ -152,6 +152,14 @@ spec:
           value: 'false'
         - name: MANAGEMENT_METRICS_TAGS_APPLICATION
           value: tianxuan-service
+        - name: TIANQUAN_AUTH_ISSUER
+          value: https://control.stellar.k8s.internal.egon.top/tianquan
+        - name: TIANQUAN_AUTH_ISSUERS
+          value: https://control.stellar.k8s.internal.egon.top/tianquan,https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_AUDIENCE
+          value: tianxuan
+        - name: TIANQUAN_AUTH_ALLOW_LEGACY_USER_AUDIENCE
+          value: 'true'
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX

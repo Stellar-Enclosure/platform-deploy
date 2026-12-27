@@ -197,7 +197,13 @@ spec:
               name: stellar-rabbitmq-test-auth
               key: password
         - name: TIANQUAN_AUTH_ISSUER
-          value: https://tianquan.stellar.internal
+          value: https://control.stellar.k8s.internal.egon.top/tianquan
+        - name: TIANQUAN_AUTH_ISSUERS
+          value: https://control.stellar.k8s.internal.egon.top/tianquan,https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_AUDIENCE
+          value: chuanshe
+        - name: TIANQUAN_AUTH_ALLOW_LEGACY_USER_AUDIENCE
+          value: 'true'
         - name: TIANQUAN_AUTH_JWKS_URI
           value: http://tianquan-service.ziwei-test.svc.cluster.local:18120/oauth2/jwks
         - name: TIANQUAN_AUTH_TOKEN_URI

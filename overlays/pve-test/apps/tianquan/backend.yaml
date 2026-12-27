@@ -146,6 +146,20 @@ spec:
           value: tenant-entry-https
         - name: TIANQUAN_GATEWAY_BASE_DOMAIN
           value: stellar.k8s.internal.egon.top
+        - name: TIANQUAN_GATEWAY_BFF_ENABLED
+          value: 'true'
+        - name: TIANQUAN_GATEWAY_BFF_SERVICE_NAME
+          value: yuheng-bff-gateway
+        - name: TIANQUAN_GATEWAY_BFF_SERVICE_PORT
+          value: '8080'
+        - name: TIANQUAN_GATEWAY_CSP_REPORT_ONLY
+          value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' https://pve.egon.top https://ceph.egon.top https://dashboard.k8s.internal.egon.top https://hubble.k8s.internal.egon.top https://grafana.k8s.internal.egon.top https://prometheus.k8s.internal.egon.top https://alertmanager.k8s.internal.egon.top https://argocd.k8s.internal.egon.top https://argocd.egon.top https://gitlab.egon.top https://harbor.egon.top https://nexus.egon.top https://rabbit-test.k8s.internal.egon.top https://rabbit-prod.k8s.internal.egon.top https://redis.k8s.internal.egon.top; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; report-uri /bff/csp-report;"
+        - name: TIANQUAN_BFF_CLIENT_SECRET_HASH
+          valueFrom:
+            secretKeyRef:
+              name: yuheng-bff-gateway-secrets
+              key: client-secret-sha256
+              optional: true
         - name: TIANQUAN_RABBITMQ_ENABLED
           value: 'true'
         - name: SPRING_RABBITMQ_HOST
@@ -179,7 +193,13 @@ spec:
         - name: TIANQUAN_JWT_EPHEMERAL_FALLBACK
           value: 'false'
         - name: TIANQUAN_AUTH_ISSUER
-          value: https://tianquan.stellar.internal
+          value: https://control.stellar.k8s.internal.egon.top/tianquan
+        - name: TIANQUAN_AUTH_ISSUERS
+          value: https://control.stellar.k8s.internal.egon.top/tianquan,https://tianquan.stellar.internal
+        - name: TIANQUAN_AUTH_AUDIENCE
+          value: tianquan
+        - name: TIANQUAN_AUTH_ALLOW_LEGACY_USER_AUDIENCE
+          value: 'true'
         - name: TIANQUAN_AUTH_REDIS_ENABLED
           value: 'true'
         - name: TIANQUAN_AUTH_REDIS_KEY_PREFIX
